@@ -40,7 +40,7 @@ class _SwipeCardState extends State<SwipeCard> {
         child: Container(
           // padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
           height: widget.animalProfile.photos.length > 3
-              ? MediaQuery.of(context).size.height * 5.3
+              ? MediaQuery.of(context).size.height * 5.5
               : MediaQuery.of(context).size.height * 4.4,
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
@@ -241,7 +241,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Container(
                         padding: EdgeInsets.all(16),
                         width: MediaQuery.of(context).size.width,
-                        height: 130,
+                        height: 140,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
                             borderRadius: BorderRadius.circular(20)),
@@ -509,7 +509,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Container(
                         padding: EdgeInsets.all(16),
                         width: MediaQuery.of(context).size.width,
-                        height: 110,
+                        height: 115,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
                             borderRadius: BorderRadius.circular(20)),
@@ -565,7 +565,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Container(
                         padding: EdgeInsets.all(16),
                         width: MediaQuery.of(context).size.width,
-                        height: 130,
+                        height: 140,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
                             borderRadius: BorderRadius.circular(20)),
@@ -675,7 +675,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Container(
                         padding: EdgeInsets.all(16),
                         width: MediaQuery.of(context).size.width,
-                        height: 110,
+                        height: 116,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
                             borderRadius: BorderRadius.circular(20)),
@@ -731,7 +731,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Container(
                         padding: EdgeInsets.all(16),
                         width: MediaQuery.of(context).size.width,
-                        height: 110,
+                        height: 120,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
                             borderRadius: BorderRadius.circular(20)),
@@ -863,7 +863,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.animalProfile.data['19']['answer'],
+                                widget.animalProfile.data['19'] == null ?"": widget.animalProfile.data['19']['answer'],
                                 style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,

@@ -2,11 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Pages/Screens/editdetails.dart';
 import 'package:mylos_adoption_app/Pages/Screens/petdetails.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../app/routes/app_pages.dart';
 import '../../const.dart';
 import '../OnoardingScreen.dart';
 
@@ -37,7 +39,6 @@ class _Page4AdopterState extends State<Page4Adopter> {
       var jsonResponse = await response.stream.bytesToString();
       var result = jsonDecode(jsonResponse);
       details.add(result);
-      print(details[0]['rescued_pets'][0]);
     } else {
       print(response.reasonPhrase);
     }
@@ -161,7 +162,28 @@ class _Page4AdopterState extends State<Page4Adopter> {
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
-                            top: 50.0, left: 30, right: 30),
+                            top: 40.0, left: 28, right: 28),
+                        child: InkWell(
+                          onTap: () async {
+                            Get.toNamed(Routes.PAST_ORDERS);
+                          },
+                          child: Row(
+                            children: [
+                              Text(
+                                'Past Orders',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 16),
+                              ),
+                              Padding(
+                                  padding: const EdgeInsets.only(left: 197.0),
+                                  child: Icon(Icons.arrow_forward_ios))
+                            ],
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            top: 50.0, left: 28, right: 28),
                         child: InkWell(
                           onTap: () {
                             Navigator.push(

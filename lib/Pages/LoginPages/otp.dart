@@ -14,7 +14,8 @@ class OtpPage extends StatefulWidget {
   String id;
   String mobile;
   bool type;
-  OtpPage({required this.id, required this.mobile, required this.type});
+  bool isExisting;
+  OtpPage({required this.id, required this.mobile, required this.type, required this.isExisting});
 
   @override
   State<OtpPage> createState() => _OtpPageState();
@@ -102,7 +103,7 @@ class _OtpPageState extends State<OtpPage> {
                   onPressed: () {
                     print(widget.id);
                     print('resend was presses');
-                    verifyNumber(widget.mobile, '', widget.type, context);
+                    verifyNumber(widget.mobile, '', widget.type, widget.isExisting,context);
                   },
                   child: Text(
                     'Resend',
@@ -125,7 +126,7 @@ class _OtpPageState extends State<OtpPage> {
 
     try {
       await auth.signInWithCredential(credential).then((value) async {
-        login(widget.mobile, verificationIDRecieved, widget.type, context);
+        login(widget.mobile, verificationIDRecieved, widget.type,widget.isExisting, context);
         print("Place 4");
         Fluttertoast.showToast(
             msg: "You are logged in successfully",

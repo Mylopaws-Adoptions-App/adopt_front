@@ -79,7 +79,7 @@ class _UpDateAddressState extends State<UpDateAddress> {
                                 controller: controller.stateController,
                                 validator: controller.validateInput),
                             addressField(
-                                hintText: "COUTRY",
+                                hintText: "COUNTRY",
                                 controller: controller.countryController,
                                 validator: controller.validateInput),
                             Padding(
@@ -94,7 +94,6 @@ class _UpDateAddressState extends State<UpDateAddress> {
                               child: ListView.separated(
                                   itemCount: controller.addressTypeList.length,
                                   shrinkWrap: true,
-                                  physics: NeverScrollableScrollPhysics(),
                                   scrollDirection: Axis.horizontal,
                                   itemBuilder: (context, i) {
                                     return Obx(() => GestureDetector(
@@ -155,7 +154,7 @@ class _UpDateAddressState extends State<UpDateAddress> {
                                     child: AppButton(
                                       "SAVE LOCATION",
                                       child: controller.isAddress.isFalse
-                                          ? AppText("SAVE LOCATION", style: inter.get16.w500.white)
+                                          ? AppText("SAVE LOCATION", style: inter.get14.w500.white)
                                           : Center(
                                               child: CircularProgressIndicator(
                                                 color: AppColors.white,

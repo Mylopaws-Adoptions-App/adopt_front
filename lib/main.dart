@@ -52,10 +52,12 @@ Future<void> main() async {
     importance: Importance.max,
   );
 
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
   await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+      .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(channel);
 
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -132,7 +134,8 @@ class _MyAppState extends State<MyApp> {
   Future<void> setupInteractedMessage() async {
     // Get any messages which caused the application to open from
     // a terminated state.
-    RemoteMessage? initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+    RemoteMessage? initialMessage =
+        await FirebaseMessaging.instance.getInitialMessage();
 
     // If the message also contains a data property with a "type" of "chat",
     // navigate to a chat screen
@@ -151,7 +154,8 @@ class _MyAppState extends State<MyApp> {
   }
 
   @override
-  late bool type;
+  bool? type;
+  bool? isExisting;
   bool check = false;
 
   void initState() {
@@ -166,7 +170,8 @@ class _MyAppState extends State<MyApp> {
     print('notif key');
     print(notif);
     var headers = {'Authorization': 'token $token'};
-    var request = http.MultipartRequest('PATCH', Uri.parse('${Constants.baseUrl}/api/profile/'));
+    var request = http.MultipartRequest(
+        'PATCH', Uri.parse('${Constants.baseUrl}/api/profile/'));
     request.fields.addAll({'reg_token': '$notif'});
 
     request.headers.addAll(headers);
@@ -192,6 +197,7 @@ class _MyAppState extends State<MyApp> {
       notifSet('$token');
     }
     typeCHeck();
+    isExisingCHeck();
   }
 
   void typeCHeck() async {
@@ -207,16 +213,32 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
+  void isExisingCHeck() async {
+    String? typeString = await widget.secu.read(key: 'isExisting');
+    if (typeString == 'true') {
+      setState(() {
+        isExisting = true;
+      });
+    } else {
+      setState(() {
+        isExisting = false;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    precacheImage(const AssetImage("images/OnboardingScreenFirstGraphic.png"), context);
+    precacheImage(
+        const AssetImage("images/OnboardingScreenFirstGraphic.png"), context);
     precacheImage(const AssetImage("images/login_paw.png"), context);
     precacheImage(const AssetImage("images/or.png"), context);
     precacheImage(const AssetImage("images/otp_background.png"), context);
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => AnimalProfileBloc()..add(LoadAnimalProfile())),
-        BlocProvider(create: (context) => OwnerProfileBloc()..add(LoadOwnerProfile()))
+        BlocProvider(
+            create: (context) => AnimalProfileBloc()..add(LoadAnimalProfile())),
+        BlocProvider(
+            create: (context) => OwnerProfileBloc()..add(LoadOwnerProfile()))
       ],
       child: ConnectivityAppWrapper(
         app: GetMaterialApp(
@@ -231,10 +253,10 @@ class _MyAppState extends State<MyApp> {
               widget: widget,
             );
           },
-          home: !check
+          home: check
               ? TestScreen(
-                  type: type,
-                  pageIndex: 1,
+                  type: type!,
+                  pageIndex: 0,
                 )
               : const OnboardingScreen(),
         ),

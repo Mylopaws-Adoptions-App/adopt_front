@@ -60,10 +60,10 @@ class Result {
   bool? isSelected;
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
-        id: json["id"],
-        name: json["name"],
-        description: json["description"],
-        categoryImg: json["category_img"],
+        id: json["id"] ?? 0,
+        name: json["name"] ?? "",
+        description: json["description"] ??"",
+        categoryImg: json["category_img"] ?? "",
         parent: json["parent"],
         isSelected: false,
       );

@@ -37,7 +37,7 @@ class _SwipeCardState extends State<SwipeCard> {
         child: Container(
           // padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
           height: widget.ownerProfile.photos.length > 3
-              ? MediaQuery.of(context).size.height * 4.9
+              ? MediaQuery.of(context).size.height * 5.1
               : MediaQuery.of(context).size.height * 4.1,
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
@@ -103,7 +103,7 @@ class _SwipeCardState extends State<SwipeCard> {
                       child: Container(
                         padding: EdgeInsets.all(16),
                         width: MediaQuery.of(context).size.width * 0.81,
-                        height: 110,
+                        height: 130,
                         decoration: BoxDecoration(
                             color: Color.fromARGB(40, 105, 26, 71),
                             borderRadius: BorderRadius.circular(20),
@@ -116,9 +116,9 @@ class _SwipeCardState extends State<SwipeCard> {
                     padding: const EdgeInsets.only(
                         left: 10.0, right: 20, bottom: 30),
                     child: Container(
-                        padding: EdgeInsets.all(16),
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),
                         width: MediaQuery.of(context).size.width,
-                        height: 110,
+                        height: 130,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
                             borderRadius: BorderRadius.circular(20)),
@@ -158,7 +158,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Padding(
                       padding: const EdgeInsets.only(left: 20.0, right: 20),
                       child: Container(
-                        padding: EdgeInsets.all(16),
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),
                         width: MediaQuery.of(context).size.width * 0.81,
                         height: 130,
                         decoration: BoxDecoration(
@@ -173,8 +173,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     padding: const EdgeInsets.only(
                         left: 10.0, right: 20, bottom: 30),
                     child: Container(
-                        padding: EdgeInsets.all(16),
-                        width: MediaQuery.of(context).size.width,
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),                        width: MediaQuery.of(context).size.width,
                         height: 130,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
@@ -276,8 +275,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     padding: const EdgeInsets.only(
                         left: 10.0, right: 20, bottom: 30),
                     child: Container(
-                        padding: EdgeInsets.all(16),
-                        width: MediaQuery.of(context).size.width,
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),                        width: MediaQuery.of(context).size.width,
                         height: 130,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
@@ -286,7 +284,7 @@ class _SwipeCardState extends State<SwipeCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(top: 15.0),
+                              padding: const EdgeInsets.only(top: 14.0),
                               child: Text(
                                 'Q. Is everyone in your family happy with you bringing a pet home?',
                                 style: TextStyle(
@@ -296,7 +294,7 @@ class _SwipeCardState extends State<SwipeCard> {
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(top: 20.0),
+                              padding: const EdgeInsets.only(top: 14.0),
                               child: Text(
                                 widget.ownerProfile.data['7']['answer'],
                                 // "q3",
@@ -318,8 +316,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Padding(
                       padding: const EdgeInsets.only(left: 20.0, right: 20),
                       child: Container(
-                        padding: EdgeInsets.all(16),
-                        width: MediaQuery.of(context).size.width * 0.81,
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),                        width: MediaQuery.of(context).size.width * 0.81,
                         height: 140,
                         decoration: BoxDecoration(
                             color: Color.fromARGB(40, 105, 26, 71),
@@ -333,8 +330,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     padding: const EdgeInsets.only(
                         left: 10.0, right: 20, bottom: 30),
                     child: Container(
-                        padding: EdgeInsets.all(16),
-                        width: MediaQuery.of(context).size.width,
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),                        width: MediaQuery.of(context).size.width,
                         height: 140,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
@@ -436,8 +432,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     padding: const EdgeInsets.only(
                         left: 10.0, right: 20, bottom: 30),
                     child: Container(
-                        padding: EdgeInsets.all(16),
-                        width: MediaQuery.of(context).size.width,
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),                        width: MediaQuery.of(context).size.width,
                         height: 140,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
@@ -446,7 +441,7 @@ class _SwipeCardState extends State<SwipeCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(top: 15.0),
+                              padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 'Q. In your absence, will you have an arrangement for someone to take care of your pet?',
                                 style: TextStyle(
@@ -456,7 +451,7 @@ class _SwipeCardState extends State<SwipeCard> {
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(top: 20.0),
+                              padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 widget.ownerProfile.data['9']['answer'],
                                 // "q5",
@@ -478,8 +473,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Padding(
                       padding: const EdgeInsets.only(left: 20.0, right: 20),
                       child: Container(
-                        padding: EdgeInsets.all(16),
-                        width: MediaQuery.of(context).size.width * 0.81,
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),                        width: MediaQuery.of(context).size.width * 0.81,
                         height: 140,
                         decoration: BoxDecoration(
                             color: Color.fromARGB(40, 105, 26, 71),
@@ -493,8 +487,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     padding: const EdgeInsets.only(
                         left: 10.0, right: 20, bottom: 30),
                     child: Container(
-                        padding: EdgeInsets.all(16),
-                        width: MediaQuery.of(context).size.width,
+                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 2),                        width: MediaQuery.of(context).size.width,
                         height: 140,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
@@ -503,7 +496,7 @@ class _SwipeCardState extends State<SwipeCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(top: 15.0),
+                              padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 'Q. Do you have a rough idea on the expenses incurred to manage a pet?',
                                 style: TextStyle(
@@ -513,7 +506,7 @@ class _SwipeCardState extends State<SwipeCard> {
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(top: 20.0),
+                              padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 widget.ownerProfile.data['10']['answer'],
                                 // "q6",
@@ -610,7 +603,7 @@ class _SwipeCardState extends State<SwipeCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(top: 15.0),
+                              padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 'Q. Do you travel frequently?',
                                 style: TextStyle(

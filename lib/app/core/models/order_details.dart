@@ -1,0 +1,281 @@
+// To parse this JSON data, do
+//
+//     final orderDetails = orderDetailsFromJson(jsonString);
+
+import 'dart:convert';
+
+OrderDetails orderDetailsFromJson(String str) => OrderDetails.fromJson(json.decode(str));
+
+String orderDetailsToJson(OrderDetails data) => json.encode(data.toJson());
+
+class OrderDetails {
+  int id;
+  List<OrderDetail> orderDetails;
+  ShippingAddress shippingAddress;
+  String orderId;
+  String patymOrderUid;
+  String mrpTotal;
+  String deliveryCost;
+  String discountCouponAmount;
+  String payableAmount;
+  String orderStatus;
+  DateTime orderedDate;
+  String paymentStatus;
+  int user;
+  int seller;
+  dynamic coupon;
+
+  OrderDetails({
+    required this.id,
+    required this.orderDetails,
+    required this.shippingAddress,
+    required this.orderId,
+    required this.patymOrderUid,
+    required this.mrpTotal,
+    required this.deliveryCost,
+    required this.discountCouponAmount,
+    required this.payableAmount,
+    required this.orderStatus,
+    required this.orderedDate,
+    required this.paymentStatus,
+    required this.user,
+    required this.seller,
+    required this.coupon,
+  });
+
+  factory OrderDetails.fromJson(Map<String, dynamic> json) => OrderDetails(
+    id: json["id"],
+    orderDetails: List<OrderDetail>.from(json["order_details"].map((x) => OrderDetail.fromJson(x))),
+    shippingAddress: ShippingAddress.fromJson(json["shipping_address"]),
+    orderId: json["order_id"],
+    patymOrderUid: json["patym_order_uid"],
+    mrpTotal: json["mrp_total"],
+    deliveryCost: json["delivery_cost"],
+    discountCouponAmount: json["discount_coupon_amount"],
+    payableAmount: json["payable_amount"],
+    orderStatus: json["order_status"],
+    orderedDate: DateTime.parse(json["ordered_date"]),
+    paymentStatus: json["payment_status"],
+    user: json["user"],
+    seller: json["seller"],
+    coupon: json["coupon"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "order_details": List<dynamic>.from(orderDetails.map((x) => x.toJson())),
+    "shipping_address": shippingAddress.toJson(),
+    "order_id": orderId,
+    "patym_order_uid": patymOrderUid,
+    "mrp_total": mrpTotal,
+    "delivery_cost": deliveryCost,
+    "discount_coupon_amount": discountCouponAmount,
+    "payable_amount": payableAmount,
+    "order_status": orderStatus,
+    "ordered_date": orderedDate.toIso8601String(),
+    "payment_status": paymentStatus,
+    "user": user,
+    "seller": seller,
+    "coupon": coupon,
+  };
+}
+
+class OrderDetail {
+  int id;
+  String user;
+  Product product;
+  String productPrice;
+  int quantity;
+  String orderAmount;
+  DateTime createdAt;
+  DateTime updatedAt;
+  int order;
+  int seller;
+
+  OrderDetail({
+    required this.id,
+    required this.user,
+    required this.product,
+    required this.productPrice,
+    required this.quantity,
+    required this.orderAmount,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.order,
+    required this.seller,
+  });
+
+  factory OrderDetail.fromJson(Map<String, dynamic> json) => OrderDetail(
+    id: json["id"],
+    user: json["user"],
+    product: Product.fromJson(json["product"]),
+    productPrice: json["product_price"],
+    quantity: json["quantity"],
+    orderAmount: json["order_amount"],
+    createdAt: DateTime.parse(json["created_at"]),
+    updatedAt: DateTime.parse(json["updated_at"]),
+    order: json["order"],
+    seller: json["seller"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "user": user,
+    "product": product.toJson(),
+    "product_price": productPrice,
+    "quantity": quantity,
+    "order_amount": orderAmount,
+    "created_at": createdAt.toIso8601String(),
+    "updated_at": updatedAt.toIso8601String(),
+    "order": order,
+    "seller": seller,
+  };
+}
+
+class Product {
+  int id;
+  List<String> productImages;
+  String categoryName;
+  String brandName;
+  String weightUnitName;
+  String productType;
+  String name;
+  String description;
+  String price;
+  int quantity;
+  int weight;
+  String staticId;
+  String productImg;
+  bool isDeleted;
+  int category;
+  int weightUnit;
+  int brand;
+  int seller;
+
+  Product({
+    required this.id,
+    required this.productImages,
+    required this.categoryName,
+    required this.brandName,
+    required this.weightUnitName,
+    required this.productType,
+    required this.name,
+    required this.description,
+    required this.price,
+    required this.quantity,
+    required this.weight,
+    required this.staticId,
+    required this.productImg,
+    required this.isDeleted,
+    required this.category,
+    required this.weightUnit,
+    required this.brand,
+    required this.seller,
+  });
+
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
+    id: json["id"],
+    productImages: List<String>.from(json["product_images"].map((x) => x)),
+    categoryName: json["category_name"],
+    brandName: json["brand_name"],
+    weightUnitName: json["weight_unit_name"],
+    productType: json["product_type"],
+    name: json["name"],
+    description: json["description"],
+    price: json["price"],
+    quantity: json["quantity"],
+    weight: json["weight"].toInt(),
+    staticId: json["static_id"],
+    productImg: json["product_img"],
+    isDeleted: json["is_deleted"],
+    category: json["category"],
+    weightUnit: json["weight_unit"],
+    brand: json["brand"],
+    seller: json["seller"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "product_images": List<dynamic>.from(productImages.map((x) => x)),
+    "category_name": categoryName,
+    "brand_name": brandName,
+    "weight_unit_name": weightUnitName,
+    "product_type": productType,
+    "name": name,
+    "description": description,
+    "price": price,
+    "quantity": quantity,
+    "weight": weight,
+    "static_id": staticId,
+    "product_img": productImg,
+    "is_deleted": isDeleted,
+    "category": category,
+    "weight_unit": weightUnit,
+    "brand": brand,
+    "seller": seller,
+  };
+}
+
+class ShippingAddress {
+  int id;
+  String fullname;
+  String houseNo;
+  String address1;
+  dynamic address2;
+  String zipCode;
+  String mobileNo;
+  String city;
+  String state;
+  String country;
+  String addressType;
+  int order;
+  int user;
+
+  ShippingAddress({
+    required this.id,
+    required this.fullname,
+    required this.houseNo,
+    required this.address1,
+    required this.address2,
+    required this.zipCode,
+    required this.mobileNo,
+    required this.city,
+    required this.state,
+    required this.country,
+    required this.addressType,
+    required this.order,
+    required this.user,
+  });
+
+  factory ShippingAddress.fromJson(Map<String, dynamic> json) => ShippingAddress(
+    id: json["id"],
+    fullname: json["fullname"],
+    houseNo: json["house_no"],
+    address1: json["address1"],
+    address2: json["address2"],
+    zipCode: json["zip_code"],
+    mobileNo: json["mobile_no"],
+    city: json["city"],
+    state: json["state"],
+    country: json["country"],
+    addressType: json["address_type"],
+    order: json["order"],
+    user: json["user"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "fullname": fullname,
+    "house_no": houseNo,
+    "address1": address1,
+    "address2": address2,
+    "zip_code": zipCode,
+    "mobile_no": mobileNo,
+    "city": city,
+    "state": state,
+    "country": country,
+    "address_type": addressType,
+    "order": order,
+    "user": user,
+  };
+}

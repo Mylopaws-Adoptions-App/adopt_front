@@ -61,6 +61,13 @@ class _IndividualPageState extends State<IndividualPage> {
   @override
   void initState() {
     super.initState();
+    if (first) {
+      getSuggestions();
+      getPrevMessage();
+      connect();
+      first = false;
+      setState(() {});
+    }
     focusNode.addListener(() {
       if (focusNode.hasFocus) {
         setState(() {
@@ -118,6 +125,7 @@ class _IndividualPageState extends State<IndividualPage> {
       if (finalJson['pets'].length > 0) {
         for (int i = 0; i < finalJson['pets'].length; i++) {
           petnames.add(finalJson['pets'][i]['data']['6']['answer']);
+          setState(() {});
         }
       }
       if (finalJson['messages'].length > 0) {
@@ -286,18 +294,10 @@ class _IndividualPageState extends State<IndividualPage> {
 
   @override
   Widget build(BuildContext context) {
-    Future.delayed(Duration(seconds: 0), () async {
-      if (first) {
-        getSuggestions();
-        getPrevMessage();
-        connect();
-        setState(() {
-          first = false;
-        });
-      }
-    });
     return isLoaded
-        ? CircularProgressIndicator( color: Color(0xff691A47),)
+        ? CircularProgressIndicator(
+            color: Color(0xff691A47),
+          )
         : KeyboardDismisser(
             child: Scaffold(
               backgroundColor: Colors.white,
@@ -682,56 +682,6 @@ class _IndividualPageState extends State<IndividualPage> {
       });
     }
   }
-
-  // Widget bottomSheet() {
-  //   return Container(
-  //     height: 278,
-  //     width: MediaQuery.of(context).size.width,
-  //     child: Card(
-  //       margin: const EdgeInsets.all(18.0),
-  //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-  //       child: Padding(
-  //         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-  //         child: Column(
-  //           children: [
-  //             Row(
-  //               mainAxisAlignment: MainAxisAlignment.center,
-  //               children: [
-  //                 iconCreation(
-  //                     Icons.insert_drive_file, Colors.indigo, "Document"),
-  //                 SizedBox(
-  //                   width: 40,
-  //                 ),
-  //                 iconCreation(Icons.camera_alt, Colors.pink, "Camera"),
-  //                 SizedBox(
-  //                   width: 40,
-  //                 ),
-  //                 iconCreation(Icons.insert_photo, Colors.purple, "Gallery"),
-  //               ],
-  //             ),
-  //             SizedBox(
-  //               height: 30,
-  //             ),
-  //             Row(
-  //               mainAxisAlignment: MainAxisAlignment.center,
-  //               children: [
-  //                 iconCreation(Icons.headset, Colors.orange, "Audio"),
-  //                 SizedBox(
-  //                   width: 40,
-  //                 ),
-  //                 iconCreation(Icons.location_pin, Colors.teal, "Location"),
-  //                 SizedBox(
-  //                   width: 40,
-  //                 ),
-  //                 iconCreation(Icons.person, Colors.blue, "Contact"),
-  //               ],
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget iconCreation(IconData icons, Color color, String text) {
     return InkWell(

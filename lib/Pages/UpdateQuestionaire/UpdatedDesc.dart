@@ -42,96 +42,86 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
 
   @override
   Widget build(BuildContext context) {
+    var totalH = MediaQuery.of(context).size.height;
     return KeyboardDismisser(
       child: Scaffold(
         body: SingleChildScrollView(
-          child: Stack(
-            children: [
-              Container(
-                height: MediaQuery.of(context).size.height,
-              ),
-              // SizedBox(
-              //   height: MediaQuery.of(context).size.height,
-              //   width: MediaQuery.of(context).size.width,
-              // ),
-              Positioned(
-                top: MediaQuery.of(context).size.height * (105 / 844),
-                left: (20 / 390) * MediaQuery.of(context).size.width,
-                child: IconButton(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: totalH / 10,
+                ),
+                IconButton(
                     onPressed: () {
                       Navigator.of(context).pop();
+                      Constants.refreshController.requestRefresh();
                     },
                     icon: SvgPicture.string(SvgString.back)),
-              ),
-              Positioned(
-                top: MediaQuery.of(context).size.height * (165 / 844),
-                left: (45 / 390) * MediaQuery.of(context).size.width,
-                child: SizedBox(
-                  width: (320 / 390) * MediaQuery.of(context).size.width,
+                SizedBox(
+                  width:  MediaQuery.of(context).size.width,
                   child: Text(
                     '${widget.question}',
                     style: TextStyle(
-                        color: Color(0xff333333), fontSize: 32, fontFamily: 'Inter', fontWeight: FontWeight.w600),
+                        color: Color(0xff333333), fontSize: 30, fontFamily: 'Inter', fontWeight: FontWeight.w600),
                   ),
                 ),
-              ),
-              Positioned(
-                  top: MediaQuery.of(context).size.height * (433 / 844),
-                  left: (45 / 390) * MediaQuery.of(context).size.width,
-                  child: Container(
-                    width: (300 / 390) * MediaQuery.of(context).size.width,
-                    height: (150 / 844) * MediaQuery.of(context).size.height,
-                    child: TextField(
-                        onChanged: (value) {},
-                        style: TextStyle(color: Color(0xff000000)),
-                        controller: descController,
-                        keyboardType: TextInputType.text,
-                        maxLines: 12,
-                        maxLength: 100,
-                        decoration: InputDecoration(
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                              borderSide: BorderSide(
-                                color: Color(0xffCCCCCC),
-                              ),
+                SizedBox(height: totalH /8,),
+                Container(
+                  height: totalH /4.5,
+                  child: TextField(
+                      onChanged: (value) {},
+                      style: TextStyle(color: Color(0xff000000)),
+                      controller: descController,
+                      keyboardType: TextInputType.text,
+                      maxLines: 12,
+                      maxLength: 100,
+                      decoration: InputDecoration(
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(
+                              color: Color(0xffCCCCCC),
                             ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                              borderSide: BorderSide(
-                                color: Color(0xff691A47),
-                              ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(
+                              color: Color(0xff691A47),
                             ),
-                            hintText: widget.hint,
-                            hintStyle: TextStyle(color: Color(0xff999999), fontSize: 12))),
-                  )),
-              Positioned(
-                top: MediaQuery.of(context).size.height * (678 / 844),
-                left: (65 / 390) * MediaQuery.of(context).size.width,
-                child: SizedBox(
-                  height: MediaQuery.of(context).size.height * (50 / 844),
-                  width: MediaQuery.of(context).size.width * (260 / 390),
-                  child: ElevatedButton(
-                    onPressed: () async {
-                      if (descController.text.toString() != '') {
-                        FocusManager.instance.primaryFocus?.unfocus();
-                        // widget.data['${widget.id}'] = descController.text;
-                        await sendData(descController.text.toString());
-                        Navigator.of(context).pop();
-                      }
-                    },
-                    child: Text(
-                      'Save',
-                      style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
+                          ),
+                          hintText: widget.hint,
+                          hintStyle: TextStyle(color: Color(0xff999999), fontSize: 12))),
+                ),
+                SizedBox(height: totalH /8,),
+                Center(
+                  child: SizedBox(
+                    height: MediaQuery.of(context).size.height * (50 / 844),
+                    width: MediaQuery.of(context).size.width * (260 / 390),
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        if (descController.text.toString() != '') {
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          // widget.data['${widget.id}'] = descController.text;
+                          await sendData(descController.text.toString());
+                          Navigator.of(context).pop();
+                        }
+                      },
+                      child: Text(
+                        'Save',
+                        style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
+                      ),
+                      style: ButtonStyle(
+                          backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                          // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                     ),
-                    style: ButtonStyle(
-                        backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                        // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

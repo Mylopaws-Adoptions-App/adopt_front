@@ -15,12 +15,13 @@ class QuestionFirst extends StatefulWidget {
   State<QuestionFirst> createState() => _QuestionFirstState();
 }
 
-enum Role { rescurer, adopter }
+enum Role { rescurer, adopter ,existing}
 
 class _QuestionFirstState extends State<QuestionFirst> {
   Role? _title = Role.rescurer;
   bool is_rescurer = true;
   bool is_adopter = false;
+  bool is_existing = false;
   bool type = true;
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,10 @@ class _QuestionFirstState extends State<QuestionFirst> {
                   child: Text(
                     'Are you ?',
                     style: TextStyle(
-                        color: Color(0xff333333), fontSize: 40, fontFamily: 'Inter', fontWeight: FontWeight.w600),
+                        color: Color(0xff333333),
+                        fontSize: 40,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w600),
                   ),
                 ),
                 Column(
@@ -66,17 +70,24 @@ class _QuestionFirstState extends State<QuestionFirst> {
                             _title = Role.rescurer;
                             is_rescurer = true;
                             is_adopter = false;
+                            is_existing = false;
                             type = true;
                           });
                         },
-                        tileColor: is_rescurer ? Color(0xff691A47) : Colors.white,
-                        textColor: is_rescurer ? Colors.white : Color(0xff333333),
+                        tileColor:
+                            is_rescurer ? Color(0xff691A47) : Colors.white,
+                        textColor:
+                            is_rescurer ? Colors.white : Color(0xff333333),
                         shape: RoundedRectangleBorder(
-                            side: BorderSide(width: 2, color: Color(0xff691A47)),
+                            side:
+                                BorderSide(width: 2, color: Color(0xff691A47)),
                             borderRadius: BorderRadius.circular(8)),
                         title: const Text(
                           'A rescuer',
-                          style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w400),
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400),
                         ),
                         leading: Radio(
                           activeColor: Colors.white,
@@ -93,22 +104,65 @@ class _QuestionFirstState extends State<QuestionFirst> {
                           setState(() {
                             _title = Role.adopter;
                             is_rescurer = false;
+                            is_existing = false;
                             is_adopter = true;
                             type = false;
                           });
                         },
-                        tileColor: is_adopter ? Color(0xff691A47) : Colors.white,
-                        textColor: is_adopter ? Colors.white : Color(0xff333333),
+                        tileColor:
+                            is_adopter ? Color(0xff691A47) : Colors.white,
+                        textColor:
+                            is_adopter ? Colors.white : Color(0xff333333),
                         shape: RoundedRectangleBorder(
-                            side: BorderSide(width: 2, color: Color(0xff691A47)),
+                            side:
+                                BorderSide(width: 2, color: Color(0xff691A47)),
                             borderRadius: BorderRadius.circular(8)),
                         title: const Text(
                           'An adopter',
-                          style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w400),
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400),
                         ),
                         leading: Radio(
                           activeColor: Colors.white,
                           value: Role.adopter,
+                          groupValue: _title,
+                          onChanged: (Role? value) {},
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding:
+                      const EdgeInsets.only(left: 45, right: 45, top: 20),
+                      child: ListTile(
+                        onTap: () {
+                          setState(() {
+                            _title = Role.existing;
+                            is_rescurer = false;
+                            is_adopter = false;
+                            is_existing = true;
+                            type = false;
+                          });
+                        },
+                        tileColor:
+                        is_existing ? Color(0xff691A47) : Colors.white,
+                        textColor:
+                        is_existing ? Colors.white : Color(0xff333333),
+                        shape: RoundedRectangleBorder(
+                            side:
+                            BorderSide(width: 2, color: Color(0xff691A47)),
+                            borderRadius: BorderRadius.circular(8)),
+                        title: const Text(
+                          'Existing Pet Parent',
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400),
+                        ),
+                        leading: Radio(
+                          activeColor: Colors.white,
+                          value: Role.existing,
                           groupValue: _title,
                           onChanged: (Role? value) {},
                         ),
@@ -126,9 +180,18 @@ class _QuestionFirstState extends State<QuestionFirst> {
                       onPressed: () async {
                         final storage = new FlutterSecureStorage();
                         await storage.write(key: 'type', value: type.toString());
-                        Navigator.push(context, MaterialPageRoute(builder: (context) {
-                          return LoginPage(type: type);
-                        }));
+                        await storage.write(key: 'isExisting', value: is_existing.toString());
+                       if(is_existing == true){
+                         Navigator.push(context, MaterialPageRoute(
+                             builder: (context) {
+                               return LoginPage(type: type, isExisting: true,);
+                             }));
+                       } else {
+                         Navigator.push(context, MaterialPageRoute(
+                             builder: (context) {
+                               return LoginPage(type: type, isExisting: false,);
+                             }));
+                       }
                       },
                       child: Text(
                         'Next',

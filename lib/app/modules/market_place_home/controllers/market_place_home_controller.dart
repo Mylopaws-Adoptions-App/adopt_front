@@ -1,33 +1,31 @@
 import 'dart:async';
-
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/core/api_service/repo/user_repo.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-import '../../../core/api_service/network/app_dio.dart';
+import '../../../core/models/server_response/cart_view.dart';
 import '../../../core/models/server_response/category_list.dart';
-import '../../../utils/connection.dart';
 import '../../../utils/utils.dart';
+import '../../sub_category/controllers/sub_category_controller.dart';
 
 class MarketPlaceHomeController extends GetxController {
   var isDataLoading = true.obs;
   var searchedData = "".obs;
+  var isCart = false.obs;
+  var cartData = CartData().obs;
+  RxList<int> cartIdForDelete = <int>[].obs;
+  RxList<int> cartId = <int>[].obs;
   RxList<Result> itemList = <Result>[].obs;
   CategoryList categoryList = CategoryList();
   final TextEditingController searchController = TextEditingController();
-  final List<StreamSubscription> _streams = [];
-  RefreshController refreshController =
-  RefreshController(initialRefresh: false);
-
 
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
-    WidgetsBinding.instance.addObserver;
-    _internetAvailability();
+    await Get.delete<SubCategoryController>();
     getCategoryList();
+    getCartList();
   }
 
   @override
@@ -42,23 +40,29 @@ class MarketPlaceHomeController extends GetxController {
     super.dispose();
   }
 
-
   Future<void> reloadData() async {
     getCategoryList();
-    refreshController.refreshCompleted();
+    getCartList();
+    if (Get.isRegistered<SubCategoryController>()) {
+      await Get.delete<SubCategoryController>();
+    }
   }
 
-
-
   void filterList(String searchQuery) {
-    itemList.value = categoryList.results?.where((element) => element.parent == null).toList() ?? [];
+    itemList.value = categoryList.results
+            ?.where((element) => element.parent == null)
+            .toList() ??
+        [];
     if (searchQuery.isNotEmpty) {
       itemList.retainWhere((item) =>
           item.name!.toLowerCase().contains(searchQuery.toLowerCase()) ||
           item.name!.toLowerCase().contains(searchQuery.toLowerCase()));
     } else {
       itemList.clear();
-      itemList.value = categoryList.results?.where((element) => element.parent == null).toList() ?? [];
+      itemList.value = categoryList.results
+              ?.where((element) => element.parent == null)
+              .toList() ??
+          [];
     }
   }
 
@@ -67,7 +71,10 @@ class MarketPlaceHomeController extends GetxController {
       isDataLoading(true);
       await UserRepo.getInstance().getCategoryList().then((response) {
         categoryList = response!;
-        itemList.value = categoryList.results?.where((element) => element.parent == null).toList() ?? [];
+        itemList.value = categoryList.results
+                ?.where((element) => element.parent == null)
+                .toList() ??
+            [];
         isDataLoading(false);
       }, onError: (error) {
         isDataLoading(false);
@@ -79,18 +86,33 @@ class MarketPlaceHomeController extends GetxController {
     }
   }
 
-  _internetAvailability() async {
-    _streams.add(Connectivity().onConnectivityChanged.listen((event) => _checkInternetStatus(event)));
-    if (GetPlatform.isIOS) {
-      _checkInternetStatus(await Connectivity().checkConnectivity());
-    }
-  }
+  Future<CartData> getCartList({String? coupon}) async {
+    try {
+      await UserRepo.getInstance().cartList(coupon: coupon).then((response) {
+        response.fold((l) {
+          isCart(false);
+        }, (r) {
+          cartData.value = r;
 
-  _checkInternetStatus(ConnectivityResult result) async {
-    if (result == ConnectivityResult.none) {
-      isInternetAvailable = false;
-    } else {
-      isInternetAvailable = await DataConnectionChecker().hasConnection;
+          for (int i = 0; i < r.orderItems!.length; i++) {
+            if (!cartIdForDelete.contains(r.orderItems![i].id)) {
+              cartIdForDelete.add(r.orderItems?[i].id);
+              cartId.add(r.orderItems?[i].id);
+            }
+          }
+
+          isCart(true);
+          update();
+          return cartData.value;
+        });
+      }, onError: (error) {
+        isCart(false);
+        errorSnack(error);
+      });
+    } catch (e) {
+      isCart(false);
+      errorSnack(e.toString());
     }
+    return cartData.value;
   }
 }

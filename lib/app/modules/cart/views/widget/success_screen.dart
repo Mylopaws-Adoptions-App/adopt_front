@@ -7,14 +7,18 @@ import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 
 import '../../../../../Pages/MainScreen/MainScreen.dart';
+import '../../../../core/models/server_response/cart_view.dart';
 import '../../../../reusable/generated_scaffold.dart';
+import '../../../../routes/app_pages.dart';
 
 class SuccessScreen extends StatefulWidget {
   final bool success;
+  CartData? data;
 
-  const SuccessScreen({
+  SuccessScreen({
     Key? key,
     required this.success,
+    this.data,
   }) : super(key: key);
 
   @override
@@ -48,7 +52,9 @@ class _SuccessScreenState extends State<SuccessScreen> {
             ),
             Center(
               child: Text(
-                widget.success == true ? "Thank You!" : "Something went \nwrong",
+                widget.success == true
+                    ? "Thank You!"
+                    : "Something went \nwrong",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: widget.success == true ? themeColor : AppColors.red,
@@ -59,7 +65,9 @@ class _SuccessScreenState extends State<SuccessScreen> {
             ),
             SizedBox(height: screenHeight * 0.01),
             Text(
-              widget.success == true ? "Payment done Successfully" : "Payment wasn't completed",
+              widget.success == true
+                  ? "Payment done Successfully"
+                  : "Payment wasn't completed",
               style: inter.get16.white,
             ),
             SizedBox(height: screenHeight * 0.05),
@@ -80,12 +88,11 @@ class _SuccessScreenState extends State<SuccessScreen> {
             SizedBox(height: screenHeight * 0.06),
             Flexible(
               child: HomeButton(
-                title: 'Home',
+                title: widget.success == true ? "Go to Order" : 'Go to Cart',
                 onTap: () {
-                  Get.offAll(TestScreen(
-                    type: true,
-                    pageIndex: 1,
-                  ));
+                  widget.success == true
+                      ? Get.offNamed(Routes.PAST_ORDERS)
+                      : Get.offNamed(Routes.CART, arguments: widget.data);
                 },
               ),
             ),

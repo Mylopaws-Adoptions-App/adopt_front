@@ -39,7 +39,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PET_FOOD_LIST,
-      page: () => const SubCategory(),
+      page: () =>  SubCategory(),
       binding: PetFoodListBinding(),
     ),
     GetPage(
@@ -51,7 +51,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PAST_ORDERS,
-      page: () => const PastOrdersView(),
+      page: () =>  PastOrdersView(),
       binding: PastOrdersBinding(),
     ),
     GetPage(
@@ -71,7 +71,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.TRACK_ORDER,
-      page: () => const TrackOrderView(),
+      page: () =>  TrackOrderView(),
       binding: TrackOrderBinding(),
     ),
   ];

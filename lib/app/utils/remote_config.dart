@@ -47,5 +47,4 @@ class FirebaseRemoteConfigKeys {
   static const String cancellation_policy = 'cancellation_policy';
   static const String price_max = 'price_max';
   static const String price_min = 'price_min';
-
 }

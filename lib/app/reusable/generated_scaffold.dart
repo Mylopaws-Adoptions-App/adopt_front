@@ -43,7 +43,6 @@ Widget appScaffold({
       top: true,
       bottom: false,
       child: Scaffold(
-
         key: key,
         appBar: appBar,
         body: body,

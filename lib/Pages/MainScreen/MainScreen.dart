@@ -1,20 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 import 'package:get/get.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
-
-// import 'package:iconly/iconly.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1_user.dart';
-import 'package:mylos_adoption_app/Pages/Screens/Page_2.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4_Adopter.dart';
-import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'dart:convert';
 import '../../app/modules/market_place_home/controllers/market_place_home_controller.dart';
 import '../../app/modules/market_place_home/views/market_place_home_view.dart';
 import '../../app/reusable/global_widget.dart';
@@ -36,13 +31,40 @@ class _TestScreenState extends State<TestScreen> {
     RefreshController(),
     RefreshController(),
   ];
+  List<RefreshController> _refreshControllersForExisting = [
+    RefreshController(),
+    RefreshController(),
+  ];
+  FlutterSecureStorage _secu = FlutterSecureStorage();
 
   Future<void> reloadData() async {
-    if (widget.pageIndex == 1) {
-      Get.put<MarketPlaceHomeController>(MarketPlaceHomeController()).getCategoryList();
-    }
+    if (isExisting ? (widget.pageIndex == 0) : (widget.pageIndex == 1)) {
+      Get.put<MarketPlaceHomeController>(MarketPlaceHomeController())
+          .reloadData();
 
+    }
+    isExisting ?_refreshControllersForExisting[widget.pageIndex].refreshCompleted():
     _refreshControllers[widget.pageIndex].refreshCompleted();
+  }
+
+  bool isExisting = false;
+
+  @override
+  void initState() {
+    checkIsExisting();
+    super.initState();
+  }
+
+  checkIsExisting() async {
+    String? typeString = await _secu.read(key: 'isExisting');
+
+    if (typeString == "true") {
+      isExisting = true;
+      setState(() {});
+    } else {
+      isExisting = false;
+      setState(() {});
+    }
   }
 
   @override
@@ -51,68 +73,120 @@ class _TestScreenState extends State<TestScreen> {
       child: SafeArea(
         child: Scaffold(
             body: SmartRefresher(
-                controller: _refreshControllers[widget.pageIndex],
+                controller: isExisting
+                    ? _refreshControllersForExisting[widget.pageIndex]
+                    : _refreshControllers[widget.pageIndex],
                 onRefresh: () async => reloadData(),
                 header: refreshIndicator(),
                 child: _buildScreenContent(widget.pageIndex)),
             bottomNavigationBar: BottomNavigationBar(
               currentIndex: widget.pageIndex,
               onTap: (index) {
-                setState(() {
-                  widget.pageIndex = index;
-                });
+                widget.pageIndex = index;
+                setState(() {});
               },
               showSelectedLabels: false,
               showUnselectedLabels: false,
               type: BottomNavigationBarType.fixed,
-              items: [
-                BottomNavigationBarItem(
-                    icon: Icon(
-                      widget.pageIndex == 0 ? Icons.home_rounded : Icons.home_outlined,
-                      color: widget.pageIndex == 0 ? Color(0xff691A47) : Color(0xff999999),
-                      size: 35,
-                    ),
-                    label: ""),
-                BottomNavigationBarItem(
-                    icon: Icon(
-                      widget.pageIndex == 1 ? Icons.shopping_bag : Icons.shopping_bag_outlined,
-                      color: widget.pageIndex == 1 ? Color(0xff691A47) : Color(0xff999999),
-                      size: 35,
-                    ),
-                    label: ""),
-                BottomNavigationBarItem(
-                    icon: Icon(
-                      widget.pageIndex == 2 ? CupertinoIcons.chat_bubble_fill : CupertinoIcons.chat_bubble,
-                      color: widget.pageIndex == 2 ? Color(0xff691A47) : Color(0xff999999),
-                      size: 35,
-                    ),
-                    label: ""),
-                BottomNavigationBarItem(
-                    icon: Icon(
-                      widget.pageIndex == 3 ? Icons.person : Icons.person_outline,
-                      color: widget.pageIndex == 3 ? Color(0xff691A47) : Color(0xff999999),
-                      size: 35,
-                    ),
-                    label: ""),
-              ],
+              items: isExisting
+                  ? [
+                      BottomNavigationBarItem(
+                          icon: Icon(
+                            widget.pageIndex == 0
+                                ? Icons.shopping_bag
+                                : Icons.shopping_bag_outlined,
+                            color: widget.pageIndex == 0
+                                ? Color(0xff691A47)
+                                : Color(0xff999999),
+                            size: 35,
+                          ),
+                          label: ""),
+                      BottomNavigationBarItem(
+                          icon: Icon(
+                            widget.pageIndex == 1
+                                ? Icons.person
+                                : Icons.person_outline,
+                            color: widget.pageIndex == 1
+                                ? Color(0xff691A47)
+                                : Color(0xff999999),
+                            size: 35,
+                          ),
+                          label: ""),
+                    ]
+                  : [
+                      BottomNavigationBarItem(
+                          icon: Icon(
+                            widget.pageIndex == 0
+                                ? Icons.home_rounded
+                                : Icons.home_outlined,
+                            color: widget.pageIndex == 0
+                                ? Color(0xff691A47)
+                                : Color(0xff999999),
+                            size: 35,
+                          ),
+                          label: ""),
+                      BottomNavigationBarItem(
+                          icon: Icon(
+                            widget.pageIndex == 1
+                                ? Icons.shopping_bag
+                                : Icons.shopping_bag_outlined,
+                            color: widget.pageIndex == 1
+                                ? Color(0xff691A47)
+                                : Color(0xff999999),
+                            size: 35,
+                          ),
+                          label: ""),
+                      BottomNavigationBarItem(
+                          icon: Icon(
+                            widget.pageIndex == 2
+                                ? CupertinoIcons.chat_bubble_fill
+                                : CupertinoIcons.chat_bubble,
+                            color: widget.pageIndex == 2
+                                ? Color(0xff691A47)
+                                : Color(0xff999999),
+                            size: 35,
+                          ),
+                          label: ""),
+                      BottomNavigationBarItem(
+                          icon: Icon(
+                            widget.pageIndex == 3
+                                ? Icons.person
+                                : Icons.person_outline,
+                            color: widget.pageIndex == 3
+                                ? Color(0xff691A47)
+                                : Color(0xff999999),
+                            size: 35,
+                          ),
+                          label: ""),
+                    ],
             )),
       ),
     );
   }
 
-
   Widget _buildScreenContent(_currentIndex) {
-    switch (_currentIndex) {
-      case 0:
-        return widget.type ? Page1Owner() : Page1();
-      case 1:
-        return MarketPlaceHomeView();
-      case 2:
-        return Chatscreen(widget.type);
-      case 3:
-        return widget.type ? Page4Adopter() : Page4();
-      default:
-        return Container();
+    if (isExisting) {
+      switch (_currentIndex) {
+        case 0:
+          return MarketPlaceHomeView();
+        case 1:
+          return Page4();
+        default:
+          return Container();
+      }
+    } else {
+      switch (_currentIndex) {
+        case 0:
+          return widget.type ? Page1Owner() : Page1();
+        case 1:
+          return MarketPlaceHomeView();
+        case 2:
+          return Chatscreen(widget.type);
+        case 3:
+          return widget.type ? Page4Adopter() : Page4();
+        default:
+          return Container();
+      }
     }
   }
 }

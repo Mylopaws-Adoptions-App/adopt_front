@@ -1,4 +1,3 @@
-import 'dart:ffi';
 import 'dart:math';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Handlers/FirebaseHandler.dart';
@@ -14,18 +13,21 @@ import 'dart:convert';
 
 import 'package:mylos_adoption_app/Pages/Questionare/Input.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Number.dart';
-
 import 'package:mylos_adoption_app/Pages/Questionare/Options.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Video.dart';
-
 import '../../Handlers/RegisterHandler.dart';
 import '../../const.dart';
 
+
 class QuestionPages extends StatefulWidget {
   bool type;
+  bool isExisting;
   String mobile;
-  QuestionPages({required this.type, required this.mobile});
+
+  QuestionPages(
+      {required this.type, required this.mobile, required this.isExisting});
+
   @override
   State<QuestionPages> createState() => _QuestionPagesState();
 }
@@ -59,7 +61,9 @@ class _QuestionPagesState extends State<QuestionPages> {
       var jsonResponse = json.decode(response.body);
       if (jsonResponse != null) {
         print(jsonResponse.length);
-        for (int i = 0; i < (jsonResponse.length); i++) {
+        for (int i = 0;
+            i < (widget.isExisting ? 4 : (jsonResponse.length));
+            i++) {
           // print(jsonResponse["${i + 1}"]['type']);
           if (jsonResponse["${i + 1}"]['type'] == 'Boolean') {
             pages.add(Binary(
@@ -113,7 +117,7 @@ class _QuestionPagesState extends State<QuestionPages> {
               controller: _controller,
               data: imagesData,
               data2: imagesData2,
-              type: widget.type,
+              type: widget.isExisting ? true : widget.isExisting,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'video') {
@@ -207,7 +211,7 @@ class _QuestionPagesState extends State<QuestionPages> {
   }
 
   void sendData() async {
-    await register(widget.mobile, widget.type, context);
+    await register(widget.mobile, widget.type, widget.isExisting, context);
     FlutterSecureStorage _secu = FlutterSecureStorage();
     // print(videoData[0]);
     // List finaldata = [];
@@ -248,6 +252,7 @@ class _QuestionPagesState extends State<QuestionPages> {
     print('hello2');
     http.StreamedResponse response = await request.send();
     print('req sent');
+    print(response.statusCode);
     if (response.statusCode >= 200 && response.statusCode < 300) {
       // print(await response.stream.bytesToString());
       var jsonResponse1 = await response.stream.bytesToString();
@@ -255,9 +260,11 @@ class _QuestionPagesState extends State<QuestionPages> {
       cloudDebug('Success response', '$jsonResponse1');
       var jsonResponse = jsonDecode(jsonResponse1);
       print('success');
+      await _secu.write(key: 'isExisting', value: widget.isExisting.toString());
       if (!widget.type) {
         await _secu.write(
-            key: 'photo', value: jsonResponse['photo'][0]['path']);
+            key: 'photo', value: jsonResponse['photo'].length == 0 ? "" : jsonResponse['photo'][0]['path']);
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(

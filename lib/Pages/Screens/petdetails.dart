@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/Screens/individualpet.dart';
 
 class PetDetails extends StatefulWidget {
   List details;
+
   PetDetails(this.details);
+
   @override
   State<PetDetails> createState() => _PetDetailsState();
 }
@@ -47,14 +50,10 @@ class _PetDetailsState extends State<PetDetails> {
                             ['adopted']) {
                           List deets = [];
                           deets.add(widget.details[0]["rescued_pets"][index]);
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => IndiPetDetails(
-                                    widget.details[0]["rescued_pets"][index]
-                                        ['id'],
-                                    deets)),
-                          );
+                          Get.to(() => IndiPetDetails(), arguments: [
+                            widget.details[0]["rescued_pets"][index]['id'],
+                            index
+                          ]);
                         }
                       },
                       child: Container(

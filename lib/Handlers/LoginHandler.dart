@@ -13,14 +13,14 @@ import '../const.dart';
 
 FirebaseAuth auth = FirebaseAuth.instance;
 
-void verifyNumber(String mobile, String verificationIDRecieved, bool type,
+void verifyNumber(String mobile, String verificationIDRecieved, bool type,bool isExisting,
     BuildContext context) async {
   await auth.verifyPhoneNumber(
       phoneNumber: mobile,
       verificationCompleted: (PhoneAuthCredential credential) async {
         await auth.signInWithCredential(credential).then((value) {
           print('Place 1');
-          login(mobile, verificationIDRecieved, type, context);
+          login(mobile, verificationIDRecieved, type,isExisting, context);
         });
       },
       verificationFailed: (FirebaseAuthException exception) {
@@ -34,6 +34,7 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
         Navigator.pushReplacement(
             context, MaterialPageRoute(builder: (context,) {
           return OtpPage(
+            isExisting: isExisting,
             id: verificationIDRecieved,
             mobile: mobile,
             type: type,
@@ -43,7 +44,7 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
       codeAutoRetrievalTimeout: (String verificationID) {});
 }
 
-void login(String mobile, String verificationIDRecieved, bool type,
+void login(String mobile, String verificationIDRecieved, bool type,bool isExisting,
     BuildContext context) async {
   final storage = new FlutterSecureStorage();
   final plainText = mobile;
@@ -53,15 +54,10 @@ void login(String mobile, String verificationIDRecieved, bool type,
   enc.Encrypted encrypted = encryptWithAES(key, plainText);
   String encryptedBase64 = encrypted.base64;
   print('Encrypted data in base64 encoding: $encryptedBase64');
-  var request = http.MultipartRequest(
-      'POST', Uri.parse('${Constants.baseUrl}/api/login/'));
-  request.fields.addAll({
-    'username': mobile,
+  var response = await http.post(Uri.parse('${Constants.baseUrl}/api/login/'),body: {
+    'username': mobile.substring(mobile.length - 10),
     'password': encryptedBase64,
   });
-
-  var streamedResponse = await request.send();
-  var response = await http.Response.fromStream(streamedResponse);
 
   if (response.statusCode >= 200 && response.statusCode < 300) {
     print("Place 5");
@@ -83,6 +79,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
       return QuestionPages(
         mobile: mobile,
         type: type,
+        isExisting: isExisting,
       );
     }));
     // register(mobile, type, context);

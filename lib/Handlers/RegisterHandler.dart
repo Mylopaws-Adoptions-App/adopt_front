@@ -9,7 +9,8 @@ import '../Pages/Questionare/PageView.dart';
 import '../const.dart';
 import 'FirebaseHandler.dart';
 
-Future<void> register(String mobile, bool type, BuildContext context) async {
+Future<void> register(
+    String mobile, bool type, bool isExisting, BuildContext context) async {
   final storage = new FlutterSecureStorage();
   final plainText = mobile;
   final key = "mylopaws is getting a new app...";
@@ -21,7 +22,7 @@ Future<void> register(String mobile, bool type, BuildContext context) async {
   var request = http.MultipartRequest(
       'POST', Uri.parse('${Constants.baseUrl}/api/registration/'));
   request.fields.addAll({
-    'username': mobile,
+    'username': mobile.substring(mobile.length - 10),
     'password1': encryptedBase64,
     'password2': encryptedBase64
   });
@@ -37,7 +38,7 @@ Future<void> register(String mobile, bool type, BuildContext context) async {
     if (jsonResponse != null) {
       await storage.write(key: 'token', value: jsonResponse['key']);
       print('before jobset');
-      jobSet(type, context, jsonResponse['key']);
+      jobSet(type, isExisting, context, jsonResponse['key']);
     }
   } else {
     print(response.reasonPhrase);
@@ -58,7 +59,8 @@ enc.Encrypted encryptWithAES(String key, String plainText) {
   return encryptedData;
 }
 
-void jobSet(bool type, BuildContext context, String token) async {
+void jobSet(
+    bool type, bool isExisting, BuildContext context, String token) async {
   final storage = new FlutterSecureStorage();
   var notif = await storage.read(key: 'notif');
   print('notif key');
@@ -66,10 +68,14 @@ void jobSet(bool type, BuildContext context, String token) async {
   var headers = {'Authorization': 'token $token'};
   var request = http.MultipartRequest(
       'PATCH', Uri.parse('${Constants.baseUrl}/api/profile/'));
-  if (type) {
-    request.fields.addAll({'job': 'Rescuer', 'reg_token': '$notif'});
-  } else if (!type) {
-    request.fields.addAll({'job': 'Owner', 'reg_token': '$notif'});
+  if (isExisting) {
+    request.fields.addAll({'job': 'Existing', 'reg_token': '$notif'});
+  } else {
+    if (type) {
+      request.fields.addAll({'job': 'Rescuer', 'reg_token': '$notif'});
+    } else if (!type) {
+      request.fields.addAll({'job': 'Owner', 'reg_token': '$notif'});
+    }
   }
 
   request.headers.addAll(headers);
@@ -80,14 +86,6 @@ void jobSet(bool type, BuildContext context, String token) async {
     var answer = await response.stream.bytesToString();
     print(answer);
     print("answer");
-
-    // Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-    //   context,
-    // ) {
-    //   return QuestionPages(
-    //     type: type,
-    //   );
-    // }));
   } else {
     print('failed job');
     print(response.reasonPhrase);

@@ -7,6 +7,8 @@ import 'package:mylos_adoption_app/app/core/models/local/argument_model.dart';
 import '../../../../const.dart';
 import '../../../utils/utils.dart';
 import '../../models/add_address.dart';
+import '../../models/order_details.dart';
+import '../../models/past_order.dart';
 import '../../models/server_response/add_to_cart.dart';
 import '../../models/server_response/address_list.dart';
 import '../../models/server_response/adds_list.dart';
@@ -72,11 +74,6 @@ class ApiProvider {
   Future<String> getToken() async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
-    // try {
-    //   token = encrypter.decrypt64(token ?? "", iv: iv);
-    // } catch (e) {
-    //   return Future.value(token);
-    // }
     return Future.value(token);
   }
 
@@ -86,7 +83,7 @@ class ApiProvider {
   Future<Response> getCall(String url, {String? fullUrl}) async {
     String uri = Constants.baseUrl + url;
     final Response response =
-        await _dio.get(fullUrl ?? uri, options: await _httpHeaders());
+        await _dio.get(fullUrl == null ?  uri :fullUrl, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -433,4 +430,28 @@ class ApiProvider {
       return Left(Failure(error: e.toString()));
     }
   }
+
+
+//==============================================================================
+// ** Get Past Orders **
+//==============================================================================
+  Future<Either<Failure, PastOrder>> pastOrder() async {
+    try {
+      Response res = await getCall("/api/order/list/");
+      return Right(PastOrder.fromJson(res.data));
+    } catch (e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
+    }
+  }
+  Future<Either<Failure, OrderDetails>> getOrderDetails(String id) async {
+    try {
+      Response res = await getCall("/api/order/${id}/");
+      return Right(OrderDetails.fromJson(res.data));
+    } catch (e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
+    }
+  }
 }
+

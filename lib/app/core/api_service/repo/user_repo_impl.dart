@@ -1,6 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:mylos_adoption_app/app/core/models/add_address.dart';
 import 'package:mylos_adoption_app/app/core/models/local/argument_model.dart';
+import 'package:mylos_adoption_app/app/core/models/order_details.dart';
+import 'package:mylos_adoption_app/app/core/models/past_order.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/add_to_cart.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/address_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/adds_list.dart';
@@ -93,8 +95,13 @@ return _apiProvider.cartList(coupon:coupon );
   Future<Either<Failure, CreateOrder>> createOrder(int selectedAddressID, String? coupon) {
     return _apiProvider.createOrderAndID(selectedAddressID, coupon,);
   }
-
-
-
+  @override
+  Future<Either<Failure, PastOrder>> pastOrder() {
+    return _apiProvider.pastOrder();
+  }
+  @override
+  Future<Either<Failure, OrderDetails>> getOrderDetails(String orderId) {
+    return _apiProvider.getOrderDetails(orderId);
+  }
 
 }

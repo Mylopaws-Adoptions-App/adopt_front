@@ -225,85 +225,94 @@ class _Page1State extends State<Page1> {
                                           left: (1 / 390) * MediaQuery.of(context).size.width,
                                           child: Column(
                                             children: <Widget>[
-                                              Container(
-                                                height: 60,
-                                                width: MediaQuery.of(context).size.width - 50,
-                                                decoration: BoxDecoration(
-                                                    color: !_isDog ? Color(0xff691A47) : Colors.white,
-                                                    borderRadius: BorderRadius.circular(8),
-                                                    border: Border.all(width: 2, color: Color(0xff691A47))),
-                                                child: Row(
-                                                  children: [
-                                                    Radio(
-                                                      activeColor: Colors.white,
-                                                      value: Animal.CAT,
-                                                      groupValue: _animal,
-                                                      onChanged: (Animal? value) {
-                                                        // print(cards);
-                                                        setState(() {
-                                                          cards.clear();
-                                                          ids.clear();
-                                                          _animal = value!;
-                                                          _isDog = false;
-                                                        });
-                                                        setModalState(() {
-                                                          cards.clear();
-                                                          ids.clear();
-                                                          _animal = value!;
-                                                          _isDog = false;
-                                                        });
-                                                      },
-                                                    ),
-                                                    Text(
-                                                      "Cat",
-                                                      style: TextStyle(
-                                                          color: !_isDog ? Colors.white : Color(0xff333333),
-                                                          fontSize: 16,
-                                                          fontFamily: 'Inter',
-                                                          fontWeight: FontWeight.w400),
-                                                    ),
-                                                  ],
+                                              InkWell(
+                                                onTap: (){
+                                                  setState(() {
+                                                    cards.clear();
+                                                    ids.clear();
+                                                    _animal = Animal.CAT;
+                                                    _isDog = false;
+                                                  });
+                                                  setModalState(() {
+                                                    cards.clear();
+                                                    ids.clear();
+                                                    _animal = Animal.CAT;
+                                                    _isDog = false;
+                                                  });
+                                                },
+                                                child: Container(
+                                                  height: 60,
+                                                  width: MediaQuery.of(context).size.width - 50,
+                                                  decoration: BoxDecoration(
+                                                      color: !_isDog ? Color(0xff691A47) : Colors.white,
+                                                      borderRadius: BorderRadius.circular(8),
+                                                      border: Border.all(width: 2, color: Color(0xff691A47))),
+                                                  child: Row(
+                                                    children: [
+                                                      Radio(
+                                                        activeColor: Colors.white,
+                                                        value: Animal.CAT,
+                                                        groupValue: _animal,
+                                                        onChanged: (Animal? value) {
+                                                          // print(cards);
+                                                        },
+                                                      ),
+                                                      Text(
+                                                        "Cat",
+                                                        style: TextStyle(
+                                                            color: !_isDog ? Colors.white : Color(0xff333333),
+                                                            fontSize: 16,
+                                                            fontFamily: 'Inter',
+                                                            fontWeight: FontWeight.w400),
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
                                               SizedBox(
                                                 height: 12,
                                               ),
-                                              Container(
-                                                height: 60,
-                                                width: MediaQuery.of(context).size.width - 50,
-                                                decoration: BoxDecoration(
-                                                    color: _isDog ? Color(0xff691A47) : Colors.white,
-                                                    borderRadius: BorderRadius.circular(8),
-                                                    border: Border.all(width: 2, color: Color(0xff691A47))),
-                                                child: Row(
-                                                  children: [
-                                                    Radio(
-                                                      activeColor: Colors.white,
-                                                      value: Animal.DOG,
-                                                      groupValue: _animal,
-                                                      onChanged: (Animal? value) {
-                                                        // print(cards);
-                                                        setState(() {
-                                                          cards.clear();
-                                                          _animal = value!;
-                                                          _isDog = true;
-                                                        });
-                                                        setModalState(() {
-                                                          cards.clear();
-                                                          _animal = value!;
-                                                          _isDog = true;
-                                                        });
-                                                      },
-                                                    ),
-                                                    Text(
-                                                      "Dog",
-                                                      style: TextStyle(
-                                                          color: _isDog ? Colors.white : Color(0xff333333),
-                                                          fontSize: 16,
-                                                          fontFamily: 'Inter',
-                                                          fontWeight: FontWeight.w400),
-                                                    ),
-                                                  ],
+                                              InkWell(
+                                                onTap: (){    // print(cards);
+                                                  setState(() {
+                                                    cards.clear();
+                                                    _animal = Animal.DOG;
+                                                    _isDog = true;
+                                                  });
+                                                  setModalState(() {
+                                                    cards.clear();
+                                                    _animal = Animal.DOG;
+                                                    _isDog = true;
+                                                  });
+
+                                                },
+                                                child: Container(
+                                                  height: 60,
+                                                  width: MediaQuery.of(context).size.width - 50,
+                                                  decoration: BoxDecoration(
+                                                      color: _isDog ? Color(0xff691A47) : Colors.white,
+                                                      borderRadius: BorderRadius.circular(8),
+                                                      border: Border.all(width: 2, color: Color(0xff691A47))),
+                                                  child: Row(
+                                                    children: [
+                                                      Radio(
+                                                        activeColor: Colors.white,
+                                                        value: Animal.DOG,
+                                                        groupValue: _animal,
+                                                        onChanged: (Animal? value) {
+
+                                                        },
+                                                      ),
+                                                      Text(
+                                                        "Dog",
+                                                        style: TextStyle(
+                                                            color: _isDog ? Colors.white : Color(0xff333333),
+                                                            fontSize: 16,
+                                                            fontFamily: 'Inter',
+                                                            fontWeight: FontWeight.w400),
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
                                             ],

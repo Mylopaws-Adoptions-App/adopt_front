@@ -13,8 +13,9 @@ import '../../app/constants/app_constants.dart';
 
 class LoginPage extends StatefulWidget {
   final bool type;
+  final bool isExisting;
 
-  LoginPage({required this.type});
+  LoginPage({required this.type,required this.isExisting});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -35,7 +36,7 @@ class _LoginPageState extends State<LoginPage> {
       MaterialState.focused,
     };
     if (states.any(interactiveStates.contains)) {
-      return Color(0xff691A47);
+      return AppColors.appWhite;
     }
     return Color(0xff691A47);
   }
@@ -81,6 +82,10 @@ class _LoginPageState extends State<LoginPage> {
                                 ),
                               ),
                             ),
+                            widget.isExisting ? Text(
+                              'Shop for \na cute furball',
+                              style: inter.get38.w700.black,
+                            ):
                             widget.type
                                 ? Text(
                                     'Get your \nPup/Cat Adopted',
@@ -168,9 +173,19 @@ class _LoginPageState extends State<LoginPage> {
                         child: Row(
                           children: [
                             Checkbox(
-                              checkColor: Colors.white,
+                              checkColor: AppColors.white,
                               fillColor:
-                                  MaterialStateProperty.resolveWith(getColor),
+                                  MaterialStateProperty.resolveWith((states) {
+                                    const Set<MaterialState> interactiveStates = <MaterialState>{
+                                      MaterialState.pressed,
+                                      MaterialState.hovered,
+                                      MaterialState.focused,
+                                    };
+                                    if (states.any(interactiveStates.contains)) {
+                                      return AppColors.appWhite;
+                                    }
+                                    return isChecked ? AppColors.purple :AppColors.appWhite;
+                                  }),
                               value: isChecked,
                               onChanged: (bool? value) {
                                 setState(() {
@@ -248,6 +263,7 @@ class _LoginPageState extends State<LoginPage> {
                                     '+91${mobileController.text}',
                                     verificationIDRecieved,
                                     widget.type,
+                                    widget.isExisting,
                                     context);
                                 print('insidegetotp');
                               }

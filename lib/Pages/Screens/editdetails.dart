@@ -12,7 +12,9 @@ import '../../const.dart';
 class UserDetails extends StatefulWidget {
   bool type;
   List details;
+
   UserDetails(this.details, this.type);
+
   @override
   State<UserDetails> createState() => _UserDetailsState();
 }
@@ -35,6 +37,8 @@ class _UserDetailsState extends State<UserDetails> {
   String image4 = '';
   bool isBack = false;
   List imagesData2 = [];
+  FlutterSecureStorage _secu = FlutterSecureStorage();
+  bool isExisting = false;
 
   Future<void> saveInfo() async {
     FlutterSecureStorage _secu = FlutterSecureStorage();
@@ -96,6 +100,24 @@ class _UserDetailsState extends State<UserDetails> {
   }
 
   @override
+  initState() {
+    super.initState();
+    checkIsExisting();
+  }
+
+  checkIsExisting() async {
+    String? typeString = await _secu.read(key: 'isExisting');
+
+    if (typeString == "true") {
+      isExisting = true;
+      setState(() {});
+    } else {
+      isExisting = false;
+      setState(() {});
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: KeyboardDismisser(
@@ -111,8 +133,9 @@ class _UserDetailsState extends State<UserDetails> {
                     Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(
-                            builder: (context) =>
-                                TestScreen(type: widget.type, pageIndex: 3)),
+                            builder: (context) => TestScreen(
+                                type: widget.type,
+                                pageIndex: isExisting ? 1 : 3)),
                         (route) => false);
                   }),
                   child: SizedBox(
@@ -230,7 +253,17 @@ class _UserDetailsState extends State<UserDetails> {
                             padding: const EdgeInsets.only(left: 20.0),
                             child: Container(
                               width: MediaQuery.of(context).size.width * 0.826,
-                              child: TextField(
+                              child: TextFormField(
+                                autovalidateMode:
+                                    AutovalidateMode.onUserInteraction,
+                                validator: (value) {
+                                  RegExp regex = RegExp(
+                                      r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$');
+                                  if (!regex.hasMatch(value!)) {
+                                    return "Enter valid Email";
+                                  }
+                                  return null;
+                                },
                                 onChanged: (value) {
                                   null;
                                 },
@@ -313,11 +346,17 @@ class _UserDetailsState extends State<UserDetails> {
                                   child: isC1
                                       ? Image.file(File('$image1'))
                                       : Image(
-                                          image: Image.network(widget.details[0]
-                                                  ['photo'][0]['path'])
+                                          image: Image.network(widget
+                                                          .details[0]['photo']
+                                                          .length !=
+                                                      0
+                                                  ? widget.details[0]['photo']
+                                                      [0]['path']
+                                                  : "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60")
                                               .image,
                                           width: (200 / 390) *
                                               MediaQuery.of(context).size.width,
+                                          fit: BoxFit.cover,
                                         ),
                                 ),
                               ),

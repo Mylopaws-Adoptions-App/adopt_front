@@ -30,9 +30,10 @@ AppBar LopawsAppBar({
         leading: leadingWidget ??
             ImageButton(
                 path: AssetsString.back,
-                onPressed: () {
-                  Get.back();
-                }),
+                onPressed: leadingTap ??
+                    () {
+                      Get.back();
+                    }),
         centerTitle: centerTitle ?? false,
         title: content ??
             AppText(titleText ?? AppString.appBar, style: titleStyle),
