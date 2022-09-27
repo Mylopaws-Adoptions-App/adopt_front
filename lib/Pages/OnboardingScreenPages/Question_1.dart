@@ -15,6 +15,7 @@ class _QuestionFirstState extends State<QuestionFirst> {
   Role? _title = Role.rescurer;
   bool is_rescurer = true;
   bool is_adopter = false;
+  bool type = true;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -74,6 +75,7 @@ class _QuestionFirstState extends State<QuestionFirst> {
                             _title = value;
                             is_rescurer = true;
                             is_adopter = false;
+                            type = true;
                           });
                         },
                       ),
@@ -102,6 +104,7 @@ class _QuestionFirstState extends State<QuestionFirst> {
                             _title = value;
                             is_rescurer = false;
                             is_adopter = true;
+                            type = false;
                           });
                         },
                       ),
@@ -118,7 +121,7 @@ class _QuestionFirstState extends State<QuestionFirst> {
                   child: ElevatedButton(
                     onPressed: () {
                       Navigator.push(context, MaterialPageRoute(builder: (context) {
-                        return LoginPage();
+                        return LoginPage(type: type);
                       }));
                     },
                     child: Text('Next',style: TextStyle(

@@ -34,6 +34,14 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
+  flutter_otp_text_field: ^1.1.1
+  firebase_core: ^1.23.0
+  firebase_auth: ^3.10.0
+  fluttertoast: ^8.0.9
+  shared_preferences: ^2.0.15
+  http: ^0.13.5
+
+  encrypt: ^5.0.1
 
 
 dev_dependencies:
@@ -48,12 +56,16 @@ dev_dependencies:
   flutter_lints: ^2.0.0
   flutter_native_splash: ^2.2.9
 
+
 # For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
+# following page: https://dart.dev/tofols/pub/pubspec
+
 flutter_native_splash:
   color: "#691A47"
   image: images/splash.png
-
+  android_12:
+    color: "#691A47"
+    image: images/splash.png
 
 
 # The following section is specific to Flutter packages.
