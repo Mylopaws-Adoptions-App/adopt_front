@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:encrypt/encrypt.dart' as enc;
 import 'package:mylos_adoption_app/Pages/LoginPages/otp.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'package:mylos_adoption_app/Pages/TestScreen.dart';
+import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 FirebaseAuth auth = FirebaseAuth.instance;
 void verifyNumber(String mobile,String verificationIDRecieved, bool type,BuildContext context) async {
@@ -41,7 +41,7 @@ void verifyNumber(String mobile,String verificationIDRecieved, bool type,BuildCo
   }
 
   void login(String mobile,String verificationIDRecieved, bool type,BuildContext context) async {
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
     final plainText = mobile;
     final key = "mylopaws is getting a new app...";
 
@@ -64,7 +64,7 @@ void verifyNumber(String mobile,String verificationIDRecieved, bool type,BuildCo
       print(response.body);
       var jsonResponse = json.decode(response.body);
       if (jsonResponse != null) {
-        sharedPreferences.setString("token", jsonResponse['key']);
+        await storage.write(key: 'token', value: jsonResponse['key']);
         Navigator.push(context, MaterialPageRoute(builder: (
           context,
         ) {

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
-import 'package:mylos_adoption_app/Pages/TestScreen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:convert';
 import 'package:encrypt/encrypt.dart' as enc;
 
@@ -157,7 +157,7 @@ class _OtpPageState extends State<OtpPage> {
   }
 
   void register() async {
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
     final plainText = widget.mobile;
     final key = "mylopaws is getting a new app...";
 
@@ -181,7 +181,7 @@ class _OtpPageState extends State<OtpPage> {
       print(response.body);
       var jsonResponse = json.decode(response.body);
       if (jsonResponse != null) {
-        sharedPreferences.setString("token", jsonResponse['key']);
+        await storage.write(key: 'token', value: jsonResponse['key']);
         jobSet();
       }
     } else {
@@ -203,8 +203,8 @@ class _OtpPageState extends State<OtpPage> {
   }
 
   void jobSet() async {
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    var token = sharedPreferences.getString("token");
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
         'PATCH', Uri.parse('http://43.205.5.221:1337/api/profile/'));

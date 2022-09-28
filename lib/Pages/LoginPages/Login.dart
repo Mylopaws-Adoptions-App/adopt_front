@@ -1,15 +1,7 @@
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:mylos_adoption_app/Handlers/LoginHandler.dart';
-import 'package:mylos_adoption_app/Pages/LoginPages/otp.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:mylos_adoption_app/Pages/OnboardingScreenPages/Question_1.dart';
-import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
-import 'package:encrypt/encrypt.dart' as enc;
-import 'package:mylos_adoption_app/Pages/TestScreen.dart';
 
 class LoginPage extends StatefulWidget {
   bool type;

@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 Future<void> main() async {
+  FlutterSecureStorage _secu = FlutterSecureStorage();
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  runApp(const MyApp());
+  runApp(MyApp(secu: _secu));
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+  FlutterSecureStorage secu;
+  MyApp({Key? key, required this.secu}) : super(key: key);
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -17,8 +21,17 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   @override
+  bool check = false;
   void initState() {
     super.initState();
+    tokencheck();
+  }
+
+  void tokencheck() async {
+    bool check2 = await widget.secu.containsKey(key: 'token');
+    setState(() {
+      check = check2;
+    });
   }
 
   @override
@@ -34,10 +47,7 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      initialRoute: '/onboarding_screens',
-      routes: {
-        '/onboarding_screens': (context) => const OnboardingScreen(),
-      },
+      home: check ? TestScreen() : const OnboardingScreen(),
     );
   }
 }
