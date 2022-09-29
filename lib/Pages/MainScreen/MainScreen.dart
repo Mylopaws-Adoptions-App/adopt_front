@@ -1,4 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:iconly/iconly.dart';
+import 'package:mylos_adoption_app/Pages/Screens/Page_1.dart';
+import 'package:mylos_adoption_app/Pages/Screens/Page_2.dart';
+import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
+import 'package:mylos_adoption_app/Pages/Screens/Page_4.dart';
 
 class TestScreen extends StatefulWidget {
   @override
@@ -6,11 +12,109 @@ class TestScreen extends StatefulWidget {
 }
 
 class _TestScreenState extends State<TestScreen> {
+
+   int pageIndex = 0;
+  
+  final pages = [
+    const Page1(),
+    const Page2(),
+    const Page3(),
+    const Page4(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
-      body: Center(child: Text('yash chutiya hai')),
+      body: pages[pageIndex],
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.only(bottom:10.0),
+        child: Container(
+          height: 60,
+          decoration: BoxDecoration(
+            color: Colors.white,
+          
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [IconButton(
+                enableFeedback: false,
+                onPressed: () {
+                  setState(() {
+                    pageIndex = 0;
+                  });
+                },
+                icon: pageIndex == 0
+                    ? const Icon(
+                        IconlyBold.home,
+                        color: Color(0xff691A47),
+                        size: 35,
+                      )
+                    : const Icon(
+                        IconlyLight.home,
+                        color: Color(0xff999999),
+                        size: 35,
+                      ),
+              ),
+              IconButton(
+                enableFeedback: false,
+                onPressed: () {
+                  setState(() {
+                    pageIndex = 1;
+                  });
+                },
+                icon: pageIndex == 1
+                    ? const Icon(
+                        CupertinoIcons.heart_solid,
+                        color: Color(0xff691A47),
+                        size: 35,
+                      )
+                    : const Icon(
+                        CupertinoIcons.heart,
+                        color: Color(0xff999999),
+                        size: 35,
+                      ),
+              ),
+              IconButton(
+                enableFeedback: false,
+                onPressed: () {
+                  setState(() {
+                    pageIndex = 2;
+                  });
+                },
+                icon: pageIndex == 2
+                    ? const Icon(
+                      CupertinoIcons.chat_bubble_fill,
+                        // Icons.widgets_rounded,
+                        color: Color(0xff691A47),
+                        size: 35,
+                      )
+                    : const Icon(
+                        CupertinoIcons.chat_bubble,
+                        color: Color(0xff999999),
+                        size: 35,
+                      ),
+              ),
+              IconButton(
+                enableFeedback: false,
+                onPressed: () {
+                  setState(() {
+                    pageIndex = 3;
+                  });},
+                icon: pageIndex == 3
+                    ? const Icon(
+                        Icons.person,
+                        color: Color(0xff691A47),
+                        size: 35,
+                      )
+                    : const Icon(
+                        Icons.person_outline,
+                        color: Color(0xff999999),
+                        size: 35,
+                      ),
+              ),],
+          ),
+        ),
+      ),
     );
   }
 }

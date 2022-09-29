@@ -46,6 +46,7 @@ class _MyAppState extends State<MyApp> {
       title: 'Mylos Adoption',
       theme: ThemeData(
         primarySwatch: Colors.blue,
+        
       ),
       home: check ? TestScreen() : const OnboardingScreen(),
     );
