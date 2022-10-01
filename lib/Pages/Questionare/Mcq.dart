@@ -60,67 +60,96 @@ class _MCQState extends State<MCQ> {
                     fontWeight: FontWeight.w400
                 ),),
               ),
-              SingleChildScrollView(
-                child: Column(
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 350,left: 45,right: 45,bottom: 20 ),
-                      child: ListTile(
-                        tileColor: is_cat ? Color(0xff691A47):Colors.white,
-                        textColor: is_cat ? Colors.white:Color(0xff333333),
-                        shape: RoundedRectangleBorder(
-                            side: BorderSide(width: 2,color: Color(0xff691A47)),
-                            borderRadius: BorderRadius.circular(8)
-                        ),
-                        title: const Text('A cat',style: TextStyle(
-                            fontSize: 16,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400
-                        ),),
-                        leading: Radio(
-                          activeColor: Colors.white,
-                          value: Role.cat,
-                          groupValue: _title,
-                          onChanged: (Role? value) {
-                            setState(() {
-                              _title = value;
-                              is_cat = true;
-                              is_dog = false;
-                            });
-                          },
-                        ),
+              // ListView.builder(
+              //   physics: const NeverScrollableScrollPhysics(),
+              //   itemCount: widget.options.length,
+              //   itemBuilder: (context, index) {
+              //     return ListTile(
+              //       tileColor: is_cat ? Color(0xff691A47):Colors.white,
+              //         textColor: is_cat ? Colors.white:Color(0xff333333),
+              //         shape: RoundedRectangleBorder(
+              //             side: BorderSide(width: 2,color: Color(0xff691A47)),
+              //             borderRadius: BorderRadius.circular(8)
+              //         ),
+              //         title: Text('${widget.options[index]}',style: TextStyle(
+              //             fontSize: 16,
+              //             fontFamily: 'Inter',
+              //             fontWeight: FontWeight.w400
+              //         ),),
+              //         leading: Radio(
+              //           activeColor: Colors.white,
+              //           value: Role.cat,
+              //           groupValue: _title,
+              //           onChanged: (Role? value) {
+              //             setState(() {
+              //               _title = value;
+              //               is_cat = true;
+              //               is_dog = false;
+              //             });
+              //           },
+              //         ),
+              //     );
+              //   },
+              // ),
+              Column(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 350,left: 45,right: 45,bottom: 20 ),
+                    child: ListTile(
+                      tileColor: is_cat ? Color(0xff691A47):Colors.white,
+                      textColor: is_cat ? Colors.white:Color(0xff333333),
+                      shape: RoundedRectangleBorder(
+                          side: BorderSide(width: 2,color: Color(0xff691A47)),
+                          borderRadius: BorderRadius.circular(8)
+                      ),
+                      title: const Text('A cat',style: TextStyle(
+                          fontSize: 16,
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w400
+                      ),),
+                      leading: Radio(
+                        activeColor: Colors.white,
+                        value: Role.cat,
+                        groupValue: _title,
+                        onChanged: (Role? value) {
+                          setState(() {
+                            _title = value;
+                            is_cat = true;
+                            is_dog = false;
+                          });
+                        },
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 45,right: 45),
-                      child: ListTile(
-                        tileColor: is_dog ? Color(0xff691A47):Colors.white,
-                        textColor: is_dog ? Colors.white:Color(0xff333333),
-                        shape: RoundedRectangleBorder(
-                            side: BorderSide(width: 2,color: Color(0xff691A47)),
-                            borderRadius: BorderRadius.circular(8)
-                        ),
-                        title: const Text('A dog',style: TextStyle(
-                            fontSize: 16,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400
-                        ),),
-                        leading: Radio(
-                          activeColor: Colors.white,
-                          value: Role.dog,
-                          groupValue: _title,
-                          onChanged: (Role? value) {
-                            setState(() {
-                              _title = value;
-                              is_cat = false;
-                              is_dog = true;
-                            });
-                          },
-                        ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 45,right: 45),
+                    child: ListTile(
+                      tileColor: is_dog ? Color(0xff691A47):Colors.white,
+                      textColor: is_dog ? Colors.white:Color(0xff333333),
+                      shape: RoundedRectangleBorder(
+                          side: BorderSide(width: 2,color: Color(0xff691A47)),
+                          borderRadius: BorderRadius.circular(8)
+                      ),
+                      title: const Text('A dog',style: TextStyle(
+                          fontSize: 16,
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w400
+                      ),),
+                      leading: Radio(
+                        activeColor: Colors.white,
+                        value: Role.dog,
+                        groupValue: _title,
+                        onChanged: (Role? value) {
+                          setState(() {
+                            _title = value;
+                            is_cat = false;
+                            is_dog = true;
+                          });
+                        },
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
               Positioned(
                 top:MediaQuery.of(context).size.height * (678/844),
