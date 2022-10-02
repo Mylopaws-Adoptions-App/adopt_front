@@ -3,10 +3,6 @@ import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/Binary.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/Desc.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/Input.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/Options.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
 
 Future<void> main() async {
@@ -53,7 +49,7 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.blue,
         
       ),
-      home: Options()
+      home: QuestionPages(),
       // home: check ? TestScreen() : const OnboardingScreen(),
     );
   }

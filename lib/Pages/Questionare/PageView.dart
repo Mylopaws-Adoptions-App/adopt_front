@@ -5,7 +5,8 @@ import 'package:mylos_adoption_app/Pages/Questionare/Desc.dart';
 import 'dart:convert';
 
 import 'package:mylos_adoption_app/Pages/Questionare/Input.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/Mcq.dart';
+
+import 'package:mylos_adoption_app/Pages/Questionare/Options.dart';
 
 class QuestionPages extends StatefulWidget {
   @override
@@ -39,7 +40,7 @@ class _QuestionPagesState extends State<QuestionPages> {
             pages.add(Descriptive(question: jsonResponse["${i + 1}"]['question'], controller: _controller));
           }
           if(jsonResponse["${i + 1}"]['type'] == 'MCQ'){
-            pages.add(MCQ(question: jsonResponse["${i + 1}"]['question'],options:jsonResponse["${i + 1}"]['options'],controller: _controller));
+            pages.add(Options(question: jsonResponse["${i + 1}"]['question'],options:jsonResponse["${i + 1}"]['options'],controller: _controller));
           }
         }
       }
