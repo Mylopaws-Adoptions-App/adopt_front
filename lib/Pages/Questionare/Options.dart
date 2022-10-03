@@ -11,7 +11,6 @@ class Options extends StatefulWidget {
 
 class _OptionsState extends State<Options> {
 
-  // List<String> one = ['option1', 'option2', 'option3','option4','option5','option6','option7','option8','option9','option10'];
   var _initialValue;
   List<bool> is_click = [];
   List<bool> setList(){
@@ -44,45 +43,52 @@ class _OptionsState extends State<Options> {
     return Scaffold(
       backgroundColor: Color(0xFFFFFFFF),
       body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.only(left: (20/390) * MediaQuery.of(context).size.width ,top:MediaQuery.of(context).size.height*(105/844),),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                IconButton(
-                  onPressed: () {
-                    widget.controller.previousPage(
-                      duration: Duration(milliseconds: 500),
-                      curve: Curves.easeIn,
-                    );
-                  },
-                  icon: Icon(Icons.arrow_back)),
-              ],
-            ),
-          ),
-          SizedBox(height: MediaQuery.of(context).size.height*(25/844),),
-          Padding(
-            padding: EdgeInsets.only(left:MediaQuery.of(context).size.width*(45/390),),
-            child: Text('Where is Dog ?',style: TextStyle(
+           Stack(
+            children: [
+              SizedBox(
+                height: MediaQuery.of(context).size.height,
+                width: MediaQuery.of(context).size.width,
+              ),
+              Positioned(
+                top: MediaQuery.of(context).size.height * (105 / 844),
+                left: (20 / 390) * MediaQuery.of(context).size.width,
+                child: IconButton(
+                    onPressed: () {
+                      widget.controller.previousPage(
+                        duration: Duration(milliseconds: 500),
+                        curve: Curves.easeIn,
+                      );
+                    },
+                    icon: Icon(Icons.arrow_back)),
+              ),
+              Positioned(
+                top: MediaQuery.of(context).size.height * (165 / 844),
+                left: (45 / 390) * MediaQuery.of(context).size.width,
+                child: Text(
+                  '${widget.question}',
+                  style: TextStyle(
                       color: Color(0xff333333),
                       fontSize: 40,
                       fontFamily: 'Inter',
-                      fontWeight: FontWeight.w600
-                  ),),
-          ),
-          Padding(
-            padding: EdgeInsets.only(left:MediaQuery.of(context).size.width*(45/390),),
-            child: Text('*compulsory',style: TextStyle(
+                      fontWeight: FontWeight.w600),
+                ),
+              ),
+              Positioned(
+                top: MediaQuery.of(context).size.height * (220 / 844),
+                left: (45 / 390) * MediaQuery.of(context).size.width,
+                child: Text(
+                  '*compulsory',
+                  style: TextStyle(
                       color: Color(0xffB3B3B3),
                       fontSize: 12,
                       fontFamily: 'Inter',
-                      fontWeight: FontWeight.w400
-                  ),),
-          ),
-         SizedBox(height: MediaQuery.of(context).size.height*(60/844),),
-          SizedBox(
+                      fontWeight: FontWeight.w400),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.only(top:MediaQuery.of(context).size.height * (298 / 844),),
+                child: SizedBox(
             height: MediaQuery.of(context).size.height*(300/844),
             child: ListView.separated(
                     physics: widget.options.length<4?NeverScrollableScrollPhysics():null,
@@ -127,36 +133,39 @@ class _OptionsState extends State<Options> {
                       ),
                     ),
                   ),
-            
            ),
-          SizedBox(height: MediaQuery.of(context).size.height*(84/844),),
-          Padding(
-            padding: EdgeInsets.only(left:MediaQuery.of(context).size.width*(65/390),),
-            child: SizedBox(
-                    height: MediaQuery.of(context).size.height*(50/844),
-                    width: MediaQuery.of(context).size.width*(260/390),
-                    child: ElevatedButton(
-                      onPressed: () {
-                        widget.controller.nextPage(
-                          duration: Duration(milliseconds: 500),
-                          curve: Curves.easeIn,
-                        );
-                      },
-                      child: Text('Next',style: TextStyle(
+              ),
+              Positioned(
+                top: MediaQuery.of(context).size.height * (678 / 844),
+                left: (65 / 390) * MediaQuery.of(context).size.width,
+                child: SizedBox(
+                  height: MediaQuery.of(context).size.height * (50 / 844),
+                  width: MediaQuery.of(context).size.width * (260 / 390),
+                  child: ElevatedButton(
+                    onPressed: () {
+                      widget.controller.nextPage(
+                        duration: Duration(milliseconds: 500),
+                        curve: Curves.easeIn,
+                      );
+                    },
+                    child: Text(
+                      'Next',
+                      style: TextStyle(
                           fontSize: 16,
                           fontFamily: 'Inter',
-                          fontWeight: FontWeight.w300
-                      ),),
-                      style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                              RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(6.0)
-                              )
-                          )
-                      ),
+                          fontWeight: FontWeight.w300),
                     ),
+                    style: ButtonStyle(
+                        backgroundColor:
+                            MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                                RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(6.0)))),
                   ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
