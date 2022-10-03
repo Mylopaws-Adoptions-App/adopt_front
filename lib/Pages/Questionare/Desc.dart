@@ -11,6 +11,7 @@ class Descriptive extends StatefulWidget {
 
 class _DescriptiveState extends State<Descriptive> {
   TextEditingController descController = TextEditingController();
+  bool isLength = false;
 
   @override
   Widget build(BuildContext context) {
@@ -52,10 +53,6 @@ class _DescriptiveState extends State<Descriptive> {
                 child: Container(
                   width: (300 / 390) * MediaQuery.of(context).size.width,
                   height: (250 / 844) * MediaQuery.of(context).size.height,
-                  // decoration: BoxDecoration(
-                  //   border: Border.all(color: Color(0xffCCCCCC),width: 1,),
-                  //   borderRadius: BorderRadius.all(Radius.circular(10))
-                  // ),
                   child: TextField(
                     style: TextStyle(color: Color(0xff000000)),
                     controller: descController,

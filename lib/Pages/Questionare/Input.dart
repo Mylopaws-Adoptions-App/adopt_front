@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class Input extends StatefulWidget {
-
+  PageController controller;
+  Input({ required this.controller});
   @override
   State<Input> createState() => _InputState();
 }
@@ -28,10 +29,10 @@ class _InputState extends State<Input> {
                 left: (20/390) * MediaQuery.of(context).size.width ,
                 child: IconButton(
                     onPressed: () {
-                      // widget.pageController.previousPage(
-                      //   duration: Duration(milliseconds: 500),
-                      //   curve: Curves.easeIn,
-                      // );
+                      widget.controller.previousPage(
+                        duration: Duration(milliseconds: 500),
+                        curve: Curves.easeIn,
+                      );
                     },
                     icon: Icon(Icons.arrow_back)),
               ),
@@ -151,10 +152,10 @@ class _InputState extends State<Input> {
                   width: MediaQuery.of(context).size.width*(260/390),
                   child: ElevatedButton(
                     onPressed: () {
-                      // widget.pageController.nextPage(
-                      //   duration: Duration(milliseconds: 500),
-                      //   curve: Curves.easeIn,
-                      // );
+                      widget.controller.nextPage(
+                        duration: Duration(milliseconds: 500),
+                        curve: Curves.easeIn,
+                      );
                     },
                     child: Text('Next',style: TextStyle(
                         fontSize: 16,
