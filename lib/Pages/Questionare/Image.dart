@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+import 'dart:io';
 
 class ImagePage extends StatefulWidget {
   PageController controller;
@@ -11,7 +13,11 @@ class ImagePage extends StatefulWidget {
 
 class _ImagePageState extends State<ImagePage> {
   TextEditingController descController = TextEditingController();
+  final ImagePicker _picker = ImagePicker();
   bool isLength = false;
+  late String image;
+  bool isC1 = false;
+  String image1 = '';
 
   @override
   Widget build(BuildContext context) {
@@ -61,8 +67,18 @@ class _ImagePageState extends State<ImagePage> {
                 top:MediaQuery.of(context).size.height * (288/844),
                 left: (95/390) * MediaQuery.of(context).size.width ,
                 child: GestureDetector(
-                  onTap: () {
+                  onTap: ()async {
+                    final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
+                    image = photo!.path;
+                    final String path = (await getApplicationDocumentsDirectory()).path;
+                    final  fileName = (image.split('/').last);
+                    await photo.saveTo('$path/$fileName');
                     
+                    setState(() {
+                      isC1 = true;
+                      image1 = '$path/$fileName';
+                      print(image1);
+                    });
                   },
                   child: Container(
                     height: MediaQuery.of(context).size.height*(200/844),
@@ -72,7 +88,7 @@ class _ImagePageState extends State<ImagePage> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Center(
-                      child: Image(
+                      child: isC1?Image.file(File('$image1')):Image(
                         image: AssetImage("images/image_page.png"),
                         width: (25/390) * MediaQuery.of(context).size.width,
                       ),

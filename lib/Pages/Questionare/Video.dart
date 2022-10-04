@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 class VideoPage extends StatefulWidget {
   PageController controller;
@@ -10,6 +11,7 @@ class VideoPage extends StatefulWidget {
 
 class _VideoPageState extends State<VideoPage> {
   TextEditingController descController = TextEditingController();
+  final ImagePicker _picker = ImagePicker();
   bool isLength = false;
 
   @override
@@ -60,8 +62,8 @@ class _VideoPageState extends State<VideoPage> {
                 top:MediaQuery.of(context).size.height * (288/844),
                 left: (95/390) * MediaQuery.of(context).size.width ,
                 child: GestureDetector(
-                  onTap: () {
-                    
+                  onTap: ()async{
+                    final XFile? image = await _picker.pickVideo(source: ImageSource.gallery);
                   },
                   child: Container(
                     height: MediaQuery.of(context).size.height*(200/844),
