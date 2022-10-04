@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
+import 'package:path_provider/path_provider.dart';
 
 class ImagePage extends StatefulWidget {
   PageController controller;
-  ImagePage({required this.controller});
+  List data;
+  ImagePage({required this.controller,required this.data});
   @override
   State<ImagePage> createState() => _ImagePageState();
 }
@@ -73,9 +75,14 @@ class _ImagePageState extends State<ImagePage> {
                   onTap: ()async {
                     final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
                     image = photo!.path;
+                    final String path = (await getApplicationDocumentsDirectory()).path;
+                          final  fileName = (image.split('/').last);
+                          await photo.saveTo('$path/$fileName');
                     setState(() {
                       isC1 = true;
                       image1 = '$image';
+                      widget.data.add(image1);
+                       widget.data.add('$path/$fileName');
                     });
                   },
                   child: Container(
@@ -101,9 +108,14 @@ class _ImagePageState extends State<ImagePage> {
                   onTap: ()async {
                     final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
                     image = photo!.path;
+                    final String path = (await getApplicationDocumentsDirectory()).path;
+                          final  fileName = (image.split('/').last);
+                          await photo.saveTo('$path/$fileName');
                     setState(() {
                       isC2 = true;
                       image2 = '$image';
+                      widget.data.add(image2);
+                      widget.data.add('$path/$fileName');
                     });
                   },
                   child: Container(
@@ -129,9 +141,14 @@ class _ImagePageState extends State<ImagePage> {
                   onTap: ()async {
                     final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
                     image = photo!.path;
+                     final String path = (await getApplicationDocumentsDirectory()).path;
+                          final  fileName = (image.split('/').last);
+                          await photo.saveTo('$path/$fileName');
                     setState(() {
                       isC3 = true;
                       image3 = '$image';
+                      widget.data.add(image3);
+                      widget.data.add('$path/$fileName');
                     });
                   },
                   child: Container(
@@ -157,9 +174,14 @@ class _ImagePageState extends State<ImagePage> {
                   onTap: ()async {
                     final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
                     image = photo!.path;
+                     final String path = (await getApplicationDocumentsDirectory()).path;
+                          final  fileName = (image.split('/').last);
+                          await photo.saveTo('$path/$fileName');
                     setState(() {
                       isC4 = true;
                       image4 = '$image';
+                      widget.data.add(image4);
+                      widget.data.add('$path/$fileName');
                     });
                   },
                   child: Container(
@@ -186,6 +208,7 @@ class _ImagePageState extends State<ImagePage> {
                   width: MediaQuery.of(context).size.width*(260/390),
                   child: ElevatedButton(
                     onPressed: () {
+                      print(widget.data);
                       widget.controller.nextPage(
                         duration: Duration(milliseconds: 500),
                         curve: Curves.easeIn,

@@ -1,4 +1,7 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Pages/Questionare/Binary.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Desc.dart';
@@ -8,6 +11,7 @@ import 'dart:convert';
 import 'package:mylos_adoption_app/Pages/Questionare/Input.dart';
 
 import 'package:mylos_adoption_app/Pages/Questionare/Options.dart';
+import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Video.dart';
 
 class QuestionPages extends StatefulWidget {
@@ -18,6 +22,9 @@ class QuestionPages extends StatefulWidget {
 class _QuestionPagesState extends State<QuestionPages> {
   PageController _controller = PageController();
   List<Widget> list = [];
+  List mainData = [];
+  List imagesData = [];
+  List videoData = [];
 
   Future<List<Widget>> getPages() async {
     List<Widget> pages = [];
@@ -38,33 +45,46 @@ class _QuestionPagesState extends State<QuestionPages> {
           print(jsonResponse["${i + 1}"]['type']);
           if (jsonResponse["${i + 1}"]['type'] == 'Boolean') {
             pages.add(Binary(
-                question: jsonResponse["${i + 1}"]['question'],
-                controller: _controller));
+              question: jsonResponse["${i + 1}"]['question'],
+              controller: _controller,
+              data: mainData,
+            ));
           }
-          if (jsonResponse["${i + 1}"]['type'] == 'text') {
+          if (jsonResponse["${i + 1}"]['type'] == 'description') {
             pages.add(Descriptive(
-                question: jsonResponse["${i + 1}"]['question'],
-                controller: _controller));
+              question: jsonResponse["${i + 1}"]['question'],
+              controller: _controller,
+              data: mainData,
+            ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'MCQ') {
             pages.add(Options(
-                question: jsonResponse["${i + 1}"]['question'],
-                options: jsonResponse["${i + 1}"]['options'],
-                controller: _controller));
+              question: jsonResponse["${i + 1}"]['question'],
+              options: jsonResponse["${i + 1}"]['options'],
+              controller: _controller,
+              data: mainData,
+            ));
           }
-          if (jsonResponse["${i + 1}"]['type'] == 'number') {
+          if (jsonResponse["${i + 1}"]['type'] == 'input') {
             pages.add(Input(
-                controller: _controller));
+              controller: _controller,
+              data: mainData,
+            ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'images') {
             pages.add(ImagePage(
-                controller: _controller));
+              controller: _controller,
+              data: imagesData,
+            ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'video') {
             pages.add(VideoPage(
-                controller: _controller));
+              controller: _controller,
+              data: videoData,
+            ));
           }
         }
+        pages.add(Submit(submitData: sendData));
       }
       return pages;
     } else {
@@ -108,6 +128,7 @@ class _QuestionPagesState extends State<QuestionPages> {
               ],
             );
           }
+
         });
 
     //  FutureBuilder(
@@ -168,5 +189,39 @@ class _QuestionPagesState extends State<QuestionPages> {
     //                 RegPage10(),
     //               ],
     //             );
+  }
+
+  void sendData() async {
+    FlutterSecureStorage _secu = FlutterSecureStorage();
+    print(imagesData);
+    var token = _secu.read(key: 'token');
+    var headers = {'Authorization': 'token c67086694fef01500601602559f10148e7145f5e'};
+    var request =
+        http.MultipartRequest('POST', Uri.parse('http://43.205.5.221:1337/api/pet/'));
+    request.fields.addAll({
+      'name': '${mainData[2]}',
+      'age': '${mainData[3]}',
+      'pet_type': '${mainData[0]}',
+      'breed': 'labra',
+      'description': '${mainData[6]}',
+      'is_vacc': '${mainData[4]}',
+      'is_dewormed': '${mainData[5]}',
+      'extra_data': '{}'
+    });
+    for (var i = 0; i < imagesData.length; i++) {
+    request.files.add(await http.MultipartFile.fromPath('photos', imagesData[i]));
+  }
+    request.files.add(await http.MultipartFile.fromPath(
+        'video', '${videoData[0]}'));
+    request.headers.addAll(headers);
+    print(request.fields);
+    print(request.files[0]);
+    http.StreamedResponse response = await request.send();
+    if (response.statusCode >= 200 && response.statusCode<300) {
+      print(await response.stream.bytesToString());
+    } else {
+      print(response.reasonPhrase);
+      print(response);
+    }
   }
 }

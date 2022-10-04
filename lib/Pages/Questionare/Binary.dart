@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class Binary extends StatefulWidget {
   String question;
   PageController controller;
-  Binary({required this.question, required this.controller});
+   List data = [];
+  Binary({required this.question, required this.controller,required this.data});
   @override
   State<Binary> createState() => _BinaryState();
 }
@@ -133,6 +134,8 @@ class _BinaryState extends State<Binary> {
                   width: MediaQuery.of(context).size.width * (260 / 390),
                   child: ElevatedButton(
                     onPressed: () {
+                      widget.data.add(is_yes?'Yes':'No');
+                      print(widget.data);
                       widget.controller.nextPage(
                         duration: Duration(milliseconds: 500),
                         curve: Curves.easeIn,

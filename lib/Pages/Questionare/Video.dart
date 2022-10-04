@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
+import 'package:path_provider/path_provider.dart';
 
 class VideoPage extends StatefulWidget {
   PageController controller;
-  VideoPage({required this.controller});
+  List data;
+  VideoPage({required this.controller,required this.data});
   @override
   State<VideoPage> createState() => _VideoPageState();
 }
@@ -67,9 +69,14 @@ class _VideoPageState extends State<VideoPage> {
                   onTap: ()async{
                     final XFile? photo = await _picker.pickVideo(source: ImageSource.gallery);
                     video = photo!.path;
+                     final String path = (await getApplicationDocumentsDirectory()).path;
+                          final  fileName = (video.split('/').last);
+                          await photo.saveTo('$path/$fileName');
                     setState(() {
                       isC1 = true;
                       video1 = '$video';
+                      widget.data.add(video1);
+                      widget.data.add('$path/$fileName');
                     });
                   },
                  child: Container(
@@ -80,7 +87,7 @@ class _VideoPageState extends State<VideoPage> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Center(
-                      child: isC1?Image.file(File('$video1')):Image(
+                      child: isC1?Text('Video uploaded'):Image(
                         image: AssetImage("images/video_page.png"),
                         width: (25/390) * MediaQuery.of(context).size.width,
                       ),
@@ -96,6 +103,7 @@ class _VideoPageState extends State<VideoPage> {
                   width: MediaQuery.of(context).size.width*(260/390),
                   child: ElevatedButton(
                     onPressed: () {
+                      print(widget.data);
                       widget.controller.nextPage(
                         duration: Duration(milliseconds: 500),
                         curve: Curves.easeIn,
