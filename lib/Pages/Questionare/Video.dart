@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'dart:io';
 
 class VideoPage extends StatefulWidget {
   PageController controller;
@@ -11,7 +12,9 @@ class VideoPage extends StatefulWidget {
 
 class _VideoPageState extends State<VideoPage> {
   final ImagePicker _picker = ImagePicker();
-  
+  late String video;
+  bool isC1 = false;
+  String video1 = '';
 
   @override
   Widget build(BuildContext context) {
@@ -62,9 +65,14 @@ class _VideoPageState extends State<VideoPage> {
                 left: (95/390) * MediaQuery.of(context).size.width ,
                 child: GestureDetector(
                   onTap: ()async{
-                    final XFile? image = await _picker.pickVideo(source: ImageSource.gallery);
+                    final XFile? photo = await _picker.pickVideo(source: ImageSource.gallery);
+                    video = photo!.path;
+                    setState(() {
+                      isC1 = true;
+                      video1 = '$video';
+                    });
                   },
-                  child: Container(
+                 child: Container(
                     height: MediaQuery.of(context).size.height*(200/844),
                     width: MediaQuery.of(context).size.width*(200/390),
                     decoration: BoxDecoration(
@@ -72,7 +80,7 @@ class _VideoPageState extends State<VideoPage> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Center(
-                      child: Image(
+                      child: isC1?Image.file(File('$video1')):Image(
                         image: AssetImage("images/video_page.png"),
                         width: (25/390) * MediaQuery.of(context).size.width,
                       ),
