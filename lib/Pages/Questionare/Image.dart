@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 
 class ImagePage extends StatefulWidget {
@@ -12,12 +11,16 @@ class ImagePage extends StatefulWidget {
 
 
 class _ImagePageState extends State<ImagePage> {
-  TextEditingController descController = TextEditingController();
   final ImagePicker _picker = ImagePicker();
-  bool isLength = false;
   late String image;
   bool isC1 = false;
   String image1 = '';
+    bool isC2 = false;
+  String image2 = '';
+    bool isC3 = false;
+  String image3 = '';
+    bool isC4 = false;
+  String image4 = '';
 
   @override
   Widget build(BuildContext context) {
@@ -70,14 +73,9 @@ class _ImagePageState extends State<ImagePage> {
                   onTap: ()async {
                     final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
                     image = photo!.path;
-                    final String path = (await getApplicationDocumentsDirectory()).path;
-                    final  fileName = (image.split('/').last);
-                    await photo.saveTo('$path/$fileName');
-                    
                     setState(() {
                       isC1 = true;
-                      image1 = '$path/$fileName';
-                      print(image1);
+                      image1 = '$image';
                     });
                   },
                   child: Container(
@@ -96,20 +94,30 @@ class _ImagePageState extends State<ImagePage> {
                   ),
                 )
               ),
-              Positioned(
+               Positioned(
                 top:MediaQuery.of(context).size.height * (528/844),
                 left: (25/390) * MediaQuery.of(context).size.width ,
-                child: Container(
-                  height: MediaQuery.of(context).size.height*(100/844),
-                  width: MediaQuery.of(context).size.width*(100/390),
-                  decoration: BoxDecoration(
-                    color: Color(0xffE6E6E6),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child: Image(
-                      image: AssetImage("images/image_page.png"),
-                      width: (12.5/390) * MediaQuery.of(context).size.width,
+                child: GestureDetector(
+                  onTap: ()async {
+                    final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
+                    image = photo!.path;
+                    setState(() {
+                      isC2 = true;
+                      image2 = '$image';
+                    });
+                  },
+                  child: Container(
+                    height: MediaQuery.of(context).size.height*(100/844),
+                    width: MediaQuery.of(context).size.width*(100/390),
+                    decoration: BoxDecoration(
+                      color: Color(0xffE6E6E6),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Center(
+                      child: isC2?Image.file(File('$image2')):Image(
+                        image: AssetImage("images/image_page.png"),
+                        width: (12.5/390) * MediaQuery.of(context).size.width,
+                      ),
                     ),
                   ),
                 )
@@ -117,17 +125,27 @@ class _ImagePageState extends State<ImagePage> {
               Positioned(
                 top:MediaQuery.of(context).size.height * (528/844),
                 left: (145/390) * MediaQuery.of(context).size.width ,
-                child: Container(
-                  height: MediaQuery.of(context).size.height*(100/844),
-                  width: MediaQuery.of(context).size.width*(100/390),
-                  decoration: BoxDecoration(
-                    color: Color(0xffE6E6E6),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child: Image(
-                      image: AssetImage("images/image_page.png"),
-                      width: (12.5/390) * MediaQuery.of(context).size.width,
+                child: GestureDetector(
+                  onTap: ()async {
+                    final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
+                    image = photo!.path;
+                    setState(() {
+                      isC3 = true;
+                      image3 = '$image';
+                    });
+                  },
+                  child: Container(
+                    height: MediaQuery.of(context).size.height*(100/844),
+                    width: MediaQuery.of(context).size.width*(100/390),
+                    decoration: BoxDecoration(
+                      color: Color(0xffE6E6E6),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Center(
+                      child: isC3?Image.file(File('$image3')):Image(
+                        image: AssetImage("images/image_page.png"),
+                        width: (12.5/390) * MediaQuery.of(context).size.width,
+                      ),
                     ),
                   ),
                 )
@@ -135,17 +153,27 @@ class _ImagePageState extends State<ImagePage> {
               Positioned(
                 top:MediaQuery.of(context).size.height * (528/844),
                 left: (265/390) * MediaQuery.of(context).size.width ,
-                child: Container(
-                  height: MediaQuery.of(context).size.height*(100/844),
-                  width: MediaQuery.of(context).size.width*(100/390),
-                  decoration: BoxDecoration(
-                    color: Color(0xffE6E6E6),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child: Image(
-                      image: AssetImage("images/image_page.png"),
-                      width: (12.5/390) * MediaQuery.of(context).size.width,
+                child: GestureDetector(
+                  onTap: ()async {
+                    final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
+                    image = photo!.path;
+                    setState(() {
+                      isC4 = true;
+                      image4 = '$image';
+                    });
+                  },
+                  child: Container(
+                    height: MediaQuery.of(context).size.height*(100/844),
+                    width: MediaQuery.of(context).size.width*(100/390),
+                    decoration: BoxDecoration(
+                      color: Color(0xffE6E6E6),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Center(
+                      child: isC4?Image.file(File('$image4')):Image(
+                        image: AssetImage("images/image_page.png"),
+                        width: (12.5/390) * MediaQuery.of(context).size.width,
+                      ),
                     ),
                   ),
                 )

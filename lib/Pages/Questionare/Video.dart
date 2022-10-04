@@ -10,9 +10,8 @@ class VideoPage extends StatefulWidget {
 
 
 class _VideoPageState extends State<VideoPage> {
-  TextEditingController descController = TextEditingController();
   final ImagePicker _picker = ImagePicker();
-  bool isLength = false;
+  
 
   @override
   Widget build(BuildContext context) {
