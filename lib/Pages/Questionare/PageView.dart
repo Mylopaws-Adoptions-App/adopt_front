@@ -9,6 +9,7 @@ import 'package:mylos_adoption_app/Pages/Questionare/Image.dart';
 import 'dart:convert';
 
 import 'package:mylos_adoption_app/Pages/Questionare/Input.dart';
+import 'package:mylos_adoption_app/Pages/Questionare/Number.dart';
 
 import 'package:mylos_adoption_app/Pages/Questionare/Options.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
@@ -39,7 +40,7 @@ class _QuestionPagesState extends State<QuestionPages> {
   Future<List<Widget>> getPages() async {
     List<Widget> pages = [];
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://43.205.5.221:1337/api/question/?job=adopter'));
+        'GET', Uri.parse('http://43.205.5.221:1337/api/question/?job=rescuer'));
     // http.StreamedResponse response = await request.send();
 
     var streamedResponse = await request.send();
@@ -77,6 +78,13 @@ class _QuestionPagesState extends State<QuestionPages> {
           }
           if (jsonResponse["${i + 1}"]['type'] == 'input') {
             pages.add(Input(
+              question: jsonResponse["${i + 1}"]['question'],
+              controller: _controller,
+              data: mainData,
+            ));
+          }
+          if (jsonResponse["${i + 1}"]['type'] == 'number') {
+            pages.add(Number(
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
               data: mainData,
