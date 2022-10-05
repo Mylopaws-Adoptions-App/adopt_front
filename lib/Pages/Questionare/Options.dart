@@ -148,7 +148,7 @@ class _OptionsState extends State<Options> {
                   width: MediaQuery.of(context).size.width * (260 / 390),
                   child: ElevatedButton(
                     onPressed: () {
-                      widget.data['${widget.id}'] = _initialValue;
+                      widget.data['${widget.id}'] = {'answer':_initialValue};
                       // widget.data.add(_initialValue);
                       print(widget.data);
                       widget.controller.nextPage(

@@ -104,7 +104,8 @@ class _DescriptiveState extends State<Descriptive> {
                     child: ElevatedButton(
                       onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
-                        widget.data['${widget.id}'] = descController.text;
+                        // widget.data['${widget.id}'] = descController.text;
+                        widget.data['${widget.id}'] = {'answer':descController.text};
                         print(widget.data);
                         widget.controller.nextPage(
                           duration: Duration(milliseconds: 500),

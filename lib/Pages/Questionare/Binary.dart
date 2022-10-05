@@ -142,7 +142,8 @@ class _BinaryState extends State<Binary> {
                   width: MediaQuery.of(context).size.width * (260 / 390),
                   child: ElevatedButton(
                     onPressed: () {
-                      widget.data['${widget.id}'] = is_yes?'Yes':'No';
+                      // widget.data['${widget.id}'] = is_yes?'Yes':'No';
+                      widget.data['${widget.id}'] = {'answer':is_yes?'Yes':'No'};
                       print(widget.data);
                       widget.controller.nextPage(
                         duration: Duration(milliseconds: 500),

@@ -107,7 +107,8 @@ class _NumberState extends State<Number> {
                     child: ElevatedButton(
                       onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
-                        widget.data['${widget.id}'] = numberController.text;
+                        // widget.data['${widget.id}'] = numberController.text;
+                         widget.data['${widget.id}'] = {'answer':numberController.text};
                         print(widget.data);
                         widget.controller.nextPage(
                           duration: Duration(milliseconds: 500),

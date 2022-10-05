@@ -30,10 +30,11 @@ class _QuestionPagesState extends State<QuestionPages> {
   List videoData = [];
   int step = 1;
   var data = new Map();
+  late String job;
 
   Future<List<Widget>> getPages() async {
     List<Widget> pages = [];
-    String job = widget.type?'rescuer':'adopter';
+    job = widget.type ? 'rescuer' : 'adopter';
     print(job);
     var request = http.MultipartRequest(
         'GET', Uri.parse('http://43.205.5.221:1337/api/question/?job=$job'));
@@ -52,7 +53,7 @@ class _QuestionPagesState extends State<QuestionPages> {
           print(jsonResponse["${i + 1}"]['type']);
           if (jsonResponse["${i + 1}"]['type'] == 'Boolean') {
             pages.add(Binary(
-              id: i+1,
+              id: i + 1,
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
               data: data,
@@ -60,7 +61,7 @@ class _QuestionPagesState extends State<QuestionPages> {
           }
           if (jsonResponse["${i + 1}"]['type'] == 'description') {
             pages.add(Descriptive(
-              id: i+1,
+              id: i + 1,
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
               data: data,
@@ -68,7 +69,7 @@ class _QuestionPagesState extends State<QuestionPages> {
           }
           if (jsonResponse["${i + 1}"]['type'] == 'MCQ') {
             pages.add(Options(
-              id: i+1,
+              id: i + 1,
               question: jsonResponse["${i + 1}"]['question'],
               options: jsonResponse["${i + 1}"]['options'],
               controller: _controller,
@@ -77,7 +78,7 @@ class _QuestionPagesState extends State<QuestionPages> {
           }
           if (jsonResponse["${i + 1}"]['type'] == 'input') {
             pages.add(Input(
-              id: i+1,
+              id: i + 1,
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
               data: data,
@@ -85,7 +86,7 @@ class _QuestionPagesState extends State<QuestionPages> {
           }
           if (jsonResponse["${i + 1}"]['type'] == 'number') {
             pages.add(Number(
-              id: i+1,
+              id: i + 1,
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
               data: data,
@@ -124,23 +125,29 @@ class _QuestionPagesState extends State<QuestionPages> {
               list = snapshot.data as List<Widget>;
               return Stack(
                 children: [
-                  
                   PageView(
                     physics: NeverScrollableScrollPhysics(),
                     controller: _controller,
                     children: list,
-                    onPageChanged: (index){
+                    onPageChanged: (index) {
                       setState(() {
-                        step = index+1;
+                        step = index + 1;
                       });
                     },
                   ),
                   Padding(
-                    padding: EdgeInsets.only(top:MediaQuery.of(context).size.height * (65/844),left: (20/390) * MediaQuery.of(context).size.width,right: (20/390) * MediaQuery.of(context).size.width,),
+                    padding: EdgeInsets.only(
+                      top: MediaQuery.of(context).size.height * (65 / 844),
+                      left: (20 / 390) * MediaQuery.of(context).size.width,
+                      right: (20 / 390) * MediaQuery.of(context).size.width,
+                    ),
                     child: StepProgressIndicator(
-                      totalSteps: list.length,selectedColor: Color(0xff691A47),currentStep: step,roundedEdges: const Radius.circular(5),
-                      padding: (5/390) * MediaQuery.of(context).size.width,
-                      ),
+                      totalSteps: list.length,
+                      selectedColor: Color(0xff691A47),
+                      currentStep: step,
+                      roundedEdges: const Radius.circular(5),
+                      padding: (5 / 390) * MediaQuery.of(context).size.width,
+                    ),
                   ),
                 ],
               );
@@ -167,7 +174,6 @@ class _QuestionPagesState extends State<QuestionPages> {
                 ],
               );
             }
-    
           }),
     );
   }
@@ -175,24 +181,31 @@ class _QuestionPagesState extends State<QuestionPages> {
   void sendData() async {
     FlutterSecureStorage _secu = FlutterSecureStorage();
     print(imagesData);
+    List finaldata = [];
     var token = _secu.read(key: 'token');
-    var headers = {'Authorization': 'token c67086694fef01500601602559f10148e7145f5e'};
-    var request =
-        http.MultipartRequest('POST', Uri.parse('http://43.205.5.221:1337/api/pet/'));
+    var headers = {
+      'Authorization': 'token c67086694fef01500601602559f10148e7145f5e'
+    };
+    var request = http.MultipartRequest(
+        'POST', Uri.parse('http://43.205.5.221:1337/api/pet/'));
+    // for (int i = 0; i < data.length; i++) {
+    //   finaldata[i] = {data[i][Key]}
+    // }
     request.fields.addAll({
-      'data': '',
-      'job': '',
+      'data': '$data',
+      'job': job,
     });
     for (var i = 0; i < imagesData.length; i++) {
-    request.files.add(await http.MultipartFile.fromPath('photo', imagesData[i]));
-  }
-    request.files.add(await http.MultipartFile.fromPath(
-        'video', '${videoData[0]}'));
+      request.files
+          .add(await http.MultipartFile.fromPath('photo', imagesData[i]));
+    }
+    request.files
+        .add(await http.MultipartFile.fromPath('video', '${videoData[0]}'));
     request.headers.addAll(headers);
     print(request.fields);
     print(request.files[0]);
     http.StreamedResponse response = await request.send();
-    if (response.statusCode >= 200 && response.statusCode<300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       print(await response.stream.bytesToString());
     } else {
       print(response.reasonPhrase);

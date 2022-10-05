@@ -50,7 +50,8 @@ class _MyAppState extends State<MyApp> {
         
       ),
       // home: QuestionPages(type: true,),
-      home: check ? TestScreen() : const OnboardingScreen(),
+      // home: check ? TestScreen() : const OnboardingScreen(),
+      home: OnboardingScreen(),
     );
   }
 }

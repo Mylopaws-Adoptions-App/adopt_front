@@ -166,7 +166,8 @@ class _InputState extends State<Input> {
                     child: ElevatedButton(
                       onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
-                        widget.data['${widget.id}'] = inputController.text;
+                        // widget.data['${widget.id}'] = inputController.text;
+                         widget.data['${widget.id}'] = {'answer':inputController.text};
                         print(widget.data);
                         widget.controller.nextPage(
                           duration: Duration(milliseconds: 500),
