@@ -25,6 +25,16 @@ class _QuestionPagesState extends State<QuestionPages> {
   List mainData = [];
   List imagesData = [];
   List videoData = [];
+  // Map jsonData = {
+  //   'name': '',
+  //     'age': '',
+  //     'email':'',
+  //     'pet_type': '',
+  //     'description': '',
+  //     'is_vacc': '',
+  //     'is_dewormed': '',
+  //     'extra_data': '{}'
+  // };
 
   Future<List<Widget>> getPages() async {
     List<Widget> pages = [];
@@ -95,41 +105,44 @@ class _QuestionPagesState extends State<QuestionPages> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-        future: getPages(),
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            list = snapshot.data as List<Widget>;
-            return PageView(
-              physics: NeverScrollableScrollPhysics(),
-              controller: _controller,
-              children: list,
-            );
-          } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  child: Center(
-                    heightFactor: 1,
-                    widthFactor: 1,
-                    child: SizedBox(
-                      height: 70,
-                      width: 70,
-                      child: CircularProgressIndicator(
-                        color: Color(0xff691A47),
-                        strokeWidth: 2.5,
+    return Scaffold(
+      backgroundColor: Color(0xffffffff),
+      body: FutureBuilder(
+          future: getPages(),
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              list = snapshot.data as List<Widget>;
+              return PageView(
+                physics: NeverScrollableScrollPhysics(),
+                controller: _controller,
+                children: list,
+              );
+            } else {
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: Center(
+                      heightFactor: 1,
+                      widthFactor: 1,
+                      child: SizedBox(
+                        height: 70,
+                        width: 70,
+                        child: CircularProgressIndicator(
+                          color: Color(0xff691A47),
+                          strokeWidth: 2.5,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            );
-          }
-
-        });
+                ],
+              );
+            }
+    
+          }),
+    );
 
     //  FutureBuilder(
     //   future: getPages(),

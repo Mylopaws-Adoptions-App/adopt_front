@@ -12,9 +12,7 @@ class Submit extends StatefulWidget {
 class _SubmitState extends State<Submit> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
-      body: Center(
+    return Center(
         child: SizedBox(
                   height: MediaQuery.of(context).size.height * (50 / 844),
                   width: MediaQuery.of(context).size.width * (260 / 390),
@@ -37,7 +35,6 @@ class _SubmitState extends State<Submit> {
                                 RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(6.0)))),
                   ),
-                ),      )
-    );
+                ),      );
   }
 }

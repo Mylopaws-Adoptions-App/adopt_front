@@ -16,9 +16,7 @@ class _DescriptiveState extends State<Descriptive> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
-      body: SingleChildScrollView(
+    return SingleChildScrollView(
         child: Column(
           children: [
             Stack(
@@ -42,12 +40,15 @@ class _DescriptiveState extends State<Descriptive> {
                 Positioned(
                   top:MediaQuery.of(context).size.height * (165/844),
                   left: (45/390) * MediaQuery.of(context).size.width ,
-                  child: Text('${widget.question}',style: TextStyle(
-                      color: Color(0xff333333),
-                      fontSize: 40,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w600
-                  ),),
+                  child: SizedBox(
+                    width: (320 / 390) * MediaQuery.of(context).size.width,
+                    child: Text('${widget.question}',style: TextStyle(
+                        color: Color(0xff333333),
+                        fontSize: 40,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w600
+                    ),),
+                  ),
                 ),
                 Positioned(
                   top:MediaQuery.of(context).size.height * (273/844),
@@ -129,7 +130,6 @@ class _DescriptiveState extends State<Descriptive> {
             ),
           ],
         ),
-      ),
-    );
+      );
   }
 }

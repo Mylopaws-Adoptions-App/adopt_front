@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'dart:io';
 import 'package:path_provider/path_provider.dart';
+// import 'package:video_thumbnail/video_thumbnail.dart';
 
 class VideoPage extends StatefulWidget {
   PageController controller;
@@ -18,11 +18,10 @@ class _VideoPageState extends State<VideoPage> {
   bool isC1 = false;
   String video1 = '';
 
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
-      body: Column(
+    return Column(
         children: [
           Stack(
             children: [
@@ -129,7 +128,6 @@ class _VideoPageState extends State<VideoPage> {
             ],
           ),
         ],
-      ),
-    );
+      );
   }
 }

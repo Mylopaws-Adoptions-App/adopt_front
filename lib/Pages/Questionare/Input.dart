@@ -15,9 +15,7 @@ class _InputState extends State<Input> {
     TextEditingController emailController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
-      body: SingleChildScrollView(
+    return SingleChildScrollView(
         child: Column(
           children: [
             Stack(
@@ -189,7 +187,6 @@ class _InputState extends State<Input> {
             ),
           ],
         ),
-      ),
-    );
+      );
   }
 }

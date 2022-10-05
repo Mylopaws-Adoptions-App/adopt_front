@@ -26,9 +26,7 @@ class _ImagePageState extends State<ImagePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
-      body: Column(
+    return Column(
         children: [
           Stack(
             children: [
@@ -234,7 +232,6 @@ class _ImagePageState extends State<ImagePage> {
             ],
           ),
         ],
-      ),
-    );
+      );
   }
 }
