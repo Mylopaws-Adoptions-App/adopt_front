@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 class Input extends StatefulWidget {
   PageController controller;
   String question;
-   List data = [];
-  Input({ required this.question,required this.controller,required this.data});
+  //  List data = [];
+  var data;
+   int id;
+  Input({ required this.id,required this.question,required this.controller,required this.data});
   @override
   State<Input> createState() => _InputState();
 }
@@ -164,10 +166,7 @@ class _InputState extends State<Input> {
                     child: ElevatedButton(
                       onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
-                        widget.data.add(inputController.text);
-                        // widget.data.add(ageController.text);
-                        // widget.data.add(nameController.text);
-                        // widget.data.add(emailController.text);
+                        widget.data['${widget.id}'] = inputController.text;
                         print(widget.data);
                         widget.controller.nextPage(
                           duration: Duration(milliseconds: 500),

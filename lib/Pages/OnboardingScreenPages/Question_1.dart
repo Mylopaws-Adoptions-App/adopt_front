@@ -61,7 +61,7 @@ class _QuestionFirstState extends State<QuestionFirst> {
                         side: BorderSide(width: 2,color: Color(0xff691A47)),
                         borderRadius: BorderRadius.circular(8)
                       ),
-                      title: const Text('A rescurer',style: TextStyle(
+                      title: const Text('A rescuer',style: TextStyle(
                           fontSize: 16,
                           fontFamily: 'Inter',
                           fontWeight: FontWeight.w400

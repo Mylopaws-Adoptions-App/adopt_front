@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 class Number extends StatefulWidget {
   PageController controller;
   String question;
-   List data = [];
-  Number({ required this.question,required this.controller,required this.data});
+  //  List data = [];
+  var data;
+   int id;
+  Number({ required this.id,required this.question,required this.controller,required this.data});
   @override
   State<Number> createState() => _NumberState();
 }
@@ -96,65 +98,6 @@ class _NumberState extends State<Number> {
                   ),
                   )
                 ),
-                // Positioned(
-                //   top:MediaQuery.of(context).size.height * (430/844),
-                //   left: (45/390) * MediaQuery.of(context).size.width ,
-                //   child: Container(
-                //     width: (300 / 390) * MediaQuery.of(context).size.width,
-                //     child: TextField(
-                //       style: TextStyle(color: Color(0xff000000)),
-                //       controller: emailController,
-                //     keyboardType: TextInputType.number,
-                //     decoration: InputDecoration(
-                //     enabledBorder: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //       borderSide: BorderSide(
-                //         color : Color(0xffCCCCCC),
-                //         width: 2.0,
-                //       ),
-                //     ),
-                //     focusedBorder: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //       borderSide: BorderSide(
-                //         color: Color(0xff691A47),
-                //         width: 2.0,
-                //       ),
-                //     ),
-                //     hintText: 'Age'
-                //     ),
-                //   ),
-                //   )
-                // ),
-                // Positioned(
-                //   top:MediaQuery.of(context).size.height * (509/844),
-                //   left: (45/390) * MediaQuery.of(context).size.width ,
-                //   child: Container(
-                //     width: (300 / 390) * MediaQuery.of(context).size.width,
-                //     child: TextField(
-                //       style: TextStyle(color: Color(0xff000000)),
-                //       controller: ageController,
-                //     keyboardType: TextInputType.emailAddress,
-                //     decoration: InputDecoration(
-                //     enabledBorder: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //       borderSide: BorderSide(
-                //         color : Color(0xffCCCCCC),
-                //         width: 2.0,
-                //       ),
-                //     ),
-                //     focusedBorder: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //       borderSide: BorderSide(
-                //         color: Color(0xff691A47),
-                //         width: 2.0,
-                //       ),
-                //     ),
-                //     hintText: 'Email'
-                //     ),
-                //   ),
-                //   )
-                // ),
-                
                 Positioned(
                   top:MediaQuery.of(context).size.height * (678/844),
                   left: (65/390) * MediaQuery.of(context).size.width ,
@@ -164,10 +107,7 @@ class _NumberState extends State<Number> {
                     child: ElevatedButton(
                       onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
-                        widget.data.add(numberController.text);
-                        // widget.data.add(ageController.text);
-                        // widget.data.add(nameController.text);
-                        // widget.data.add(emailController.text);
+                        widget.data['${widget.id}'] = numberController.text;
                         print(widget.data);
                         widget.controller.nextPage(
                           duration: Duration(milliseconds: 500),

@@ -4,8 +4,10 @@ class Options extends StatefulWidget {
   String question;
   List options;
   PageController controller;
-   List data = [];
-  Options({required this.question,required this.options,required this.controller,required this.data});
+  //  List data = [];
+  var data;
+   int id;
+  Options({required this.id,required this.question,required this.options,required this.controller,required this.data});
   @override
   State<Options> createState() => _OptionsState();
 }
@@ -146,7 +148,8 @@ class _OptionsState extends State<Options> {
                   width: MediaQuery.of(context).size.width * (260 / 390),
                   child: ElevatedButton(
                     onPressed: () {
-                      widget.data.add(_initialValue);
+                      widget.data['${widget.id}'] = _initialValue;
+                      // widget.data.add(_initialValue);
                       print(widget.data);
                       widget.controller.nextPage(
                         duration: Duration(milliseconds: 500),

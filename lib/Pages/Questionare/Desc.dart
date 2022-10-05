@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 class Descriptive extends StatefulWidget {
   String question;
   PageController controller;
-   List data = [];
-  Descriptive({required this.question, required this.controller,required this.data});
+  //  List data = [];
+  var data;
+   int id;
+  Descriptive({required this.id,required this.question, required this.controller,required this.data});
   @override
   State<Descriptive> createState() => _DescriptiveState();
 }
@@ -102,7 +104,7 @@ class _DescriptiveState extends State<Descriptive> {
                     child: ElevatedButton(
                       onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
-                        widget.data.add(descController.text);
+                        widget.data['${widget.id}'] = descController.text;
                         print(widget.data);
                         widget.controller.nextPage(
                           duration: Duration(milliseconds: 500),

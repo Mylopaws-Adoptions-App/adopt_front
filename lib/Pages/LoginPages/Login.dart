@@ -128,18 +128,6 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
           ),
-          // Positioned(
-          //   top: MediaQuery.of(context).size.height * (729 / 844),
-          //   left: (85 / 390) * MediaQuery.of(context).size.width,
-          //   child: Text(
-          //     'mylopaws',
-          //     style: TextStyle(
-          //         color: Color(0xb3CCCCCC),
-          //         fontSize: 48,
-          //         fontFamily: 'Rubik',
-          //         fontWeight: FontWeight.w700),
-          //   ),
-          // ),
         ]));
   }
 

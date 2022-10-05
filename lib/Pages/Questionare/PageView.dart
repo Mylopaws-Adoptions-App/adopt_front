@@ -16,6 +16,8 @@ import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Video.dart';
 
 class QuestionPages extends StatefulWidget {
+  bool type;
+  QuestionPages({required this.type});
   @override
   State<QuestionPages> createState() => _QuestionPagesState();
 }
@@ -27,21 +29,14 @@ class _QuestionPagesState extends State<QuestionPages> {
   List imagesData = [];
   List videoData = [];
   int step = 1;
-  // Map jsonData = {
-  //   'name': '',
-  //     'age': '',
-  //     'email':'',
-  //     'pet_type': '',
-  //     'description': '',
-  //     'is_vacc': '',
-  //     'is_dewormed': '',
-  //     'extra_data': '{}'
-  // };
+  var data = new Map();
 
   Future<List<Widget>> getPages() async {
     List<Widget> pages = [];
+    String job = widget.type?'rescuer':'adopter';
+    print(job);
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://43.205.5.221:1337/api/question/?job=rescuer'));
+        'GET', Uri.parse('http://43.205.5.221:1337/api/question/?job=$job'));
     // http.StreamedResponse response = await request.send();
 
     var streamedResponse = await request.send();
@@ -57,38 +52,43 @@ class _QuestionPagesState extends State<QuestionPages> {
           print(jsonResponse["${i + 1}"]['type']);
           if (jsonResponse["${i + 1}"]['type'] == 'Boolean') {
             pages.add(Binary(
+              id: i+1,
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
-              data: mainData,
+              data: data,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'description') {
             pages.add(Descriptive(
+              id: i+1,
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
-              data: mainData,
+              data: data,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'MCQ') {
             pages.add(Options(
+              id: i+1,
               question: jsonResponse["${i + 1}"]['question'],
               options: jsonResponse["${i + 1}"]['options'],
               controller: _controller,
-              data: mainData,
+              data: data,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'input') {
             pages.add(Input(
+              id: i+1,
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
-              data: mainData,
+              data: data,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'number') {
             pages.add(Number(
+              id: i+1,
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
-              data: mainData,
+              data: data,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'images') {
@@ -170,65 +170,6 @@ class _QuestionPagesState extends State<QuestionPages> {
     
           }),
     );
-
-    //  FutureBuilder(
-    //   future: getPages(),
-    //   builder:
-    // PageView(
-    //     physics: NeverScrollableScrollPhysics(),
-    //     controller: _controller,
-    //     children: pages,
-    //   ),
-    // );
-
-    // PageView(
-    //   physics:NeverScrollableScrollPhysics(),
-    //               controller: _controller,
-    //               // onPageChanged: (index) {
-    //               //   if (index == 9) {
-    //               //     setState(() => is_lastpage = true);
-    //               //   }
-
-    //               //   if (index != 9) {
-    //               //     setState(() {
-    //               //       is_lastpage = false;
-    //               //     });
-    //               //   }
-    //               //   if (index == 1) {
-    //               //     setState(() => is_otp = true);
-    //               //   }
-    //               //   if (index != 1) {
-    //               //     setState(() {
-    //               //       is_otp = false;
-    //               //     });
-    //               //   }
-    //               //   if (index == 0) {
-    //               //     setState(() {
-    //               //       is_firstpage = true;
-    //               //     });
-    //               //   }
-    //               //   if (index != 0) {
-    //               //     setState(() {
-    //               //       is_firstpage = false;
-    //               //     });
-    //               //   }
-    //               //   setState(() {
-    //               //     linepers = persconst * (index + 1);
-    //               //   });
-    //               // },
-    //               children: [
-    //                 RegPage1(),
-    //                 RegPage2(),
-    //                 RegPage5(),
-    //                 RegPage7(),
-    //                 RegPage6(),
-    //                 RegPage3(),
-    //                 RegPage4(),
-    //                 RegPage8(),
-    //                 RegPage9(),
-    //                 RegPage10(),
-    //               ],
-    //             );
   }
 
   void sendData() async {
@@ -239,17 +180,11 @@ class _QuestionPagesState extends State<QuestionPages> {
     var request =
         http.MultipartRequest('POST', Uri.parse('http://43.205.5.221:1337/api/pet/'));
     request.fields.addAll({
-      'name': '${mainData[2]}',
-      'age': '${mainData[3]}',
-      'pet_type': '${mainData[0]}',
-      'breed': 'labra',
-      'description': '${mainData[6]}',
-      'is_vacc': '${mainData[4]}',
-      'is_dewormed': '${mainData[5]}',
-      'extra_data': '{}'
+      'data': '',
+      'job': '',
     });
     for (var i = 0; i < imagesData.length; i++) {
-    request.files.add(await http.MultipartFile.fromPath('photos', imagesData[i]));
+    request.files.add(await http.MultipartFile.fromPath('photo', imagesData[i]));
   }
     request.files.add(await http.MultipartFile.fromPath(
         'video', '${videoData[0]}'));

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mylos_adoption_app/Pages/OnboardingScreenPages/OnboardingScreen_1.dart';
 import 'package:mylos_adoption_app/Pages/OnboardingScreenPages/Question_1.dart';
-import 'package:mylos_adoption_app/Pages/OnboardingScreenPages/Question_2.dart';
 
 
 class OnboardingScreen extends StatefulWidget {
@@ -22,7 +21,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       children: [
         OnboardingScreenFirst(pageController: _controller),
         QuestionFirst(pageController: _controller),
-        // QuestionSecond(pageController: _controller)
       ],
     );
   }

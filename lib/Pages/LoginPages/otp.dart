@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
-import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
+// import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:convert';
 import 'package:encrypt/encrypt.dart' as enc;
+import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
 
 class OtpPage extends StatefulWidget {
   String id;
@@ -153,6 +154,11 @@ class _OtpPageState extends State<OtpPage> {
           backgroundColor: Colors.red,
           textColor: Colors.white,
           fontSize: 16.0);
+      Navigator.push(context, MaterialPageRoute(builder: (
+        context,
+      ) {
+        return QuestionPages(type: widget.type,);
+      }));
     });
   }
 
@@ -224,7 +230,7 @@ class _OtpPageState extends State<OtpPage> {
       Navigator.push(context, MaterialPageRoute(builder: (
         context,
       ) {
-        return TestScreen();
+        return QuestionPages(type: widget.type,);
       }));
     } else {
       print(response.reasonPhrase);
