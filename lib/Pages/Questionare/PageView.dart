@@ -39,7 +39,7 @@ class _QuestionPagesState extends State<QuestionPages> {
   Future<List<Widget>> getPages() async {
     List<Widget> pages = [];
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://43.205.5.221:1337/api/question/?job=rescuer'));
+        'GET', Uri.parse('http://43.205.5.221:1337/api/question/?job=adopter'));
     // http.StreamedResponse response = await request.send();
 
     var streamedResponse = await request.send();
@@ -77,6 +77,7 @@ class _QuestionPagesState extends State<QuestionPages> {
           }
           if (jsonResponse["${i + 1}"]['type'] == 'input') {
             pages.add(Input(
+              question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
               data: mainData,
             ));

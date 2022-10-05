@@ -66,68 +66,71 @@ class _BinaryState extends State<Binary> {
                   ],
                 ),
               ),
-              Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(
-                        top: 350, left: 45, right: 45, bottom: 20),
-                    child: ListTile(
-                      tileColor: is_yes ? Color(0xff691A47) : Colors.white,
-                      textColor: is_yes ? Colors.white : Color(0xff333333),
-                      shape: RoundedRectangleBorder(
-                          side: BorderSide(width: 2, color: Color(0xff691A47)),
-                          borderRadius: BorderRadius.circular(8)),
-                      title: const Text(
-                        'Yes',
-                        style: TextStyle(
-                            fontSize: 16,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400),
-                      ),
-                      leading: Radio(
-                        activeColor: Colors.white,
-                        value: Role.yes,
-                        groupValue: _title,
-                        onChanged: (Role? value) {
-                          setState(() {
-                            _title = value;
-                            is_yes = true;
-                            is_no = false;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 45, right: 45),
-                    child: ListTile(
-                      tileColor: is_no ? Color(0xff691A47) : Colors.white,
-                      textColor: is_no ? Colors.white : Color(0xff333333),
-                      shape: RoundedRectangleBorder(
-                          side: BorderSide(width: 2, color: Color(0xff691A47)),
-                          borderRadius: BorderRadius.circular(8)),
-                      title: const Text(
-                        'No',
-                        style: TextStyle(
-                            fontSize: 16,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400),
-                      ),
-                      leading: Radio(
-                        activeColor: Colors.white,
-                        value: Role.no,
-                        groupValue: _title,
-                        onChanged: (Role? value) {
-                          setState(() {
-                            _title = value;
-                            is_yes = false;
-                            is_no = true;
-                          });
-                        },
+              Padding(
+                padding: const EdgeInsets.only(top:30.0),
+                child: Column(
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          top: 350, left: 45, right: 45, bottom: 20),
+                      child: ListTile(
+                        tileColor: is_yes ? Color(0xff691A47) : Colors.white,
+                        textColor: is_yes ? Colors.white : Color(0xff333333),
+                        shape: RoundedRectangleBorder(
+                            side: BorderSide(width: 2, color: Color(0xff691A47)),
+                            borderRadius: BorderRadius.circular(8)),
+                        title: const Text(
+                          'Yes',
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400),
+                        ),
+                        leading: Radio(
+                          activeColor: Colors.white,
+                          value: Role.yes,
+                          groupValue: _title,
+                          onChanged: (Role? value) {
+                            setState(() {
+                              _title = value;
+                              is_yes = true;
+                              is_no = false;
+                            });
+                          },
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                    Padding(
+                      padding: const EdgeInsets.only(left: 45, right: 45),
+                      child: ListTile(
+                        tileColor: is_no ? Color(0xff691A47) : Colors.white,
+                        textColor: is_no ? Colors.white : Color(0xff333333),
+                        shape: RoundedRectangleBorder(
+                            side: BorderSide(width: 2, color: Color(0xff691A47)),
+                            borderRadius: BorderRadius.circular(8)),
+                        title: const Text(
+                          'No',
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400),
+                        ),
+                        leading: Radio(
+                          activeColor: Colors.white,
+                          value: Role.no,
+                          groupValue: _title,
+                          onChanged: (Role? value) {
+                            setState(() {
+                              _title = value;
+                              is_yes = false;
+                              is_no = true;
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               Positioned(
                 top: MediaQuery.of(context).size.height * (678 / 844),
