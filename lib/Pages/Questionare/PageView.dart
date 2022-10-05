@@ -1,5 +1,5 @@
 import 'dart:ffi';
-
+import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
@@ -26,6 +26,7 @@ class _QuestionPagesState extends State<QuestionPages> {
   List mainData = [];
   List imagesData = [];
   List videoData = [];
+  int step = 1;
   // Map jsonData = {
   //   'name': '',
   //     'age': '',
@@ -121,10 +122,27 @@ class _QuestionPagesState extends State<QuestionPages> {
           builder: (context, snapshot) {
             if (snapshot.hasData) {
               list = snapshot.data as List<Widget>;
-              return PageView(
-                physics: NeverScrollableScrollPhysics(),
-                controller: _controller,
-                children: list,
+              return Stack(
+                children: [
+                  
+                  PageView(
+                    physics: NeverScrollableScrollPhysics(),
+                    controller: _controller,
+                    children: list,
+                    onPageChanged: (index){
+                      setState(() {
+                        step = index+1;
+                      });
+                    },
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(top:MediaQuery.of(context).size.height * (65/844),left: (20/390) * MediaQuery.of(context).size.width,right: (20/390) * MediaQuery.of(context).size.width,),
+                    child: StepProgressIndicator(
+                      totalSteps: list.length,selectedColor: Color(0xff691A47),currentStep: step,roundedEdges: const Radius.circular(5),
+                      padding: (5/390) * MediaQuery.of(context).size.width,
+                      ),
+                  ),
+                ],
               );
             } else {
               return Column(
