@@ -14,6 +14,20 @@ class Number extends StatefulWidget {
 
 class _NumberState extends State<Number> {
      TextEditingController numberController = TextEditingController();
+     bool isbutton = false;
+   @override
+void initState() {
+    super.initState();
+    if (widget.data['${widget.id}']==null) {
+        setState(() {
+          isbutton = false;
+        });
+    } else {
+      setState(() {
+        isbutton = true;
+      });
+    }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -73,10 +87,20 @@ class _NumberState extends State<Number> {
                   child: Container(
                     width: (300 / 390) * MediaQuery.of(context).size.width,
                     child: TextField(
+                      onChanged: (value) {
+                        widget.data['${widget.id}'] = {'answer':numberController.text};
+                        setState(() {
+                          if(value != '')
+                          {
+                            isbutton = true;
+                          }
+                          print(isbutton);
+                        });
+                      },
                       style: TextStyle(color: Color(0xff000000)),
                       controller: numberController,
                     keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
+                    decoration: InputDecoration(                         
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide: BorderSide(
@@ -107,13 +131,15 @@ class _NumberState extends State<Number> {
                        
                         FocusManager.instance.primaryFocus?.unfocus();
                         // widget.data['${widget.id}'] = numberController.text;
-                         widget.data['${widget.id}'] = {'answer':numberController.text};
-                        print(widget.data);
-                        print( widget.data['${widget.id}']['answer']);
-                        widget.controller.nextPage(
-                          duration: Duration(milliseconds: 500),
-                          curve: Curves.easeIn,
-                        );
+                          if((widget.data['${widget.id}']==null||!isbutton) == false){
+                            if(numberController.text!=''){
+                            widget.data['${widget.id}'] = {'answer':numberController.text};}
+                            print(widget.data);
+                            widget.controller.nextPage(
+                              duration: Duration(milliseconds: 500),
+                              curve: Curves.easeIn,
+                            );
+                        }
                       },
                       child: Text('Next',style: TextStyle(
                           fontSize: 16,
@@ -122,10 +148,10 @@ class _NumberState extends State<Number> {
                       ),),
                       
                       style: ButtonStyle(
-                        //  backgroundColor:(!isActive)?
-                        //   MaterialStateProperty.all<Color>(Color(0xffCCCCCC)):
-                        //   MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                        backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                        backgroundColor:(widget.data['${widget.id}']==null||!isbutton)?
+                          MaterialStateProperty.all<Color>(Color(0xffCCCCCC)):
+                          MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                        // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
                         shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                               RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(6.0)

@@ -14,7 +14,20 @@ class Descriptive extends StatefulWidget {
 
 class _DescriptiveState extends State<Descriptive> {
   TextEditingController descController = TextEditingController();
-  bool isLength = false;
+  bool isbutton = false;
+    @override
+void initState() {
+    super.initState();
+    if (widget.data['${widget.id}']==null) {
+        setState(() {
+          isbutton = false;
+        });
+    } else {
+      setState(() {
+        isbutton = true;
+      });
+    }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +72,16 @@ class _DescriptiveState extends State<Descriptive> {
                     width: (300 / 390) * MediaQuery.of(context).size.width,
                     height: (250 / 844) * MediaQuery.of(context).size.height,
                     child: TextField(
+                      onChanged: (value) {
+                        widget.data['${widget.id}'] = {'answer':descController.text};
+                        setState(() {
+                          if(value != '')
+                          {
+                            isbutton = true;
+                          }
+                          print(isbutton);
+                        });
+                      },
                       style: TextStyle(color: Color(0xff000000)),
                       controller: descController,
                       keyboardType: TextInputType.text,
@@ -105,12 +128,15 @@ class _DescriptiveState extends State<Descriptive> {
                       onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
                         // widget.data['${widget.id}'] = descController.text;
-                        widget.data['${widget.id}'] = {'answer':descController.text};
-                        print(widget.data);
-                        widget.controller.nextPage(
-                          duration: Duration(milliseconds: 500),
-                          curve: Curves.easeIn,
-                        );
+                        if((widget.data['${widget.id}']==null||!isbutton) == false){
+                            if(descController.text!=''){
+                            widget.data['${widget.id}'] = {'answer':descController.text};}
+                            print(widget.data);
+                            widget.controller.nextPage(
+                              duration: Duration(milliseconds: 500),
+                              curve: Curves.easeIn,
+                            );
+                        }
                       },
                       child: Text('Next',style: TextStyle(
                           fontSize: 16,
@@ -118,7 +144,10 @@ class _DescriptiveState extends State<Descriptive> {
                           fontWeight: FontWeight.w300
                       ),),
                       style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                        backgroundColor:(widget.data['${widget.id}']==null||!isbutton)?
+                          MaterialStateProperty.all<Color>(Color(0xffCCCCCC)):
+                          MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                          // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
                           shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                               RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(6.0)
