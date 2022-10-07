@@ -17,6 +17,7 @@ class _BinaryState extends State<Binary> {
   Role? _title = Role.yes;
   bool is_yes = true;
   bool is_no = false;
+
   @override
   Widget build(BuildContext context) {
     return Column(

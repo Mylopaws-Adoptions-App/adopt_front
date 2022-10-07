@@ -76,7 +76,7 @@ class _DescriptiveState extends State<Descriptive> {
                             color : Color(0xff691A47),
                           ),
                          ),
-                        hintText: 'Anything you would like to write ...',
+                        hintText: widget.data['${widget.id}']!=null?widget.data['${widget.id}']['answer']:'Anything you would like to write ...',
                         hintStyle: TextStyle(
                           color: Color(0xff999999),
                           fontSize: 12

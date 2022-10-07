@@ -13,10 +13,8 @@ class Number extends StatefulWidget {
 
 
 class _NumberState extends State<Number> {
-    // TextEditingController nameController = TextEditingController();
-    // TextEditingController ageController = TextEditingController();
-    // TextEditingController emailController = TextEditingController();
      TextEditingController numberController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -93,7 +91,7 @@ class _NumberState extends State<Number> {
                         width: 2.0,
                       ),
                     ),
-                    hintText: 'Enter'
+                    hintText:  widget.data['${widget.id}']!=null?widget.data['${widget.id}']['answer']:'Enter'
                     ),
                   ),
                   )
@@ -106,10 +104,12 @@ class _NumberState extends State<Number> {
                     width: MediaQuery.of(context).size.width*(260/390),
                     child: ElevatedButton(
                       onPressed: () {
+                       
                         FocusManager.instance.primaryFocus?.unfocus();
                         // widget.data['${widget.id}'] = numberController.text;
                          widget.data['${widget.id}'] = {'answer':numberController.text};
                         print(widget.data);
+                        print( widget.data['${widget.id}']['answer']);
                         widget.controller.nextPage(
                           duration: Duration(milliseconds: 500),
                           curve: Curves.easeIn,

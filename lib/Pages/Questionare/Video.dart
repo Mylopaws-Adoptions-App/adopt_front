@@ -18,7 +18,6 @@ class _VideoPageState extends State<VideoPage> {
   bool isC1 = false;
   String video1 = '';
 
-
   @override
   Widget build(BuildContext context) {
     return Column(

@@ -13,10 +13,8 @@ class Input extends StatefulWidget {
 
 
 class _InputState extends State<Input> {
-    // TextEditingController nameController = TextEditingController();
-    // TextEditingController ageController = TextEditingController();
-    // TextEditingController emailController = TextEditingController();
      TextEditingController inputController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -93,70 +91,11 @@ class _InputState extends State<Input> {
                         width: 2.0,
                       ),
                     ),
-                    hintText: 'Enter'
+                    hintText: (widget.data['${widget.id}']!=null)?widget.data['${widget.id}']['answer']:'Enter'
                     ),
                   ),
                   )
                 ),
-                // Positioned(
-                //   top:MediaQuery.of(context).size.height * (430/844),
-                //   left: (45/390) * MediaQuery.of(context).size.width ,
-                //   child: Container(
-                //     width: (300 / 390) * MediaQuery.of(context).size.width,
-                //     child: TextField(
-                //       style: TextStyle(color: Color(0xff000000)),
-                //       controller: emailController,
-                //     keyboardType: TextInputType.number,
-                //     decoration: InputDecoration(
-                //     enabledBorder: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //       borderSide: BorderSide(
-                //         color : Color(0xffCCCCCC),
-                //         width: 2.0,
-                //       ),
-                //     ),
-                //     focusedBorder: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //       borderSide: BorderSide(
-                //         color: Color(0xff691A47),
-                //         width: 2.0,
-                //       ),
-                //     ),
-                //     hintText: 'Age'
-                //     ),
-                //   ),
-                //   )
-                // ),
-                // Positioned(
-                //   top:MediaQuery.of(context).size.height * (509/844),
-                //   left: (45/390) * MediaQuery.of(context).size.width ,
-                //   child: Container(
-                //     width: (300 / 390) * MediaQuery.of(context).size.width,
-                //     child: TextField(
-                //       style: TextStyle(color: Color(0xff000000)),
-                //       controller: ageController,
-                //     keyboardType: TextInputType.emailAddress,
-                //     decoration: InputDecoration(
-                //     enabledBorder: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //       borderSide: BorderSide(
-                //         color : Color(0xffCCCCCC),
-                //         width: 2.0,
-                //       ),
-                //     ),
-                //     focusedBorder: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //       borderSide: BorderSide(
-                //         color: Color(0xff691A47),
-                //         width: 2.0,
-                //       ),
-                //     ),
-                //     hintText: 'Email'
-                //     ),
-                //   ),
-                //   )
-                // ),
-                
                 Positioned(
                   top:MediaQuery.of(context).size.height * (678/844),
                   left: (65/390) * MediaQuery.of(context).size.width ,
@@ -167,7 +106,8 @@ class _InputState extends State<Input> {
                       onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
                         // widget.data['${widget.id}'] = inputController.text;
-                         widget.data['${widget.id}'] = {'answer':inputController.text};
+                        if(inputController.text!=''){
+                         widget.data['${widget.id}'] = {'answer':inputController.text};}
                         print(widget.data);
                         widget.controller.nextPage(
                           duration: Duration(milliseconds: 500),
@@ -181,7 +121,7 @@ class _InputState extends State<Input> {
                       ),),
                       
                       style: ButtonStyle(
-                        //  backgroundColor:(!isActive)?
+                        //  backgroundColor:(inputController.text==''||widget.data['${widget.id}']==null)?
                         //   MaterialStateProperty.all<Color>(Color(0xffCCCCCC)):
                         //   MaterialStateProperty.all<Color>(Color(0xff691A47)),
                         backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),

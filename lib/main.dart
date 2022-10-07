@@ -49,7 +49,7 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.blue,
         
       ),
-      home: QuestionPages(type: true,),
+      home: QuestionPages(type: false,),
       // home: check ? TestScreen() : const OnboardingScreen(),
       // home: OnboardingScreen(),
     );

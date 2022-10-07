@@ -68,9 +68,10 @@ dev_dependencies:
 flutter_native_splash:
   color: "#691A47"
   image: images/splash.png
-  # android_12:
-  #   color: "#691A47"
-  #   image: images/splash.png
+  android_12:
+    image: images/splash.png
+    color: "#691A47"
+
 
 
 # The following section is specific to Flutter packages.
