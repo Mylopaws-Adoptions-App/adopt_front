@@ -79,7 +79,7 @@ class _ImagePageState extends State<ImagePage> {
                     setState(() {
                       isC1 = true;
                       image1 = '$image';
-                      widget.data.add(image1);
+                      // widget.data.add(image1);
                        widget.data.add('$path/$fileName');
                     });
                   },
@@ -112,7 +112,7 @@ class _ImagePageState extends State<ImagePage> {
                     setState(() {
                       isC2 = true;
                       image2 = '$image';
-                      widget.data.add(image2);
+                      // widget.data.add(image2);
                       widget.data.add('$path/$fileName');
                     });
                   },
@@ -145,7 +145,7 @@ class _ImagePageState extends State<ImagePage> {
                     setState(() {
                       isC3 = true;
                       image3 = '$image';
-                      widget.data.add(image3);
+                      // widget.data.add(image3);
                       widget.data.add('$path/$fileName');
                     });
                   },
@@ -178,7 +178,7 @@ class _ImagePageState extends State<ImagePage> {
                     setState(() {
                       isC4 = true;
                       image4 = '$image';
-                      widget.data.add(image4);
+                      // widget.data.add(image4);
                       widget.data.add('$path/$fileName');
                     });
                   },

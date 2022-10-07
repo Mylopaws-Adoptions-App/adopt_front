@@ -74,7 +74,7 @@ class _VideoPageState extends State<VideoPage> {
                     setState(() {
                       isC1 = true;
                       video1 = '$video';
-                      widget.data.add(video1);
+                      // widget.data.add(video1);
                       widget.data.add('$path/$fileName');
                     });
                   },

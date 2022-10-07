@@ -180,7 +180,8 @@ class _QuestionPagesState extends State<QuestionPages> {
 
   void sendData() async {
     FlutterSecureStorage _secu = FlutterSecureStorage();
-    print(imagesData);
+    print(videoData[0]);
+    print(job);
     List finaldata = [];
     var token = _secu.read(key: 'token');
     var headers = {
@@ -193,14 +194,14 @@ class _QuestionPagesState extends State<QuestionPages> {
     // }
     request.fields.addAll({
       'data': '$data',
-      'job': job,
+      // 'job': job,
     });
     for (var i = 0; i < imagesData.length; i++) {
       request.files
           .add(await http.MultipartFile.fromPath('photo', imagesData[i]));
     }
     request.files
-        .add(await http.MultipartFile.fromPath('video', '${videoData[0]}'));
+        .add(await http.MultipartFile.fromPath('video', videoData[0]));
     request.headers.addAll(headers);
     print(request.fields);
     print(request.files[0]);
@@ -209,7 +210,7 @@ class _QuestionPagesState extends State<QuestionPages> {
       print(await response.stream.bytesToString());
     } else {
       print(response.reasonPhrase);
-      print(response);
+      print(response.request);
     }
   }
 }

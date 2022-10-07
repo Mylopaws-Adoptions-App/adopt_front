@@ -49,9 +49,9 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.blue,
         
       ),
-      // home: QuestionPages(type: true,),
+      home: QuestionPages(type: true,),
       // home: check ? TestScreen() : const OnboardingScreen(),
-      home: OnboardingScreen(),
+      // home: OnboardingScreen(),
     );
   }
 }
