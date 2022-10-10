@@ -16,10 +16,10 @@ class _TestScreenState extends State<TestScreen> {
    int pageIndex = 0;
   
   final pages = [
-    const Page1(),
-    const Page2(),
-    const Page3(),
-    const Page4(),
+    Page1(),
+    Page2(),
+    Page3(),
+    Page4(),
   ];
 
   @override
