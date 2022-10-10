@@ -47,6 +47,7 @@ dependencies:
   path_provider: ^2.0.11
   video_thumbnail: ^0.5.3
   step_progress_indicator: ^1.0.2
+  coolicons: ^1.0.0
 
 
 dev_dependencies:

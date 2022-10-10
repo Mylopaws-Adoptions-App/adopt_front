@@ -23,6 +23,7 @@ class _ImagePageState extends State<ImagePage> {
   String image3 = '';
     bool isC4 = false;
   String image4 = '';
+  bool isBack = false;
 
   @override
   Widget build(BuildContext context) {

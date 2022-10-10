@@ -37,7 +37,7 @@ class _QuestionPagesState extends State<QuestionPages> {
     job = widget.type ? 'rescuer' : 'adopter';
     print(job);
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://43.205.5.221:1337/api/question/?job=$job'));
+        'GET', Uri.parse('http://35.154.38.236:1337/api/question/?job=$job'));
     // http.StreamedResponse response = await request.send();
 
     var streamedResponse = await request.send();
@@ -188,7 +188,7 @@ class _QuestionPagesState extends State<QuestionPages> {
       'Authorization': 'token c67086694fef01500601602559f10148e7145f5e'
     };
     var request = http.MultipartRequest(
-        'POST', Uri.parse('http://43.205.5.221:1337/api/pet/'));
+        'POST', Uri.parse('http://35.154.38.236:1337/api/pet/'));
     // for (int i = 0; i < data.length; i++) {
     //   finaldata[i] = {data[i][Key]}
     // }

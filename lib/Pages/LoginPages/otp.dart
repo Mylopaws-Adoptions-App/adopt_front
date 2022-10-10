@@ -172,7 +172,7 @@ class _OtpPageState extends State<OtpPage> {
     String encryptedBase64 = encrypted.base64;
     print('Encrypted data in base64 encoding: $encryptedBase64');
     var request = http.MultipartRequest(
-        'POST', Uri.parse('http://43.205.5.221:1337/api/registration/'));
+        'POST', Uri.parse('http://35.154.38.236:1337/api/registration/'));
     request.fields.addAll({
       'username': widget.mobile,
       'password1': encryptedBase64,
@@ -213,7 +213,7 @@ class _OtpPageState extends State<OtpPage> {
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'PATCH', Uri.parse('http://43.205.5.221:1337/api/profile/'));
+        'PATCH', Uri.parse('http://35.154.38.236:1337/api/profile/'));
     if (widget.type) {
       request.fields.addAll({'job': 'Rescuer'});
     } else if (!widget.type) {

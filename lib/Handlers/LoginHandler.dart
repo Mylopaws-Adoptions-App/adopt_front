@@ -50,7 +50,7 @@ void verifyNumber(String mobile,String verificationIDRecieved, bool type,BuildCo
     String encryptedBase64 = encrypted.base64;
     print('Encrypted data in base64 encoding: $encryptedBase64');
     var request = http.MultipartRequest(
-        'POST', Uri.parse('http://43.205.5.221:1337/api/login/'));
+        'POST', Uri.parse('http://35.154.38.236:1337/api/login/'));
     request.fields.addAll({
       'username': mobile,
       'password': encryptedBase64,
