@@ -1,0 +1,148 @@
+import 'package:flutter/material.dart';
+
+class SwipeCard extends StatefulWidget {
+
+  const SwipeCard({super.key});
+
+  @override
+  State<SwipeCard> createState() => _SwipeCardState();
+}
+
+class _SwipeCardState extends State<SwipeCard> {
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      physics: BouncingScrollPhysics(),
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+        height: MediaQuery.of(context).size.height * 0.9,
+        width: MediaQuery.of(context).size.width - 32,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Colors.white
+        ),
+        child: Column(
+          // crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  height: 280,
+                  width: 280,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage("images/dog_image.png"),
+                      fit: BoxFit.cover
+                    ),
+                    borderRadius: BorderRadius.circular(20)
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.all(24),
+                  height: 280,
+                  width: 280,
+                  decoration: BoxDecoration( 
+                    borderRadius: BorderRadius.circular(20),                 
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withOpacity(0.65)
+                      ],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter
+                    )
+                  ),
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Text(
+                      "Dog Name",
+                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                    ),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(height: 40,),
+            Text(
+              "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velit enim morbi imperdiet",
+              textAlign: TextAlign.center,
+              // style: TextStyle(
+                
+              // ),
+            ),
+            SizedBox(height: 40,),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "Speciality",            
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold
+                ),
+              ),
+            ),
+            SizedBox(height: 30,),
+            // Specialities
+            Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    SpecialityChip(speciality: "Anything"),
+                    SpecialityChip(speciality: "Anything"),
+                    SpecialityChip(speciality: "Anything"),
+                  ],
+                ),
+                SizedBox(height: 20,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SpecialityChip(speciality: "Anything"),
+                    SizedBox(width: 12,),
+                    SpecialityChip(speciality: "Anything"),
+                  ],
+                )
+              ],
+            ),
+            SizedBox(height: 30,),
+            Container(
+              padding: EdgeInsets.all(16),
+              width: 330,
+              height: 100,
+              decoration: BoxDecoration(
+                color: Color(0xff6B1B48),
+                borderRadius: BorderRadius.circular(20)
+              ),
+              child: Text(
+                "Anything special the rescuer would like to add",
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+class SpecialityChip extends StatelessWidget {
+  String? speciality;
+  SpecialityChip({super.key, required this.speciality});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 25,
+      width: 80,
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black, width: 0.5),
+        borderRadius: BorderRadius.circular(4)
+      ),
+      child: Center(
+        child: Text(speciality!, style: TextStyle(fontSize: 12),)
+      ),
+    );
+  }
+}

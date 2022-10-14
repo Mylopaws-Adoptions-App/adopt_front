@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:coolicons/coolicons.dart';
 import 'package:icon_forest/don_icons.dart';
+import 'package:mylos_adoption_app/Widgets/swipe_card.dart';
 
 class Page1 extends StatefulWidget {
   @override
@@ -13,22 +14,12 @@ enum Role { yes, no }
 
 class _Page1State extends State<Page1> {
 
-  List<Container> cards = [
-    Container(
-      alignment: Alignment.center,
-      child: const Text('1'),
-      color: CupertinoColors.activeBlue,
-    ),
-    Container(
-      alignment: Alignment.center,
-      child: const Text('2'),
-      color: CupertinoColors.activeGreen,
-    ),
-    Container(
-      alignment: Alignment.center,
-      child: const Text('3'),
-      color: CupertinoColors.activeOrange,
-    )
+  AppinioSwiperController swiperController = AppinioSwiperController();
+
+  List<Widget> cards = [
+    SwipeCard(),
+    SwipeCard(),
+    SwipeCard(),
   ];
 
   @override
@@ -46,7 +37,11 @@ class _Page1State extends State<Page1> {
                 top:MediaQuery.of(context).size.height * (76/844),
                 left: (20.89/390) * MediaQuery.of(context).size.width ,
                 child: IconButton(
-                    onPressed: () {},
+                    onPressed: () {                      
+                      setState(() {
+                        swiperController.unswipe();
+                      });
+                    },
                     icon: Icon(Icons.refresh_sharp)),
               ),
               Positioned(
@@ -125,19 +120,49 @@ class _Page1State extends State<Page1> {
                     icon: Icon(Coolicons.hamburger)),
               ),
               Positioned(
-                top:MediaQuery.of(context).size.height * (230/844),
-                left: 20,
+                top:MediaQuery.of(context).size.height * (100/844),
+                left: 18,
                 child: SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.5,
+                  height: MediaQuery.of(context).size.height * 0.8,
                   width: MediaQuery.of(context).size.width - 32,
                   child: AppinioSwiper(
-                    cards: cards,
+                    cards: cards,  
+                    controller: swiperController,                  
                   ),
+                ),
+              ),
+              Positioned(
+                top:MediaQuery.of(context).size.height * (400/844),
+                left: 18,
+                child: SizedBox(
+                  height: 100,
+                  width: MediaQuery.of(context).size.width - 32,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            swiperController.swipeLeft();
+                          });
+                        },
+                        child: Image.asset("images/left_swipe.png", height: 30, width: 30, color: Colors.grey[600],)
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            swiperController.swipeRight();
+                          });
+                        },
+                        child: Image.asset("images/right_swipe.png", height: 30, width: 30, color: Colors.grey[600],)
+                      ),
+                    ],
+                  )
                 ),
               ),
             ],
           ),
-        ],
+        ],        
       ),
     );
   }
