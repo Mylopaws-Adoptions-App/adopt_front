@@ -1,3 +1,5 @@
+import 'package:appinio_swiper/appinio_swiper.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:coolicons/coolicons.dart';
 import 'package:icon_forest/don_icons.dart';
@@ -10,6 +12,25 @@ class Page1 extends StatefulWidget {
 enum Role { yes, no }
 
 class _Page1State extends State<Page1> {
+
+  List<Container> cards = [
+    Container(
+      alignment: Alignment.center,
+      child: const Text('1'),
+      color: CupertinoColors.activeBlue,
+    ),
+    Container(
+      alignment: Alignment.center,
+      child: const Text('2'),
+      color: CupertinoColors.activeGreen,
+    ),
+    Container(
+      alignment: Alignment.center,
+      child: const Text('3'),
+      color: CupertinoColors.activeOrange,
+    )
+  ];
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -102,6 +123,17 @@ class _Page1State extends State<Page1> {
                 child: IconButton(
                     onPressed: () {},
                     icon: Icon(Coolicons.hamburger)),
+              ),
+              Positioned(
+                top:MediaQuery.of(context).size.height * (230/844),
+                left: 20,
+                child: SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.5,
+                  width: MediaQuery.of(context).size.width - 32,
+                  child: AppinioSwiper(
+                    cards: cards,
+                  ),
+                ),
               ),
             ],
           ),
