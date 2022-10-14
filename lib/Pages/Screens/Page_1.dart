@@ -10,7 +10,7 @@ class Page1 extends StatefulWidget {
 }
 
 enum Role { yes, no }
-enum Filter { DOG, CAT }
+enum Animal { DOG, CAT }
 
 class _Page1State extends State<Page1> {
 
@@ -23,7 +23,7 @@ class _Page1State extends State<Page1> {
   ];
 
   bool _isDog = true;  
-  Filter _animalFilter = Filter.DOG;
+  Animal _animal = Animal.DOG;
 
   @override
   Widget build(BuildContext context) {
@@ -51,158 +51,8 @@ class _Page1State extends State<Page1> {
                 top:MediaQuery.of(context).size.height * (76/844),
                 left: (65.81/390) * MediaQuery.of(context).size.width ,
                 child: IconButton(
-                    onPressed: () {
-                      showModalBottomSheet(
-                        context: context,
-                        builder: (context)=>SingleChildScrollView(
-                          child: Container(
-                            color: Color(0xFF757575),
-                            padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-                            child: Container(
-                              color: Color(0xFF757575),
-                              child: Container(
-                                padding: EdgeInsets.all(25.0),
-                                decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(40.0), topRight: Radius.circular(40.0),
-                                    )
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                                  children: [
-                                  Stack(
-                                    children: [
-                                      SizedBox(
-                                        height: MediaQuery.of(context).size.height,
-                                        width: MediaQuery.of(context).size.width,
-                                      ),
-                                      Positioned(
-                                        top:MediaQuery.of(context).size.height * (80/844),
-                                        left: (10/390) * MediaQuery.of(context).size.width ,
-                                        child: Text('Want to change ?',style: TextStyle(
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.w600,
-                                        ),)
-                                      ),
-                                      Positioned(
-                                        top:MediaQuery.of(context).size.height * (120/844),
-                                        left: (10/390) * MediaQuery.of(context).size.width ,
-                                        child: Text('you can change your selection any time',style: TextStyle(
-                                          color: Color(0xff999999),
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                        ),)
-                                      ),
-                                      Positioned(
-                                        top:MediaQuery.of(context).size.height * (30/844),
-                                        left: (300/390) * MediaQuery.of(context).size.width ,
-                                        child: IconButton(
-                                            onPressed: () {
-                                              Navigator.pop(context);
-                                            },
-                                            icon: Icon(Icons.close)),
-                                      ),
-                                      Positioned(
-                                        top:MediaQuery.of(context).size.height * (170/844),
-                                        left: (1/390) * MediaQuery.of(context).size.width,
-                                        child: Column(
-                                          children: <Widget>[
-                                            GestureDetector(
-                                              onTap: () {
-                                                setState(() {
-                                                  _animalFilter = Filter.CAT;
-                                                  _isDog = false;
-                                                });
-                                              },
-                                              child: Container(
-                                                height: 60,
-                                                width: MediaQuery.of(context).size.width - 50,
-                                                decoration: BoxDecoration(
-                                                  color: !_isDog ? Color(0xff691A47) : Colors.white,
-                                                  borderRadius: BorderRadius.circular(8),
-                                                  border: Border.all(width: 2, color: Color(0xff691A47))
-                                                ),
-                                                child: Row(
-                                                  children: [
-                                                    Radio(
-                                                      activeColor: Colors.white,
-                                                      value: Filter.CAT,
-                                                      groupValue: _animalFilter,
-                                                      onChanged: (Filter? value) {
-                                                        setState(() {
-                                                          _animalFilter = value!;
-                                                          _isDog = false;
-                                                        });
-                                                      },
-                                                    ),
-                                                    Text(
-                                                      "Cat",
-                                                      style: TextStyle(
-                                                        color: !_isDog ? Colors.white : Color(0xff333333),
-                                                        fontSize: 16,
-                                                        fontFamily: 'Inter',
-                                                        fontWeight: FontWeight.w400
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            SizedBox(height: 12,),
-                                            GestureDetector(
-                                              onTap: () {
-                                                setState(() {
-                                                  _animalFilter = Filter.DOG;
-                                                  _isDog = true;
-                                                });
-                                              },
-                                              child: Container(
-                                                height: 60,
-                                                width: MediaQuery.of(context).size.width - 50,
-                                                decoration: BoxDecoration(
-                                                  color: _isDog ? Color(0xff691A47) : Colors.white,
-                                                  borderRadius: BorderRadius.circular(8),
-                                                  border: Border.all(width: 2, color: Color(0xff691A47))
-                                                ),
-                                                child: Row(
-                                                  children: [
-                                                    Radio(
-                                                      activeColor: Colors.white,
-                                                      value: Filter.DOG,
-                                                      groupValue: _animalFilter,
-                                                      onChanged: (Filter? value) {
-                                                        setState(() {
-                                                          _animalFilter = value!;
-                                                          _isDog = true;
-                                                        });
-                                                      },
-                                                    ),
-                                                    Text(
-                                                      "Dog",
-                                                      style: TextStyle(
-                                                        color: _isDog ? Colors.white : Color(0xff333333),
-                                                        fontSize: 16,
-                                                        fontFamily: 'Inter',
-                                                        fontWeight: FontWeight.w400
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ]
-                                  ),
-                                ],
-                              ),
-                            ),
-                          )
-                        ),
-                      ),
-                    );
+                  onPressed: () {
+                      
                   },
                   icon: Icon(DonIcons.filter_o)),
               ),
@@ -210,8 +60,158 @@ class _Page1State extends State<Page1> {
                 top:MediaQuery.of(context).size.height * (76/844),
                 left: (336/390) * MediaQuery.of(context).size.width ,
                 child: IconButton(
-                    onPressed: () {},
-                    icon: Icon(Coolicons.hamburger)),
+                    onPressed: () {
+                      showModalBottomSheet(
+                        context: context,
+                        builder: (context)=>StatefulBuilder(
+                          builder: (context, StateSetter setModalState) {
+                            return SingleChildScrollView(
+                              child: Container(
+                                color: Color(0xFF757575),
+                                padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+                                child: Container(
+                                  color: Color(0xFF757575),
+                                  child: Container(
+                                    padding: EdgeInsets.all(25.0),
+                                    decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.only(
+                                          topLeft: Radius.circular(40.0), topRight: Radius.circular(40.0),
+                                        )
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                                      children: [
+                                      Stack(
+                                        children: [
+                                          SizedBox(
+                                            height: MediaQuery.of(context).size.height,
+                                            width: MediaQuery.of(context).size.width,
+                                          ),
+                                          Positioned(
+                                            top:MediaQuery.of(context).size.height * (80/844),
+                                            left: (10/390) * MediaQuery.of(context).size.width ,
+                                            child: Text('Want to change ?',style: TextStyle(
+                                              fontSize: 24,
+                                              fontWeight: FontWeight.w600,
+                                            ),)
+                                          ),
+                                          Positioned(
+                                            top:MediaQuery.of(context).size.height * (120/844),
+                                            left: (10/390) * MediaQuery.of(context).size.width ,
+                                            child: Text('you can change your selection any time',style: TextStyle(
+                                              color: Color(0xff999999),
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
+                                            ),)
+                                          ),
+                                          Positioned(
+                                            top:MediaQuery.of(context).size.height * (30/844),
+                                            left: (300/390) * MediaQuery.of(context).size.width ,
+                                            child: IconButton(
+                                                onPressed: () {
+                                                  Navigator.pop(context);
+                                                },
+                                                icon: Icon(Icons.close)),
+                                          ),
+                                          Positioned(
+                                            top:MediaQuery.of(context).size.height * (170/844),
+                                            left: (1/390) * MediaQuery.of(context).size.width,
+                                            child: Column(
+                                              children: <Widget>[
+                                                Container(
+                                                  height: 60,
+                                                  width: MediaQuery.of(context).size.width - 50,
+                                                  decoration: BoxDecoration(
+                                                    color: _isDog ? Color(0xff691A47) : Colors.white,
+                                                    borderRadius: BorderRadius.circular(8),
+                                                    border: Border.all(width: 2, color: Color(0xff691A47))
+                                                  ),
+                                                  child: Row(
+                                                    children: [
+                                                      Radio(
+                                                        activeColor: Colors.white,
+                                                        value: Animal.CAT,
+                                                        groupValue: _animal,
+                                                        onChanged: (Animal? value) {
+                                                          print(value);
+                                                          setState(() {
+                                                            _animal = value!;
+                                                            _isDog = true;
+                                                          });
+                                                          setModalState(() {
+                                                            _animal = value!;
+                                                            _isDog = true;
+                                                          });
+                                                        },
+                                                      ),
+                                                      Text(
+                                                        "Cat",
+                                                        style: TextStyle(
+                                                          color: _isDog ? Colors.white : Color(0xff333333),
+                                                          fontSize: 16,
+                                                          fontFamily: 'Inter',
+                                                          fontWeight: FontWeight.w400
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                SizedBox(height: 12,),
+                                                Container(
+                                                  height: 60,
+                                                  width: MediaQuery.of(context).size.width - 50,
+                                                  decoration: BoxDecoration(
+                                                    color: !_isDog ? Color(0xff691A47) : Colors.white,
+                                                    borderRadius: BorderRadius.circular(8),
+                                                    border: Border.all(width: 2, color: Color(0xff691A47))
+                                                  ),
+                                                  child: Row(
+                                                    children: [
+                                                      Radio(
+                                                        activeColor: Colors.white,
+                                                        value: Animal.DOG,
+                                                        groupValue: _animal,
+                                                        onChanged: (Animal? value) {
+                                                          print(value);
+                                                          setState(() {
+                                                            _animal = value!;
+                                                            _isDog = false;
+                                                          });
+                                                          setModalState(() {
+                                                            _animal = value!;
+                                                            _isDog = false;
+                                                          });
+                                                        },
+                                                      ),
+                                                      Text(
+                                                        "Dog",
+                                                        style: TextStyle(
+                                                          color: !_isDog ? Colors.white : Color(0xff333333),
+                                                          fontSize: 16,
+                                                          fontFamily: 'Inter',
+                                                          fontWeight: FontWeight.w400
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ]
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            ),
+                      );
+                          }
+                        ),
+                    );
+                  },
+                  icon: Icon(Coolicons.hamburger)),
               ),
               Positioned(
                 top:MediaQuery.of(context).size.height * (100/844),
