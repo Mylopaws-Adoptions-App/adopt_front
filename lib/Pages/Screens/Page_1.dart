@@ -1,5 +1,4 @@
 import 'package:appinio_swiper/appinio_swiper.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:coolicons/coolicons.dart';
 import 'package:icon_forest/don_icons.dart';
@@ -11,6 +10,7 @@ class Page1 extends StatefulWidget {
 }
 
 enum Role { yes, no }
+enum Filter { DOG, CAT }
 
 class _Page1State extends State<Page1> {
 
@@ -21,6 +21,9 @@ class _Page1State extends State<Page1> {
     SwipeCard(),
     SwipeCard(),
   ];
+
+  bool _isDog = true;  
+  Filter _animalFilter = Filter.DOG;
 
   @override
   Widget build(BuildContext context) {
@@ -75,16 +78,16 @@ class _Page1State extends State<Page1> {
                                         width: MediaQuery.of(context).size.width,
                                       ),
                                       Positioned(
-                                        top:MediaQuery.of(context).size.height * (92/844),
-                                        left: (30/390) * MediaQuery.of(context).size.width ,
+                                        top:MediaQuery.of(context).size.height * (80/844),
+                                        left: (10/390) * MediaQuery.of(context).size.width ,
                                         child: Text('Want to change ?',style: TextStyle(
                                           fontSize: 24,
                                           fontWeight: FontWeight.w600,
                                         ),)
                                       ),
                                       Positioned(
-                                        top:MediaQuery.of(context).size.height * (131/844),
-                                        left: (30/390) * MediaQuery.of(context).size.width ,
+                                        top:MediaQuery.of(context).size.height * (120/844),
+                                        left: (10/390) * MediaQuery.of(context).size.width ,
                                         child: Text('you can change your selection any time',style: TextStyle(
                                           color: Color(0xff999999),
                                           fontSize: 12,
@@ -92,7 +95,7 @@ class _Page1State extends State<Page1> {
                                         ),)
                                       ),
                                       Positioned(
-                                        top:MediaQuery.of(context).size.height * (40/844),
+                                        top:MediaQuery.of(context).size.height * (30/844),
                                         left: (300/390) * MediaQuery.of(context).size.width ,
                                         child: IconButton(
                                             onPressed: () {
@@ -100,17 +103,108 @@ class _Page1State extends State<Page1> {
                                             },
                                             icon: Icon(Icons.close)),
                                       ),
+                                      Positioned(
+                                        top:MediaQuery.of(context).size.height * (170/844),
+                                        left: (1/390) * MediaQuery.of(context).size.width,
+                                        child: Column(
+                                          children: <Widget>[
+                                            GestureDetector(
+                                              onTap: () {
+                                                setState(() {
+                                                  _animalFilter = Filter.CAT;
+                                                  _isDog = false;
+                                                });
+                                              },
+                                              child: Container(
+                                                height: 60,
+                                                width: MediaQuery.of(context).size.width - 50,
+                                                decoration: BoxDecoration(
+                                                  color: !_isDog ? Color(0xff691A47) : Colors.white,
+                                                  borderRadius: BorderRadius.circular(8),
+                                                  border: Border.all(width: 2, color: Color(0xff691A47))
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    Radio(
+                                                      activeColor: Colors.white,
+                                                      value: Filter.CAT,
+                                                      groupValue: _animalFilter,
+                                                      onChanged: (Filter? value) {
+                                                        setState(() {
+                                                          _animalFilter = value!;
+                                                          _isDog = false;
+                                                        });
+                                                      },
+                                                    ),
+                                                    Text(
+                                                      "Cat",
+                                                      style: TextStyle(
+                                                        color: !_isDog ? Colors.white : Color(0xff333333),
+                                                        fontSize: 16,
+                                                        fontFamily: 'Inter',
+                                                        fontWeight: FontWeight.w400
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            SizedBox(height: 12,),
+                                            GestureDetector(
+                                              onTap: () {
+                                                setState(() {
+                                                  _animalFilter = Filter.DOG;
+                                                  _isDog = true;
+                                                });
+                                              },
+                                              child: Container(
+                                                height: 60,
+                                                width: MediaQuery.of(context).size.width - 50,
+                                                decoration: BoxDecoration(
+                                                  color: _isDog ? Color(0xff691A47) : Colors.white,
+                                                  borderRadius: BorderRadius.circular(8),
+                                                  border: Border.all(width: 2, color: Color(0xff691A47))
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    Radio(
+                                                      activeColor: Colors.white,
+                                                      value: Filter.DOG,
+                                                      groupValue: _animalFilter,
+                                                      onChanged: (Filter? value) {
+                                                        setState(() {
+                                                          _animalFilter = value!;
+                                                          _isDog = true;
+                                                        });
+                                                      },
+                                                    ),
+                                                    Text(
+                                                      "Dog",
+                                                      style: TextStyle(
+                                                        color: _isDog ? Colors.white : Color(0xff333333),
+                                                        fontSize: 16,
+                                                        fontFamily: 'Inter',
+                                                        fontWeight: FontWeight.w400
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ]
-                                  ),                 
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                            )
-                          ),
+                            ),
+                          )
                         ),
-                      );
-                    },
-                    icon: Icon(DonIcons.filter_o)),
+                      ),
+                    );
+                  },
+                  icon: Icon(DonIcons.filter_o)),
               ),
               Positioned(
                 top:MediaQuery.of(context).size.height * (76/844),
@@ -127,7 +221,15 @@ class _Page1State extends State<Page1> {
                   width: MediaQuery.of(context).size.width - 32,
                   child: AppinioSwiper(
                     cards: cards,  
-                    controller: swiperController,                  
+                    controller: swiperController,
+                    onSwipe: (int index, AppinioSwiperDirection direction) {
+                      if(direction == AppinioSwiperDirection.right) {
+                        print("RIGHT SWIPED");
+                      } else {
+                        print("LEFT SWIPED");
+                      }                      
+                      // print("Direction ---> " + direction.toString());
+                    },              
                   ),
                 ),
               ),
