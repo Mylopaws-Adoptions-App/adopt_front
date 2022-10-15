@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:mylos_adoption_app/Models/animal_profile.dart';
 
 class SwipeCard extends StatefulWidget {
-
-  const SwipeCard({super.key});
+  final AnimalProfile animalProfile;
+  SwipeCard({super.key, required this.animalProfile});
 
   @override
   State<SwipeCard> createState() => _SwipeCardState();
@@ -32,7 +33,7 @@ class _SwipeCardState extends State<SwipeCard> {
                   width: 280,
                   decoration: BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage("images/dog_image.png"),
+                      image: AssetImage(widget.animalProfile.imageList![0]),
                       fit: BoxFit.cover
                     ),
                     borderRadius: BorderRadius.circular(20)
@@ -56,7 +57,7 @@ class _SwipeCardState extends State<SwipeCard> {
                   child: Align(
                     alignment: Alignment.bottomLeft,
                     child: Text(
-                      "Dog Name",
+                      widget.animalProfile.name,
                       style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
                     ),
                   ),
@@ -65,7 +66,7 @@ class _SwipeCardState extends State<SwipeCard> {
             ),
             SizedBox(height: 40,),
             Text(
-              "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velit enim morbi imperdiet",
+              widget.animalProfile.description,
               textAlign: TextAlign.center,
               // style: TextStyle(
                 
@@ -115,7 +116,7 @@ class _SwipeCardState extends State<SwipeCard> {
                 borderRadius: BorderRadius.circular(20)
               ),
               child: Text(
-                "Anything special the rescuer would like to add",
+                widget.animalProfile.specialDescription,
                 style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
               ),
             )

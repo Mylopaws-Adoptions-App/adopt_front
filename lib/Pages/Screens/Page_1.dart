@@ -1,7 +1,10 @@
 import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:coolicons/coolicons.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icon_forest/don_icons.dart';
+import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
+import 'package:mylos_adoption_app/Models/animal_profile.dart';
 import 'package:mylos_adoption_app/Widgets/swipe_card.dart';
 
 class Page1 extends StatefulWidget {
@@ -10,104 +13,117 @@ class Page1 extends StatefulWidget {
 }
 
 enum Role { yes, no }
-enum Animal { DOG, CAT }
 
 class _Page1State extends State<Page1> {
-
   AppinioSwiperController swiperController = AppinioSwiperController();
-
-  List<Widget> cards = [
-    SwipeCard(),
-    SwipeCard(),
-    SwipeCard(),
-  ];
-
-  bool _isDog = true;  
+  bool _isDog = true;
   Animal _animal = Animal.DOG;
+
+  List<Widget> cards = [];
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          Stack(
-            children: [
-              SizedBox(
-                height: MediaQuery.of(context).size.height,
-                width: MediaQuery.of(context).size.width,
-              ),
-              Positioned(
-                top:MediaQuery.of(context).size.height * (76/844),
-                left: (20.89/390) * MediaQuery.of(context).size.width ,
-                child: IconButton(
-                    onPressed: () {                      
-                      setState(() {
-                        swiperController.unswipe();
-                      });
-                    },
-                    icon: Icon(Icons.refresh_sharp)),
-              ),
-              Positioned(
-                top:MediaQuery.of(context).size.height * (76/844),
-                left: (65.81/390) * MediaQuery.of(context).size.width ,
-                child: IconButton(
-                  onPressed: () {
-                      
-                  },
-                  icon: Icon(DonIcons.filter_o)),
-              ),
-              Positioned(
-                top:MediaQuery.of(context).size.height * (76/844),
-                left: (336/390) * MediaQuery.of(context).size.width ,
-                child: IconButton(
-                    onPressed: () {
-                      showModalBottomSheet(
-                        context: context,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(40.0), topRight: Radius.circular(40.0),
-                          )
-                        ),
-                        builder: (context)=>StatefulBuilder(
-                          builder: (context, StateSetter setModalState) {
+    return BlocBuilder<AnimalProfileBloc, AnimalProfileState>(
+      builder: (context, state) {
+        if(state is AnimalProfilesLoading) {
+          return Center(
+            child: CircularProgressIndicator(color: Color(0xff691A47),),
+          );
+        }
+        if(state is AnimalProfilesLoaded) {
+          AnimalProfile.animalProfiles.forEach((animal) {
+            cards.add(SwipeCard(animalProfile: animal));
+          },);
+          print("Cards Added");
+
+          return SingleChildScrollView(
+            child: Stack(
+              children: [
+                SizedBox(
+                  height: MediaQuery.of(context).size.height,
+                  width: MediaQuery.of(context).size.width,
+                ),
+                Positioned(
+                  top: MediaQuery.of(context).size.height * (76 / 844),
+                  left: (20.89 / 390) * MediaQuery.of(context).size.width,
+                  child: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          swiperController.unswipe();
+                        });
+                      },
+                      icon: Icon(Icons.refresh_sharp)),
+                ),
+                Positioned(
+                  top: MediaQuery.of(context).size.height * (76 / 844),
+                  left: (65.81 / 390) * MediaQuery.of(context).size.width,
+                  child:
+                      IconButton(onPressed: () {}, icon: Icon(DonIcons.filter_o)),
+                ),
+                Positioned(
+                  top: MediaQuery.of(context).size.height * (76 / 844),
+                  left: (336 / 390) * MediaQuery.of(context).size.width,
+                  child: IconButton(
+                      onPressed: () {
+                        showModalBottomSheet(
+                          context: context,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(40.0),
+                            topRight: Radius.circular(40.0),
+                          )),
+                          builder: (context) => StatefulBuilder(
+                              builder: (context, StateSetter setModalState) {
                             return SingleChildScrollView(
                               child: Container(
                                 padding: EdgeInsets.all(25.0),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(40.0), topRight: Radius.circular(40.0),
-                                  )
-                                ),
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(40.0),
+                                      topRight: Radius.circular(40.0),
+                                    )),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.stretch,
                                   children: [
-                                  Stack(
-                                    children: [
+                                    Stack(children: [
                                       SizedBox(
-                                        height: MediaQuery.of(context).size.height,
+                                        height:
+                                            MediaQuery.of(context).size.height,
                                         width: MediaQuery.of(context).size.width,
                                       ),
                                       Positioned(
-                                        top:MediaQuery.of(context).size.height * (80/844),
-                                        left: (10/390) * MediaQuery.of(context).size.width ,
-                                        child: Text('Want to change ?',style: TextStyle(
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.w600,
-                                        ),)
-                                      ),
+                                          top:
+                                              MediaQuery.of(context).size.height *
+                                                  (80 / 844),
+                                          left: (10 / 390) *
+                                              MediaQuery.of(context).size.width,
+                                          child: Text(
+                                            'Want to change ?',
+                                            style: TextStyle(
+                                              fontSize: 24,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          )),
                                       Positioned(
-                                        top:MediaQuery.of(context).size.height * (120/844),
-                                        left: (10/390) * MediaQuery.of(context).size.width ,
-                                        child: Text('you can change your selection any time',style: TextStyle(
-                                          color: Color(0xff999999),
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                        ),)
-                                      ),
+                                          top:
+                                              MediaQuery.of(context).size.height *
+                                                  (120 / 844),
+                                          left: (10 / 390) *
+                                              MediaQuery.of(context).size.width,
+                                          child: Text(
+                                            'you can change your selection any time',
+                                            style: TextStyle(
+                                              color: Color(0xff999999),
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          )),
                                       Positioned(
-                                        top:MediaQuery.of(context).size.height * (30/844),
-                                        left: (300/390) * MediaQuery.of(context).size.width ,
+                                        top: MediaQuery.of(context).size.height *
+                                            (30 / 844),
+                                        left: (300 / 390) *
+                                            MediaQuery.of(context).size.width,
                                         child: IconButton(
                                             onPressed: () {
                                               Navigator.pop(context);
@@ -115,18 +131,27 @@ class _Page1State extends State<Page1> {
                                             icon: Icon(Icons.close)),
                                       ),
                                       Positioned(
-                                        top:MediaQuery.of(context).size.height * (170/844),
-                                        left: (1/390) * MediaQuery.of(context).size.width,
+                                        top: MediaQuery.of(context).size.height *
+                                            (170 / 844),
+                                        left: (1 / 390) *
+                                            MediaQuery.of(context).size.width,
                                         child: Column(
                                           children: <Widget>[
                                             Container(
                                               height: 60,
-                                              width: MediaQuery.of(context).size.width - 50,
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width -
+                                                  50,
                                               decoration: BoxDecoration(
-                                                color: _isDog ? Color(0xff691A47) : Colors.white,
-                                                borderRadius: BorderRadius.circular(8),
-                                                border: Border.all(width: 2, color: Color(0xff691A47))
-                                              ),
+                                                  color: _isDog
+                                                      ? Color(0xff691A47)
+                                                      : Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                  border: Border.all(
+                                                      width: 2,
+                                                      color: Color(0xff691A47))),
                                               child: Row(
                                                 children: [
                                                   Radio(
@@ -148,24 +173,35 @@ class _Page1State extends State<Page1> {
                                                   Text(
                                                     "Cat",
                                                     style: TextStyle(
-                                                      color: _isDog ? Colors.white : Color(0xff333333),
-                                                      fontSize: 16,
-                                                      fontFamily: 'Inter',
-                                                      fontWeight: FontWeight.w400
-                                                    ),
+                                                        color: _isDog
+                                                            ? Colors.white
+                                                            : Color(0xff333333),
+                                                        fontSize: 16,
+                                                        fontFamily: 'Inter',
+                                                        fontWeight:
+                                                            FontWeight.w400),
                                                   ),
                                                 ],
                                               ),
                                             ),
-                                            SizedBox(height: 12,),
+                                            SizedBox(
+                                              height: 12,
+                                            ),
                                             Container(
                                               height: 60,
-                                              width: MediaQuery.of(context).size.width - 50,
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width -
+                                                  50,
                                               decoration: BoxDecoration(
-                                                color: !_isDog ? Color(0xff691A47) : Colors.white,
-                                                borderRadius: BorderRadius.circular(8),
-                                                border: Border.all(width: 2, color: Color(0xff691A47))
-                                              ),
+                                                  color: !_isDog
+                                                      ? Color(0xff691A47)
+                                                      : Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                  border: Border.all(
+                                                      width: 2,
+                                                      color: Color(0xff691A47))),
                                               child: Row(
                                                 children: [
                                                   Radio(
@@ -187,11 +223,13 @@ class _Page1State extends State<Page1> {
                                                   Text(
                                                     "Dog",
                                                     style: TextStyle(
-                                                      color: !_isDog ? Colors.white : Color(0xff333333),
-                                                      fontSize: 16,
-                                                      fontFamily: 'Inter',
-                                                      fontWeight: FontWeight.w400
-                                                    ),
+                                                        color: !_isDog
+                                                            ? Colors.white
+                                                            : Color(0xff333333),
+                                                        fontSize: 16,
+                                                        fontFamily: 'Inter',
+                                                        fontWeight:
+                                                            FontWeight.w400),
                                                   ),
                                                 ],
                                               ),
@@ -199,71 +237,81 @@ class _Page1State extends State<Page1> {
                                           ],
                                         ),
                                       ),
-                                    ]
-                                  ),
-                                ],
+                                    ]),
+                                  ],
+                                ),
                               ),
-                              ),
-                      );
-                          }
-                        ),
-                    );
-                  },
-                  icon: Icon(Coolicons.hamburger)),
-              ),
-              Positioned(
-                top:MediaQuery.of(context).size.height * (100/844),
-                left: 18,
-                child: SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.8,
-                  width: MediaQuery.of(context).size.width - 32,
-                  child: AppinioSwiper(
-                    cards: cards,  
-                    controller: swiperController,
-                    onSwipe: (int index, AppinioSwiperDirection direction) {
-                      if(direction == AppinioSwiperDirection.right) {
-                        print("RIGHT SWIPED");
-                      } else {
-                        print("LEFT SWIPED");
-                      }                      
-                      // print("Direction ---> " + direction.toString());
-                    },              
+                            );
+                          }),
+                        );
+                      },
+                      icon: Icon(Coolicons.hamburger)),
+                ),
+                Positioned(
+                  top: MediaQuery.of(context).size.height * (100 / 844),
+                  left: 18,
+                  child: SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.8,
+                    width: MediaQuery.of(context).size.width - 32,
+                    child: AppinioSwiper(
+                      cards: cards,
+                      controller: swiperController,
+                      onSwipe: (int index, AppinioSwiperDirection direction) {
+                        // print("LENGTH ------> " + cards.length.toString());
+                        if (direction == AppinioSwiperDirection.right) {
+                          print("RIGHT SWIPED");
+                        } else {
+                          print("LEFT SWIPED");
+                        }
+                      },
+                    ),
                   ),
                 ),
-              ),
-              Positioned(
-                top:MediaQuery.of(context).size.height * (400/844),
-                left: 18,
-                child: SizedBox(
-                  height: 100,
-                  width: MediaQuery.of(context).size.width - 32,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            swiperController.swipeLeft();
-                          });
-                        },
-                        child: Image.asset("images/left_swipe.png", height: 30, width: 30, color: Colors.grey[600],)
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            swiperController.swipeRight();
-                          });
-                        },
-                        child: Image.asset("images/right_swipe.png", height: 30, width: 30, color: Colors.grey[600],)
-                      ),
-                    ],
-                  )
+                Positioned(
+                  top: MediaQuery.of(context).size.height * (400 / 844),
+                  left: 18,
+                  child: SizedBox(
+                      height: 100,
+                      width: MediaQuery.of(context).size.width - 32,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  swiperController.swipeLeft();
+                                });
+                              },
+                              child: Image.asset(
+                                "images/left_swipe.png",
+                                height: 30,
+                                width: 30,
+                                color: Colors.grey[600],
+                              )),
+                          GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  swiperController.swipeRight();
+                                });
+                              },
+                              child: Image.asset(
+                                "images/right_swipe.png",
+                                height: 30,
+                                width: 30,
+                                color: Colors.grey[600],
+                              )),
+                        ],
+                      )),
                 ),
-              ),
-            ],
-          ),
-        ],        
-      ),
+              ],
+            ),
+          );
+        } else {
+          return Center(
+            child: Text("Something went wrong"),
+          );
+        }       
+      },
     );
   }
 }
