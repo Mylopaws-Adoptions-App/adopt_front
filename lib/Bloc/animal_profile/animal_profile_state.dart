@@ -4,16 +4,24 @@ abstract class AnimalProfileState extends Equatable {
   const AnimalProfileState();
   
   @override
-  List<Object> get props => [];
+  List<dynamic> get props => [];
 }
+
+class AnimalProfilesInitial extends AnimalProfileState {}
 
 class AnimalProfilesLoading extends AnimalProfileState {}
 
 class AnimalProfilesLoaded extends AnimalProfileState {
-  final List<AnimalProfile> animalProfiles;
+  // final List<AnimalProfile> animalProfiles;
+  final List<dynamic> animalProfiles;
 
-  AnimalProfilesLoaded({this.animalProfiles = const <AnimalProfile>[]});
+  AnimalProfilesLoaded({this.animalProfiles = const <dynamic>[]});
 
   @override
-  List<Object> get props => [animalProfiles];
+  List<dynamic> get props => [animalProfiles];
+}
+
+class AnimalProfilesError extends AnimalProfileState {
+  final String? message;
+  const AnimalProfilesError(this.message);
 }

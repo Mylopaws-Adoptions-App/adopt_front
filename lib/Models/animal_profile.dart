@@ -6,42 +6,46 @@ enum Animal { DOG, CAT }
 class AnimalProfile extends Equatable {
   final String id;
   final String name;
-  final String description;
-  final Animal animalType;
-  List<String>? imageList;
-  List<String>? specialities;
-  final String specialDescription;
+  final String video;
+  final String data;
+  // final Animal animalType;
 
   AnimalProfile({
     required this.id,
     required this.name,
-    required this.description,    
-    required this.specialDescription,
-    required this.animalType,
-    this.specialities,
-    this.imageList,
+    required this.video,
+    required this.data
+    // required this.description,    
+    // required this.specialDescription,
+    // required this.animalType,
+    // this.specialities,
+    // this.imageList,
   }) {
-    specialities = specialities ?? [];
-    imageList = imageList ?? [];
+    // specialities = specialities ?? [];
+    // imageList = imageList ?? [];
   }
 
   AnimalProfile copyWith({
     String? id,
     String? name,
-    String? description,
-    String? specialDescription,
-    Animal? animalType,
-    List<String>? imageList,
-    List<String>? specialities,
+    String? video,
+    String? data,
+    // String? description,
+    // String? specialDescription,
+    // Animal? animalType,
+    // List<String>? imageList,
+    // List<String>? specialities,
   }) {
     return AnimalProfile(
       id: id ?? this.id, 
       name: name ?? this.name, 
-      description: description ?? this.description, 
-      specialDescription: specialDescription ?? this.specialDescription,
-      animalType: animalType ?? this.animalType,
-      imageList: imageList ?? this.imageList,
-      specialities: specialities ?? this.specialities
+      video: video ?? this.video,
+      data: data ?? this.data
+      // description: description ?? this.description, 
+      // specialDescription: specialDescription ?? this.specialDescription,
+      // animalType: animalType ?? this.animalType,
+      // imageList: imageList ?? this.imageList,
+      // specialities: specialities ?? this.specialities
     );
   }
   
@@ -49,46 +53,48 @@ class AnimalProfile extends Equatable {
   List<Object?> get props => [
     id,
     name,
-    description,
-    specialDescription,
-    animalType,
-    imageList,
-    specialities
+    video,
+    data
+    // description,
+    // specialDescription,
+    // animalType,
+    // imageList,
+    // specialities
   ];
 
-  static List<AnimalProfile> animalProfiles = [
-    AnimalProfile(
-      id: "1", 
-      name: "Tommy",
-      animalType: Animal.DOG,
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velit enim morbi imperdiet", 
-      specialDescription: "Anything special the rescuer would like to add",
-      imageList: [
-        "images/dog_image.png"
-      ],
-      specialities: ["Anything", "Anything", "Anything", "Anything", "Anything",]
-    ),
-    AnimalProfile(
-      id: "2", 
-      name: "Dingo",
-      animalType: Animal.DOG,
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velit enim morbi imperdiet", 
-      specialDescription: "Anything special the rescuer would like to add",
-      imageList: [
-        "images/dog_image.png"
-      ],
-      specialities: ["Anything", "Anything", "Anything", "Anything", "Anything",]
-    ),
-    AnimalProfile(
-      id: "3", 
-      name: "Sam",
-      animalType: Animal.DOG,
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velit enim morbi imperdiet", 
-      specialDescription: "Anything special the rescuer would like to add",
-      imageList: [
-        "images/dog_image.png"
-      ],
-      specialities: ["Anything", "Anything", "Anything", "Anything", "Anything",]
-    ),
-  ];
+  // static List<AnimalProfile> animalProfiles = [
+  //   AnimalProfile(
+  //     id: "1", 
+  //     name: "Tommy",
+  //     animalType: Animal.DOG,
+  //     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velit enim morbi imperdiet", 
+  //     specialDescription: "Anything special the rescuer would like to add",
+  //     imageList: [
+  //       "images/dog_image.png"
+  //     ],
+  //     specialities: ["Anything", "Anything", "Anything", "Anything", "Anything",]
+  //   ),
+  //   AnimalProfile(
+  //     id: "2", 
+  //     name: "Dingo",
+  //     animalType: Animal.DOG,
+  //     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velit enim morbi imperdiet", 
+  //     specialDescription: "Anything special the rescuer would like to add",
+  //     imageList: [
+  //       "images/dog_image.png"
+  //     ],
+  //     specialities: ["Anything", "Anything", "Anything", "Anything", "Anything",]
+  //   ),
+  //   AnimalProfile(
+  //     id: "3", 
+  //     name: "Sam",
+  //     animalType: Animal.DOG,
+  //     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velit enim morbi imperdiet", 
+  //     specialDescription: "Anything special the rescuer would like to add",
+  //     imageList: [
+  //       "images/dog_image.png"
+  //     ],
+  //     specialities: ["Anything", "Anything", "Anything", "Anything", "Anything",]
+  //   ),
+  // ];
 }

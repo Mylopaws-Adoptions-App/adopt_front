@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:iconly/iconly.dart';
+// import 'package:iconly/iconly.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_2.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
@@ -45,12 +45,14 @@ class _TestScreenState extends State<TestScreen> {
                 },
                 icon: pageIndex == 0
                     ? const Icon(
-                        IconlyBold.home,
+                        // IconlyBold.home,
+                        Icons.home,
                         color: Color(0xff691A47),
                         size: 35,
                       )
                     : const Icon(
-                        IconlyLight.home,
+                        // IconlyLight.home,
+                        Icons.home,
                         color: Color(0xff999999),
                         size: 35,
                       ),

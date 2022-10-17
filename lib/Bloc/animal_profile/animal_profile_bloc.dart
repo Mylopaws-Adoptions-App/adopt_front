@@ -1,26 +1,39 @@
+import 'dart:convert';
+
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:http/http.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
 
 part 'animal_profile_event.dart';
 part 'animal_profile_state.dart';
 
 class AnimalProfileBloc extends Bloc<AnimalProfileEvent, AnimalProfileState> {
-  AnimalProfileBloc() : super(AnimalProfilesLoading()) {
-    on<LoadAnimalProfile>(_onLoadSwipeCards);
-    on<AddAnimalProfile>(_onAddSwipeCards);
-    on<RemoveAnimalProfile>(_onRemoveSwipeCards);
-  }
+  AnimalProfileBloc() : super(AnimalProfilesInitial()) {
 
-  void _onLoadSwipeCards(LoadAnimalProfile event, Emitter<AnimalProfileState> emit) {
-    emit(AnimalProfilesLoaded(animalProfiles: event.animalProfiles));
-  }
+    on<LoadAnimalProfile>((event, emit) async {
+      try {
+        emit(AnimalProfilesLoading());
 
-  void _onAddSwipeCards(AddAnimalProfile event, Emitter<AnimalProfileState> emit) {
-    
-  }
+        Response response = await get(
+          Uri.parse("http://35.154.38.236:1337/api/pet/?type=Dog"),
+          headers: {
+            "Authorization": "token 604da54e972efcfc263e7334f67a2bc122d308a8"
+          }
+        );
+        var responseData = jsonDecode(response.body);        
 
-  void _onRemoveSwipeCards(RemoveAnimalProfile event, Emitter<AnimalProfileState> emit) {
-    
+        // print(responseData['results']);
+        emit(AnimalProfilesLoaded(animalProfiles: responseData['results']));
+      } catch(e) {
+        emit(AnimalProfilesError(e.toString()));
+      }
+    });
+
+
+    // on<AddAnimalProfile>((event, emit) {
+
+    // });
+    // on<RemoveAnimalProfile>(_onRemoveSwipeCards);
   }
 }

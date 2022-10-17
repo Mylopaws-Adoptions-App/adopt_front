@@ -4,16 +4,16 @@ abstract class AnimalProfileEvent extends Equatable {
   const AnimalProfileEvent();
 
   @override
-  List<Object> get props => [];
+  List<dynamic> get props => [];
 }
 
 class LoadAnimalProfile extends AnimalProfileEvent {
-  final List<AnimalProfile> animalProfiles;
-
-  LoadAnimalProfile({this.animalProfiles = const <AnimalProfile>[]});
+  final List<dynamic> animalProfiles;  
+    
+  LoadAnimalProfile({this.animalProfiles = const <dynamic>[]});
 
   @override
-  List<Object> get props => [animalProfiles];
+  List<dynamic> get props => [animalProfiles];
 }
 
 class AddAnimalProfile extends AnimalProfileEvent {

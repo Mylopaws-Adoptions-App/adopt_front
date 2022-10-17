@@ -41,13 +41,13 @@ dependencies:
   http: ^0.13.5
   flutter_secure_storage: ^6.0.0
   encrypt: ^5.0.1
-  icon_forest: ^1.1.8
-  iconly: ^1.0.1
+  # icon_forest: ^1.1.8
+  # iconly: ^1.0.1
   image_picker: ^0.8.5+3
   path_provider: ^2.0.11
 #  video_thumbnail: ^0.5.3
   step_progress_indicator: ^1.0.2
-  coolicons: ^1.0.0
+  # coolicons: ^1.0.0
   appinio_swiper: ^1.1.1
   equatable: ^2.0.0
   flutter_bloc: ^8.1.1

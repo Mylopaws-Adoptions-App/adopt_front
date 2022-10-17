@@ -32,10 +32,11 @@ class _SwipeCardState extends State<SwipeCard> {
                   height: 280,
                   width: 280,
                   decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(widget.animalProfile.imageList![0]),
-                      fit: BoxFit.cover
-                    ),
+                    color: Colors.redAccent,
+                    // image: DecorationImage(
+                    //   image: AssetImage(widget.animalProfile.imageList![0]),
+                    //   fit: BoxFit.cover
+                    // ),
                     borderRadius: BorderRadius.circular(20)
                   ),
                 ),
@@ -66,7 +67,7 @@ class _SwipeCardState extends State<SwipeCard> {
             ),
             SizedBox(height: 40,),
             Text(
-              widget.animalProfile.description,
+              widget.animalProfile.data,
               textAlign: TextAlign.center,
               // style: TextStyle(
                 
@@ -106,7 +107,7 @@ class _SwipeCardState extends State<SwipeCard> {
                 )
               ],
             ),
-            SizedBox(height: 30,),
+            SizedBox(height: 20,),
             Container(
               padding: EdgeInsets.all(16),
               width: 330,
@@ -116,8 +117,8 @@ class _SwipeCardState extends State<SwipeCard> {
                 borderRadius: BorderRadius.circular(20)
               ),
               child: Text(
-                widget.animalProfile.specialDescription,
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                widget.animalProfile.data,
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 10),
               ),
             )
           ],
