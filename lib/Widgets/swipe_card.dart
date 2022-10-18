@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
 
@@ -10,118 +12,144 @@ class SwipeCard extends StatefulWidget {
 }
 
 class _SwipeCardState extends State<SwipeCard> {
+  Animal? _animalType;
+
+  @override
+  void initState() {
+    String animalDetails = widget.animalProfile.data[13];
+    setState(() {
+      _animalType = animalDetails == "C" ? Animal.CAT : Animal.DOG; //TODO: To be changed after api change
+    });
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: BouncingScrollPhysics(),
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-        height: MediaQuery.of(context).size.height * 0.9,
-        width: MediaQuery.of(context).size.width - 32,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: Colors.white
-        ),
-        child: Column(
-          // crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  height: 280,
-                  width: 280,
-                  decoration: BoxDecoration(
-                    color: Colors.redAccent,
-                    // image: DecorationImage(
-                    //   image: AssetImage(widget.animalProfile.imageList![0]),
-                    //   fit: BoxFit.cover
-                    // ),
-                    borderRadius: BorderRadius.circular(20)
-                  ),
-                ),
-                Container(
-                  padding: EdgeInsets.all(24),
-                  height: 280,
-                  width: 280,
-                  decoration: BoxDecoration( 
-                    borderRadius: BorderRadius.circular(20),                 
-                    gradient: LinearGradient(
-                      colors: [
-                        Colors.transparent,
-                        Colors.black.withOpacity(0.65)
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter
-                    )
-                  ),
-                  child: Align(
-                    alignment: Alignment.bottomLeft,
-                    child: Text(
-                      widget.animalProfile.name,
-                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+      child: GestureDetector(
+        onTap: () {
+          print(_animalType.toString() + "<==== Animal Type");
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          height: MediaQuery.of(context).size.height * 0.9,
+          width: MediaQuery.of(context).size.width - 32,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: Colors.white
+          ),
+          child: Column(
+            // crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    height: 280,
+                    width: 280,
+                    decoration: BoxDecoration(
+                      color: Colors.redAccent,
+                  
+                      //TODO: ASK FOR ANIMAL IMAGE IN API
+                      image: DecorationImage(
+                        image: AssetImage(
+                          _animalType == Animal.CAT
+                              ? "images/cat_image.jpg"
+                              : "images/dog_image.png"
+                        ),
+                        fit: BoxFit.cover
+                      ),
+                      // image: DecorationImage(
+                      //   image: AssetImage(widget.animalProfile.imageList![0]),
+                      //   fit: BoxFit.cover
+                      // ),
+                      borderRadius: BorderRadius.circular(20)
                     ),
                   ),
-                )
-              ],
-            ),
-            SizedBox(height: 40,),
-            Text(
-              widget.animalProfile.data,
-              textAlign: TextAlign.center,
-              // style: TextStyle(
-                
-              // ),
-            ),
-            SizedBox(height: 40,),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                "Speciality",            
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold
-                ),
+                  Container(
+                    padding: EdgeInsets.all(24),
+                    height: 280,
+                    width: 280,
+                    decoration: BoxDecoration( 
+                      borderRadius: BorderRadius.circular(20),                 
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withOpacity(0.65)
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter
+                      )
+                    ),
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Text(
+                        widget.animalProfile.name,
+                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                      ),
+                    ),
+                  )
+                ],
               ),
-            ),
-            SizedBox(height: 30,),
-            // Specialities
-            Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    SpecialityChip(speciality: "Anything"),
-                    SpecialityChip(speciality: "Anything"),
-                    SpecialityChip(speciality: "Anything"),
-                  ],
-                ),
-                SizedBox(height: 20,),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SpecialityChip(speciality: "Anything"),
-                    SizedBox(width: 12,),
-                    SpecialityChip(speciality: "Anything"),
-                  ],
-                )
-              ],
-            ),
-            SizedBox(height: 20,),
-            Container(
-              padding: EdgeInsets.all(16),
-              width: 330,
-              height: 100,
-              decoration: BoxDecoration(
-                color: Color(0xff6B1B48),
-                borderRadius: BorderRadius.circular(20)
-              ),
-              child: Text(
+              SizedBox(height: 40,),
+              Text(
                 widget.animalProfile.data,
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 10),
+                textAlign: TextAlign.center,
+                // style: TextStyle(
+                  
+                // ),
               ),
-            )
-          ],
+              SizedBox(height: 40,),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  "Speciality",            
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold
+                  ),
+                ),
+              ),
+              SizedBox(height: 30,),
+              // Specialities
+              Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      SpecialityChip(speciality: "Anything"),
+                      SpecialityChip(speciality: "Anything"),
+                      SpecialityChip(speciality: "Anything"),
+                    ],
+                  ),
+                  SizedBox(height: 20,),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SpecialityChip(speciality: "Anything"),
+                      SizedBox(width: 12,),
+                      SpecialityChip(speciality: "Anything"),
+                    ],
+                  )
+                ],
+              ),
+              SizedBox(height: 20,),
+              Container(
+                padding: EdgeInsets.all(16),
+                width: 330,
+                height: 100,
+                decoration: BoxDecoration(
+                  color: Color(0xff6B1B48),
+                  borderRadius: BorderRadius.circular(20)
+                ),
+                child: Text(
+                  widget.animalProfile.data,
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 10),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

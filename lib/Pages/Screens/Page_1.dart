@@ -24,27 +24,6 @@ class _Page1State extends State<Page1> {
 
   List<Widget> cards = [];
 
-  AnimalProfileBloc _animalProfileBloc = AnimalProfileBloc();
-
-  getAnimalList() async {
-    print("Getting animal List");
-    Response response = await get(
-      Uri.parse("http://35.154.38.236:1337/api/pet/?type=Dog"),
-      headers: {
-        'Authorization': "token 01a66ee4d0517ebc9a73923671f51a00328212d7"
-      }
-    );
-    var responseData = jsonDecode(response.body);       
-    // print("profiles =====> " + responseData.toString());    
-  }
-  
-  @override
-  void initState() {    
-    getAnimalList();    
-    super.initState();
-  }
-
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AnimalProfileBloc, AnimalProfileState>(
@@ -56,16 +35,65 @@ class _Page1State extends State<Page1> {
         }
         if(state is AnimalProfilesLoaded) {
           print("ANIMAL PROFILES -----> " + state.animalProfiles.toString());
-          state.animalProfiles.forEach((animal) {
-            AnimalProfile _animalProfile = AnimalProfile(
-              id: animal['id'].toString(), 
-              name: animal['name'], 
-              video: animal['video'], 
-              data: animal['data']
-            );
 
-            cards.add(SwipeCard(animalProfile: _animalProfile));            
-          });                
+          //TODO: THIS FUNCTIONALITY NEEDS TO BE ADDED IN BLOC AFTER CHANGE IN API FOR ANIMAL TYPE
+          // if(_animal == Animal.DOG) {
+          //   state.animalProfiles.forEach((animal) {
+          //     var animalDetails = animal['data'][13]; //TODO: ASK TO CHANGE THE DATA TO AN OBJECT NOT A STRING
+          //     if(animalDetails['1']['answer'] == 'Dog') {
+          //       AnimalProfile _animalProfile = AnimalProfile(
+          //         id: animal['id'].toString(), 
+          //         name: animal['name'], 
+          //         video: animal['video'], 
+          //         data: animal['data']
+          //       );
+          //       cards.add(SwipeCard(animalProfile: _animalProfile));
+          //     }              
+          //   });
+          // } else {
+          //   state.animalProfiles.forEach((animal) {
+          //     var animalDetails = jsonDecode(animal['data']);
+          //     if(animalDetails['1']['answer'] == 'Cat') {
+          //       AnimalProfile _animalProfile = AnimalProfile(
+          //         id: animal['id'].toString(), 
+          //         name: animal['name'], 
+          //         video: animal['video'], 
+          //         data: animal['data']
+          //       );
+          //       cards.add(SwipeCard(animalProfile: _animalProfile));
+          //     }              
+          //   });
+          // }
+
+          if(_animal == Animal.DOG) {
+            cards.clear();
+            state.animalProfiles.forEach((animal) {
+              var animalDetails = animal['data'][13];
+              if(animalDetails == 'D') {
+                AnimalProfile _animalProfile = AnimalProfile(
+                  id: animal['id'].toString(), 
+                  name: animal['name'], 
+                  video: animal['video'], 
+                  data: animal['data']
+                );
+                cards.add(SwipeCard(animalProfile: _animalProfile));
+              }              
+            });
+          } else {
+            cards.clear();
+            state.animalProfiles.forEach((animal) {
+              var animalDetails = animal['data'][13];
+              if(animalDetails == 'C') {
+                AnimalProfile _animalProfile = AnimalProfile(
+                  id: animal['id'].toString(), 
+                  name: animal['name'], 
+                  video: animal['video'], 
+                  data: animal['data']
+                );
+                cards.add(SwipeCard(animalProfile: _animalProfile));
+              }              
+            });
+          }
 
           return Scaffold(            
             body: SingleChildScrollView(
@@ -180,7 +208,7 @@ class _Page1State extends State<Page1> {
                                                         .width -
                                                     50,
                                                 decoration: BoxDecoration(
-                                                    color: _isDog
+                                                    color: !_isDog
                                                         ? Color(0xff691A47)
                                                         : Colors.white,
                                                     borderRadius:
@@ -195,21 +223,23 @@ class _Page1State extends State<Page1> {
                                                       value: Animal.CAT,
                                                       groupValue: _animal,
                                                       onChanged: (Animal? value) {
-                                                        print(value);
+                                                        print(cards);
                                                         setState(() {
+                                                          cards.clear();
                                                           _animal = value!;
-                                                          _isDog = true;
+                                                          _isDog = false;
                                                         });
                                                         setModalState(() {
+                                                          cards.clear();
                                                           _animal = value!;
-                                                          _isDog = true;
+                                                          _isDog = false;
                                                         });
                                                       },
                                                     ),
                                                     Text(
                                                       "Cat",
                                                       style: TextStyle(
-                                                          color: _isDog
+                                                          color: !_isDog
                                                               ? Colors.white
                                                               : Color(0xff333333),
                                                           fontSize: 16,
@@ -230,7 +260,7 @@ class _Page1State extends State<Page1> {
                                                         .width -
                                                     50,
                                                 decoration: BoxDecoration(
-                                                    color: !_isDog
+                                                    color: _isDog
                                                         ? Color(0xff691A47)
                                                         : Colors.white,
                                                     borderRadius:
@@ -245,21 +275,23 @@ class _Page1State extends State<Page1> {
                                                       value: Animal.DOG,
                                                       groupValue: _animal,
                                                       onChanged: (Animal? value) {
-                                                        print(value);
+                                                        print(cards);
                                                         setState(() {
+                                                          cards.clear();
                                                           _animal = value!;
-                                                          _isDog = false;
+                                                          _isDog = true;
                                                         });
                                                         setModalState(() {
+                                                          cards.clear();
                                                           _animal = value!;
-                                                          _isDog = false;
+                                                          _isDog = true;
                                                         });
                                                       },
                                                     ),
                                                     Text(
                                                       "Dog",
                                                       style: TextStyle(
-                                                          color: !_isDog
+                                                          color: _isDog
                                                               ? Colors.white
                                                               : Color(0xff333333),
                                                           fontSize: 16,
