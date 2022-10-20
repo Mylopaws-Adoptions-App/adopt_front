@@ -12,14 +12,14 @@ class SwipeCard extends StatefulWidget {
 }
 
 class _SwipeCardState extends State<SwipeCard> {
-  Animal? _animalType;
+  Animal? _animalType = Animal.DOG;
 
   @override
   void initState() {
-    String animalDetails = widget.animalProfile.data[13];
-    setState(() {
-      _animalType = animalDetails == "C" ? Animal.CAT : Animal.DOG; //TODO: To be changed after api change
-    });
+    // String animalDetails = widget.animalProfile.data['data']['1'][''];
+    // setState(() {
+    //   _animalType = animalDetails == "C" ? Animal.CAT : Animal.DOG; //TODO: To be changed after api change
+    // });
     super.initState();
   }
 

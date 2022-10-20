@@ -36,64 +36,43 @@ class _Page1State extends State<Page1> {
         if(state is AnimalProfilesLoaded) {
           print("ANIMAL PROFILES -----> " + state.animalProfiles.toString());
 
-          //TODO: THIS FUNCTIONALITY NEEDS TO BE ADDED IN BLOC AFTER CHANGE IN API FOR ANIMAL TYPE
-          // if(_animal == Animal.DOG) {
-          //   state.animalProfiles.forEach((animal) {
-          //     var animalDetails = animal['data'][13]; //TODO: ASK TO CHANGE THE DATA TO AN OBJECT NOT A STRING
-          //     if(animalDetails['1']['answer'] == 'Dog') {
-          //       AnimalProfile _animalProfile = AnimalProfile(
-          //         id: animal['id'].toString(), 
-          //         name: animal['name'], 
-          //         video: animal['video'], 
-          //         data: animal['data']
-          //       );
-          //       cards.add(SwipeCard(animalProfile: _animalProfile));
-          //     }              
-          //   });
-          // } else {
-          //   state.animalProfiles.forEach((animal) {
-          //     var animalDetails = jsonDecode(animal['data']);
-          //     if(animalDetails['1']['answer'] == 'Cat') {
-          //       AnimalProfile _animalProfile = AnimalProfile(
-          //         id: animal['id'].toString(), 
-          //         name: animal['name'], 
-          //         video: animal['video'], 
-          //         data: animal['data']
-          //       );
-          //       cards.add(SwipeCard(animalProfile: _animalProfile));
-          //     }              
-          //   });
-          // }
+          // state.animalProfiles.forEach((animal) {
+          //   AnimalProfile _animalProfile = AnimalProfile(
+          //     id: animal['id'].toString(), 
+          //     name: animal['name'], 
+          //     video: animal['video'], 
+          //     data: animal['data']['1']['answer']
+          //   );
+          //   cards.add(SwipeCard(animalProfile: _animalProfile));
+          // });
 
+          print("TOTAL ANIMALS ----> " + cards.length.toString());
+          //TODO: THIS FUNCTIONALITY NEEDS TO BE ADDED IN BLOC AFTER CHANGE IN API FOR ANIMAL TYPE
           if(_animal == Animal.DOG) {
-            cards.clear();
-            state.animalProfiles.forEach((animal) {
-              var animalDetails = animal['data'][13];
-              if(animalDetails == 'D') {
+            state.animalProfiles.forEach((animal) {            
+              if(animal['data']['1']['answer'] == 'Dog') {
                 AnimalProfile _animalProfile = AnimalProfile(
                   id: animal['id'].toString(), 
                   name: animal['name'], 
                   video: animal['video'], 
-                  data: animal['data']
+                  data: animal['data']['1']['answer']
                 );
                 cards.add(SwipeCard(animalProfile: _animalProfile));
               }              
             });
           } else {
-            cards.clear();
-            state.animalProfiles.forEach((animal) {
-              var animalDetails = animal['data'][13];
-              if(animalDetails == 'C') {
+            state.animalProfiles.forEach((animal) {              
+              if(animal['data']['1']['answer'] == 'Cat') {
                 AnimalProfile _animalProfile = AnimalProfile(
                   id: animal['id'].toString(), 
                   name: animal['name'], 
                   video: animal['video'], 
-                  data: animal['data']
+                  data: animal['data']['1']['answer']
                 );
                 cards.add(SwipeCard(animalProfile: _animalProfile));
               }              
             });
-          }
+          }          
 
           return Scaffold(            
             body: SingleChildScrollView(
