@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
+import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -58,7 +59,8 @@ class _MyAppState extends State<MyApp> {
         ),
         // home: QuestionPages(type: true,),
         // home: check ? TestScreen() : const OnboardingScreen(),
-        home: TestScreen()
+        // home: TestScreen()
+        home: MatchedPage()
         // home: OnboardingScreen(),
       ),
     );
