@@ -123,7 +123,7 @@ class _OtpPageState extends State<OtpPage> {
                 onPressed: () {
                   print(widget.id);
                   print('resend was presses');
-                  // verifyOTP();
+                  verifyOTP();
                 },
                 child: Text(
                   'Resend',
@@ -157,7 +157,9 @@ class _OtpPageState extends State<OtpPage> {
       Navigator.push(context, MaterialPageRoute(builder: (
         context,
       ) {
-        return QuestionPages(type: widget.type,);
+        return QuestionPages(
+          type: widget.type,
+        );
       }));
     });
   }
@@ -230,7 +232,9 @@ class _OtpPageState extends State<OtpPage> {
       Navigator.push(context, MaterialPageRoute(builder: (
         context,
       ) {
-        return QuestionPages(type: widget.type,);
+        return QuestionPages(
+          type: widget.type,
+        );
       }));
     } else {
       print(response.reasonPhrase);

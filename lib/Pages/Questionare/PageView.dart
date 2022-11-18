@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -180,35 +181,60 @@ class _QuestionPagesState extends State<QuestionPages> {
 
   void sendData() async {
     FlutterSecureStorage _secu = FlutterSecureStorage();
-    print(videoData[0]);
+    // print(videoData[0]);
     print(job);
-    List finaldata = [];
-    var token = _secu.read(key: 'token');
-    var headers = {
-      'Authorization': 'token c67086694fef01500601602559f10148e7145f5e'
-    };
-    var request = http.MultipartRequest(
-        'POST', Uri.parse('http://35.154.38.236:1337/api/pet/'));
+    // List finaldata = [];
+    var token = await _secu.read(key: 'token');
+    print('token');
+    print(token);
+    var headers = {'Authorization': 'token $token'};
+    late String reqType;
+    late String url;
+    if (widget.type) {
+      setState(() {
+        reqType = 'POST';
+        url = 'http://35.154.38.236:1337/api/pet/';
+      });
+    } else {
+      setState(() {
+        reqType = 'PATCH';
+        url = 'http://35.154.38.236:1337/api/profile/';
+      });
+    }
+    print(reqType);
+    print(url);
+    print(data);
+    var request = http.MultipartRequest(reqType, Uri.parse(url));
     // for (int i = 0; i < data.length; i++) {
     //   finaldata[i] = {data[i][Key]}
     // }
     request.fields.addAll({
       'data': '$data',
-      // 'job': job,
     });
     for (var i = 0; i < imagesData.length; i++) {
       request.files
           .add(await http.MultipartFile.fromPath('photo', imagesData[i]));
     }
-    request.files
-        .add(await http.MultipartFile.fromPath('video', videoData[0]));
+    if (videoData.length > 0) {
+      request.files
+          .add(await http.MultipartFile.fromPath('video', videoData[0]));
+    }
+
     request.headers.addAll(headers);
-    print(request.fields);
-    print(request.files[0]);
+    // print(request.fields);
+    // print(request.files[0]);
+    print('hello2');
     http.StreamedResponse response = await request.send();
+    print('req sent');
     if (response.statusCode >= 200 && response.statusCode < 300) {
       print(await response.stream.bytesToString());
+      print('hello');
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => TestScreen(type: widget.type)),
+      );
     } else {
+      print('failed');
       print(response.reasonPhrase);
       print(response.request);
     }

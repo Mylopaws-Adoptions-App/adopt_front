@@ -1,13 +1,14 @@
 import 'dart:convert';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
+
 import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
-// import 'package:coolicons/coolicons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:http/http.dart';
-// import 'package:icon_forest/don_icons.dart';
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
+import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Widgets/swipe_card.dart';
 
 class Page1 extends StatefulWidget {
@@ -23,58 +24,100 @@ class _Page1State extends State<Page1> {
   Animal _animal = Animal.DOG;
 
   List<Widget> cards = [];
+  List ids = [];
+
+  void checkmatch(String id) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: 'token');
+    var headers = {'Authorization': 'token $token'};
+    print('in page 1');
+    print(token);
+    var request = http.MultipartRequest(
+        'POST', Uri.parse('http://35.154.38.236:1337/api/swipe/add_pet/$id/'));
+
+    request.headers.addAll(headers);
+
+    http.StreamedResponse response = await request.send();
+
+    if (response.statusCode == 200) {
+      var checkresponse = await response.stream.bytesToString();
+      var jsonresponse = jsonDecode(checkresponse);
+      // print(await response.stream.bytesToString());
+      print(jsonresponse);
+      if (jsonresponse['message'] == 'Pet Matched') {
+        var image = jsonresponse['pets'][0]['photo'][0]['path'];
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => MatchedPage(Owner: image)),
+        );
+      }
+    } else {
+      print(response.reasonPhrase);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AnimalProfileBloc, AnimalProfileState>(
       builder: (context, state) {
-        if(state is AnimalProfilesLoading) {
+        if (state is AnimalProfilesLoading) {
           return Center(
-            child: CircularProgressIndicator(color: Color(0xff691A47),),
+            child: CircularProgressIndicator(
+              color: Color(0xff691A47),
+            ),
           );
         }
-        if(state is AnimalProfilesLoaded) {
+        if (state is AnimalProfilesLoaded) {
           print("ANIMAL PROFILES -----> " + state.animalProfiles.toString());
 
           // state.animalProfiles.forEach((animal) {
           //   AnimalProfile _animalProfile = AnimalProfile(
-          //     id: animal['id'].toString(), 
-          //     name: animal['name'], 
-          //     video: animal['video'], 
-          //     data: animal['data']['1']['answer']
-          //   );
+          //       id: animal['id'].toString(),
+          //       name: animal['name'],
+          //       video: animal['video'],
+          //       data: animal['data']['1']['answer']);
           //   cards.add(SwipeCard(animalProfile: _animalProfile));
           // });
 
-          print("TOTAL ANIMALS ----> " + cards.length.toString());
+          // print("TOTAL ANIMALS ----> " + cards.length.toString());
           //TODO: THIS FUNCTIONALITY NEEDS TO BE ADDED IN BLOC AFTER CHANGE IN API FOR ANIMAL TYPE
-          if(_animal == Animal.DOG) {
-            state.animalProfiles.forEach((animal) {            
-              if(animal['data']['1']['answer'] == 'Dog') {
-                AnimalProfile _animalProfile = AnimalProfile(
-                  id: animal['id'].toString(), 
-                  name: animal['name'], 
-                  video: animal['video'], 
-                  data: animal['data']['1']['answer']
-                );
-                cards.add(SwipeCard(animalProfile: _animalProfile));
-              }              
-            });
-          } else {
-            state.animalProfiles.forEach((animal) {              
-              if(animal['data']['1']['answer'] == 'Cat') {
-                AnimalProfile _animalProfile = AnimalProfile(
-                  id: animal['id'].toString(), 
-                  name: animal['name'], 
-                  video: animal['video'], 
-                  data: animal['data']['1']['answer']
-                );
-                cards.add(SwipeCard(animalProfile: _animalProfile));
-              }              
-            });
-          }          
+          if (_animal == Animal.DOG) {
+            state.animalProfiles.forEach((animal) {
+              print('shiv');
+              print(animal['data']);
 
-          return Scaffold(            
+              print(animal['data']['q1']['answer']);
+              if (animal['data']['q1']['answer'] == 'Dog') {
+                print('this is dog');
+                AnimalProfile _animalProfile = AnimalProfile(
+                    id: animal['id'].toString(),
+                    name: animal['name'],
+                    video: animal['video'],
+                    data: animal['data']['q1']['answer']);
+                cards.add(SwipeCard(animalProfile: _animalProfile));
+                ids.add(_animalProfile.id);
+                print(ids);
+              }
+            });
+            print(ids.reversed);
+          } else if (_animal == Animal.CAT) {
+            state.animalProfiles.forEach((animal) {
+              if (animal['data']['1']['answer'] == 'Cat') {
+                print('this is cat');
+                AnimalProfile _animalProfile = AnimalProfile(
+                    id: animal['id'].toString(),
+                    name: animal['name'],
+                    video: animal['video'],
+                    data: animal['data']['1']['answer']);
+                cards.add(SwipeCard(animalProfile: _animalProfile));
+                ids.add(_animalProfile.id);
+                print(ids);
+              }
+            });
+            print(ids);
+          }
+
+          return Scaffold(
             body: SingleChildScrollView(
               child: Stack(
                 children: [
@@ -94,15 +137,15 @@ class _Page1State extends State<Page1> {
                         icon: Icon(Icons.refresh_sharp)),
                   ),
                   Positioned(
-                    top: MediaQuery.of(context).size.height * (76 / 844),
-                    left: (65.81 / 390) * MediaQuery.of(context).size.width,
-                    child:
-                        IconButton(onPressed: () {                          
-                          print("STATE ANIMAL PROFILES -----> " + state.animalProfiles.toString());
-                        }, 
-                        // icon: Icon(DonIcons.filter_o)),
-                        icon: Icon(Icons.filter))
-                  ),
+                      top: MediaQuery.of(context).size.height * (76 / 844),
+                      left: (65.81 / 390) * MediaQuery.of(context).size.width,
+                      child: IconButton(
+                          onPressed: () {
+                            // print("STATE ANIMAL PROFILES -----> " +
+                            //     state.animalProfiles.toString());
+                          },
+                          // icon: Icon(DonIcons.filter_o)),
+                          icon: Icon(Icons.filter))),
                   Positioned(
                     top: MediaQuery.of(context).size.height * (76 / 844),
                     left: (336 / 390) * MediaQuery.of(context).size.width,
@@ -127,20 +170,26 @@ class _Page1State extends State<Page1> {
                                         topRight: Radius.circular(40.0),
                                       )),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
                                     children: [
                                       Stack(children: [
                                         SizedBox(
-                                          height:
-                                              MediaQuery.of(context).size.height,
-                                          width: MediaQuery.of(context).size.width,
+                                          height: MediaQuery.of(context)
+                                              .size
+                                              .height,
+                                          width:
+                                              MediaQuery.of(context).size.width,
                                         ),
                                         Positioned(
-                                            top:
-                                                MediaQuery.of(context).size.height *
-                                                    (80 / 844),
+                                            top: MediaQuery.of(context)
+                                                    .size
+                                                    .height *
+                                                (80 / 844),
                                             left: (10 / 390) *
-                                                MediaQuery.of(context).size.width,
+                                                MediaQuery.of(context)
+                                                    .size
+                                                    .width,
                                             child: Text(
                                               'Want to change ?',
                                               style: TextStyle(
@@ -149,11 +198,14 @@ class _Page1State extends State<Page1> {
                                               ),
                                             )),
                                         Positioned(
-                                            top:
-                                                MediaQuery.of(context).size.height *
-                                                    (120 / 844),
+                                            top: MediaQuery.of(context)
+                                                    .size
+                                                    .height *
+                                                (120 / 844),
                                             left: (10 / 390) *
-                                                MediaQuery.of(context).size.width,
+                                                MediaQuery.of(context)
+                                                    .size
+                                                    .width,
                                             child: Text(
                                               'you can change your selection any time',
                                               style: TextStyle(
@@ -163,7 +215,9 @@ class _Page1State extends State<Page1> {
                                               ),
                                             )),
                                         Positioned(
-                                          top: MediaQuery.of(context).size.height *
+                                          top: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
                                               (30 / 844),
                                           left: (300 / 390) *
                                               MediaQuery.of(context).size.width,
@@ -174,7 +228,9 @@ class _Page1State extends State<Page1> {
                                               icon: Icon(Icons.close)),
                                         ),
                                         Positioned(
-                                          top: MediaQuery.of(context).size.height *
+                                          top: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
                                               (170 / 844),
                                           left: (1 / 390) *
                                               MediaQuery.of(context).size.width,
@@ -191,25 +247,30 @@ class _Page1State extends State<Page1> {
                                                         ? Color(0xff691A47)
                                                         : Colors.white,
                                                     borderRadius:
-                                                        BorderRadius.circular(8),
+                                                        BorderRadius.circular(
+                                                            8),
                                                     border: Border.all(
                                                         width: 2,
-                                                        color: Color(0xff691A47))),
+                                                        color:
+                                                            Color(0xff691A47))),
                                                 child: Row(
                                                   children: [
                                                     Radio(
                                                       activeColor: Colors.white,
                                                       value: Animal.CAT,
                                                       groupValue: _animal,
-                                                      onChanged: (Animal? value) {
-                                                        print(cards);
+                                                      onChanged:
+                                                          (Animal? value) {
+                                                        // print(cards);
                                                         setState(() {
                                                           cards.clear();
+                                                          ids.clear();
                                                           _animal = value!;
                                                           _isDog = false;
                                                         });
                                                         setModalState(() {
                                                           cards.clear();
+                                                          ids.clear();
                                                           _animal = value!;
                                                           _isDog = false;
                                                         });
@@ -220,7 +281,8 @@ class _Page1State extends State<Page1> {
                                                       style: TextStyle(
                                                           color: !_isDog
                                                               ? Colors.white
-                                                              : Color(0xff333333),
+                                                              : Color(
+                                                                  0xff333333),
                                                           fontSize: 16,
                                                           fontFamily: 'Inter',
                                                           fontWeight:
@@ -243,18 +305,21 @@ class _Page1State extends State<Page1> {
                                                         ? Color(0xff691A47)
                                                         : Colors.white,
                                                     borderRadius:
-                                                        BorderRadius.circular(8),
+                                                        BorderRadius.circular(
+                                                            8),
                                                     border: Border.all(
                                                         width: 2,
-                                                        color: Color(0xff691A47))),
+                                                        color:
+                                                            Color(0xff691A47))),
                                                 child: Row(
                                                   children: [
                                                     Radio(
                                                       activeColor: Colors.white,
                                                       value: Animal.DOG,
                                                       groupValue: _animal,
-                                                      onChanged: (Animal? value) {
-                                                        print(cards);
+                                                      onChanged:
+                                                          (Animal? value) {
+                                                        // print(cards);
                                                         setState(() {
                                                           cards.clear();
                                                           _animal = value!;
@@ -272,7 +337,8 @@ class _Page1State extends State<Page1> {
                                                       style: TextStyle(
                                                           color: _isDog
                                                               ? Colors.white
-                                                              : Color(0xff333333),
+                                                              : Color(
+                                                                  0xff333333),
                                                           fontSize: 16,
                                                           fontFamily: 'Inter',
                                                           fontWeight:
@@ -308,6 +374,9 @@ class _Page1State extends State<Page1> {
                           // print("LENGTH ------> " + cards.length.toString());
                           if (direction == AppinioSwiperDirection.right) {
                             print("RIGHT SWIPED");
+                            print(index);
+                            checkmatch(ids[index]);
+                            print(ids[index]);
                           } else {
                             print("LEFT SWIPED");
                           }
@@ -359,7 +428,7 @@ class _Page1State extends State<Page1> {
           return Center(
             child: Text("Something went wrong"),
           );
-        }       
+        }
       },
     );
   }

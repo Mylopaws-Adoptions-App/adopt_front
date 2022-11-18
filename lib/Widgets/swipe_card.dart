@@ -6,6 +6,7 @@ import 'package:mylos_adoption_app/Models/animal_profile.dart';
 class SwipeCard extends StatefulWidget {
   final AnimalProfile animalProfile;
   SwipeCard({super.key, required this.animalProfile});
+  get id => AnimalProfile;
 
   @override
   State<SwipeCard> createState() => _SwipeCardState();
@@ -16,10 +17,14 @@ class _SwipeCardState extends State<SwipeCard> {
 
   @override
   void initState() {
-    // String animalDetails = widget.animalProfile.data['data']['1'][''];
-    // setState(() {
-    //   _animalType = animalDetails == "C" ? Animal.CAT : Animal.DOG; //TODO: To be changed after api change
-    // });
+    print('animal profile type');
+    print(widget.animalProfile.data);
+    String animalDetails = widget.animalProfile.data;
+    setState(() {
+      _animalType = animalDetails == "Cat"
+          ? Animal.CAT
+          : Animal.DOG; //TODO: To be changed after api change
+    });
     super.initState();
   }
 
@@ -36,9 +41,7 @@ class _SwipeCardState extends State<SwipeCard> {
           height: MediaQuery.of(context).size.height * 0.9,
           width: MediaQuery.of(context).size.width - 32,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Colors.white
-          ),
+              borderRadius: BorderRadius.circular(10), color: Colors.white),
           child: Column(
             // crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -49,69 +52,69 @@ class _SwipeCardState extends State<SwipeCard> {
                     height: 280,
                     width: 280,
                     decoration: BoxDecoration(
-                      color: Colors.redAccent,
-                  
-                      //TODO: ASK FOR ANIMAL IMAGE IN API
-                      image: DecorationImage(
-                        image: AssetImage(
-                          _animalType == Animal.CAT
-                              ? "images/cat_image.jpg"
-                              : "images/dog_image.png"
-                        ),
-                        fit: BoxFit.cover
-                      ),
-                      // image: DecorationImage(
-                      //   image: AssetImage(widget.animalProfile.imageList![0]),
-                      //   fit: BoxFit.cover
-                      // ),
-                      borderRadius: BorderRadius.circular(20)
-                    ),
+                        color: Colors.redAccent,
+
+                        //TODO: ASK FOR ANIMAL IMAGE IN API
+                        image: DecorationImage(
+                            image: AssetImage(_animalType == Animal.CAT
+                                ? "images/cat_image.jpg"
+                                : "images/dog_image.png"),
+                            fit: BoxFit.cover),
+                        // image: DecorationImage(
+                        //   image: AssetImage(widget.animalProfile.imageList![0]),
+                        //   fit: BoxFit.cover
+                        // ),
+                        borderRadius: BorderRadius.circular(20)),
                   ),
                   Container(
                     padding: EdgeInsets.all(24),
                     height: 280,
                     width: 280,
-                    decoration: BoxDecoration( 
-                      borderRadius: BorderRadius.circular(20),                 
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.65)
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter
-                      )
-                    ),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        gradient: LinearGradient(
+                            colors: [
+                              Colors.transparent,
+                              Colors.black.withOpacity(0.65)
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter)),
                     child: Align(
                       alignment: Alignment.bottomLeft,
                       child: Text(
                         widget.animalProfile.name,
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16),
                       ),
                     ),
                   )
                 ],
               ),
-              SizedBox(height: 40,),
+              SizedBox(
+                height: 40,
+              ),
               Text(
                 widget.animalProfile.data,
                 textAlign: TextAlign.center,
                 // style: TextStyle(
-                  
+
                 // ),
               ),
-              SizedBox(height: 40,),
+              SizedBox(
+                height: 40,
+              ),
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Speciality",            
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold
-                  ),
+                  "Speciality",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
-              SizedBox(height: 30,),
+              SizedBox(
+                height: 30,
+              ),
               // Specialities
               Column(
                 children: [
@@ -123,29 +126,37 @@ class _SwipeCardState extends State<SwipeCard> {
                       SpecialityChip(speciality: "Anything"),
                     ],
                   ),
-                  SizedBox(height: 20,),
+                  SizedBox(
+                    height: 20,
+                  ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       SpecialityChip(speciality: "Anything"),
-                      SizedBox(width: 12,),
+                      SizedBox(
+                        width: 12,
+                      ),
                       SpecialityChip(speciality: "Anything"),
                     ],
                   )
                 ],
               ),
-              SizedBox(height: 20,),
+              SizedBox(
+                height: 20,
+              ),
               Container(
                 padding: EdgeInsets.all(16),
                 width: 330,
                 height: 100,
                 decoration: BoxDecoration(
-                  color: Color(0xff6B1B48),
-                  borderRadius: BorderRadius.circular(20)
-                ),
+                    color: Color(0xff6B1B48),
+                    borderRadius: BorderRadius.circular(20)),
                 child: Text(
                   widget.animalProfile.data,
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 10),
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 10),
                 ),
               )
             ],
@@ -155,7 +166,6 @@ class _SwipeCardState extends State<SwipeCard> {
     );
   }
 }
-
 
 class SpecialityChip extends StatelessWidget {
   String? speciality;
@@ -167,12 +177,13 @@ class SpecialityChip extends StatelessWidget {
       height: 25,
       width: 80,
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.black, width: 0.5),
-        borderRadius: BorderRadius.circular(4)
-      ),
+          border: Border.all(color: Colors.black, width: 0.5),
+          borderRadius: BorderRadius.circular(4)),
       child: Center(
-        child: Text(speciality!, style: TextStyle(fontSize: 12),)
-      ),
+          child: Text(
+        speciality!,
+        style: TextStyle(fontSize: 12),
+      )),
     );
   }
 }

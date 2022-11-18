@@ -8,84 +8,91 @@ import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 FirebaseAuth auth = FirebaseAuth.instance;
-void verifyNumber(String mobile,String verificationIDRecieved, bool type,BuildContext context) async {
-    await auth.verifyPhoneNumber(
-        phoneNumber: mobile,
-        verificationCompleted: (PhoneAuthCredential credential) async {
-          await auth.signInWithCredential(credential).then((value) {
-            print('Logged in successfully');
-          });
-        },
-        verificationFailed: (FirebaseAuthException exception) {
-          print(exception.message);
-        },
-        codeSent: (String verificationId, int? resendToken) {
-          verificationIDRecieved = verificationId;
-          print('verify id');
-          print(verificationIDRecieved);
-          // setState(() {
-          //   circle = false;
-          // });
-          Navigator.push(context, MaterialPageRoute(builder: (
-            context,
-          ) {
-            return OtpPage(
-              id: verificationIDRecieved,
-              mobile: mobile,
-              type: type,
-            );
-          }));
-          // setState(() {});
-        },
-        codeAutoRetrievalTimeout: (String verificationID) {});
-  }
-
-  void login(String mobile,String verificationIDRecieved, bool type,BuildContext context) async {
-    final storage = new FlutterSecureStorage();
-    final plainText = mobile;
-    final key = "mylopaws is getting a new app...";
-
-    //Encrypt
-    enc.Encrypted encrypted = encryptWithAES(key, plainText);
-    String encryptedBase64 = encrypted.base64;
-    print('Encrypted data in base64 encoding: $encryptedBase64');
-    var request = http.MultipartRequest(
-        'POST', Uri.parse('http://35.154.38.236:1337/api/login/'));
-    request.fields.addAll({
-      'username': mobile,
-      'password': encryptedBase64,
-    });
-
-    var streamedResponse = await request.send();
-    var response = await http.Response.fromStream(streamedResponse);
-
-    if (response.statusCode >= 200 && response.statusCode < 300) {
-      print("loggedin");
-      print(response.body);
-      var jsonResponse = json.decode(response.body);
-      if (jsonResponse != null) {
-        await storage.write(key: 'token', value: jsonResponse['key']);
+void verifyNumber(String mobile, String verificationIDRecieved, bool type,
+    BuildContext context) async {
+  await auth.verifyPhoneNumber(
+      phoneNumber: mobile,
+      verificationCompleted: (PhoneAuthCredential credential) async {
+        await auth.signInWithCredential(credential).then((value) {
+          print('Logged in successfully');
+        });
+      },
+      verificationFailed: (FirebaseAuthException exception) {
+        print(exception.message);
+        print('unable to send otp');
+      },
+      codeSent: (String verificationId, int? resendToken) {
+        verificationIDRecieved = verificationId;
+        print('verify id');
+        print(verificationIDRecieved);
+        // setState(() {
+        //   circle = false;
+        // });
         Navigator.push(context, MaterialPageRoute(builder: (
           context,
         ) {
-          return TestScreen();
+          return OtpPage(
+            id: verificationIDRecieved,
+            mobile: mobile,
+            type: type,
+          );
         }));
-      }
-    } else {
-      print(response.reasonPhrase);
-      verifyNumber(mobile,verificationIDRecieved,type,context);
+        // setState(() {});
+      },
+      codeAutoRetrievalTimeout: (String verificationID) {});
+}
+
+void login(String mobile, String verificationIDRecieved, bool type,
+    BuildContext context) async {
+  final storage = new FlutterSecureStorage();
+  final plainText = mobile;
+  final key = "mylopaws is getting a new app...";
+
+  //Encrypt
+  enc.Encrypted encrypted = encryptWithAES(key, plainText);
+  String encryptedBase64 = encrypted.base64;
+  print('Encrypted data in base64 encoding: $encryptedBase64');
+  var request = http.MultipartRequest(
+      'POST', Uri.parse('http://35.154.38.236:1337/api/login/'));
+  request.fields.addAll({
+    'username': mobile,
+    'password': encryptedBase64,
+  });
+
+  var streamedResponse = await request.send();
+  var response = await http.Response.fromStream(streamedResponse);
+
+  if (response.statusCode >= 200 && response.statusCode < 300) {
+    print("loggedin");
+    print(response.body);
+    var jsonResponse = json.decode(response.body);
+    if (jsonResponse != null) {
+      await storage.write(key: 'token', value: jsonResponse['key']);
+      Navigator.push(context, MaterialPageRoute(builder: (
+        context,
+      ) {
+        return TestScreen(
+          type: type,
+        );
+      }));
     }
-  }
+  } else {
+    print(response.reasonPhrase);
+    verifyNumber(mobile, verificationIDRecieved, type, context);
 
-  ///Encrypts the given plainText using the key. Returns encrypted data
-  enc.Encrypted encryptWithAES(String key, String plainText) {
-    final cipherKey = enc.Key.fromUtf8(key);
-    final encryptService =
-        enc.Encrypter(enc.AES(cipherKey, mode: enc.AESMode.cbc));
-    final initVector = enc.IV.fromUtf8(key.substring(0,
-        16)); //Here the IV is generated from key. This is for example only. Use some other text or random data as IV for better security.
-
-    enc.Encrypted encryptedData =
-        encryptService.encrypt(plainText, iv: initVector);
-    return encryptedData;
+    print('unable to send otp2');
   }
+}
+
+///Encrypts the given plainText using the key. Returns encrypted data
+enc.Encrypted encryptWithAES(String key, String plainText) {
+  final cipherKey = enc.Key.fromUtf8(key);
+  final encryptService =
+      enc.Encrypter(enc.AES(cipherKey, mode: enc.AESMode.cbc));
+  final initVector = enc.IV.fromUtf8(key.substring(0,
+      16)); //Here the IV is generated from key. This is for example only. Use some other text or random data as IV for better security.
+
+  enc.Encrypted encryptedData =
+      encryptService.encrypt(plainText, iv: initVector);
+  return encryptedData;
+}

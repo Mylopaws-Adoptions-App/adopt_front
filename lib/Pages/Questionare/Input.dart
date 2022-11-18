@@ -5,53 +5,57 @@ class Input extends StatefulWidget {
   String question;
   //  List data = [];
   var data;
-   int id;
-  Input({ required this.id,required this.question,required this.controller,required this.data});
+  int id;
+  Input(
+      {required this.id,
+      required this.question,
+      required this.controller,
+      required this.data});
   @override
   State<Input> createState() => _InputState();
 }
 
-
 class _InputState extends State<Input> {
-     TextEditingController inputController = TextEditingController();
-     bool isbutton = false;
+  TextEditingController inputController = TextEditingController();
+  bool isbutton = false;
   @override
-void initState() {
+  void initState() {
     super.initState();
-    if (widget.data['${widget.id}']==null) {
-        setState(() {
-          isbutton = false;
-        });
+    if (widget.data["${widget.id}"] == null) {
+      setState(() {
+        isbutton = false;
+      });
     } else {
       setState(() {
         isbutton = true;
       });
     }
-}
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-        child: Column(
-          children: [
-            Stack(
-              children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height,
-                  width: MediaQuery.of(context).size.width,
-                ),
-                Positioned(
-                  top:MediaQuery.of(context).size.height * (105/844),
-                  left: (20/390) * MediaQuery.of(context).size.width ,
-                  child: IconButton(
-                      onPressed: () {
-                        widget.controller.previousPage(
-                          duration: Duration(milliseconds: 500),
-                          curve: Curves.easeIn,
-                        );
-                      },
-                      icon: Icon(Icons.arrow_back)),
-                ),
-                 Positioned(
+      child: Column(
+        children: [
+          Stack(
+            children: [
+              SizedBox(
+                height: MediaQuery.of(context).size.height,
+                width: MediaQuery.of(context).size.width,
+              ),
+              Positioned(
+                top: MediaQuery.of(context).size.height * (105 / 844),
+                left: (20 / 390) * MediaQuery.of(context).size.width,
+                child: IconButton(
+                    onPressed: () {
+                      widget.controller.previousPage(
+                        duration: Duration(milliseconds: 500),
+                        curve: Curves.easeIn,
+                      );
+                    },
+                    icon: Icon(Icons.arrow_back)),
+              ),
+              Positioned(
                 top: MediaQuery.of(context).size.height * (165 / 844),
                 left: (45 / 390) * MediaQuery.of(context).size.width,
                 child: Column(
@@ -69,29 +73,28 @@ void initState() {
                       ),
                     ),
                     Text(
-                  '*compulsory',
-                  style: TextStyle(
-                      color: Color(0xffB3B3B3),
-                      fontSize: 12,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w400),
-                ),
-
+                      '*compulsory',
+                      style: TextStyle(
+                          color: Color(0xffB3B3B3),
+                          fontSize: 12,
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w400),
+                    ),
                   ],
                 ),
               ),
-               Positioned(
-                  top:MediaQuery.of(context).size.height * (351/844),
-                  left: (45/390) * MediaQuery.of(context).size.width ,
+              Positioned(
+                  top: MediaQuery.of(context).size.height * (351 / 844),
+                  left: (45 / 390) * MediaQuery.of(context).size.width,
                   child: Container(
                     width: (300 / 390) * MediaQuery.of(context).size.width,
                     child: TextField(
-                      
                       onChanged: (value) {
-                        widget.data['${widget.id}'] = {'answer':inputController.text};
+                        widget.data["${widget.id}"] = {
+                          "answer": "${inputController.text}"
+                        };
                         setState(() {
-                          if(value != '')
-                          {
+                          if (value != '') {
                             isbutton = true;
                           }
                           print(isbutton);
@@ -99,73 +102,77 @@ void initState() {
                       },
                       style: TextStyle(color: Color(0xff000000)),
                       controller: inputController,
-                    keyboardType: TextInputType.text,
-                    decoration: InputDecoration(
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(
-                        color : Color(0xffCCCCCC),
-                        width: 2.0,
-                      ),
+                      keyboardType: TextInputType.text,
+                      decoration: InputDecoration(
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(
+                              color: Color(0xffCCCCCC),
+                              width: 2.0,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(
+                              color: Color(0xff691A47),
+                              width: 2.0,
+                            ),
+                          ),
+                          hintText: (widget.data["${widget.id}"] != null)
+                              ? widget.data["${widget.id}"]["answer"]
+                              : 'Enter'),
                     ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(
-                        color: Color(0xff691A47),
-                        width: 2.0,
-                      ),
-                    ),
-                    hintText: (widget.data['${widget.id}']!=null)?widget.data['${widget.id}']['answer']:'Enter'
-                    ),
-                  ),
-                  )
-                ),
-                Positioned(
-                  top:MediaQuery.of(context).size.height * (678/844),
-                  left: (65/390) * MediaQuery.of(context).size.width ,
-                  child: SizedBox(
-                    height: MediaQuery.of(context).size.height*(50/844),
-                    width: MediaQuery.of(context).size.width*(260/390),
-                    child: ElevatedButton(
-                      onPressed: () {
-                        FocusManager.instance.primaryFocus?.unfocus();
-                        // widget.data['${widget.id}'] = inputController.text;
-                        if((widget.data['${widget.id}']==null||!isbutton) == false){
-                            if(inputController.text!=''){
-                            widget.data['${widget.id}'] = {'answer':inputController.text};}
-                            print(widget.data);
-                            widget.controller.nextPage(
-                              duration: Duration(milliseconds: 500),
-                              curve: Curves.easeIn,
-                            );
+                  )),
+              Positioned(
+                top: MediaQuery.of(context).size.height * (678 / 844),
+                left: (65 / 390) * MediaQuery.of(context).size.width,
+                child: SizedBox(
+                  height: MediaQuery.of(context).size.height * (50 / 844),
+                  width: MediaQuery.of(context).size.width * (260 / 390),
+                  child: ElevatedButton(
+                    onPressed: () {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                      // widget.data['${widget.id}'] = inputController.text;
+                      if ((widget.data["${widget.id}"] == null || !isbutton) ==
+                          false) {
+                        if (inputController.text != '') {
+                          widget.data["q${widget.id}"] = {
+                            "answer": "${inputController.text}"
+                          };
                         }
-                        
-                      },
-                      child: Text('Next',style: TextStyle(
+                        print(widget.data);
+                        widget.controller.nextPage(
+                          duration: Duration(milliseconds: 500),
+                          curve: Curves.easeIn,
+                        );
+                      }
+                    },
+                    child: Text(
+                      'Next',
+                      style: TextStyle(
                           fontSize: 16,
                           fontFamily: 'Inter',
-                          fontWeight: FontWeight.w300
-                      ),),
-                      
-                      style: ButtonStyle(
-                         backgroundColor:(widget.data['${widget.id}']==null||!isbutton)?
-                          MaterialStateProperty.all<Color>(Color(0xffCCCCCC)):
-                          MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                        // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                              RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(6.0)
-                              )
-                          )
-                      ),
+                          fontWeight: FontWeight.w300),
                     ),
+                    style: ButtonStyle(
+                        backgroundColor:
+                            (widget.data["q${widget.id}"] == null || !isbutton)
+                                ? MaterialStateProperty.all<Color>(
+                                    Color(0xffCCCCCC))
+                                : MaterialStateProperty.all<Color>(
+                                    Color(0xff691A47)),
+                        // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                                RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(6.0)))),
                   ),
-            
                 ),
-              ],
-            ),
-          ],
-        ),
-      );
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
