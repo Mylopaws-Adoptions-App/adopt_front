@@ -21,7 +21,7 @@ class _NumberState extends State<Number> {
   @override
   void initState() {
     super.initState();
-    if (widget.data["${widget.id}"] == null) {
+    if (widget.data['"${widget.id}"'] == null) {
       setState(() {
         isbutton = false;
       });
@@ -90,8 +90,8 @@ class _NumberState extends State<Number> {
                     width: (300 / 390) * MediaQuery.of(context).size.width,
                     child: TextField(
                       onChanged: (value) {
-                        widget.data["${widget.id}"] = {
-                          "answer": "${numberController.text}"
+                        widget.data['"${widget.id}"'] = {
+                          '"answer"': '"${numberController.text}"'
                         };
                         setState(() {
                           if (value != '') {
@@ -118,8 +118,8 @@ class _NumberState extends State<Number> {
                               width: 2.0,
                             ),
                           ),
-                          hintText: widget.data["${widget.id}"] != null
-                              ? widget.data["${widget.id}"]["answer"]
+                          hintText: widget.data['"${widget.id}"'] != null
+                              ? widget.data['"${widget.id}"']['"answer"']
                               : 'Enter'),
                     ),
                   )),
@@ -133,11 +133,12 @@ class _NumberState extends State<Number> {
                     onPressed: () {
                       FocusManager.instance.primaryFocus?.unfocus();
                       // widget.data['${widget.id}'] = numberController.text;
-                      if ((widget.data["${widget.id}"] == null || !isbutton) ==
+                      if ((widget.data['"${widget.id}"'] == null ||
+                              !isbutton) ==
                           false) {
                         if (numberController.text != '') {
-                          widget.data["${widget.id}"] = {
-                            "answer": "${numberController.text}"
+                          widget.data['"${widget.id}"'] = {
+                            '"answer"': '"${numberController.text}"'
                           };
                         }
                         print(widget.data);

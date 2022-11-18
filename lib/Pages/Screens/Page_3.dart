@@ -39,14 +39,14 @@ class _ChatscreenState extends State<Chatscreen>
       print(result["results"]);
       print(result["results"][0]['static_id']);
       for (int i = 0; i < result['count']; i++) {
-        (result["results"][0]['last_message']['text'] != null)
+        (result["results"][i]['last_message']['text'] != null)
             ? chatmodel.add(ChatModel(
-                name: result["results"][0]['user']['username'],
-                currentMessage: result["results"][0]['last_message']['text'],
-                roomId: result["results"][0]['static_id']))
+                name: result["results"][i]['user']['username'],
+                currentMessage: result["results"][i]['last_message']['text'],
+                roomId: result["results"][i]['static_id']))
             : chatmodel.add(ChatModel(
-                name: result["results"][0]['user']['username'],
-                roomId: result["results"][0]['static_id']));
+                name: result["results"][i]['user']['username'],
+                roomId: result["results"][i]['static_id']));
       }
       setState(() {
         isLoading = false;

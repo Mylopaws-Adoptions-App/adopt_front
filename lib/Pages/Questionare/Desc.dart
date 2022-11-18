@@ -78,8 +78,8 @@ class _DescriptiveState extends State<Descriptive> {
                     height: (250 / 844) * MediaQuery.of(context).size.height,
                     child: TextField(
                         onChanged: (value) {
-                          widget.data["${widget.id}"] = {
-                            "answer": "${descController.text}"
+                          widget.data['"${widget.id}"'] = {
+                            '"answer"': '"${descController.text}"'
                           };
                           setState(() {
                             if (value != '') {
@@ -105,8 +105,8 @@ class _DescriptiveState extends State<Descriptive> {
                                 color: Color(0xff691A47),
                               ),
                             ),
-                            hintText: widget.data["${widget.id}"] != null
-                                ? widget.data["${widget.id}"]["answer"]
+                            hintText: widget.data['"${widget.id}"'] != null
+                                ? widget.data['"${widget.id}"']['"answer"']
                                 : 'Anything you would like to write ...',
                             hintStyle: TextStyle(
                                 color: Color(0xff999999), fontSize: 12))),
@@ -133,11 +133,12 @@ class _DescriptiveState extends State<Descriptive> {
                     onPressed: () {
                       FocusManager.instance.primaryFocus?.unfocus();
                       // widget.data['${widget.id}'] = descController.text;
-                      if ((widget.data["${widget.id}"] == null || !isbutton) ==
+                      if ((widget.data['"${widget.id}"'] == null ||
+                              !isbutton) ==
                           false) {
                         if (descController.text != '') {
-                          widget.data["${widget.id}"] = {
-                            "answer": "${descController.text}"
+                          widget.data['"${widget.id}"'] = {
+                            '"answer"': '"${descController.text}"'
                           };
                         }
                         print(widget.data);
@@ -156,7 +157,7 @@ class _DescriptiveState extends State<Descriptive> {
                     ),
                     style: ButtonStyle(
                         backgroundColor:
-                            (widget.data["${widget.id}"] == null || !isbutton)
+                            (widget.data['"${widget.id}"'] == null || !isbutton)
                                 ? MaterialStateProperty.all<Color>(
                                     Color(0xffCCCCCC))
                                 : MaterialStateProperty.all<Color>(

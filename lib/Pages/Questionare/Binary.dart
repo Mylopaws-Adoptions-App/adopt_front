@@ -147,8 +147,8 @@ class _BinaryState extends State<Binary> {
                 child: ElevatedButton(
                   onPressed: () {
                     // widget.data['${widget.id}'] = is_yes?'Yes':'No';
-                    widget.data["${widget.id}"] = {
-                      "answer": is_yes ? "Yes" : "No"
+                    widget.data['"${widget.id}"'] = {
+                      '"answer"': is_yes ? '"Yes"' : '"No"'
                     };
                     print(widget.data);
                     widget.controller.nextPage(

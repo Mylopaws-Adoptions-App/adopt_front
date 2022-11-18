@@ -19,7 +19,7 @@ class _SwipeCardState extends State<SwipeCard> {
   void initState() {
     print('owner profile type');
     print(widget.ownerProfile.data);
-    String ownerDetails = widget.ownerProfile.data;
+    // String ownerDetails = widget.ownerProfile.data;
     super.initState();
   }
 
@@ -51,8 +51,9 @@ class _SwipeCardState extends State<SwipeCard> {
 
                         //TODO: ASK FOR ANIMAL IMAGE IN API
                         image: DecorationImage(
-                            image:
-                                Image.network(widget.ownerProfile.photo).image,
+                            image: Image.network(
+                                    widget.ownerProfile.photos[0]['path'])
+                                .image,
                             fit: BoxFit.cover),
                         // image: DecorationImage(
                         //   image: AssetImage(widget.animalProfile.imageList![0]),
@@ -90,7 +91,7 @@ class _SwipeCardState extends State<SwipeCard> {
                 height: 40,
               ),
               Text(
-                widget.ownerProfile.data,
+                widget.ownerProfile.data['7']['answer'],
                 textAlign: TextAlign.center,
                 // style: TextStyle(
 
@@ -115,9 +116,15 @@ class _SwipeCardState extends State<SwipeCard> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      SpecialityChip(speciality: "Anything"),
-                      SpecialityChip(speciality: "Anything"),
-                      SpecialityChip(speciality: "Anything"),
+                      SpecialityChip(
+                          speciality:
+                              "Age : ${widget.ownerProfile.data['2']['answer']}"),
+                      SpecialityChip(
+                          speciality:
+                              "Allergy? : ${widget.ownerProfile.data['4']['answer']}"),
+                      SpecialityChip(
+                          speciality:
+                              "Pet Tied? : ${widget.ownerProfile.data['5']['answer']}"),
                     ],
                   ),
                   SizedBox(
@@ -126,11 +133,15 @@ class _SwipeCardState extends State<SwipeCard> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SpecialityChip(speciality: "Anything"),
+                      SpecialityChip(
+                          speciality:
+                              "Commitment:${widget.ownerProfile.data['6']['answer']}"),
                       SizedBox(
                         width: 12,
                       ),
-                      SpecialityChip(speciality: "Anything"),
+                      SpecialityChip(
+                          speciality:
+                              "${widget.ownerProfile.data['8']['answer']}"),
                     ],
                   )
                 ],
@@ -139,20 +150,26 @@ class _SwipeCardState extends State<SwipeCard> {
                 height: 20,
               ),
               Container(
-                padding: EdgeInsets.all(16),
-                width: 330,
-                height: 100,
-                decoration: BoxDecoration(
-                    color: Color(0xff6B1B48),
-                    borderRadius: BorderRadius.circular(20)),
-                child: Text(
-                  widget.ownerProfile.data,
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 10),
-                ),
-              )
+                  padding: EdgeInsets.all(16),
+                  width: 330,
+                  height: 177,
+                  decoration: BoxDecoration(
+                      color: Color(0xff6B1B48),
+                      borderRadius: BorderRadius.circular(20)),
+                  child: GridView.count(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 10,
+                    children: [
+                      Container(
+                        child: Image.network(
+                            widget.ownerProfile.photos[1]['path']),
+                      ),
+                      Container(
+                        child: Image.network(
+                            widget.ownerProfile.photos[2]['path']),
+                      )
+                    ],
+                  ))
             ],
           ),
         ),
@@ -176,7 +193,7 @@ class SpecialityChip extends StatelessWidget {
       child: Center(
           child: Text(
         speciality!,
-        style: TextStyle(fontSize: 12),
+        style: TextStyle(fontSize: 10),
       )),
     );
   }

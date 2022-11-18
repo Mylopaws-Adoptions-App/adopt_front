@@ -21,7 +21,7 @@ class _InputState extends State<Input> {
   @override
   void initState() {
     super.initState();
-    if (widget.data["${widget.id}"] == null) {
+    if (widget.data['"${widget.id}"'] == null) {
       setState(() {
         isbutton = false;
       });
@@ -90,8 +90,8 @@ class _InputState extends State<Input> {
                     width: (300 / 390) * MediaQuery.of(context).size.width,
                     child: TextField(
                       onChanged: (value) {
-                        widget.data["${widget.id}"] = {
-                          "answer": "${inputController.text}"
+                        widget.data['"${widget.id}"'] = {
+                          '"answer"': '"${inputController.text}"'
                         };
                         setState(() {
                           if (value != '') {
@@ -118,8 +118,8 @@ class _InputState extends State<Input> {
                               width: 2.0,
                             ),
                           ),
-                          hintText: (widget.data["${widget.id}"] != null)
-                              ? widget.data["${widget.id}"]["answer"]
+                          hintText: (widget.data['"${widget.id}"'] != null)
+                              ? widget.data['"${widget.id}"']['"answer"']
                               : 'Enter'),
                     ),
                   )),
@@ -133,11 +133,12 @@ class _InputState extends State<Input> {
                     onPressed: () {
                       FocusManager.instance.primaryFocus?.unfocus();
                       // widget.data['${widget.id}'] = inputController.text;
-                      if ((widget.data["${widget.id}"] == null || !isbutton) ==
+                      if ((widget.data['"${widget.id}"'] == null ||
+                              !isbutton) ==
                           false) {
                         if (inputController.text != '') {
-                          widget.data["q${widget.id}"] = {
-                            "answer": "${inputController.text}"
+                          widget.data['"${widget.id}"'] = {
+                            '"answer"': '"${inputController.text}"'
                           };
                         }
                         print(widget.data);
@@ -156,7 +157,7 @@ class _InputState extends State<Input> {
                     ),
                     style: ButtonStyle(
                         backgroundColor:
-                            (widget.data["q${widget.id}"] == null || !isbutton)
+                            (widget.data['"${widget.id}"'] == null || !isbutton)
                                 ? MaterialStateProperty.all<Color>(
                                     Color(0xffCCCCCC))
                                 : MaterialStateProperty.all<Color>(

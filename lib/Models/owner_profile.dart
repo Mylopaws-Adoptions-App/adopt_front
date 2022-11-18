@@ -4,14 +4,14 @@ import 'package:equatable/equatable.dart';
 class OwnerProfile extends Equatable {
   final String id;
   final String name;
-  final String photo;
-  final String data;
+  final Map<String, dynamic> data;
+  final List photos;
   // final Animal animalType;
 
   OwnerProfile(
       {required this.id,
       required this.name,
-      required this.photo,
+      required this.photos,
       required this.data
       // required this.description,
       // required this.specialDescription,
@@ -23,21 +23,18 @@ class OwnerProfile extends Equatable {
     // imageList = imageList ?? [];
   }
 
-  OwnerProfile copyWith({
-    String? id,
-    String? name,
-    String? photo,
-    String? data,
-    // String? description,
-    // String? specialDescription,
-    // Animal? animalType,
-    // List<String>? imageList,
-    // List<String>? specialities,
-  }) {
+  OwnerProfile copyWith(
+      {String? id, String? name, Map<String, dynamic>? data, List? photos
+      // String? description,
+      // String? specialDescription,
+      // Animal? animalType,
+      // List<String>? imageList,
+      // List<String>? specialities,
+      }) {
     return OwnerProfile(
         id: id ?? this.id,
         name: name ?? this.name,
-        photo: photo ?? this.photo,
+        photos: photos ?? this.photos,
         data: data ?? this.data
         // description: description ?? this.description,
         // specialDescription: specialDescription ?? this.specialDescription,
@@ -51,7 +48,7 @@ class OwnerProfile extends Equatable {
   List<Object?> get props => [
         id,
         name,
-        photo,
+        photos,
         data
         // description,
         // specialDescription,

@@ -87,17 +87,12 @@ class _Page1OwnerState extends State<Page1Owner> {
           // print("TOTAL ANIMALS ----> " + cards.length.toString());
           //TODO: THIS FUNCTIONALITY NEEDS TO BE ADDED IN BLOC AFTER CHANGE IN API FOR ANIMAL TYPE
           state.ownerProfiles.forEach((owner) {
-            print('testing');
             print(owner['data']);
-            print(owner['data'][0]);
             OwnerProfile _ownerProfile = OwnerProfile(
                 id: owner['user'].toString(),
-                name: owner['username'],
-                photo: owner['photo'][0]['path'],
-                // owner['photo'],
-                data: 'Data added'
-                //  owner['data']['1']['answer']
-                );
+                name: owner['data']['1']['answer'],
+                photos: owner['photo'],
+                data: owner['data']);
             cards.add(SwipeCard(ownerProfile: _ownerProfile));
             ids.add(_ownerProfile.id);
             print(ids);

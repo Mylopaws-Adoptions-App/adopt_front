@@ -84,16 +84,18 @@ class _Page1State extends State<Page1> {
           if (_animal == Animal.DOG) {
             state.animalProfiles.forEach((animal) {
               print('shiv');
+              print(animal['photo']);
               print(animal['data']);
 
-              print(animal['data']['q1']['answer']);
-              if (animal['data']['q1']['answer'] == 'Dog') {
+              print(animal['data']['1']['answer']);
+              if (animal['data']['1']['answer'] == 'Dog') {
                 print('this is dog');
                 AnimalProfile _animalProfile = AnimalProfile(
                     id: animal['id'].toString(),
                     name: animal['name'],
                     video: animal['video'],
-                    data: animal['data']['q1']['answer']);
+                    photos: animal['photo'],
+                    data: animal['data']);
                 cards.add(SwipeCard(animalProfile: _animalProfile));
                 ids.add(_animalProfile.id);
                 print(ids);
@@ -106,9 +108,10 @@ class _Page1State extends State<Page1> {
                 print('this is cat');
                 AnimalProfile _animalProfile = AnimalProfile(
                     id: animal['id'].toString(),
-                    name: animal['name'],
+                    name: animal['data']['2']['answer'],
                     video: animal['video'],
-                    data: animal['data']['1']['answer']);
+                    photos: animal['photo'],
+                    data: animal['data']);
                 cards.add(SwipeCard(animalProfile: _animalProfile));
                 ids.add(_animalProfile.id);
                 print(ids);
