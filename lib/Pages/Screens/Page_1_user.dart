@@ -27,8 +27,8 @@ class _Page1OwnerState extends State<Page1Owner> {
 
   List<Widget> cards = [];
   List ids = [];
-
-  void checkmatch(String id) async {
+  List ownphoto = [];
+  void checkmatch(String id, String ownImage) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
@@ -53,6 +53,7 @@ class _Page1OwnerState extends State<Page1Owner> {
           MaterialPageRoute(
               builder: (context) => MatchedPage(
                     Owner: jsonresponse['pets'][0]['photo'][0]['path'],
+                    pet: ownImage,
                   )),
         );
       }
@@ -87,15 +88,18 @@ class _Page1OwnerState extends State<Page1Owner> {
           // print("TOTAL ANIMALS ----> " + cards.length.toString());
           //TODO: THIS FUNCTIONALITY NEEDS TO BE ADDED IN BLOC AFTER CHANGE IN API FOR ANIMAL TYPE
           state.ownerProfiles.forEach((owner) {
-            print(owner['data']);
-            OwnerProfile _ownerProfile = OwnerProfile(
-                id: owner['user'].toString(),
-                name: owner['data']['1']['answer'],
-                photos: owner['photo'],
-                data: owner['data']);
-            cards.add(SwipeCard(ownerProfile: _ownerProfile));
-            ids.add(_ownerProfile.id);
-            print(ids);
+            if (owner['data'] != null) {
+              print(owner['data']['1']);
+              OwnerProfile _ownerProfile = OwnerProfile(
+                  id: owner['user'].toString(),
+                  name: owner['data']['1']['answer'],
+                  photos: owner['photo'],
+                  data: owner['data']);
+              cards.add(SwipeCard(ownerProfile: _ownerProfile));
+              ids.add(_ownerProfile.id);
+              ownphoto.add(_ownerProfile.photos[0]['path']);
+              print(ids);
+            }
           });
           print(ids.reversed);
 
@@ -107,6 +111,15 @@ class _Page1OwnerState extends State<Page1Owner> {
                     height: MediaQuery.of(context).size.height,
                     width: MediaQuery.of(context).size.width,
                   ),
+                  Positioned(
+                      top: MediaQuery.of(context).size.height * 0.4,
+                      left: MediaQuery.of(context).size.width * 0.15,
+                      child: Container(
+                        child: Text(
+                          'No one left to swipe.\n Please click refresh button on top left.',
+                          textAlign: TextAlign.center,
+                        ),
+                      )),
                   Positioned(
                     top: MediaQuery.of(context).size.height * (76 / 844),
                     left: (20.89 / 390) * MediaQuery.of(context).size.width,
@@ -139,10 +152,11 @@ class _Page1OwnerState extends State<Page1Owner> {
                         controller: swiperController,
                         onSwipe: (int index, AppinioSwiperDirection direction) {
                           // print("LENGTH ------> " + cards.length.toString());
+
                           if (direction == AppinioSwiperDirection.right) {
                             print("RIGHT SWIPED");
                             print(index);
-                            checkmatch(ids[index]);
+                            checkmatch(ids[index], ownphoto[index]);
                             print(ids[index]);
                           } else {
                             print("LEFT SWIPED");

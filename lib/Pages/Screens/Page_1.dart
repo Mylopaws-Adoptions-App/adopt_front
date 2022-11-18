@@ -25,8 +25,9 @@ class _Page1State extends State<Page1> {
 
   List<Widget> cards = [];
   List ids = [];
+  List ownphotos = [];
 
-  void checkmatch(String id) async {
+  void checkmatch(String id, String ownImage) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
@@ -48,7 +49,11 @@ class _Page1State extends State<Page1> {
         var image = jsonresponse['pets'][0]['photo'][0]['path'];
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => MatchedPage(Owner: image)),
+          MaterialPageRoute(
+              builder: (context) => MatchedPage(
+                    Owner: image,
+                    pet: ownImage,
+                  )),
         );
       }
     } else {
@@ -114,6 +119,7 @@ class _Page1State extends State<Page1> {
                     data: animal['data']);
                 cards.add(SwipeCard(animalProfile: _animalProfile));
                 ids.add(_animalProfile.id);
+                ownphotos.add(_animalProfile.photos[0]['path']);
                 print(ids);
               }
             });
@@ -378,7 +384,7 @@ class _Page1State extends State<Page1> {
                           if (direction == AppinioSwiperDirection.right) {
                             print("RIGHT SWIPED");
                             print(index);
-                            checkmatch(ids[index]);
+                            checkmatch(ids[index], ownphotos[index]);
                             print(ids[index]);
                           } else {
                             print("LEFT SWIPED");

@@ -12,7 +12,7 @@ class _Page2State extends State<Page2> {
       color: Colors.white,
       child: Center(
         child: Text(
-          "Page Number 2",
+          "Coming Soon",
           style: TextStyle(
             color: Colors.black,
             fontSize: 45,

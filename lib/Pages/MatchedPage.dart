@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 class MatchedPage extends StatefulWidget {
   final String Owner;
+  final String pet;
   // final String Pet;
-  const MatchedPage({super.key, required this.Owner});
+  const MatchedPage({super.key, required this.Owner, required this.pet});
 
   @override
   State<MatchedPage> createState() => _MatchedPageState();
@@ -51,8 +52,7 @@ class _MatchedPageState extends State<MatchedPage> {
                     left: MediaQuery.of(context).size.width / 3.5,
                     child: CircleAvatar(
                       backgroundColor: Colors.transparent,
-                      backgroundImage:
-                          AssetImage("images/unsplash_MTZTGvDsHFY.png"),
+                      backgroundImage: Image.network(widget.pet).image,
                       radius: 45,
                     ),
                   ),

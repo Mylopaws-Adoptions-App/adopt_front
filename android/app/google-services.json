@@ -15,6 +15,30 @@
       },
       "oauth_client": [
         {
+          "client_id": "802587643947-6luevubt2jig555u4j73b5n81buk3mpm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.mylos_adoption_app",
+            "certificate_hash": "454f5c7bed851eea23f3506eb4bf9f4891e50d0e"
+          }
+        },
+        {
+          "client_id": "802587643947-ctg8u56qsg900a1rpjbs7s4fondqh0qk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.mylos_adoption_app",
+            "certificate_hash": "8b73a73c5129d856c25cec98441eefc0684dcef0"
+          }
+        },
+        {
+          "client_id": "802587643947-kv1p6kjpt5sn3jslujhhs1kl9ji5ouml.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.mylos_adoption_app",
+            "certificate_hash": "0041f9b7d1ec6708fc8c06658fe6f3ce7072f2b7"
+          }
+        },
+        {
           "client_id": "802587643947-sl6iisc7s56risekjgrmgafra580nj2b.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -38,6 +62,13 @@
             {
               "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "802587643947-ooaacv4ik5uu07l2m8v9563qmolddadv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mylosAdoptionApp"
+              }
             }
           ]
         }
@@ -75,6 +106,13 @@
             {
               "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "802587643947-ooaacv4ik5uu07l2m8v9563qmolddadv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mylosAdoptionApp"
+              }
             }
           ]
         }
@@ -152,6 +190,13 @@
             {
               "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "802587643947-ooaacv4ik5uu07l2m8v9563qmolddadv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mylosAdoptionApp"
+              }
             }
           ]
         }

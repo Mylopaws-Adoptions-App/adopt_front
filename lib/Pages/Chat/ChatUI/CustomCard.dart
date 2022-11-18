@@ -24,12 +24,12 @@ class CustomCard extends StatelessWidget {
         children: [
           ListTile(
             leading: CircleAvatar(
-              backgroundImage: AssetImage('images/dog_image.png'),
+              backgroundImage: Image.network(chatModel.icon!).image,
               radius: 30,
               backgroundColor: Colors.blueGrey,
             ),
             title: Text(
-              chatModel.name,
+              chatModel.chatname,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w500,

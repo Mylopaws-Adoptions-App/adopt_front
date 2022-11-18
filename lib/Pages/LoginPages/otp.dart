@@ -140,31 +140,36 @@ class _OtpPageState extends State<OtpPage> {
   void verifyOTP() async {
     print('yash i sinside otp');
     print(otp);
+    await register();
     PhoneAuthCredential credential =
         PhoneAuthProvider.credential(verificationId: widget.id, smsCode: otp);
 
-    await auth.signInWithCredential(credential).then((value) {
-      register();
-      print("You are logged in successfully");
-      Fluttertoast.showToast(
-          msg: "You are logged in successfully",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.CENTER,
-          timeInSecForIosWeb: 1,
-          backgroundColor: Colors.red,
-          textColor: Colors.white,
-          fontSize: 16.0);
-      Navigator.push(context, MaterialPageRoute(builder: (
-        context,
-      ) {
-        return QuestionPages(
-          type: widget.type,
-        );
-      }));
-    });
+    try {
+      await auth.signInWithCredential(credential).then((value) {
+        register();
+        print("You are logged in successfully");
+        Fluttertoast.showToast(
+            msg: "You are logged in successfully",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.CENTER,
+            timeInSecForIosWeb: 1,
+            backgroundColor: Colors.red,
+            textColor: Colors.white,
+            fontSize: 16.0);
+      });
+    } catch (e) {
+      //TODO: FIXXXXX
+    }
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (
+      context,
+    ) {
+      return QuestionPages(
+        type: widget.type,
+      );
+    }));
   }
 
-  void register() async {
+  Future<void> register() async {
     final storage = new FlutterSecureStorage();
     final plainText = widget.mobile;
     final key = "mylopaws is getting a new app...";

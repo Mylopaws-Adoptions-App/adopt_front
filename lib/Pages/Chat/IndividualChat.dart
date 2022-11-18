@@ -197,7 +197,8 @@ class _IndividualPageState extends State<IndividualPage> {
                             width: 2,
                           ),
                           CircleAvatar(
-                            backgroundImage: AssetImage('images/dog_image.png'),
+                            backgroundImage:
+                                Image.network(widget.chatModel.icon!).image,
                             radius: 20,
                             backgroundColor: Colors.blueGrey,
                           ),
@@ -213,7 +214,7 @@ class _IndividualPageState extends State<IndividualPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.chatModel.name,
+                              widget.chatModel.chatname,
                               style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w500,

@@ -68,7 +68,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
     var jsonResponse = json.decode(response.body);
     if (jsonResponse != null) {
       await storage.write(key: 'token', value: jsonResponse['key']);
-      Navigator.push(context, MaterialPageRoute(builder: (
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (
         context,
       ) {
         return TestScreen(

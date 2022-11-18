@@ -37,22 +37,28 @@ class _ChatscreenState extends State<Chatscreen>
       var jsonResponse = await response.stream.bytesToString();
       var result = jsonDecode(jsonResponse);
       print(result["results"]);
-      print(result["results"][0]['static_id']);
-      for (int i = 0; i < result['count']; i++) {
-        (result["results"][i]['last_message']['text'] != null)
-            ? chatmodel.add(ChatModel(
-                name: result["results"][i]['user']['username'],
-                currentMessage: result["results"][i]['last_message']['text'],
-                roomId: result["results"][i]['static_id']))
-            : chatmodel.add(ChatModel(
-                name: result["results"][i]['user']['username'],
-                roomId: result["results"][i]['static_id']));
+      // print(result["results"][0]['static_id']);
+      if (result['results'] != []) {
+        for (int i = 0; i < result['count']; i++) {
+          (result["results"][i]['last_message'] != null)
+              ? chatmodel.add(ChatModel(
+                  icon: result["results"][i]['user']['photo'][0]['path'],
+                  chatname: result["results"][i]['user']['data']['1']['answer'],
+                  name: result["results"][i]['user']['username'],
+                  currentMessage: result["results"][i]['last_message']['text'],
+                  roomId: result["results"][i]['static_id']))
+              : chatmodel.add(ChatModel(
+                  icon: result["results"][i]['user']['photo'][0]['path'],
+                  chatname: result["results"][i]['user']['data']['1']['answer'],
+                  name: result["results"][i]['user']['username'],
+                  roomId: result["results"][i]['static_id']));
+        }
+        setState(() {
+          isLoading = false;
+        });
+        print('chatmodel');
+        // print(chatmodel[0]);
       }
-      setState(() {
-        isLoading = false;
-      });
-      print('chatmodel');
-      print(chatmodel[0]);
 
       // return result;
     } else {

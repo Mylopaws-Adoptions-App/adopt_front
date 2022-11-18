@@ -33,7 +33,7 @@ class _SwipeCardState extends State<SwipeCard> {
         },
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-          height: MediaQuery.of(context).size.height * 0.9,
+          height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width - 32,
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10), color: Colors.white),
