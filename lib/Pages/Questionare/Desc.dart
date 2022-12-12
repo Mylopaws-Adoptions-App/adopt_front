@@ -71,11 +71,11 @@ class _DescriptiveState extends State<Descriptive> {
                 ),
               ),
               Positioned(
-                  top: MediaQuery.of(context).size.height * (273 / 844),
+                  top: MediaQuery.of(context).size.height * (433 / 844),
                   left: (45 / 390) * MediaQuery.of(context).size.width,
                   child: Container(
                     width: (300 / 390) * MediaQuery.of(context).size.width,
-                    height: (250 / 844) * MediaQuery.of(context).size.height,
+                    height: (150 / 844) * MediaQuery.of(context).size.height,
                     child: TextField(
                         onChanged: (value) {
                           widget.data['"${widget.id}"'] = {
@@ -112,7 +112,7 @@ class _DescriptiveState extends State<Descriptive> {
                                 color: Color(0xff999999), fontSize: 12))),
                   )),
               Positioned(
-                top: MediaQuery.of(context).size.height * (540 / 844),
+                top: MediaQuery.of(context).size.height * (590 / 844),
                 left: (286 / 390) * MediaQuery.of(context).size.width,
                 child: Text(
                   '100 words',

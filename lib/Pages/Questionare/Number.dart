@@ -5,12 +5,16 @@ class Number extends StatefulWidget {
   String question;
   //  List data = [];
   var data;
+  var data2;
+  bool type;
   int id;
   Number(
       {required this.id,
       required this.question,
       required this.controller,
-      required this.data});
+      required this.data,
+      required this.data2,
+      required this.type});
   @override
   State<Number> createState() => _NumberState();
 }
@@ -90,13 +94,20 @@ class _NumberState extends State<Number> {
                     width: (300 / 390) * MediaQuery.of(context).size.width,
                     child: TextField(
                       onChanged: (value) {
-                        widget.data['"${widget.id}"'] = {
-                          '"answer"': '"${numberController.text}"'
-                        };
+                        if (widget.type && widget.id < 5) {
+                          widget.data2['"${widget.id}"'] = {
+                            '"answer"': '"${numberController.text}"'
+                          };
+                        } else {
+                          widget.data['"${widget.id}"'] = {
+                            '"answer"': '"${numberController.text}"'
+                          };
+                        }
                         setState(() {
                           if (value != '') {
                             isbutton = true;
                           }
+                          print('isbutton');
                           print(isbutton);
                         });
                       },
@@ -147,6 +158,20 @@ class _NumberState extends State<Number> {
                           curve: Curves.easeIn,
                         );
                       }
+                      if ((widget.data2['"${widget.id}"'] == null ||
+                              !isbutton) ==
+                          false) {
+                        if (numberController.text != '') {
+                          widget.data2['"${widget.id}"'] = {
+                            '"answer"': '"${numberController.text}"'
+                          };
+                        }
+                        print(widget.data);
+                        widget.controller.nextPage(
+                          duration: Duration(milliseconds: 500),
+                          curve: Curves.easeIn,
+                        );
+                      }
                     },
                     child: Text(
                       'Next',
@@ -157,7 +182,7 @@ class _NumberState extends State<Number> {
                     ),
                     style: ButtonStyle(
                         backgroundColor:
-                            (widget.data['${widget.id}'] == null || !isbutton)
+                            (widget.data['"${widget.id}"'] == null || !isbutton)
                                 ? MaterialStateProperty.all<Color>(
                                     Color(0xffCCCCCC))
                                 : MaterialStateProperty.all<Color>(

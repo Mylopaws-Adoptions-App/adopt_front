@@ -73,7 +73,7 @@ class _BinaryState extends State<Binary> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(top: 30.0),
+              padding: const EdgeInsets.only(top: 75.0),
               child: Column(
                 children: <Widget>[
                   Padding(

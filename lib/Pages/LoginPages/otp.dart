@@ -2,11 +2,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:http/http.dart' as http;
 // import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'dart:convert';
-import 'package:encrypt/encrypt.dart' as enc;
+import 'package:mylos_adoption_app/Handlers/LoginHandler.dart';
+import 'package:mylos_adoption_app/Handlers/RegisterHandler.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
 
 class OtpPage extends StatefulWidget {
@@ -32,7 +30,6 @@ class _OtpPageState extends State<OtpPage> {
             height: MediaQuery.of(context).size.height,
             width: MediaQuery.of(context).size.width,
           ),
-
           Positioned(
             top: MediaQuery.of(context).size.height * (229.5 / 844),
             left: (-35 / 390) * MediaQuery.of(context).size.width,
@@ -73,24 +70,6 @@ class _OtpPageState extends State<OtpPage> {
                   color: Color(0x80000000)),
             ),
           ),
-          // Positioned(
-          //   top: MediaQuery.of(context).size.height * (300 / 844),
-          //   left: (110 / 390) * MediaQuery.of(context).size.width,
-          //   child: SizedBox(
-          //     width: 100,
-          //     child: TextField(
-          //       style: TextStyle(
-          //       color: Color(0x80000000)
-          //       ),
-          //       controller: otpController,
-          //       keyboardType: TextInputType.number,
-          //       decoration: const InputDecoration(
-          //       enabledBorder: UnderlineInputBorder(
-          //       borderSide: BorderSide(color: Color(0xFF000000))),
-          //       hintText: 'otp',
-          //       )),
-          //   )
-          // ),
           Positioned(
             top: MediaQuery.of(context).size.height * (275 / 844),
             left: (45 / 390) * MediaQuery.of(context).size.width,
@@ -115,7 +94,6 @@ class _OtpPageState extends State<OtpPage> {
               }, // end onSubmit
             ),
           ),
-
           Positioned(
               top: MediaQuery.of(context).size.height * (355 / 844),
               left: (164 / 390) * MediaQuery.of(context).size.width,
@@ -123,7 +101,7 @@ class _OtpPageState extends State<OtpPage> {
                 onPressed: () {
                   print(widget.id);
                   print('resend was presses');
-                  verifyOTP();
+                  verifyNumber(widget.mobile, '', widget.type, context);
                 },
                 child: Text(
                   'Resend',
@@ -138,16 +116,13 @@ class _OtpPageState extends State<OtpPage> {
   }
 
   void verifyOTP() async {
-    print('yash i sinside otp');
-    print(otp);
-    await register();
     PhoneAuthCredential credential =
         PhoneAuthProvider.credential(verificationId: widget.id, smsCode: otp);
 
     try {
-      await auth.signInWithCredential(credential).then((value) {
-        register();
-        print("You are logged in successfully");
+      await auth.signInWithCredential(credential).then((value) async {
+        login(widget.mobile, verificationIDRecieved, widget.type, context);
+        print("Place 4");
         Fluttertoast.showToast(
             msg: "You are logged in successfully",
             toastLength: Toast.LENGTH_SHORT,
@@ -156,93 +131,18 @@ class _OtpPageState extends State<OtpPage> {
             backgroundColor: Colors.red,
             textColor: Colors.white,
             fontSize: 16.0);
+        // Navigator.pushReplacement(context, MaterialPageRoute(builder: (
+        //   context,
+        // ) {
+        //   return QuestionPages(
+        //     type: widget.type,
+        //   );
+        // }));
       });
     } catch (e) {
+      print('error');
+      print(e);
       //TODO: FIXXXXX
-    }
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-      context,
-    ) {
-      return QuestionPages(
-        type: widget.type,
-      );
-    }));
-  }
-
-  Future<void> register() async {
-    final storage = new FlutterSecureStorage();
-    final plainText = widget.mobile;
-    final key = "mylopaws is getting a new app...";
-
-    //Encrypt
-    enc.Encrypted encrypted = encryptWithAES(key, plainText);
-    String encryptedBase64 = encrypted.base64;
-    print('Encrypted data in base64 encoding: $encryptedBase64');
-    var request = http.MultipartRequest(
-        'POST', Uri.parse('http://35.154.38.236:1337/api/registration/'));
-    request.fields.addAll({
-      'username': widget.mobile,
-      'password1': encryptedBase64,
-      'password2': encryptedBase64
-    });
-
-    var streamedResponse = await request.send();
-    var response = await http.Response.fromStream(streamedResponse);
-
-    if (response.statusCode >= 200 && response.statusCode < 300) {
-      print("Registered");
-      print(response.body);
-      var jsonResponse = json.decode(response.body);
-      if (jsonResponse != null) {
-        await storage.write(key: 'token', value: jsonResponse['key']);
-        jobSet();
-      }
-    } else {
-      print(response.reasonPhrase);
-    }
-  }
-
-  ///Encrypts the given plainText using the key. Returns encrypted data
-  enc.Encrypted encryptWithAES(String key, String plainText) {
-    final cipherKey = enc.Key.fromUtf8(key);
-    final encryptService =
-        enc.Encrypter(enc.AES(cipherKey, mode: enc.AESMode.cbc));
-    final initVector = enc.IV.fromUtf8(key.substring(0,
-        16)); //Here the IV is generated from key. This is for example only. Use some other text or random data as IV for better security.
-
-    enc.Encrypted encryptedData =
-        encryptService.encrypt(plainText, iv: initVector);
-    return encryptedData;
-  }
-
-  void jobSet() async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
-    var headers = {'Authorization': 'token $token'};
-    var request = http.MultipartRequest(
-        'PATCH', Uri.parse('http://35.154.38.236:1337/api/profile/'));
-    if (widget.type) {
-      request.fields.addAll({'job': 'Rescuer'});
-    } else if (!widget.type) {
-      request.fields.addAll({'job': 'Owner'});
-    }
-
-    request.headers.addAll(headers);
-
-    http.StreamedResponse response = await request.send();
-
-    if (response.statusCode >= 200 && response.statusCode < 300) {
-      print(await response.stream.bytesToString());
-
-      Navigator.push(context, MaterialPageRoute(builder: (
-        context,
-      ) {
-        return QuestionPages(
-          type: widget.type,
-        );
-      }));
-    } else {
-      print(response.reasonPhrase);
     }
   }
 }

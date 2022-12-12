@@ -1,10 +1,9 @@
-
 import 'package:flutter/material.dart';
 import 'package:mylos_adoption_app/Handlers/LoginHandler.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class LoginPage extends StatefulWidget {
-  bool type;
+  final bool type;
   LoginPage({required this.type});
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -88,7 +87,7 @@ class _LoginPageState extends State<LoginPage> {
                   decoration: const InputDecoration(
                     enabledBorder: UnderlineInputBorder(
                         borderSide: BorderSide(color: Color(0xFF000000))),
-                    hintText: '+91 XXXXX XXXXX',
+                    hintText: '97XXX XXXXX',
                   )),
             ),
           ),
@@ -104,7 +103,10 @@ class _LoginPageState extends State<LoginPage> {
                   setState(() {
                     circle = true;
                   });
-                  login(mobileController.text, verificationIDRecieved, widget.type, context);
+                  login('+91${mobileController.text}', verificationIDRecieved,
+                      widget.type, context);
+                  // verifyNumber('+91${mobileController.text}',
+                  //     verificationIDRecieved, widget.type, context);
                   print('insidegetotp');
                 },
                 child: circle
@@ -130,86 +132,4 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ]));
   }
-
-  // void verifyNumber() async {
-  //   await auth.verifyPhoneNumber(
-  //       phoneNumber: mobileController.text,
-  //       verificationCompleted: (PhoneAuthCredential credential) async {
-  //         await auth.signInWithCredential(credential).then((value) {
-  //           print('Logged in successfully');
-  //         });
-  //       },
-  //       verificationFailed: (FirebaseAuthException exception) {
-  //         print(exception.message);
-  //       },
-  //       codeSent: (String verificationId, int? resendToken) {
-  //         verificationIDRecieved = verificationId;
-  //         print('verify id');
-  //         print(verificationIDRecieved);
-  //         setState(() {
-  //           circle = false;
-  //         });
-  //         Navigator.push(context, MaterialPageRoute(builder: (
-  //           context,
-  //         ) {
-  //           return OtpPage(
-  //             id: verificationIDRecieved,
-  //             mobile: mobileController.text,
-  //             type: widget.type,
-  //           );
-  //         }));
-  //         setState(() {});
-  //       },
-  //       codeAutoRetrievalTimeout: (String verificationID) {});
-  // }
-
-  // void login() async {
-  //   SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-  //   final plainText = mobileController.text;
-  //   final key = "mylopaws is getting a new app...";
-
-  //   //Encrypt
-  //   enc.Encrypted encrypted = encryptWithAES(key, plainText);
-  //   String encryptedBase64 = encrypted.base64;
-  //   print('Encrypted data in base64 encoding: $encryptedBase64');
-  //   var request = http.MultipartRequest(
-  //       'POST', Uri.parse('http://43.205.5.221:1337/api/login/'));
-  //   request.fields.addAll({
-  //     'username': mobileController.text,
-  //     'password': encryptedBase64,
-  //   });
-
-  //   var streamedResponse = await request.send();
-  //   var response = await http.Response.fromStream(streamedResponse);
-
-  //   if (response.statusCode >= 200 && response.statusCode < 300) {
-  //     print("loggedin");
-  //     print(response.body);
-  //     var jsonResponse = json.decode(response.body);
-  //     if (jsonResponse != null) {
-  //       sharedPreferences.setString("token", jsonResponse['key']);
-  //       Navigator.push(context, MaterialPageRoute(builder: (
-  //         context,
-  //       ) {
-  //         return TestScreen();
-  //       }));
-  //     }
-  //   } else {
-  //     print(response.reasonPhrase);
-  //     verifyNumber();
-  //   }
-  // }
-
-  // ///Encrypts the given plainText using the key. Returns encrypted data
-  // enc.Encrypted encryptWithAES(String key, String plainText) {
-  //   final cipherKey = enc.Key.fromUtf8(key);
-  //   final encryptService =
-  //       enc.Encrypter(enc.AES(cipherKey, mode: enc.AESMode.cbc));
-  //   final initVector = enc.IV.fromUtf8(key.substring(0,
-  //       16)); //Here the IV is generated from key. This is for example only. Use some other text or random data as IV for better security.
-
-  //   enc.Encrypted encryptedData =
-  //       encryptService.encrypt(plainText, iv: initVector);
-  //   return encryptedData;
-  // }
 }

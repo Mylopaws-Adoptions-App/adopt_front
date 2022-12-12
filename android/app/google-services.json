@@ -64,10 +64,10 @@
               "client_type": 3
             },
             {
-              "client_id": "802587643947-ooaacv4ik5uu07l2m8v9563qmolddadv.apps.googleusercontent.com",
+              "client_id": "802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.mylosAdoptionApp"
+                "bundle_id": "com.example.mylosAdoptionApp.ansh"
               }
             }
           ]
@@ -108,10 +108,10 @@
               "client_type": 3
             },
             {
-              "client_id": "802587643947-ooaacv4ik5uu07l2m8v9563qmolddadv.apps.googleusercontent.com",
+              "client_id": "802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.mylosAdoptionApp"
+                "bundle_id": "com.example.mylosAdoptionApp.ansh"
               }
             }
           ]
@@ -192,10 +192,10 @@
               "client_type": 3
             },
             {
-              "client_id": "802587643947-ooaacv4ik5uu07l2m8v9563qmolddadv.apps.googleusercontent.com",
+              "client_id": "802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.mylosAdoptionApp"
+                "bundle_id": "com.example.mylosAdoptionApp.ansh"
               }
             }
           ]

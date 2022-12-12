@@ -4,7 +4,8 @@ import '../../Models/chat/ChatModel.dart';
 import 'ChatUI/CustomCard.dart';
 
 class ChatPage extends StatefulWidget {
-  ChatPage({required this.chatmodels});
+  bool type;
+  ChatPage({required this.chatmodels, required this.type});
   final List<ChatModel> chatmodels;
   // final ChatModel sourchat;
 
@@ -19,10 +20,9 @@ class _ChatPageState extends State<ChatPage> {
       body: Stack(
         children: [
           Positioned(
-            top: 20,
             child: SizedBox(
               child: Padding(
-                padding: const EdgeInsets.only(top: 30.0, left: 20),
+                padding: const EdgeInsets.only(left: 20),
                 child: Text(
                   'Chat',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
@@ -31,10 +31,11 @@ class _ChatPageState extends State<ChatPage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 60.0),
+            padding: const EdgeInsets.only(top: 10.0),
             child: ListView.builder(
               itemCount: widget.chatmodels.length,
               itemBuilder: (contex, index) => CustomCard(
+                type: widget.type,
                 chatModel: widget.chatmodels[index],
                 // sourchat: widget.sourchat,
               ),

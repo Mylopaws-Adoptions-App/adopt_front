@@ -28,9 +28,11 @@ class _QuestionPagesState extends State<QuestionPages> {
   List<Widget> list = [];
   List mainData = [];
   List imagesData = [];
+  List imagesData2 = [];
   List videoData = [];
   int step = 1;
   var data = new Map();
+  var data2 = new Map();
   late String job;
 
   Future<List<Widget>> getPages() async {
@@ -45,13 +47,20 @@ class _QuestionPagesState extends State<QuestionPages> {
     var response = await http.Response.fromStream(streamedResponse);
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
-      print("got it");
-      print(response.body);
+      // print("got it");
+      // print(response.body);
       var jsonResponse = json.decode(response.body);
       if (jsonResponse != null) {
         print(jsonResponse.length);
-        for (int i = 0; i < jsonResponse.length; i++) {
-          print(jsonResponse["${i + 1}"]['type']);
+        for (int i = 0;
+            i < (widget.type ? (jsonResponse.length + 1) : jsonResponse.length);
+            i++) {
+          // print(jsonResponse["${i + 1}"]['type']);
+          if (widget.type) {
+            if (i == 8) {
+              continue;
+            }
+          }
           if (jsonResponse["${i + 1}"]['type'] == 'Boolean') {
             pages.add(Binary(
               id: i + 1,
@@ -83,6 +92,8 @@ class _QuestionPagesState extends State<QuestionPages> {
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
               data: data,
+              data2: data2,
+              type: widget.type,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'number') {
@@ -91,12 +102,17 @@ class _QuestionPagesState extends State<QuestionPages> {
               question: jsonResponse["${i + 1}"]['question'],
               controller: _controller,
               data: data,
+              data2: data2,
+              type: widget.type,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'images') {
             pages.add(ImagePage(
+              id: i + 1,
               controller: _controller,
               data: imagesData,
+              data2: imagesData2,
+              type: widget.type,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'video') {
@@ -182,7 +198,6 @@ class _QuestionPagesState extends State<QuestionPages> {
   void sendData() async {
     FlutterSecureStorage _secu = FlutterSecureStorage();
     // print(videoData[0]);
-    print(job);
     // List finaldata = [];
     var token = await _secu.read(key: 'token');
     print('token');
@@ -205,36 +220,69 @@ class _QuestionPagesState extends State<QuestionPages> {
     print(url);
     print(data);
     var request = http.MultipartRequest(reqType, Uri.parse(url));
-    // for (int i = 0; i < data.length; i++) {
-    //   finaldata[i] = {data[i][Key]}
-    // }
-    request.fields.addAll({
-      'data': '$data',
-    });
+    request.fields.addAll({'data': '$data'});
+    print('image data');
+    print(imagesData.length);
     for (var i = 0; i < imagesData.length; i++) {
+      print('image data');
+      print(imagesData[i]);
       request.files
           .add(await http.MultipartFile.fromPath('photo', imagesData[i]));
     }
-    if (videoData.length > 0) {
-      request.files
-          .add(await http.MultipartFile.fromPath('video', videoData[0]));
-    }
 
     request.headers.addAll(headers);
-    // print(request.fields);
-    // print(request.files[0]);
     print('hello2');
     http.StreamedResponse response = await request.send();
     print('req sent');
     if (response.statusCode >= 200 && response.statusCode < 300) {
       print(await response.stream.bytesToString());
-      print('hello');
+      print('success');
+      if (!widget.type) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) => TestScreen(type: widget.type)),
+        );
+      } else {
+        sendrescuerData();
+      }
+    } else {
+      print('failed');
+      print(response.reasonPhrase);
+      print(response.request);
+    }
+  }
+
+  void sendrescuerData() async {
+    FlutterSecureStorage _secu = FlutterSecureStorage();
+    var token = await _secu.read(key: 'token');
+    print('token');
+    print(token);
+    var headers = {'Authorization': 'token $token'};
+    String reqType = 'PATCH';
+    String url = 'http://35.154.38.236:1337/api/profile/';
+    print(reqType);
+    print(url);
+    print(data2);
+    var request = http.MultipartRequest(reqType, Uri.parse(url));
+    request.fields.addAll({'data': '$data2'});
+    for (var i = 0; i < imagesData2.length; i++) {
+      request.files
+          .add(await http.MultipartFile.fromPath('photo', imagesData2[i]));
+    }
+    request.headers.addAll(headers);
+    print('hello2');
+    http.StreamedResponse response = await request.send();
+    print('req sent');
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      print(await response.stream.bytesToString());
+      print('success of 2');
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => TestScreen(type: widget.type)),
       );
     } else {
-      print('failed');
+      print('failed of 2');
       print(response.reasonPhrase);
       print(response.request);
     }

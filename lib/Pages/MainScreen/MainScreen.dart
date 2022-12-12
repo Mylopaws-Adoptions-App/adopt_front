@@ -1,11 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
 // import 'package:iconly/iconly.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1_user.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_2.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4.dart';
+import 'package:mylos_adoption_app/Pages/Screens/Page_4_Adopter.dart';
 import 'dart:convert';
 // import 'dart:ffi';
 
@@ -25,9 +27,11 @@ class _TestScreenState extends State<TestScreen> {
     super.initState();
     pages = [
       widget.type ? Page1Owner() : Page1(),
+      //rescuer if true
       Page2(),
-      Chatscreen(),
-      Page4(),
+      // QuestionPages(type: true),
+      Chatscreen(widget.type),
+      widget.type ? Page4Adopter() : Page4(),
     ];
   }
 
@@ -55,13 +59,13 @@ class _TestScreenState extends State<TestScreen> {
                 icon: pageIndex == 0
                     ? const Icon(
                         // IconlyBold.home,
-                        Icons.home,
+                        Icons.home_rounded,
                         color: Color(0xff691A47),
                         size: 35,
                       )
                     : const Icon(
                         // IconlyLight.home,
-                        Icons.home,
+                        Icons.home_outlined,
                         color: Color(0xff999999),
                         size: 35,
                       ),
@@ -75,12 +79,12 @@ class _TestScreenState extends State<TestScreen> {
                 },
                 icon: pageIndex == 1
                     ? const Icon(
-                        CupertinoIcons.heart_solid,
+                        Icons.shopping_bag,
                         color: Color(0xff691A47),
                         size: 35,
                       )
                     : const Icon(
-                        CupertinoIcons.heart,
+                        Icons.shopping_bag_outlined,
                         color: Color(0xff999999),
                         size: 35,
                       ),

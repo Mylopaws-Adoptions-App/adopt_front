@@ -4,7 +4,8 @@ import '../../../Models/chat/ChatModel.dart';
 import '../IndividualChat.dart';
 
 class CustomCard extends StatelessWidget {
-  const CustomCard({required this.chatModel});
+  bool type;
+  CustomCard({required this.chatModel, required this.type});
   final ChatModel chatModel;
   // final ChatModel sourchat;
 
@@ -16,6 +17,7 @@ class CustomCard extends StatelessWidget {
             context,
             MaterialPageRoute(
                 builder: (contex) => IndividualPage(
+                      type: type,
                       chatModel: chatModel,
                       // sourchat: sourchat,
                     )));
@@ -24,12 +26,12 @@ class CustomCard extends StatelessWidget {
         children: [
           ListTile(
             leading: CircleAvatar(
-              backgroundImage: Image.network(chatModel.icon!).image,
+              backgroundImage: Image.network('${chatModel.icon}').image,
               radius: 30,
               backgroundColor: Colors.blueGrey,
             ),
             title: Text(
-              chatModel.chatname,
+              chatModel.name,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w500,

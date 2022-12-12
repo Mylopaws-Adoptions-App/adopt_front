@@ -1,6 +1,6 @@
 class ChatModel {
   String name;
-  String chatname;
+  // String chatname;
   String? icon;
   bool? isGroup;
   String? time;
@@ -11,7 +11,7 @@ class ChatModel {
   String roomId;
   ChatModel({
     required this.name,
-    required this.chatname,
+    // required this.chatname,
     this.icon,
     this.isGroup,
     this.time,

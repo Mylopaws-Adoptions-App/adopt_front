@@ -4,7 +4,6 @@ class Options extends StatefulWidget {
   String question;
   List options;
   PageController controller;
-  //  List data = [];
   var data;
   int id;
   Options(

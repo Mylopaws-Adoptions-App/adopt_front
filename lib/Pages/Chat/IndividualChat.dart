@@ -2,6 +2,7 @@
 //import 'dart:io';
 
 import 'dart:convert';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,8 @@ import 'package:web_socket_channel/io.dart';
 // import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 class IndividualPage extends StatefulWidget {
-  IndividualPage({required this.chatModel});
+  bool type;
+  IndividualPage({required this.chatModel, required this.type});
   final ChatModel chatModel;
   // final ChatModel sourchat;
 
@@ -198,7 +200,7 @@ class _IndividualPageState extends State<IndividualPage> {
                           ),
                           CircleAvatar(
                             backgroundImage:
-                                Image.network(widget.chatModel.icon!).image,
+                                Image.network('${widget.chatModel.icon}').image,
                             radius: 20,
                             backgroundColor: Colors.blueGrey,
                           ),
@@ -214,7 +216,7 @@ class _IndividualPageState extends State<IndividualPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.chatModel.chatname,
+                              widget.chatModel.name,
                               style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w500,
@@ -225,42 +227,17 @@ class _IndividualPageState extends State<IndividualPage> {
                       ),
                     ),
                     actions: [
-                      // IconButton(icon: Icon(Icons.videocam), onPressed: () {}),
-                      // IconButton(icon: Icon(Icons.call), onPressed: () {}),
-                      // PopupMenuButton<String>(
-                      //   padding: EdgeInsets.all(0),
-                      //   onSelected: (value) {
-                      //     print(value);
-                      //   },
-                      //   itemBuilder: (BuildContext contesxt) {
-                      //     return [
-                      //       PopupMenuItem(
-                      //         child: Text("View Contact"),
-                      //         value: "View Contact",
-                      //       ),
-                      //       PopupMenuItem(
-                      //         child: Text("Media, links, and docs"),
-                      //         value: "Media, links, and docs",
-                      //       ),
-                      //       PopupMenuItem(
-                      //         child: Text("Whatsapp Web"),
-                      //         value: "Whatsapp Web",
-                      //       ),
-                      //       PopupMenuItem(
-                      //         child: Text("Search"),
-                      //         value: "Search",
-                      //       ),
-                      //       PopupMenuItem(
-                      //         child: Text("Mute Notification"),
-                      //         value: "Mute Notification",
-                      //       ),
-                      //       PopupMenuItem(
-                      //         child: Text("Wallpaper"),
-                      //         value: "Wallpaper",
-                      //       ),
-                      //     ];
-                      //   },
-                      // ),
+                      InkWell(
+                        onTap: () async => await launchUrl(
+                            Uri.parse("https://wa.me/919718863691?text=Hello")),
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                              top: 8.0, right: 15, bottom: 10),
+                          child: SizedBox(
+                              width: 25,
+                              child: Image.asset('images/whatsapp.png')),
+                        ),
+                      )
                     ],
                   ),
                 ),

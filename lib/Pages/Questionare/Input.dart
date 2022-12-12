@@ -5,12 +5,16 @@ class Input extends StatefulWidget {
   String question;
   //  List data = [];
   var data;
+  var data2;
   int id;
+  bool type;
   Input(
       {required this.id,
       required this.question,
       required this.controller,
-      required this.data});
+      required this.data,
+      required this.data2,
+      required this.type});
   @override
   State<Input> createState() => _InputState();
 }
@@ -84,19 +88,26 @@ class _InputState extends State<Input> {
                 ),
               ),
               Positioned(
-                  top: MediaQuery.of(context).size.height * (351 / 844),
+                  top: MediaQuery.of(context).size.height * (411 / 844),
                   left: (45 / 390) * MediaQuery.of(context).size.width,
                   child: Container(
                     width: (300 / 390) * MediaQuery.of(context).size.width,
                     child: TextField(
                       onChanged: (value) {
-                        widget.data['"${widget.id}"'] = {
-                          '"answer"': '"${inputController.text}"'
-                        };
+                        if (widget.type && widget.id < 5) {
+                          widget.data2['"${widget.id}"'] = {
+                            '"answer"': '"${inputController.text}"'
+                          };
+                        } else {
+                          widget.data['"${widget.id}"'] = {
+                            '"answer"': '"${inputController.text}"'
+                          };
+                        }
                         setState(() {
                           if (value != '') {
                             isbutton = true;
                           }
+                          print('is button');
                           print(isbutton);
                         });
                       },
@@ -138,6 +149,20 @@ class _InputState extends State<Input> {
                           false) {
                         if (inputController.text != '') {
                           widget.data['"${widget.id}"'] = {
+                            '"answer"': '"${inputController.text}"'
+                          };
+                        }
+                        print(widget.data);
+                        widget.controller.nextPage(
+                          duration: Duration(milliseconds: 500),
+                          curve: Curves.easeIn,
+                        );
+                      }
+                      if ((widget.data2['"${widget.id}"'] == null ||
+                              !isbutton) ==
+                          false) {
+                        if (inputController.text != '') {
+                          widget.data2['"${widget.id}"'] = {
                             '"answer"': '"${inputController.text}"'
                           };
                         }

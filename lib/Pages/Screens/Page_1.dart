@@ -27,7 +27,7 @@ class _Page1State extends State<Page1> {
   List ids = [];
   List ownphotos = [];
 
-  void checkmatch(String id, String ownImage) async {
+  void checkmatch(String id) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
@@ -52,7 +52,7 @@ class _Page1State extends State<Page1> {
           MaterialPageRoute(
               builder: (context) => MatchedPage(
                     Owner: image,
-                    pet: ownImage,
+                    // pet: ownImage,
                   )),
         );
       }
@@ -92,13 +92,12 @@ class _Page1State extends State<Page1> {
               print(animal['photo']);
               print(animal['data']);
 
-              print(animal['data']['1']['answer']);
-              if (animal['data']['1']['answer'] == 'Dog') {
+              print(animal['data']['5']['answer']);
+              if (animal['data']['5']['answer'] == 'Dog') {
                 print('this is dog');
                 AnimalProfile _animalProfile = AnimalProfile(
                     id: animal['id'].toString(),
-                    name: animal['name'],
-                    video: animal['video'],
+                    name: animal['data']['6']['answer'],
                     photos: animal['photo'],
                     data: animal['data']);
                 cards.add(SwipeCard(animalProfile: _animalProfile));
@@ -109,17 +108,16 @@ class _Page1State extends State<Page1> {
             print(ids.reversed);
           } else if (_animal == Animal.CAT) {
             state.animalProfiles.forEach((animal) {
-              if (animal['data']['1']['answer'] == 'Cat') {
+              if (animal['data']['5']['answer'] == 'Cat') {
                 print('this is cat');
                 AnimalProfile _animalProfile = AnimalProfile(
                     id: animal['id'].toString(),
-                    name: animal['data']['2']['answer'],
-                    video: animal['video'],
+                    name: animal['data']['6']['answer'],
                     photos: animal['photo'],
                     data: animal['data']);
                 cards.add(SwipeCard(animalProfile: _animalProfile));
                 ids.add(_animalProfile.id);
-                ownphotos.add(_animalProfile.photos[0]['path']);
+                // ownphotos.add(_animalProfile.photos[0]['path']);
                 print(ids);
               }
             });
@@ -135,6 +133,15 @@ class _Page1State extends State<Page1> {
                     width: MediaQuery.of(context).size.width,
                   ),
                   Positioned(
+                      top: MediaQuery.of(context).size.height * 0.45,
+                      left: MediaQuery.of(context).size.width * (8 / 40),
+                      child: Container(
+                        child: Text(
+                          'No one left to swipe.\n Please click refresh button on top left.',
+                          textAlign: TextAlign.center,
+                        ),
+                      )),
+                  Positioned(
                     top: MediaQuery.of(context).size.height * (76 / 844),
                     left: (20.89 / 390) * MediaQuery.of(context).size.width,
                     child: IconButton(
@@ -145,19 +152,19 @@ class _Page1State extends State<Page1> {
                         },
                         icon: Icon(Icons.refresh_sharp)),
                   ),
-                  Positioned(
-                      top: MediaQuery.of(context).size.height * (76 / 844),
-                      left: (65.81 / 390) * MediaQuery.of(context).size.width,
-                      child: IconButton(
-                          onPressed: () {
-                            // print("STATE ANIMAL PROFILES -----> " +
-                            //     state.animalProfiles.toString());
-                          },
-                          // icon: Icon(DonIcons.filter_o)),
-                          icon: Icon(Icons.filter))),
+                  // Positioned(
+                  //     top: MediaQuery.of(context).size.height * (76 / 844),
+                  //     left: (65.81 / 390) * MediaQuery.of(context).size.width,
+                  //     child: IconButton(
+                  //         onPressed: () {
+                  //           // print("STATE ANIMAL PROFILES -----> " +
+                  //           //     state.animalProfiles.toString());
+                  //         },
+                  //         // icon: Icon(DonIcons.filter_o)),
+                  //         icon: Icon(Icons.filter))),
                   Positioned(
                     top: MediaQuery.of(context).size.height * (76 / 844),
-                    left: (336 / 390) * MediaQuery.of(context).size.width,
+                    left: (316 / 390) * MediaQuery.of(context).size.width,
                     child: IconButton(
                         onPressed: () {
                           showModalBottomSheet(
@@ -372,10 +379,9 @@ class _Page1State extends State<Page1> {
                   ),
                   Positioned(
                     top: MediaQuery.of(context).size.height * (100 / 844),
-                    left: 18,
                     child: SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.8,
-                      width: MediaQuery.of(context).size.width - 32,
+                      height: MediaQuery.of(context).size.height * 0.9,
+                      width: MediaQuery.of(context).size.width,
                       child: AppinioSwiper(
                         cards: cards,
                         controller: swiperController,
@@ -384,7 +390,7 @@ class _Page1State extends State<Page1> {
                           if (direction == AppinioSwiperDirection.right) {
                             print("RIGHT SWIPED");
                             print(index);
-                            checkmatch(ids[index], ownphotos[index]);
+                            checkmatch(ids[index]);
                             print(ids[index]);
                           } else {
                             print("LEFT SWIPED");
@@ -392,42 +398,6 @@ class _Page1State extends State<Page1> {
                         },
                       ),
                     ),
-                  ),
-                  Positioned(
-                    top: MediaQuery.of(context).size.height * (400 / 844),
-                    left: 18,
-                    child: SizedBox(
-                        height: 100,
-                        width: MediaQuery.of(context).size.width - 32,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    swiperController.swipeLeft();
-                                  });
-                                },
-                                child: Image.asset(
-                                  "images/left_swipe.png",
-                                  height: 30,
-                                  width: 30,
-                                  color: Colors.grey[600],
-                                )),
-                            GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    swiperController.swipeRight();
-                                  });
-                                },
-                                child: Image.asset(
-                                  "images/right_swipe.png",
-                                  height: 30,
-                                  width: 30,
-                                  color: Colors.grey[600],
-                                )),
-                          ],
-                        )),
                   ),
                 ],
               ),

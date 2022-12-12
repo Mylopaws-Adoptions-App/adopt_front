@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:encrypt/encrypt.dart' as enc;
+import 'package:mylos_adoption_app/Handlers/RegisterHandler.dart';
 import 'package:mylos_adoption_app/Pages/LoginPages/otp.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -14,20 +15,17 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
       phoneNumber: mobile,
       verificationCompleted: (PhoneAuthCredential credential) async {
         await auth.signInWithCredential(credential).then((value) {
-          print('Logged in successfully');
+          print('Place 1');
         });
       },
       verificationFailed: (FirebaseAuthException exception) {
         print(exception.message);
-        print('unable to send otp');
+        print('Place 2');
       },
       codeSent: (String verificationId, int? resendToken) {
         verificationIDRecieved = verificationId;
-        print('verify id');
+        print('Place 3');
         print(verificationIDRecieved);
-        // setState(() {
-        //   circle = false;
-        // });
         Navigator.push(context, MaterialPageRoute(builder: (
           context,
         ) {
@@ -37,7 +35,6 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
             type: type,
           );
         }));
-        // setState(() {});
       },
       codeAutoRetrievalTimeout: (String verificationID) {});
 }
@@ -63,8 +60,9 @@ void login(String mobile, String verificationIDRecieved, bool type,
   var response = await http.Response.fromStream(streamedResponse);
 
   if (response.statusCode >= 200 && response.statusCode < 300) {
-    print("loggedin");
+    print("Place 5");
     print(response.body);
+    print(response.statusCode);
     var jsonResponse = json.decode(response.body);
     if (jsonResponse != null) {
       await storage.write(key: 'token', value: jsonResponse['key']);
@@ -78,9 +76,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
     }
   } else {
     print(response.reasonPhrase);
-    verifyNumber(mobile, verificationIDRecieved, type, context);
-
-    print('unable to send otp2');
+    register(mobile, type, context);
   }
 }
 

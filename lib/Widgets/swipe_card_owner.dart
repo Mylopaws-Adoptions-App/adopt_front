@@ -1,5 +1,7 @@
 // import 'dart:convert';
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:mylos_adoption_app/Models/owner_profile.dart';
 
@@ -32,9 +34,9 @@ class _SwipeCardState extends State<SwipeCard> {
           // print(_ownerType.toString() + "<==== Animal Type");
         },
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-          height: MediaQuery.of(context).size.height,
-          width: MediaQuery.of(context).size.width - 32,
+          // padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          height: MediaQuery.of(context).size.height * 5,
+          width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10), color: Colors.white),
           child: Column(
@@ -44,8 +46,8 @@ class _SwipeCardState extends State<SwipeCard> {
                 alignment: Alignment.center,
                 children: [
                   Container(
-                    height: 280,
-                    width: 280,
+                    height: MediaQuery.of(context).size.width * 1.57,
+                    width: MediaQuery.of(context).size.width,
                     decoration: BoxDecoration(
                         color: Colors.redAccent,
 
@@ -55,18 +57,14 @@ class _SwipeCardState extends State<SwipeCard> {
                                     widget.ownerProfile.photos[0]['path'])
                                 .image,
                             fit: BoxFit.cover),
-                        // image: DecorationImage(
-                        //   image: AssetImage(widget.animalProfile.imageList![0]),
-                        //   fit: BoxFit.cover
-                        // ),
-                        borderRadius: BorderRadius.circular(20)),
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                   Container(
                     padding: EdgeInsets.all(24),
-                    height: 280,
-                    width: 280,
+                    height: MediaQuery.of(context).size.width * 1.57,
+                    width: MediaQuery.of(context).size.width,
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(10),
                         gradient: LinearGradient(
                             colors: [
                               Colors.transparent,
@@ -81,95 +79,616 @@ class _SwipeCardState extends State<SwipeCard> {
                         style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
-                            fontSize: 16),
+                            fontSize: 24),
                       ),
                     ),
                   )
                 ],
               ),
               SizedBox(
-                height: 40,
-              ),
-              Text(
-                widget.ownerProfile.data['7']['answer'],
-                textAlign: TextAlign.center,
-                // style: TextStyle(
-
-                // ),
+                height: 20,
               ),
               SizedBox(
                 height: 40,
               ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  "Speciality",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-              ),
-              SizedBox(
-                height: 30,
-              ),
-              // Specialities
-              Column(
+              Stack(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      SpecialityChip(
-                          speciality:
-                              "Age : ${widget.ownerProfile.data['2']['answer']}"),
-                      SpecialityChip(
-                          speciality:
-                              "Allergy? : ${widget.ownerProfile.data['4']['answer']}"),
-                      SpecialityChip(
-                          speciality:
-                              "Pet Tied? : ${widget.ownerProfile.data['5']['answer']}"),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SpecialityChip(
-                          speciality:
-                              "Commitment:${widget.ownerProfile.data['6']['answer']}"),
-                      SizedBox(
-                        width: 12,
+                  Positioned(
+                    top: 15,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20.0, right: 20),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width * 0.81,
+                        height: 110,
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(40, 105, 26, 71),
+                            borderRadius: BorderRadius.circular(20),
+                            border:
+                                Border.all(color: Color(0xff6B1B48), width: 1)),
                       ),
-                      SpecialityChip(
-                          speciality:
-                              "${widget.ownerProfile.data['8']['answer']}"),
-                    ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 20, bottom: 30),
+                    child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width,
+                        height: 110,
+                        decoration: BoxDecoration(
+                            color: Color(0xff6B1B48),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15.0),
+                              child: Text(
+                                'Q. Are you a previous pet parent?',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20.0),
+                              child: Text(
+                                widget.ownerProfile.data['7']['answer'],
+                                // "q1",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
+              Stack(
+                children: [
+                  Positioned(
+                    top: 15,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20.0, right: 20),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width * 0.81,
+                        height: 130,
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(40, 105, 26, 71),
+                            borderRadius: BorderRadius.circular(20),
+                            border:
+                                Border.all(color: Color(0xff6B1B48), width: 1)),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 20, bottom: 30),
+                    child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width,
+                        height: 130,
+                        decoration: BoxDecoration(
+                            color: Color(0xff6B1B48),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15.0),
+                              child: Text(
+                                'Q. Do you live in owned or rented accommodation?',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20.0),
+                              child: Text(
+                                widget.ownerProfile.data['5']['answer'],
+                                // "q2",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    height: MediaQuery.of(context).size.width * 1.57,
+                    width: MediaQuery.of(context).size.width,
+                    decoration: BoxDecoration(
+                        color: Colors.redAccent,
+
+                        //TODO: ASK FOR ANIMAL IMAGE IN API
+                        image: DecorationImage(
+                            image: Image.network(
+                                    widget.ownerProfile.photos[1]['path'])
+                                .image,
+                            fit: BoxFit.cover),
+                        borderRadius: BorderRadius.circular(10)),
+                  ),
+                  Container(
+                    padding: EdgeInsets.all(24),
+                    height: MediaQuery.of(context).size.width * 1.57,
+                    width: MediaQuery.of(context).size.width,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        gradient: LinearGradient(
+                            colors: [
+                              Colors.transparent,
+                              Colors.black.withOpacity(0.65)
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter)),
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Text(
+                        widget.ownerProfile.name,
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 24),
+                      ),
+                    ),
                   )
                 ],
               ),
               SizedBox(
                 height: 20,
               ),
-              Container(
-                  padding: EdgeInsets.all(16),
-                  width: 330,
-                  height: 177,
-                  decoration: BoxDecoration(
-                      color: Color(0xff6B1B48),
-                      borderRadius: BorderRadius.circular(20)),
-                  child: GridView.count(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 10,
-                    children: [
-                      Container(
-                        child: Image.network(
-                            widget.ownerProfile.photos[1]['path']),
+              Stack(
+                children: [
+                  Positioned(
+                    top: 15,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20.0, right: 20),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width * 0.81,
+                        height: 130,
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(40, 105, 26, 71),
+                            borderRadius: BorderRadius.circular(20),
+                            border:
+                                Border.all(color: Color(0xff6B1B48), width: 1)),
                       ),
-                      Container(
-                        child: Image.network(
-                            widget.ownerProfile.photos[2]['path']),
-                      )
-                    ],
-                  ))
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 20, bottom: 30),
+                    child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width,
+                        height: 130,
+                        decoration: BoxDecoration(
+                            color: Color(0xff6B1B48),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15.0),
+                              child: Text(
+                                'Q. Is everyone in your family happy with you bringing a pet home?',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20.0),
+                              child: Text(
+                                widget.ownerProfile.data['8']['answer'],
+                                // "q3",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
+              Stack(
+                children: [
+                  Positioned(
+                    top: 15,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20.0, right: 20),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width * 0.81,
+                        height: 140,
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(40, 105, 26, 71),
+                            borderRadius: BorderRadius.circular(20),
+                            border:
+                                Border.all(color: Color(0xff6B1B48), width: 1)),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 20, bottom: 30),
+                    child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width,
+                        height: 140,
+                        decoration: BoxDecoration(
+                            color: Color(0xff6B1B48),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15.0),
+                              child: Text(
+                                'Q. Will your pet be mostly indoors or outdoors during the day?',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20.0),
+                              child: Text(
+                                widget.ownerProfile.data['15']['answer'],
+                                // "q4",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    height: MediaQuery.of(context).size.width * 1.57,
+                    width: MediaQuery.of(context).size.width,
+                    decoration: BoxDecoration(
+                        color: Colors.redAccent,
+
+                        //TODO: ASK FOR ANIMAL IMAGE IN API
+                        image: DecorationImage(
+                            image: Image.network(
+                                    widget.ownerProfile.photos[2]['path'])
+                                .image,
+                            fit: BoxFit.cover),
+                        borderRadius: BorderRadius.circular(10)),
+                  ),
+                  Container(
+                    padding: EdgeInsets.all(24),
+                    height: MediaQuery.of(context).size.width * 1.57,
+                    width: MediaQuery.of(context).size.width,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        gradient: LinearGradient(
+                            colors: [
+                              Colors.transparent,
+                              Colors.black.withOpacity(0.65)
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter)),
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Text(
+                        widget.ownerProfile.name,
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 24),
+                      ),
+                    ),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              Stack(
+                children: [
+                  Positioned(
+                    top: 15,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20.0, right: 20),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width * 0.81,
+                        height: 140,
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(40, 105, 26, 71),
+                            borderRadius: BorderRadius.circular(20),
+                            border:
+                                Border.all(color: Color(0xff6B1B48), width: 1)),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 20, bottom: 30),
+                    child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width,
+                        height: 140,
+                        decoration: BoxDecoration(
+                            color: Color(0xff6B1B48),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15.0),
+                              child: Text(
+                                'Q. In your absence, will you have an arrangement for someone to take care of your pet?',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20.0),
+                              child: Text(
+                                widget.ownerProfile.data['4']['answer'],
+                                // "q5",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
+              Stack(
+                children: [
+                  Positioned(
+                    top: 15,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20.0, right: 20),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width * 0.81,
+                        height: 140,
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(40, 105, 26, 71),
+                            borderRadius: BorderRadius.circular(20),
+                            border:
+                                Border.all(color: Color(0xff6B1B48), width: 1)),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 20, bottom: 30),
+                    child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width,
+                        height: 140,
+                        decoration: BoxDecoration(
+                            color: Color(0xff6B1B48),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15.0),
+                              child: Text(
+                                'Q. Do you have a rough idea on the expenses incurred to manage a pet?',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20.0),
+                              child: Text(
+                                widget.ownerProfile.data['9']['answer'],
+                                // "q6",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
+              widget.ownerProfile.photos.length > 3
+                  ? Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Container(
+                          height: MediaQuery.of(context).size.width * 1.57,
+                          width: MediaQuery.of(context).size.width,
+                          decoration: BoxDecoration(
+                              color: Colors.redAccent,
+
+                              //TODO: ASK FOR ANIMAL IMAGE IN API
+                              image: DecorationImage(
+                                  image: Image.network(
+                                          widget.ownerProfile.photos[3]['path'])
+                                      .image,
+                                  fit: BoxFit.cover),
+                              borderRadius: BorderRadius.circular(10)),
+                        ),
+                        Container(
+                          padding: EdgeInsets.all(24),
+                          height: MediaQuery.of(context).size.width * 1.57,
+                          width: MediaQuery.of(context).size.width,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              gradient: LinearGradient(
+                                  colors: [
+                                    Colors.transparent,
+                                    Colors.black.withOpacity(0.65)
+                                  ],
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter)),
+                          child: Align(
+                            alignment: Alignment.bottomLeft,
+                            child: Text(
+                              widget.ownerProfile.name,
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 24),
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  : Container(),
+              widget.ownerProfile.photos.length > 3
+                  ? SizedBox(
+                      height: 20,
+                    )
+                  : Container(),
+              Stack(
+                children: [
+                  Positioned(
+                    top: 15,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20.0, right: 20),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width * 0.81,
+                        height: 110,
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(40, 105, 26, 71),
+                            borderRadius: BorderRadius.circular(20),
+                            border:
+                                Border.all(color: Color(0xff6B1B48), width: 1)),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 20, bottom: 30),
+                    child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width,
+                        height: 110,
+                        decoration: BoxDecoration(
+                            color: Color(0xff6B1B48),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15.0),
+                              child: Text(
+                                'Q. Do you travel frequently?',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20.0),
+                              child: Text(
+                                widget.ownerProfile.data['10']['answer'],
+                                // "q7",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
+              Stack(
+                children: [
+                  Positioned(
+                    top: 15,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 20.0, right: 20),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width * 0.81,
+                        height: 135,
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(40, 105, 26, 71),
+                            borderRadius: BorderRadius.circular(20),
+                            border:
+                                Border.all(color: Color(0xff6B1B48), width: 1)),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 20, bottom: 30),
+                    child: Container(
+                        padding: EdgeInsets.all(16),
+                        width: MediaQuery.of(context).size.width,
+                        height: 135,
+                        decoration: BoxDecoration(
+                            color: Color(0xff6B1B48),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15.0),
+                              child: Text(
+                                'Q. Are you okay with a 10-12 year commitment which comes with having a pet in your life?',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20.0),
+                              child: Text(
+                                widget.ownerProfile.data['11']['answer'],
+                                // "q8",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

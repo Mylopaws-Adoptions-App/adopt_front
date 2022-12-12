@@ -6,7 +6,7 @@ enum Animal { DOG, CAT }
 class AnimalProfile extends Equatable {
   final String id;
   final String name;
-  final String video;
+  // final String video;
   final Map<String, dynamic> data;
   final List photos;
   // final Animal animalType;
@@ -14,7 +14,7 @@ class AnimalProfile extends Equatable {
   AnimalProfile(
       {required this.id,
       required this.name,
-      required this.video,
+      // required this.video,
       required this.data,
       required this.photos
       // required this.description,
@@ -30,7 +30,7 @@ class AnimalProfile extends Equatable {
   AnimalProfile copyWith(
       {String? id,
       String? name,
-      String? video,
+      // String? video,
       Map<String, dynamic>? data,
       List? photos
       // String? description,
@@ -42,7 +42,7 @@ class AnimalProfile extends Equatable {
     return AnimalProfile(
         id: id ?? this.id,
         name: name ?? this.name,
-        video: video ?? this.video,
+        // video: video ?? this.video,
         data: data ?? this.data,
         photos: photos ?? this.photos
         // description: description ?? this.description,
@@ -57,7 +57,7 @@ class AnimalProfile extends Equatable {
   List<Object?> get props => [
         id,
         name,
-        video,
+        // video,
         data
         // description,
         // specialDescription,

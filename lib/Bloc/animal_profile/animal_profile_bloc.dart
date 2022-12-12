@@ -24,12 +24,12 @@ class AnimalProfileBloc extends Bloc<AnimalProfileEvent, AnimalProfileState> {
             Uri.parse("http://35.154.38.236:1337/api/pet/"),
             headers: {"Authorization": "token $token"});
         var responseData = jsonDecode(response.body);
+        print('response data');
+        print(responseData);
         List<dynamic> _animalProfiles =
             []; //TODO: Tell to remove the garbage data from the db
         for (int i = 0; i < responseData['results'].length; i++) {
-          if (responseData['results'][i]['video'] != null) {
-            _animalProfiles.add(responseData['results'][i]);
-          }
+          _animalProfiles.add(responseData['results'][i]);
         }
 
         emit(AnimalProfilesLoaded(animalProfiles: _animalProfiles));

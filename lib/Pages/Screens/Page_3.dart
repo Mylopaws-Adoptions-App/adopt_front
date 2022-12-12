@@ -9,7 +9,8 @@ import 'package:http/http.dart' as http;
 import '../../Models/chat/ChatModel.dart';
 
 class Chatscreen extends StatefulWidget {
-  Chatscreen();
+  final bool type;
+  Chatscreen(this.type);
 
   @override
   _ChatscreenState createState() => _ChatscreenState();
@@ -18,8 +19,34 @@ class Chatscreen extends StatefulWidget {
 class _ChatscreenState extends State<Chatscreen>
     with SingleTickerProviderStateMixin {
   List<ChatModel> chatmodel = [];
+  List like = [];
   bool isLoading = true;
   bool first = true;
+
+  Future<void> getLiked() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: 'token');
+    var headers = {'Authorization': 'token $token'};
+    var request = http.MultipartRequest(
+        'GET', Uri.parse('http://35.154.38.236:1337/api/liked_people/'));
+
+    request.headers.addAll(headers);
+
+    http.StreamedResponse response = await request.send();
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      print('got liked');
+      // print(await response.stream.bytesToString());
+      var jsonResponse = await response.stream.bytesToString();
+      var result = jsonDecode(jsonResponse);
+      for (int i = 0; i < result.length; i++) {
+        like.add(result[i]);
+      }
+      print(like.length);
+    } else {
+      print(response.reasonPhrase);
+    }
+  }
 
   Future<void> getChat() async {
     final storage = new FlutterSecureStorage();
@@ -42,15 +69,15 @@ class _ChatscreenState extends State<Chatscreen>
         for (int i = 0; i < result['count']; i++) {
           (result["results"][i]['last_message'] != null)
               ? chatmodel.add(ChatModel(
+                  id: result["results"][i]['user']['id'],
                   icon: result["results"][i]['user']['photo'][0]['path'],
-                  chatname: result["results"][i]['user']['data']['1']['answer'],
-                  name: result["results"][i]['user']['username'],
+                  name: result["results"][i]['user']['data']['1']['answer'],
                   currentMessage: result["results"][i]['last_message']['text'],
                   roomId: result["results"][i]['static_id']))
               : chatmodel.add(ChatModel(
+                  id: result["results"][i]['user']['id'],
                   icon: result["results"][i]['user']['photo'][0]['path'],
-                  chatname: result["results"][i]['user']['data']['1']['answer'],
-                  name: result["results"][i]['user']['username'],
+                  name: result["results"][i]['user']['data']['1']['answer'],
                   roomId: result["results"][i]['static_id']));
         }
         setState(() {
@@ -70,7 +97,7 @@ class _ChatscreenState extends State<Chatscreen>
   @override
   void initState() {
     super.initState();
-    // getChat();
+    getLiked();
   }
 
   @override
@@ -78,9 +105,7 @@ class _ChatscreenState extends State<Chatscreen>
     Future.delayed(Duration(seconds: 0), () async {
       if (first) {
         await getChat();
-        setState(() {
-          first = false;
-        });
+        first = false;
       }
     });
     return isLoading
@@ -89,8 +114,158 @@ class _ChatscreenState extends State<Chatscreen>
             color: Color(0xff691A47),
           ))
         : Scaffold(
-            body: ChatPage(
-              chatmodels: chatmodel,
+            body: Stack(
+              children: [
+                Positioned(
+                    child: Padding(
+                  padding:
+                      const EdgeInsets.only(top: 30.0, left: 18, right: 18),
+                  child: SizedBox(
+                    height: 270,
+                    width: MediaQuery.of(context).size.width,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(25),
+                          color: Color(0xff691A47)),
+                      child: Stack(
+                        children: [
+                          Positioned(
+                            top: 30,
+                            left: MediaQuery.of(context).size.width * 0.31,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Liked you !',
+                                  style: TextStyle(
+                                      fontFamily: "Inter",
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.white),
+                                )
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 60.0),
+                            child: ListView.builder(
+                                scrollDirection: Axis.vertical,
+                                itemCount: like.length,
+                                itemBuilder: (contex, index) => Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: 32.0, right: 10, bottom: 20),
+                                      child: Container(
+                                        child: Row(
+                                          children: [
+                                            CircleAvatar(
+                                              backgroundImage: Image.network(
+                                                      like[index]["photo"][0]
+                                                          ["path"])
+                                                  .image,
+                                              radius: 30,
+                                              backgroundColor: Colors.blueGrey,
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                  left: 16.0),
+                                              child: widget.type
+                                                  ? Text(
+                                                      like[index]["data"]["1"]
+                                                          ["answer"],
+                                                      style: TextStyle(
+                                                          fontFamily: "Inter",
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: Colors.white),
+                                                    )
+                                                  : Text(
+                                                      like[index]["data"]["6"]
+                                                          ["answer"],
+                                                      style: TextStyle(
+                                                          fontFamily: "Inter",
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: Colors.white),
+                                                    ),
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    )),
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                )),
+                Positioned(
+                  top: 20,
+                  child: SizedBox(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 300.0, left: 20),
+                      child: Text(
+                        'Your Matches !',
+                        style: TextStyle(
+                            fontSize: 24, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ),
+                ),
+                chatmodel.length > 0
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 330.0),
+                        child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: chatmodel.length,
+                            itemBuilder: (contex, index) => Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 15.0, right: 10, top: 30),
+                                  child: Container(
+                                    child: Column(
+                                      children: [
+                                        CircleAvatar(
+                                          backgroundImage: Image.network(
+                                                  '${chatmodel[index].icon}')
+                                              .image,
+                                          radius: 50,
+                                          backgroundColor: Colors.blueGrey,
+                                        ),
+                                        Padding(
+                                          padding:
+                                              const EdgeInsets.only(top: 8.0),
+                                          child: Text(
+                                            chatmodel[index].name,
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                )),
+                      )
+                    : Padding(
+                        padding: EdgeInsets.only(
+                            top: 430.0,
+                            left: MediaQuery.of(context).size.width * 0.33),
+                        child: Text(
+                          'No Matches Yet',
+                          style: TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 520.0),
+                  child: ChatPage(
+                    type: widget.type,
+                    chatmodels: chatmodel,
+                  ),
+                ),
+              ],
             ),
           );
   }
