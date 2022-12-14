@@ -56,7 +56,8 @@ class _BinaryState extends State<Binary> {
                       '${widget.question}',
                       style: TextStyle(
                           color: Color(0xff333333),
-                          fontSize: 40,
+                          fontSize:
+                              (35 / 390) * MediaQuery.of(context).size.width,
                           fontFamily: 'Inter',
                           fontWeight: FontWeight.w600),
                     ),

@@ -1,9 +1,14 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 class OwnMessageCard extends StatelessWidget {
-  const OwnMessageCard({required this.message, required this.time});
-  final String message;
+  const OwnMessageCard(
+      {this.message, required this.time, this.image, required this.network});
+  final String? message;
   final String time;
+  final String? image;
+  final bool network;
 
   @override
   Widget build(BuildContext context) {
@@ -28,13 +33,17 @@ class OwnMessageCard extends StatelessWidget {
                   top: 12,
                   bottom: 20,
                 ),
-                child: Text(
-                  message,
-                  style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w400),
-                ),
+                child: message != null
+                    ? Text(
+                        message!,
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w400),
+                      )
+                    : network
+                        ? Image.network(image!)
+                        : Image.file(File('$image')),
               ),
               Positioned(
                 bottom: 5,

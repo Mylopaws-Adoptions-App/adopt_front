@@ -71,7 +71,8 @@ class _InputState extends State<Input> {
                         '${widget.question}',
                         style: TextStyle(
                             color: Color(0xff333333),
-                            fontSize: 40,
+                            fontSize:
+                                (40 / 390) * MediaQuery.of(context).size.width,
                             fontFamily: 'Inter',
                             fontWeight: FontWeight.w600),
                       ),
@@ -93,6 +94,7 @@ class _InputState extends State<Input> {
                   child: Container(
                     width: (300 / 390) * MediaQuery.of(context).size.width,
                     child: TextField(
+                      maxLength: 50,
                       onChanged: (value) {
                         if (widget.type && widget.id < 5) {
                           widget.data2['"${widget.id}"'] = {
@@ -181,12 +183,14 @@ class _InputState extends State<Input> {
                           fontWeight: FontWeight.w300),
                     ),
                     style: ButtonStyle(
-                        backgroundColor:
-                            (widget.data['"${widget.id}"'] == null || !isbutton)
-                                ? MaterialStateProperty.all<Color>(
-                                    Color(0xffCCCCCC))
-                                : MaterialStateProperty.all<Color>(
-                                    Color(0xff691A47)),
+                        backgroundColor: ((widget.data2['"${widget.id}"'] ==
+                                        null &&
+                                    widget.data['"${widget.id}"'] == null) ||
+                                !isbutton)
+                            ? MaterialStateProperty.all<Color>(
+                                Color(0xffCCCCCC))
+                            : MaterialStateProperty.all<Color>(
+                                Color(0xff691A47)),
                         // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
                         shape:
                             MaterialStateProperty.all<RoundedRectangleBorder>(

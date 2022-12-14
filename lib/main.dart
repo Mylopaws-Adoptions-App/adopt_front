@@ -12,6 +12,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:http/http.dart' as http;
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // If you're going to use other Firebase services in the background, such as Firestore,
@@ -91,6 +92,7 @@ class MyApp extends StatefulWidget {
 
   @override
   State<MyApp> createState() => _MyAppState();
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 }
 
 class _MyAppState extends State<MyApp> {
@@ -98,6 +100,8 @@ class _MyAppState extends State<MyApp> {
 
   Future<void> saveTokenToDatabase(String token) async {
     // Assume user is logged in for this example
+    await widget.secu
+      ..write(key: 'notif', value: token);
     print('message token!!!');
     print(token);
   }
@@ -145,11 +149,37 @@ class _MyAppState extends State<MyApp> {
     setupToken();
   }
 
+  void notifSet(String token) async {
+    var notif = await widget.secu.read(key: 'notif');
+    print('notif key');
+    print(notif);
+    var headers = {'Authorization': 'token $token'};
+    var request = http.MultipartRequest(
+        'PATCH', Uri.parse('http://35.154.38.236:1337/api/profile/'));
+    request.fields.addAll({'reg_token': '$notif'});
+
+    request.headers.addAll(headers);
+
+    http.StreamedResponse response = await request.send();
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      var answer = await response.stream.bytesToString();
+      print(answer);
+      print("answer");
+    } else {
+      print('failed notif');
+      print(response.reasonPhrase);
+    }
+  }
+
   void tokencheck() async {
     bool check2 = await widget.secu.containsKey(key: 'token');
     setState(() {
       check = check2;
     });
+    if (check2) {
+      var token = await widget.secu.read(key: 'token');
+      notifSet('$token');
+    }
     typeCHeck();
   }
 
@@ -183,12 +213,14 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Mylos Adoption',
+        navigatorKey: widget.navigatorKey,
         theme: ThemeData(
           primarySwatch: Colors.blue,
         ),
         home: check
             ? TestScreen(
                 type: type,
+                pageIndex: 0,
               )
             : const OnboardingScreen(),
       ),

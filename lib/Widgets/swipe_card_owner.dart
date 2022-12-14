@@ -35,7 +35,9 @@ class _SwipeCardState extends State<SwipeCard> {
         },
         child: Container(
           // padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-          height: MediaQuery.of(context).size.height * 5,
+          height: widget.ownerProfile.photos.length > 3
+              ? MediaQuery.of(context).size.height * 4.65
+              : MediaQuery.of(context).size.height * 3.9,
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10), color: Colors.white),
@@ -641,7 +643,7 @@ class _SwipeCardState extends State<SwipeCard> {
                       child: Container(
                         padding: EdgeInsets.all(16),
                         width: MediaQuery.of(context).size.width * 0.81,
-                        height: 135,
+                        height: 165,
                         decoration: BoxDecoration(
                             color: Color.fromARGB(40, 105, 26, 71),
                             borderRadius: BorderRadius.circular(20),
@@ -656,7 +658,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     child: Container(
                         padding: EdgeInsets.all(16),
                         width: MediaQuery.of(context).size.width,
-                        height: 135,
+                        height: 165,
                         decoration: BoxDecoration(
                             color: Color(0xff6B1B48),
                             borderRadius: BorderRadius.circular(20)),

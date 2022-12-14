@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:mylos_adoption_app/Pages/UpdateQuestionaire/UpdatedDesc.dart';
 
 import '../UpdateQuestionaire/UpdateBinary.dart';
 import '../UpdateQuestionaire/UpdateOptions.dart';
 
 class IndiPetDetails extends StatefulWidget {
+  List detials;
   int id;
-  IndiPetDetails(this.id);
+  IndiPetDetails(this.id, this.detials);
   @override
   State<IndiPetDetails> createState() => _IndiPetDetailsState();
 }
@@ -19,7 +22,7 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Center(child: const Text('Mark the pup as rescued ?')),
+          title: Center(child: const Text('Mark the pup as adopted ?')),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           content: SingleChildScrollView(
@@ -75,8 +78,8 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     print(widget.id);
-    var request = http.MultipartRequest('POST',
-        Uri.parse('http://35.154.38.236:1337/api/pet/adopt/${widget.id}/'));
+    var request = http.MultipartRequest('PATCH',
+        Uri.parse('http://35.154.38.236:1337/api/rescuer_adopt/${widget.id}/'));
 
     request.headers.addAll(headers);
 
@@ -92,144 +95,542 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Scaffold(
-          appBar: AppBar(
-            leading: const BackButton(
-              color: Colors.black,
+      child: KeyboardDismisser(
+        child: Scaffold(
+            appBar: AppBar(
+              leading: const BackButton(
+                color: Colors.black,
+              ),
+              backgroundColor: Colors.white,
+              elevation: 0,
+              title: Text(
+                "Edit Pet",
+                style: TextStyle(
+                    color: Colors.black,
+                    fontFamily: "Inter",
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500),
+              ),
+              centerTitle: true,
             ),
-            backgroundColor: Colors.white,
-            elevation: 0,
-            title: Text(
-              "Edit Pet",
-              style: TextStyle(
-                  color: Colors.black,
-                  fontFamily: "Inter",
-                  fontSize: 20,
-                  fontWeight: FontWeight.w500),
-            ),
-            centerTitle: true,
-          ),
-          body: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
-                children: [
-                  Row(
+            body: SingleChildScrollView(
+              child: Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Column(
                     children: [
-                      Text(
-                        'Mark Pet as Adopted',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600, fontSize: 16),
+                      Row(
+                        children: [
+                          Text(
+                            'Mark Pet as Adopted',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 16),
+                          ),
+                          InkWell(
+                            onTap: () {
+                              _showMyDialog();
+                              print(widget.detials);
+                            },
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.only(top: 8.0, left: 150),
+                              child: SizedBox(
+                                  width: 30,
+                                  child: Image.asset('images/final_paw.png')),
+                            ),
+                          )
+                        ],
                       ),
-                      InkWell(
-                        onTap: () {
-                          _showMyDialog();
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 8.0, left: 150),
-                          child: SizedBox(
-                              width: 30,
-                              child: Image.asset('images/final_paw.png')),
-                        ),
-                      )
-                    ],
-                  ),
-                  Padding(
-                    padding:
-                        const EdgeInsets.only(top: 30.0, left: 30, right: 30),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => UpdateBinary(
-                                        ispet: false,
-                                        id: 11,
-                                        question:
-                                            'Are you okay with a 10-12 year commitment which comes with having a pet in your life?',
-                                      )),
-                            );
-                          },
-                          child: Container(
-                            height: 35,
-                            width: 110,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20.0, vertical: 20),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 0.5),
-                                borderRadius: BorderRadius.circular(4)),
-                            child: Center(
-                                child: Padding(
-                              padding: const EdgeInsets.only(left: 8.0),
-                              child: Text(
-                                "okay with long commitment?",
-                                style: TextStyle(fontSize: 14),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdateBinary(
+                                            petid: widget.id,
+                                            ispet: true,
+                                            id: 10,
+                                            question: 'Is the pet vaccinated?',
+                                          )),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'Vaccinated?',
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                        left:
+                                            MediaQuery.of(context).size.width *
+                                                0.35),
+                                    child: Text(widget.detials[0]['data']['10']
+                                        ['answer']),
+                                  )
+                                ],
                               ),
                             )),
-                          ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0,
                         ),
-                        InkWell(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => UpdateOptions(
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdateBinary(
+                                            ispet: true,
+                                            petid: widget.id,
+                                            id: 11,
+                                            question: "Is the pet dewormed?",
+                                          )),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'Dewormed?',
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                        left:
+                                            MediaQuery.of(context).size.width *
+                                                0.35),
+                                    child: Text(widget.detials[0]['data']['11']
+                                        ['answer']),
+                                  )
+                                ],
+                              ),
+                            )),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20.0, vertical: 20),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdateBinary(
+                                            petid: widget.id,
+                                            ispet: true,
+                                            id: 16,
+                                            question:
+                                                'Is the pawchild trained?',
+                                          )),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'Is the pawchild trained?',
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                        left:
+                                            MediaQuery.of(context).size.width *
+                                                0.15),
+                                    child: Text(widget.detials[0]['data']['16']
+                                        ['answer']),
+                                  )
+                                ],
+                              ),
+                            )),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdateBinary(
+                                            ispet: true,
+                                            petid: widget.id,
+                                            id: 17,
+                                            question:
+                                                "Does the pawchild have separation anxiety from you?",
+                                          )),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'Separation anxiety?',
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                        left:
+                                            MediaQuery.of(context).size.width *
+                                                0.22),
+                                    child: Text(widget.detials[0]['data']['17']
+                                        ['answer']),
+                                  )
+                                ],
+                              ),
+                            )),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20.0, vertical: 20),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdatedDescriptive(
+                                          hint: widget.detials[0]['data']['12']
+                                              ['answer'],
+                                          id: 12,
+                                          question:
+                                              'Tell us a bit about the history of the pup/kitten',
+                                          petid: widget.id)),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'Tell us a bit about the history of the pup/kitten',
+                                      style: TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdatedDescriptive(
+                                          hint: widget.detials[0]['data']['13']
+                                              ['answer'],
+                                          id: 13,
+                                          question:
+                                              'Is the pup/kitten friendly with other animals?',
+                                          petid: widget.id)),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'Is the pup/kitten friendly with other animals?',
+                                      style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20.0, vertical: 20),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdatedDescriptive(
+                                          hint: widget.detials[0]['data']['14']
+                                              ['answer'],
+                                          id: 14,
+                                          question:
+                                              'What is his/her favourite food?',
+                                          petid: widget.id)),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'What is his/her favourite food?',
+                                      style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdatedDescriptive(
+                                          hint: widget.detials[0]['data']['15']
+                                              ['answer'],
                                           id: 15,
-                                          question: 'Where is dog?',
-                                          options: [
-                                            'tied outside',
-                                            'tied indoors',
-                                            'loose inside',
-                                            'loose outside'
-                                          ])),
-                            );
-                          },
-                          child: Container(
-                            height: 25,
-                            width: 90,
-                            decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 0.5),
-                                borderRadius: BorderRadius.circular(4)),
-                            child: Center(
-                                child: Text(
-                              "Where is Dog?",
-                              style: TextStyle(fontSize: 14),
+                                          question:
+                                              'Is the pup/kitten child friendly / stranger friendly?',
+                                          petid: widget.id)),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'Is the pup/kitten child friendly / stranger friendly?',
+                                      style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             )),
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => UpdateBinary(
-                                        ispet: false,
-                                        id: 13,
-                                        question: "Commitment?",
-                                      )),
-                            );
-                          },
-                          child: Container(
-                            height: 25,
-                            width: 90,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20.0, vertical: 20),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 0.5),
-                                borderRadius: BorderRadius.circular(4)),
-                            child: Center(
-                                child: Text(
-                              "Commitment?",
-                              style: TextStyle(fontSize: 14),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdatedDescriptive(
+                                          hint: widget.detials[0]['data']['18']
+                                              ['answer'],
+                                          id: 18,
+                                          question:
+                                              'If the pup/kitten is outdoors, will he/she be independent or dependent on the pet parent?',
+                                          petid: widget.id)),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'If the pup/kitten is outdoors, will be independ...',
+                                      style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             )),
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-                ],
-              ))),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                        child: Container(
+                            height: 50,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(40),
+                              ),
+                              border: Border.all(
+                                width: 1,
+                                color: Colors.grey,
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UpdatedDescriptive(
+                                          hint: widget.detials[0]['data']['19']
+                                              ['answer'],
+                                          id: 19,
+                                          question:
+                                              'Any other behavioral traits you would like to mention?',
+                                          petid: widget.id)),
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16.0),
+                                    child: Text(
+                                      'Any other behavioral traits you would like to mention?',
+                                      style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff691A47)),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )),
+                      ),
+                    ],
+                  )),
+            )),
+      ),
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
 import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
@@ -30,6 +31,9 @@ class _Page1State extends State<Page1> {
   void checkmatch(String id) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
+    var image = await storage.read(key: 'photo');
+    print('image');
+    print(image);
     var headers = {'Authorization': 'token $token'};
     print('in page 1');
     print(token);
@@ -52,6 +56,8 @@ class _Page1State extends State<Page1> {
           MaterialPageRoute(
               builder: (context) => MatchedPage(
                     Owner: image,
+                    type: false,
+                    img: '$image',
                     // pet: ownImage,
                   )),
         );
@@ -124,9 +130,9 @@ class _Page1State extends State<Page1> {
             print(ids);
           }
 
-          return Scaffold(
-            body: SingleChildScrollView(
-              child: Stack(
+          return KeyboardDismisser(
+            child: Scaffold(
+              body: Stack(
                 children: [
                   SizedBox(
                     height: MediaQuery.of(context).size.height,
@@ -146,9 +152,7 @@ class _Page1State extends State<Page1> {
                     left: (20.89 / 390) * MediaQuery.of(context).size.width,
                     child: IconButton(
                         onPressed: () {
-                          setState(() {
-                            swiperController.unswipe();
-                          });
+                          setState(() {});
                         },
                         icon: Icon(Icons.refresh_sharp)),
                   ),

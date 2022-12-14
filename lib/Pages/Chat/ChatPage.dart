@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
 import '../../Models/chat/ChatModel.dart';
 import 'ChatUI/CustomCard.dart';
@@ -16,32 +17,34 @@ class ChatPage extends StatefulWidget {
 class _ChatPageState extends State<ChatPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          Positioned(
-            child: SizedBox(
-              child: Padding(
-                padding: const EdgeInsets.only(left: 20),
-                child: Text(
-                  'Chat',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+    return KeyboardDismisser(
+      child: Scaffold(
+        body: Stack(
+          children: [
+            Positioned(
+              child: SizedBox(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 20),
+                  child: Text(
+                    'Chat',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+                  ),
                 ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 10.0),
-            child: ListView.builder(
-              itemCount: widget.chatmodels.length,
-              itemBuilder: (contex, index) => CustomCard(
-                type: widget.type,
-                chatModel: widget.chatmodels[index],
-                // sourchat: widget.sourchat,
+            Padding(
+              padding: const EdgeInsets.only(top: 10.0),
+              child: ListView.builder(
+                itemCount: widget.chatmodels.length,
+                itemBuilder: (contex, index) => CustomCard(
+                  type: widget.type,
+                  chatModel: widget.chatmodels[index],
+                  // sourchat: widget.sourchat,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

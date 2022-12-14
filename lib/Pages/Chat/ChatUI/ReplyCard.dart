@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 class ReplyCard extends StatelessWidget {
-  const ReplyCard({required this.message, required this.time});
-  final String message;
+  const ReplyCard({this.message, required this.time, this.image});
+  final String? message;
   final String time;
+  final String? image;
 
   @override
   Widget build(BuildContext context) {
@@ -28,13 +29,15 @@ class ReplyCard extends StatelessWidget {
                   top: 12,
                   bottom: 20,
                 ),
-                child: Text(
-                  message,
-                  style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w400),
-                ),
+                child: message != null
+                    ? Text(
+                        message!,
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.black,
+                            fontWeight: FontWeight.w400),
+                      )
+                    : Image.network(image!),
               ),
               Positioned(
                 bottom: 6,

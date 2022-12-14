@@ -181,12 +181,14 @@ class _NumberState extends State<Number> {
                           fontWeight: FontWeight.w300),
                     ),
                     style: ButtonStyle(
-                        backgroundColor:
-                            (widget.data['"${widget.id}"'] == null || !isbutton)
-                                ? MaterialStateProperty.all<Color>(
-                                    Color(0xffCCCCCC))
-                                : MaterialStateProperty.all<Color>(
-                                    Color(0xff691A47)),
+                        backgroundColor: ((widget.data2['"${widget.id}"'] ==
+                                        null &&
+                                    widget.data['"${widget.id}"'] == null) ||
+                                !isbutton)
+                            ? MaterialStateProperty.all<Color>(
+                                Color(0xffCCCCCC))
+                            : MaterialStateProperty.all<Color>(
+                                Color(0xff691A47)),
                         // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
                         shape:
                             MaterialStateProperty.all<RoundedRectangleBorder>(

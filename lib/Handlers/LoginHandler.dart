@@ -14,9 +14,10 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
   await auth.verifyPhoneNumber(
       phoneNumber: mobile,
       verificationCompleted: (PhoneAuthCredential credential) async {
-        await auth.signInWithCredential(credential).then((value) {
-          print('Place 1');
-        });
+        // await auth.signInWithCredential(credential).then((value) {
+        //   print('Place 1');
+        //   login(mobile, verificationIDRecieved, type, context);
+        // });
       },
       verificationFailed: (FirebaseAuthException exception) {
         print(exception.message);
@@ -26,7 +27,7 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
         verificationIDRecieved = verificationId;
         print('Place 3');
         print(verificationIDRecieved);
-        Navigator.push(context, MaterialPageRoute(builder: (
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (
           context,
         ) {
           return OtpPage(
@@ -71,6 +72,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
       ) {
         return TestScreen(
           type: type,
+          pageIndex: 0,
         );
       }));
     }

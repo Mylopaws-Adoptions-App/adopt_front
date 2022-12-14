@@ -55,15 +55,17 @@ enc.Encrypted encryptWithAES(String key, String plainText) {
 }
 
 void jobSet(bool type, BuildContext context, String token) async {
-  // final storage = new FlutterSecureStorage();
-  // var token = await storage.read(key: 'token');
+  final storage = new FlutterSecureStorage();
+  var notif = await storage.read(key: 'notif');
+  print('notif key');
+  print(notif);
   var headers = {'Authorization': 'token $token'};
   var request = http.MultipartRequest(
       'PATCH', Uri.parse('http://35.154.38.236:1337/api/profile/'));
   if (type) {
-    request.fields.addAll({'job': 'Rescuer'});
+    request.fields.addAll({'job': 'Rescuer', 'reg_token': '$notif'});
   } else if (!type) {
-    request.fields.addAll({'job': 'Owner'});
+    request.fields.addAll({'job': 'Owner', 'reg_token': '$notif'});
   }
 
   request.headers.addAll(headers);
@@ -75,7 +77,7 @@ void jobSet(bool type, BuildContext context, String token) async {
     print(answer);
     print("answer");
 
-    Navigator.push(context, MaterialPageRoute(builder: (
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (
       context,
     ) {
       return QuestionPages(

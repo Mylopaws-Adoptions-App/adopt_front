@@ -9,11 +9,13 @@ class ImagePage extends StatefulWidget {
   bool type;
   List data2;
   int id;
+  String question;
   ImagePage(
       {required this.controller,
       required this.id,
       required this.data,
       required this.data2,
+      required this.question,
       required this.type});
   @override
   State<ImagePage> createState() => _ImagePageState();
@@ -31,6 +33,7 @@ class _ImagePageState extends State<ImagePage> {
   bool isC4 = false;
   String image4 = '';
   bool isBack = false;
+  int numImage = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -57,20 +60,27 @@ class _ImagePageState extends State<ImagePage> {
             Positioned(
               top: MediaQuery.of(context).size.height * (165 / 844),
               left: (45 / 390) * MediaQuery.of(context).size.width,
-              child: Text(
-                'Upload Images',
-                style: TextStyle(
-                    color: Color(0xff333333),
-                    fontSize: 40,
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight.w600),
+              child: SizedBox(
+                width: (320 / 390) * MediaQuery.of(context).size.width,
+                child: Text(
+                  widget.question,
+                  style: TextStyle(
+                      color: Color(0xff333333),
+                      fontSize: (40 / 390) * MediaQuery.of(context).size.width,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w600),
+                ),
               ),
             ),
             Positioned(
-              top: MediaQuery.of(context).size.height * (220 / 844),
+              top: MediaQuery.of(context).size.height * (250 / 844) + 10,
               left: (45 / 390) * MediaQuery.of(context).size.width,
               child: Text(
-                '* 3 mandatory',
+                widget.id < 5
+                    ? widget.type
+                        ? '* 1 mandatory'
+                        : '* 3 mandatory'
+                    : '* 3 mandatory',
                 style: TextStyle(
                     color: Color(0xffB3B3B3),
                     fontSize: 12,
@@ -99,6 +109,7 @@ class _ImagePageState extends State<ImagePage> {
                       } else {
                         widget.data.add('$path/$fileName');
                       }
+                      numImage = numImage + 1;
                     });
                   },
                   child: Container(
@@ -119,129 +130,141 @@ class _ImagePageState extends State<ImagePage> {
                     ),
                   ),
                 )),
-            Positioned(
-                top: MediaQuery.of(context).size.height * (528 / 844),
-                left: (25 / 390) * MediaQuery.of(context).size.width,
-                child: GestureDetector(
-                  onTap: () async {
-                    final XFile? photo =
-                        await _picker.pickImage(source: ImageSource.gallery);
-                    image = photo!.path;
-                    final String path =
-                        (await getApplicationDocumentsDirectory()).path;
-                    final fileName = (image.split('/').last);
-                    await photo.saveTo('$path/$fileName');
-                    setState(() {
-                      isC2 = true;
-                      image2 = '$image';
-                      // widget.data.add(image2);
-                      if (widget.type && widget.id < 5) {
-                        widget.data2.add('$path/$fileName');
-                      } else {
-                        widget.data.add('$path/$fileName');
-                      }
-                    });
-                  },
-                  child: Container(
-                    height: MediaQuery.of(context).size.height * (100 / 844),
-                    width: MediaQuery.of(context).size.width * (100 / 390),
-                    decoration: BoxDecoration(
-                      color: Color(0xffE6E6E6),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Center(
-                      child: isC2
-                          ? Image.file(File('$image2'))
-                          : Image(
-                              image: AssetImage("images/image_page.png"),
-                              width: (12.5 / 390) *
-                                  MediaQuery.of(context).size.width,
-                            ),
-                    ),
-                  ),
-                )),
-            Positioned(
-                top: MediaQuery.of(context).size.height * (528 / 844),
-                left: (145 / 390) * MediaQuery.of(context).size.width,
-                child: GestureDetector(
-                  onTap: () async {
-                    final XFile? photo =
-                        await _picker.pickImage(source: ImageSource.gallery);
-                    image = photo!.path;
-                    final String path =
-                        (await getApplicationDocumentsDirectory()).path;
-                    final fileName = (image.split('/').last);
-                    await photo.saveTo('$path/$fileName');
-                    setState(() {
-                      isC3 = true;
-                      image3 = '$image';
-                      // widget.data.add(image3);
-                      if (widget.type && widget.id < 5) {
-                        widget.data2.add('$path/$fileName');
-                      } else {
-                        widget.data.add('$path/$fileName');
-                      }
-                    });
-                  },
-                  child: Container(
-                    height: MediaQuery.of(context).size.height * (100 / 844),
-                    width: MediaQuery.of(context).size.width * (100 / 390),
-                    decoration: BoxDecoration(
-                      color: Color(0xffE6E6E6),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Center(
-                      child: isC3
-                          ? Image.file(File('$image3'))
-                          : Image(
-                              image: AssetImage("images/image_page.png"),
-                              width: (12.5 / 390) *
-                                  MediaQuery.of(context).size.width,
-                            ),
-                    ),
-                  ),
-                )),
-            Positioned(
-                top: MediaQuery.of(context).size.height * (528 / 844),
-                left: (265 / 390) * MediaQuery.of(context).size.width,
-                child: GestureDetector(
-                  onTap: () async {
-                    final XFile? photo =
-                        await _picker.pickImage(source: ImageSource.gallery);
-                    image = photo!.path;
-                    final String path =
-                        (await getApplicationDocumentsDirectory()).path;
-                    final fileName = (image.split('/').last);
-                    await photo.saveTo('$path/$fileName');
-                    setState(() {
-                      isC4 = true;
-                      image4 = '$image';
-                      // widget.data.add(image4);
-                      if (widget.type && widget.id < 5) {
-                        widget.data2.add('$path/$fileName');
-                      } else {
-                        widget.data.add('$path/$fileName');
-                      }
-                    });
-                  },
-                  child: Container(
-                    height: MediaQuery.of(context).size.height * (100 / 844),
-                    width: MediaQuery.of(context).size.width * (100 / 390),
-                    decoration: BoxDecoration(
-                      color: Color(0xffE6E6E6),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Center(
-                      child: isC4
-                          ? Image.file(File('$image4'))
-                          : Image(
-                              image: AssetImage("images/image_page.png"),
-                              width: (12.5 / 390) *
-                                  MediaQuery.of(context).size.width,
-                            ),
-                    ),
-                  ),
-                )),
+            !widget.type || widget.id > 5
+                ? Positioned(
+                    top: MediaQuery.of(context).size.height * (528 / 844),
+                    left: (25 / 390) * MediaQuery.of(context).size.width,
+                    child: GestureDetector(
+                      onTap: () async {
+                        final XFile? photo = await _picker.pickImage(
+                            source: ImageSource.gallery);
+                        image = photo!.path;
+                        final String path =
+                            (await getApplicationDocumentsDirectory()).path;
+                        final fileName = (image.split('/').last);
+                        await photo.saveTo('$path/$fileName');
+                        setState(() {
+                          isC2 = true;
+                          image2 = '$image';
+                          // widget.data.add(image2);
+                          if (widget.type && widget.id < 5) {
+                            widget.data2.add('$path/$fileName');
+                          } else {
+                            widget.data.add('$path/$fileName');
+                          }
+                          numImage = numImage + 1;
+                        });
+                      },
+                      child: Container(
+                        height:
+                            MediaQuery.of(context).size.height * (100 / 844),
+                        width: MediaQuery.of(context).size.width * (100 / 390),
+                        decoration: BoxDecoration(
+                          color: Color(0xffE6E6E6),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Center(
+                          child: isC2
+                              ? Image.file(File('$image2'))
+                              : Image(
+                                  image: AssetImage("images/image_page.png"),
+                                  width: (12.5 / 390) *
+                                      MediaQuery.of(context).size.width,
+                                ),
+                        ),
+                      ),
+                    ))
+                : Container(),
+            !widget.type || widget.id > 5
+                ? Positioned(
+                    top: MediaQuery.of(context).size.height * (528 / 844),
+                    left: (145 / 390) * MediaQuery.of(context).size.width,
+                    child: GestureDetector(
+                      onTap: () async {
+                        final XFile? photo = await _picker.pickImage(
+                            source: ImageSource.gallery);
+                        image = photo!.path;
+                        final String path =
+                            (await getApplicationDocumentsDirectory()).path;
+                        final fileName = (image.split('/').last);
+                        await photo.saveTo('$path/$fileName');
+                        setState(() {
+                          isC3 = true;
+                          image3 = '$image';
+                          // widget.data.add(image3);
+                          if (widget.type && widget.id < 5) {
+                            widget.data2.add('$path/$fileName');
+                          } else {
+                            widget.data.add('$path/$fileName');
+                          }
+                          numImage = numImage + 1;
+                        });
+                      },
+                      child: Container(
+                        height:
+                            MediaQuery.of(context).size.height * (100 / 844),
+                        width: MediaQuery.of(context).size.width * (100 / 390),
+                        decoration: BoxDecoration(
+                          color: Color(0xffE6E6E6),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Center(
+                          child: isC3
+                              ? Image.file(File('$image3'))
+                              : Image(
+                                  image: AssetImage("images/image_page.png"),
+                                  width: (12.5 / 390) *
+                                      MediaQuery.of(context).size.width,
+                                ),
+                        ),
+                      ),
+                    ))
+                : Container(),
+            !widget.type || widget.id > 5
+                ? Positioned(
+                    top: MediaQuery.of(context).size.height * (528 / 844),
+                    left: (265 / 390) * MediaQuery.of(context).size.width,
+                    child: GestureDetector(
+                      onTap: () async {
+                        final XFile? photo = await _picker.pickImage(
+                            source: ImageSource.gallery);
+                        image = photo!.path;
+                        final String path =
+                            (await getApplicationDocumentsDirectory()).path;
+                        final fileName = (image.split('/').last);
+                        await photo.saveTo('$path/$fileName');
+                        setState(() {
+                          isC4 = true;
+                          image4 = '$image';
+                          // widget.data.add(image4);
+                          if (widget.type && widget.id < 5) {
+                            widget.data2.add('$path/$fileName');
+                          } else {
+                            widget.data.add('$path/$fileName');
+                          }
+                          numImage = numImage + 1;
+                        });
+                      },
+                      child: Container(
+                        height:
+                            MediaQuery.of(context).size.height * (100 / 844),
+                        width: MediaQuery.of(context).size.width * (100 / 390),
+                        decoration: BoxDecoration(
+                          color: Color(0xffE6E6E6),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Center(
+                          child: isC4
+                              ? Image.file(File('$image4'))
+                              : Image(
+                                  image: AssetImage("images/image_page.png"),
+                                  width: (12.5 / 390) *
+                                      MediaQuery.of(context).size.width,
+                                ),
+                        ),
+                      ),
+                    ))
+                : Container(),
             Positioned(
               top: MediaQuery.of(context).size.height * (678 / 844),
               left: (65 / 390) * MediaQuery.of(context).size.width,
@@ -251,10 +274,22 @@ class _ImagePageState extends State<ImagePage> {
                 child: ElevatedButton(
                   onPressed: () {
                     print(widget.data);
-                    widget.controller.nextPage(
-                      duration: Duration(milliseconds: 500),
-                      curve: Curves.easeIn,
-                    );
+                    print(numImage);
+                    if (!widget.type) {
+                      if (numImage >= 3) {
+                        widget.controller.nextPage(
+                          duration: Duration(milliseconds: 500),
+                          curve: Curves.easeIn,
+                        );
+                      }
+                    } else {
+                      if (numImage >= 1) {
+                        widget.controller.nextPage(
+                          duration: Duration(milliseconds: 500),
+                          curve: Curves.easeIn,
+                        );
+                      }
+                    }
                   },
                   child: Text(
                     'Next',
@@ -264,8 +299,17 @@ class _ImagePageState extends State<ImagePage> {
                         fontWeight: FontWeight.w300),
                   ),
                   style: ButtonStyle(
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                      backgroundColor: !widget.type
+                          ? numImage >= 3
+                              ? MaterialStateProperty.all<Color>(
+                                  Color(0xff691A47))
+                              : MaterialStateProperty.all<Color>(
+                                  Color(0xffCCCCCC))
+                          : numImage >= 1
+                              ? MaterialStateProperty.all<Color>(
+                                  Color(0xff691A47))
+                              : MaterialStateProperty.all<Color>(
+                                  Color(0xffCCCCCC)),
                       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(6.0)))),

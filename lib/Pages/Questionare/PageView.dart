@@ -1,4 +1,6 @@
 import 'dart:ffi';
+import 'dart:math';
+import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:flutter/material.dart';
@@ -48,7 +50,7 @@ class _QuestionPagesState extends State<QuestionPages> {
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
       // print("got it");
-      // print(response.body);
+      print(response.body);
       var jsonResponse = json.decode(response.body);
       if (jsonResponse != null) {
         print(jsonResponse.length);
@@ -108,6 +110,7 @@ class _QuestionPagesState extends State<QuestionPages> {
           }
           if (jsonResponse["${i + 1}"]['type'] == 'images') {
             pages.add(ImagePage(
+              question: jsonResponse["${i + 1}"]['question'],
               id: i + 1,
               controller: _controller,
               data: imagesData,
@@ -133,65 +136,75 @@ class _QuestionPagesState extends State<QuestionPages> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xffffffff),
-      body: FutureBuilder(
-          future: getPages(),
-          builder: (context, snapshot) {
-            if (snapshot.hasData) {
-              list = snapshot.data as List<Widget>;
-              return Stack(
-                children: [
-                  PageView(
-                    physics: NeverScrollableScrollPhysics(),
-                    controller: _controller,
-                    children: list,
-                    onPageChanged: (index) {
-                      setState(() {
-                        step = index + 1;
-                      });
-                    },
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: MediaQuery.of(context).size.height * (65 / 844),
-                      left: (20 / 390) * MediaQuery.of(context).size.width,
-                      right: (20 / 390) * MediaQuery.of(context).size.width,
-                    ),
-                    child: StepProgressIndicator(
-                      totalSteps: list.length,
-                      selectedColor: Color(0xff691A47),
-                      currentStep: step,
-                      roundedEdges: const Radius.circular(5),
-                      padding: (5 / 390) * MediaQuery.of(context).size.width,
-                    ),
-                  ),
-                ],
-              );
-            } else {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    child: Center(
-                      heightFactor: 1,
-                      widthFactor: 1,
-                      child: SizedBox(
-                        height: 70,
-                        width: 70,
-                        child: CircularProgressIndicator(
-                          color: Color(0xff691A47),
-                          strokeWidth: 2.5,
+    return WillPopScope(
+      onWillPop: () async {
+        await _controller.previousPage(
+            duration: Duration(milliseconds: 500), curve: Curves.easeIn);
+        return false;
+      },
+      child: KeyboardDismisser(
+        child: Scaffold(
+          backgroundColor: Color(0xffffffff),
+          body: FutureBuilder(
+              future: getPages(),
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  list = snapshot.data as List<Widget>;
+                  return Stack(
+                    children: [
+                      PageView(
+                        physics: NeverScrollableScrollPhysics(),
+                        controller: _controller,
+                        children: list,
+                        onPageChanged: (index) {
+                          setState(() {
+                            step = index + 1;
+                          });
+                        },
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(
+                          top: MediaQuery.of(context).size.height * (65 / 844),
+                          left: (20 / 390) * MediaQuery.of(context).size.width,
+                          right: (20 / 390) * MediaQuery.of(context).size.width,
+                        ),
+                        child: StepProgressIndicator(
+                          totalSteps: list.length,
+                          selectedColor: Color(0xff691A47),
+                          currentStep: step,
+                          roundedEdges: const Radius.circular(5),
+                          padding:
+                              (5 / 390) * MediaQuery.of(context).size.width,
                         ),
                       ),
-                    ),
-                  ),
-                ],
-              );
-            }
-          }),
+                    ],
+                  );
+                } else {
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        child: Center(
+                          heightFactor: 1,
+                          widthFactor: 1,
+                          child: SizedBox(
+                            height: 70,
+                            width: 70,
+                            child: CircularProgressIndicator(
+                              color: Color(0xff691A47),
+                              strokeWidth: 2.5,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                }
+              }),
+        ),
+      ),
     );
   }
 
@@ -223,7 +236,7 @@ class _QuestionPagesState extends State<QuestionPages> {
     request.fields.addAll({'data': '$data'});
     print('image data');
     print(imagesData.length);
-    for (var i = 0; i < imagesData.length; i++) {
+    for (var i = 0; i < min(imagesData.length, 4); i++) {
       print('image data');
       print(imagesData[i]);
       request.files
@@ -235,13 +248,21 @@ class _QuestionPagesState extends State<QuestionPages> {
     http.StreamedResponse response = await request.send();
     print('req sent');
     if (response.statusCode >= 200 && response.statusCode < 300) {
-      print(await response.stream.bytesToString());
+      // print(await response.stream.bytesToString());
+      var jsonResponse1 = await response.stream.bytesToString();
+      print(jsonResponse1);
+      var jsonResponse = jsonDecode(jsonResponse1);
       print('success');
       if (!widget.type) {
-        Navigator.push(
+        await _secu.write(
+            key: 'photo', value: jsonResponse['photo'][0]['path']);
+        Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-              builder: (context) => TestScreen(type: widget.type)),
+              builder: (context) => TestScreen(
+                    type: widget.type,
+                    pageIndex: 0,
+                  )),
         );
       } else {
         sendrescuerData();
@@ -266,7 +287,7 @@ class _QuestionPagesState extends State<QuestionPages> {
     print(data2);
     var request = http.MultipartRequest(reqType, Uri.parse(url));
     request.fields.addAll({'data': '$data2'});
-    for (var i = 0; i < imagesData2.length; i++) {
+    for (var i = 0; i < min(imagesData2.length, 4); i++) {
       request.files
           .add(await http.MultipartFile.fromPath('photo', imagesData2[i]));
     }
@@ -275,11 +296,19 @@ class _QuestionPagesState extends State<QuestionPages> {
     http.StreamedResponse response = await request.send();
     print('req sent');
     if (response.statusCode >= 200 && response.statusCode < 300) {
-      print(await response.stream.bytesToString());
+      // print(await response.stream.bytesToString());
+      var jsonResponse1 = await response.stream.bytesToString();
+      print(jsonResponse1);
+      var jsonResponse = jsonDecode(jsonResponse1);
       print('success of 2');
-      Navigator.push(
+      await _secu.write(key: 'photo', value: jsonResponse['photo'][0]['path']);
+      Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => TestScreen(type: widget.type)),
+        MaterialPageRoute(
+            builder: (context) => TestScreen(
+                  type: widget.type,
+                  pageIndex: 0,
+                )),
       );
     } else {
       print('failed of 2');

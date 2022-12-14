@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:flutter/material.dart';
@@ -105,6 +106,7 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
           if (jsonResponse["${i + 1}"]['type'] == 'images') {
             print(i + 1);
             pages.add(ImagePage(
+              question: jsonResponse["${i + 1}"]['question'],
               id: i + 1,
               controller: _controller,
               data: imagesData,
@@ -131,65 +133,67 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xffffffff),
-      body: FutureBuilder(
-          future: getPages(),
-          builder: (context, snapshot) {
-            if (snapshot.hasData) {
-              list = snapshot.data as List<Widget>;
-              return Stack(
-                children: [
-                  PageView(
-                    physics: NeverScrollableScrollPhysics(),
-                    controller: _controller,
-                    children: list,
-                    onPageChanged: (index) {
-                      setState(() {
-                        step = index + 1;
-                      });
-                    },
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: MediaQuery.of(context).size.height * (65 / 844),
-                      left: (20 / 390) * MediaQuery.of(context).size.width,
-                      right: (20 / 390) * MediaQuery.of(context).size.width,
+    return KeyboardDismisser(
+      child: Scaffold(
+        backgroundColor: Color(0xffffffff),
+        body: FutureBuilder(
+            future: getPages(),
+            builder: (context, snapshot) {
+              if (snapshot.hasData) {
+                list = snapshot.data as List<Widget>;
+                return Stack(
+                  children: [
+                    PageView(
+                      physics: NeverScrollableScrollPhysics(),
+                      controller: _controller,
+                      children: list,
+                      onPageChanged: (index) {
+                        setState(() {
+                          step = index + 1;
+                        });
+                      },
                     ),
-                    child: StepProgressIndicator(
-                      totalSteps: list.length,
-                      selectedColor: Color(0xff691A47),
-                      currentStep: step,
-                      roundedEdges: const Radius.circular(5),
-                      padding: (5 / 390) * MediaQuery.of(context).size.width,
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: MediaQuery.of(context).size.height * (65 / 844),
+                        left: (20 / 390) * MediaQuery.of(context).size.width,
+                        right: (20 / 390) * MediaQuery.of(context).size.width,
+                      ),
+                      child: StepProgressIndicator(
+                        totalSteps: list.length,
+                        selectedColor: Color(0xff691A47),
+                        currentStep: step,
+                        roundedEdges: const Radius.circular(5),
+                        padding: (5 / 390) * MediaQuery.of(context).size.width,
+                      ),
                     ),
-                  ),
-                ],
-              );
-            } else {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    child: Center(
-                      heightFactor: 1,
-                      widthFactor: 1,
-                      child: SizedBox(
-                        height: 70,
-                        width: 70,
-                        child: CircularProgressIndicator(
-                          color: Color(0xff691A47),
-                          strokeWidth: 2.5,
+                  ],
+                );
+              } else {
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width,
+                      child: Center(
+                        heightFactor: 1,
+                        widthFactor: 1,
+                        child: SizedBox(
+                          height: 70,
+                          width: 70,
+                          child: CircularProgressIndicator(
+                            color: Color(0xff691A47),
+                            strokeWidth: 2.5,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              );
-            }
-          }),
+                  ],
+                );
+              }
+            }),
+      ),
     );
   }
 
@@ -221,7 +225,11 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
       print('success');
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => TestScreen(type: true)),
+        MaterialPageRoute(
+            builder: (context) => TestScreen(
+                  type: true,
+                  pageIndex: 0,
+                )),
       );
     } else {
       print('failed');

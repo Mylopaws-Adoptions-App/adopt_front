@@ -64,14 +64,15 @@ class _DescriptiveState extends State<Descriptive> {
                     '${widget.question}',
                     style: TextStyle(
                         color: Color(0xff333333),
-                        fontSize: 40,
+                        fontSize:
+                            (40 / 390) * MediaQuery.of(context).size.width,
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
               Positioned(
-                  top: MediaQuery.of(context).size.height * (433 / 844),
+                  top: MediaQuery.of(context).size.height * (453 / 844),
                   left: (45 / 390) * MediaQuery.of(context).size.width,
                   child: Container(
                     width: (300 / 390) * MediaQuery.of(context).size.width,
@@ -88,6 +89,7 @@ class _DescriptiveState extends State<Descriptive> {
                             print(isbutton);
                           });
                         },
+                        maxLength: 100,
                         style: TextStyle(color: Color(0xff000000)),
                         controller: descController,
                         keyboardType: TextInputType.text,
@@ -111,18 +113,18 @@ class _DescriptiveState extends State<Descriptive> {
                             hintStyle: TextStyle(
                                 color: Color(0xff999999), fontSize: 12))),
                   )),
-              Positioned(
-                top: MediaQuery.of(context).size.height * (590 / 844),
-                left: (286 / 390) * MediaQuery.of(context).size.width,
-                child: Text(
-                  '100 words',
-                  style: TextStyle(
-                      color: Color(0xff999999),
-                      fontSize: 12,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w400),
-                ),
-              ),
+              // Positioned(
+              //   top: MediaQuery.of(context).size.height * (590 / 844),
+              //   left: (286 / 390) * MediaQuery.of(context).size.width,
+              //   child: Text(
+              //     '20 words',
+              //     style: TextStyle(
+              //         color: Color(0xff999999),
+              //         fontSize: 12,
+              //         fontFamily: 'Inter',
+              //         fontWeight: FontWeight.w400),
+              //   ),
+              // ),
               Positioned(
                 top: MediaQuery.of(context).size.height * (678 / 844),
                 left: (65 / 390) * MediaQuery.of(context).size.width,

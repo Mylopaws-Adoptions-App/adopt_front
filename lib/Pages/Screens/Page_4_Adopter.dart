@@ -70,6 +70,17 @@ class _Page4AdopterState extends State<Page4Adopter> {
                       child: Image.network(
                         "${details[0]['photo'][0]['path']}",
                         width: MediaQuery.of(context).size.width,
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) return child;
+                          return Center(
+                            child: CircularProgressIndicator(
+                              value: loadingProgress.expectedTotalBytes != null
+                                  ? loadingProgress.cumulativeBytesLoaded /
+                                      loadingProgress.expectedTotalBytes!
+                                  : null,
+                            ),
+                          );
+                        },
                       ),
                     ),
                     Padding(
@@ -133,19 +144,18 @@ class _Page4AdopterState extends State<Page4Adopter> {
                     // ),
                     Padding(
                       padding:
-                          const EdgeInsets.only(top: 20.0, left: 30, right: 30),
+                          const EdgeInsets.only(top: 40.0, left: 30, right: 30),
                       child: InkWell(
                         onTap: () async {
-                          print('contact us');
-                          // final link = WhatsAppUnilink(
-                          //   phoneNumber: '+91-90366 08453',
-                          //   text: "Testing",
-                          // );
-                          // String link2 = link.toString();
-                          // // Convert the WhatsAppUnilink instance to a string.
-                          // // Use either Dart's string interpolation or the toString() method.
-                          // // The "launchUrlString" method is part of "url_launcher_string".
-                          // await launchUrlString(link2);
+                          var whatsappUrl = "whatsapp://send?phone=+919036608453" +
+                              "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaw services')}";
+                          try {
+                            launch(whatsappUrl);
+                          } catch (e) {
+                            //To handle error and display error message
+                            print(e);
+                            print('error');
+                          }
                         },
                         child: Row(
                           children: [
@@ -163,7 +173,7 @@ class _Page4AdopterState extends State<Page4Adopter> {
                     ),
                     Padding(
                       padding:
-                          const EdgeInsets.only(top: 30.0, left: 30, right: 30),
+                          const EdgeInsets.only(top: 50.0, left: 30, right: 30),
                       child: Row(
                         children: [
                           Text(
@@ -193,11 +203,11 @@ class _Page4AdopterState extends State<Page4Adopter> {
                         onTap: (() async {
                           final storage = new FlutterSecureStorage();
                           await storage.deleteAll();
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => OnboardingScreen()),
-                          );
+                          Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => OnboardingScreen()),
+                              (route) => false);
                         }),
                         child: Row(
                           children: [
