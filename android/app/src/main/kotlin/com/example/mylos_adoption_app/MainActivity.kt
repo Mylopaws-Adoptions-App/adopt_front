@@ -1,4 +1,4 @@
-package com.example.mylos_adoption_app
+package com.mylopaws_adoptionsV1.app
 
 import io.flutter.embedding.android.FlutterActivity
 

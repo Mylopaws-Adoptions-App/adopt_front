@@ -76,6 +76,74 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:802587643947:android:d3449401bfc0b769539a6e",
+        "android_client_info": {
+          "package_name": "com.mylopaws_adoptionsV1.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "802587643947-igas16me7lnrnohnc3j0bs9b7k9tpp77.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mylopaws_adoptionsV1.app",
+            "certificate_hash": "8b73a73c5129d856c25cec98441eefc0684dcef0"
+          }
+        },
+        {
+          "client_id": "802587643947-kt2aa6du5qd7mq63js4vlgsq74qf8arf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mylopaws_adoptionsV1.app",
+            "certificate_hash": "acbbd17a514208688dc522a45bc4fc9bb72f424b"
+          }
+        },
+        {
+          "client_id": "802587643947-lqfo5f6mpnuqd9emb3lt9b1683ojtvlo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mylopaws_adoptionsV1.app",
+            "certificate_hash": "0041f9b7d1ec6708fc8c06658fe6f3ce7072f2b7"
+          }
+        },
+        {
+          "client_id": "802587643947-o1vcavlpddburvj79fc70lrfbh3hripn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mylopaws_adoptionsV1.app",
+            "certificate_hash": "454f5c7bed851eea23f3506eb4bf9f4891e50d0e"
+          }
+        },
+        {
+          "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9A5YSY6u9DmlCS4DvySEAqiPeMDfBdVg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mylosAdoptionApp.ansh"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:802587643947:android:df23cbf1dd4a95c0539a6e",
         "android_client_info": {
           "package_name": "com.presto.admin"
