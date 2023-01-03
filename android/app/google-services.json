@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "802587643947-6jumcn8d4p1el7ruqefmam1nnsbbahu7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.mylos_adoption_app",
+            "certificate_hash": "0e471feef0a58d4358ee50166f60765fa1df9a90"
+          }
+        },
+        {
           "client_id": "802587643947-6luevubt2jig555u4j73b5n81buk3mpm.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -28,6 +36,14 @@
           "android_info": {
             "package_name": "com.example.mylos_adoption_app",
             "certificate_hash": "8b73a73c5129d856c25cec98441eefc0684dcef0"
+          }
+        },
+        {
+          "client_id": "802587643947-fs5ji75au4co15thvo6jefi9cc5s84u5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.mylos_adoption_app",
+            "certificate_hash": "c5ac0cfc9a1648cbc10030041f7fe52c833c70e0"
           }
         },
         {
@@ -82,6 +98,14 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "802587643947-073hf7ajvik35mqudt0nca716ho109bd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mylopaws_adoptionsV1.app",
+            "certificate_hash": "c5ac0cfc9a1648cbc10030041f7fe52c833c70e0"
+          }
+        },
         {
           "client_id": "802587643947-igas16me7lnrnohnc3j0bs9b7k9tpp77.apps.googleusercontent.com",
           "client_type": 1,
