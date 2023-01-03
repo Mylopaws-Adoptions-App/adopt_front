@@ -12,6 +12,8 @@ import 'package:mylos_adoption_app/Models/animal_profile.dart';
 import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Widgets/swipe_card.dart';
 
+import '../../const.dart';
+
 class Page1 extends StatefulWidget {
   @override
   State<Page1> createState() => _Page1State();
@@ -38,7 +40,7 @@ class _Page1State extends State<Page1> {
     print('in page 1');
     print(token);
     var request = http.MultipartRequest(
-        'POST', Uri.parse('http://35.154.38.236:1337/api/swipe/add_pet/$id/'));
+        'POST', Uri.parse('${Constants.baseUrl}/api/swipe/add_pet/$id/'));
 
     request.headers.addAll(headers);
 
@@ -147,15 +149,7 @@ class _Page1State extends State<Page1> {
                           textAlign: TextAlign.center,
                         ),
                       )),
-                  Positioned(
-                    top: MediaQuery.of(context).size.height * (76 / 844),
-                    left: (20.89 / 390) * MediaQuery.of(context).size.width,
-                    child: IconButton(
-                        onPressed: () {
-                          setState(() {});
-                        },
-                        icon: Icon(Icons.refresh_sharp)),
-                  ),
+
                   // Positioned(
                   //     top: MediaQuery.of(context).size.height * (76 / 844),
                   //     left: (65.81 / 390) * MediaQuery.of(context).size.width,

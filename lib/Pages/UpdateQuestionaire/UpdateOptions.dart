@@ -3,6 +3,8 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
+import '../../const.dart';
+
 class UpdateOptions extends StatefulWidget {
   String question;
   List options;
@@ -43,7 +45,7 @@ class _UpdateOptionsState extends State<UpdateOptions> {
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'PATCH', Uri.parse('http://35.154.38.236:1337/api/update_question/'));
+        'PATCH', Uri.parse('${Constants.baseUrl}/api/update_question/'));
     request.fields.addAll({'id': '${widget.id}', 'answer': answer});
 
     request.headers.addAll(headers);

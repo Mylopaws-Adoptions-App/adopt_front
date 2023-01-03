@@ -14,6 +14,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 
+import 'const.dart';
+
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // If you're going to use other Firebase services in the background, such as Firestore,
   // make sure you call `initializeApp` before using other Firebase services.
@@ -155,7 +157,7 @@ class _MyAppState extends State<MyApp> {
     print(notif);
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'PATCH', Uri.parse('http://35.154.38.236:1337/api/profile/'));
+        'PATCH', Uri.parse('${Constants.baseUrl}/api/profile/'));
     request.fields.addAll({'reg_token': '$notif'});
 
     request.headers.addAll(headers);

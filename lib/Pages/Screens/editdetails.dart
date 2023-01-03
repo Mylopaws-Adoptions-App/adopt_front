@@ -6,6 +6,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import '../../const.dart';
+
 class UserDetails extends StatefulWidget {
   List details;
   UserDetails(this.details);
@@ -39,7 +41,7 @@ class _UserDetailsState extends State<UserDetails> {
     print(token);
     var headers = {'Authorization': 'token $token'};
     String reqType = 'PATCH';
-    String url = 'http://35.154.38.236:1337/api/profile/';
+    String url = '${Constants.baseUrl}/api/profile/';
     print(reqType);
     print(url);
     var request = http.MultipartRequest(reqType, Uri.parse(url));

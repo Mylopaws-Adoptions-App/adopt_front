@@ -17,6 +17,8 @@ import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Pages/PetQuestionaire/PageViewPet.dart';
 import 'package:mylos_adoption_app/Widgets/swipe_card_owner.dart';
 
+import '../../const.dart';
+
 class Page1Owner extends StatefulWidget {
   @override
   State<Page1Owner> createState() => _Page1OwnerState();
@@ -42,7 +44,7 @@ class _Page1OwnerState extends State<Page1Owner> {
     print(token);
     print(id);
     var request = http.MultipartRequest('POST',
-        Uri.parse('http://35.154.38.236:1337/api/swipe/add_owner/$id/'));
+        Uri.parse('${Constants.baseUrl}/api/swipe/add_owner/$id/'));
 
     request.headers.addAll(headers);
 
@@ -128,15 +130,7 @@ class _Page1OwnerState extends State<Page1Owner> {
                           textAlign: TextAlign.center,
                         ),
                       )),
-                  Positioned(
-                    top: MediaQuery.of(context).size.height * (46 / 844),
-                    left: (20.89 / 390) * MediaQuery.of(context).size.width,
-                    child: IconButton(
-                        onPressed: () {
-                          setState(() {});
-                        },
-                        icon: Icon(Icons.refresh_sharp)),
-                  ),
+
                   Positioned(
                       top: MediaQuery.of(context).size.height * (56 / 844),
                       left: (310.89 / 390) * MediaQuery.of(context).size.width,

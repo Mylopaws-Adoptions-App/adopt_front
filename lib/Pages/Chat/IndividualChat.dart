@@ -15,6 +15,7 @@ import 'package:http/http.dart' as http;
 
 import '../../Models/chat/ChatModel.dart';
 import '../../Models/chat/MessageModel.dart';
+import '../../const.dart';
 import 'ChatUI/OwnMessage.dart';
 import 'ChatUI/ReplyCard.dart';
 
@@ -67,7 +68,7 @@ class _IndividualPageState extends State<IndividualPage> {
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://35.154.38.236:1337/api/chatroom/'));
+        'GET', Uri.parse('${Constants.baseUrl}/api/chatroom/'));
     request.fields.addAll({'chatroom_id': '${widget.chatModel.roomId}'});
 
     request.headers.addAll(headers);
@@ -191,7 +192,7 @@ class _IndividualPageState extends State<IndividualPage> {
     var request = http.MultipartRequest(
         'POST',
         Uri.parse(
-            'http://35.154.38.236:1337/api/chatroom/message/${widget.chatModel.roomId}/'));
+            '${Constants.baseUrl}/api/chatroom/message/${widget.chatModel.roomId}/'));
     if (type) {
       request.files.add(await http.MultipartFile.fromPath('image', message));
     } else {
