@@ -1,11 +1,10 @@
 import 'dart:convert';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:http/http.dart' as http;
-
 import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
@@ -30,7 +29,7 @@ class _Page1State extends State<Page1> {
   List ids = [];
   List ownphotos = [];
 
-  void checkmatch(String id) async {
+  void checkmatch(String id, String type) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
     var image = await storage.read(key: 'photo');
@@ -41,11 +40,13 @@ class _Page1State extends State<Page1> {
     print(token);
     var request = http.MultipartRequest(
         'POST', Uri.parse('${Constants.baseUrl}/api/swipe/add_pet/$id/'));
-
-    request.headers.addAll(headers);
-
+    request.fields.addAll({
+      'type': type,
+    });
+    request.headers.addAll(
+      headers,
+    );
     http.StreamedResponse response = await request.send();
-
     if (response.statusCode == 200) {
       var checkresponse = await response.stream.bytesToString();
       var jsonresponse = jsonDecode(checkresponse);
@@ -145,7 +146,7 @@ class _Page1State extends State<Page1> {
                       left: MediaQuery.of(context).size.width * (8 / 40),
                       child: Container(
                         child: Text(
-                          'No one left to swipe.\n Please click refresh button on top left.',
+                          'No one left to swipe.\n ',
                           textAlign: TextAlign.center,
                         ),
                       )),
@@ -388,9 +389,10 @@ class _Page1State extends State<Page1> {
                           if (direction == AppinioSwiperDirection.right) {
                             print("RIGHT SWIPED");
                             print(index);
-                            checkmatch(ids[index]);
+                            checkmatch(ids[index], "Liked");
                             print(ids[index]);
                           } else {
+                            checkmatch(ids[index], "Disliked");
                             print("LEFT SWIPED");
                           }
                         },
