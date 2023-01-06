@@ -78,13 +78,13 @@ void jobSet(bool type, BuildContext context, String token) async {
     print(answer);
     print("answer");
 
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-      context,
-    ) {
-      return QuestionPages(
-        type: type,
-      );
-    }));
+    // Navigator.pushReplacement(context, MaterialPageRoute(builder: (
+    //   context,
+    // ) {
+    //   return QuestionPages(
+    //     type: type,
+    //   );
+    // }));
   } else {
     print('failed job');
     print(response.reasonPhrase);

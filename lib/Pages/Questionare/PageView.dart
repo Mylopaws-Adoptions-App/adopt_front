@@ -18,11 +18,13 @@ import 'package:mylos_adoption_app/Pages/Questionare/Options.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Video.dart';
 
+import '../../Handlers/RegisterHandler.dart';
 import '../../const.dart';
 
 class QuestionPages extends StatefulWidget {
   bool type;
-  QuestionPages({required this.type});
+  String mobile;
+  QuestionPages({required this.type, required this.mobile});
   @override
   State<QuestionPages> createState() => _QuestionPagesState();
 }
@@ -211,6 +213,7 @@ class _QuestionPagesState extends State<QuestionPages> {
   }
 
   void sendData() async {
+    await register(widget.mobile, widget.type, context);
     FlutterSecureStorage _secu = FlutterSecureStorage();
     // print(videoData[0]);
     // List finaldata = [];
