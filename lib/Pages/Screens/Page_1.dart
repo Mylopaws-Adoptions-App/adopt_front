@@ -143,15 +143,14 @@ class _Page1State extends State<Page1> {
                     height: MediaQuery.of(context).size.height,
                     width: MediaQuery.of(context).size.width,
                   ),
-                  Positioned(
-                      top: MediaQuery.of(context).size.height * 0.45,
-                      left: MediaQuery.of(context).size.width * (8 / 40),
-                      child: Container(
-                        child: Text(
-                          'No one left to swipe.\n ',
-                          textAlign: TextAlign.center,
-                        ),
-                      )),
+                  Center(
+                    child: Container(
+                      child: Text(
+                        'No one left to swipe.\n ',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
 
                   // Positioned(
                   //     top: MediaQuery.of(context).size.height * (76 / 844),

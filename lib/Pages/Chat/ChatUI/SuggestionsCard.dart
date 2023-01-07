@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 class SuggestionsCard extends StatefulWidget {
-  SuggestionsCard({Key? key, required this.text, required this.controller})
+  SuggestionsCard({Key? key, required this.text, required this.function})
       : super(key: key);
   String text;
-  TextEditingController controller;
+  Function function;
 
   @override
   State<SuggestionsCard> createState() => _SuggestionsCardState();
@@ -34,10 +34,10 @@ class _SuggestionsCardState extends State<SuggestionsCard> {
               child: GestureDetector(
                 onTap: () {
                   setState(() {
-                    widget.controller.text =
-                        widget.controller.value.text + widget.text;
+                   widget.function(widget.text);
+                   pressed = true;
                   });
-                  pressed = true;
+
                 },
                 child: Padding(
                   padding: const EdgeInsets.all(10.0),
