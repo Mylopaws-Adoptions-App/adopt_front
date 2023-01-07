@@ -26,7 +26,7 @@ class ReportButton extends StatelessWidget {
           child: Text(
         'Report User',
         style: TextStyle(
-            color: Theme.of(context).primaryColor,
+            color: Color.fromRGBO(105, 26, 71, 1),
             fontSize: 18,
             decoration: TextDecoration.underline),
       )),

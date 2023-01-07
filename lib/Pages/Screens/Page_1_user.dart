@@ -1,14 +1,16 @@
 import 'dart:convert';
+
+import 'package:appinio_swiper/appinio_swiper.dart';
+import 'package:flutter/material.dart';
+
+// import 'package:coolicons/coolicons.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 // import 'dart:ffi';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
-
-import 'package:appinio_swiper/appinio_swiper.dart';
-import 'package:flutter/material.dart';
-// import 'package:coolicons/coolicons.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+
 // import 'package:http/http.dart';
 // import 'package:icon_forest/don_icons.dart';
 import 'package:mylos_adoption_app/Bloc/owner_profile/owner_profile_bloc.dart';
@@ -32,6 +34,7 @@ class _Page1OwnerState extends State<Page1Owner> {
   List<Widget> cards = [];
   List ids = [];
   List ownphoto = [];
+
   void checkmatch(String id) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
@@ -43,8 +46,8 @@ class _Page1OwnerState extends State<Page1Owner> {
     print('in page owner');
     print(token);
     print(id);
-    var request = http.MultipartRequest('POST',
-        Uri.parse('${Constants.baseUrl}/api/swipe/add_owner/$id/'));
+    var request = http.MultipartRequest(
+        'POST', Uri.parse('${Constants.baseUrl}/api/swipe/add_owner/$id/'));
 
     request.headers.addAll(headers);
 
@@ -121,16 +124,14 @@ class _Page1OwnerState extends State<Page1Owner> {
                     height: MediaQuery.of(context).size.height,
                     width: MediaQuery.of(context).size.width,
                   ),
-                  Positioned(
-                      top: MediaQuery.of(context).size.height * 0.45,
-                      left: MediaQuery.of(context).size.width * (8 / 40),
-                      child: Container(
-                        child: Text(
-                          'No one left to swipe.',
-                          textAlign: TextAlign.center,
-                        ),
-                      )),
-
+                  Center(
+                    child: Container(
+                      child: Text(
+                        'No one left to swipe.',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
                   Positioned(
                       top: MediaQuery.of(context).size.height * (56 / 844),
                       left: (310.89 / 390) * MediaQuery.of(context).size.width,

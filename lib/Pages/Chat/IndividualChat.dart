@@ -419,23 +419,23 @@ class _IndividualPageState extends State<IndividualPage> {
                                 SuggestionsCard(
                                     text:
                                         "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    controller: _controller),
+                                    function: suggestionsTextFunction),
                                 SuggestionsCard(
                                     text:
                                         "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    controller: _controller),
+                                    function: suggestionsTextFunction),
                                 SuggestionsCard(
                                     text:
                                         "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    controller: _controller),
+                                    function: suggestionsTextFunction),
                                 SuggestionsCard(
                                     text:
                                         "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    controller: _controller),
+                                    function: suggestionsTextFunction),
                                 SuggestionsCard(
                                     text:
                                         "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    controller: _controller),
+                                    function: suggestionsTextFunction),
                               ],
                             ),
                           )),
@@ -610,6 +610,19 @@ class _IndividualPageState extends State<IndividualPage> {
               ),
             ),
           );
+  }
+
+  void suggestionsTextFunction(String text) {
+    if (text.length > 0) {
+      _controller.text = _controller.value.text + text;
+      setState(() {
+        sendButton = true;
+      });
+    } else {
+      setState(() {
+        sendButton = false;
+      });
+    }
   }
 
   // Widget bottomSheet() {
