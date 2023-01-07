@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 class Number extends StatefulWidget {
   PageController controller;
   String question;
+
   //  List data = [];
   var data;
   var data2;
   bool type;
   int id;
+
   Number(
       {required this.id,
       required this.question,
@@ -15,6 +17,7 @@ class Number extends StatefulWidget {
       required this.data,
       required this.data2,
       required this.type});
+
   @override
   State<Number> createState() => _NumberState();
 }
@@ -22,6 +25,7 @@ class Number extends StatefulWidget {
 class _NumberState extends State<Number> {
   TextEditingController numberController = TextEditingController();
   bool isbutton = false;
+
   @override
   void initState() {
     super.initState();
@@ -62,138 +66,155 @@ class _NumberState extends State<Number> {
               Positioned(
                 top: MediaQuery.of(context).size.height * (165 / 844),
                 left: (45 / 390) * MediaQuery.of(context).size.width,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: (320 / 390) * MediaQuery.of(context).size.width,
-                      child: Text(
-                        '${widget.question}',
-                        style: TextStyle(
-                            color: Color(0xff333333),
-                            fontSize: 40,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w600),
+                right: (45 / 390) * MediaQuery.of(context).size.width,
+                child: Container(
+                  height: MediaQuery.of(context).size.height * (679 / 844),
+                  width: MediaQuery.of(context).size.width,
+                  child: ListView(
+                    physics: BouncingScrollPhysics(),
+                    children: [
+                      SizedBox(
+                        width: (320 / 390) * MediaQuery.of(context).size.width,
+                        child: Text(
+                          '${widget.question}',
+                          style: TextStyle(
+                              color: Color(0xff333333),
+                              fontSize: 40,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w600),
+                        ),
                       ),
-                    ),
-                    Text(
-                      '*compulsory',
-                      style: TextStyle(
-                          color: Color(0xffB3B3B3),
-                          fontSize: 12,
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w400),
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                  top: MediaQuery.of(context).size.height * (351 / 844),
-                  left: (45 / 390) * MediaQuery.of(context).size.width,
-                  child: Container(
-                    width: (300 / 390) * MediaQuery.of(context).size.width,
-                    child: TextField(
-                      onChanged: (value) {
-                        if (widget.type && widget.id < 5) {
-                          widget.data2['"${widget.id}"'] = {
-                            '"answer"': '"${numberController.text}"'
-                          };
-                        } else {
-                          widget.data['"${widget.id}"'] = {
-                            '"answer"': '"${numberController.text}"'
-                          };
-                        }
-                        setState(() {
-                          if (value != '') {
-                            isbutton = true;
-                          }
-                          print('isbutton');
-                          print(isbutton);
-                        });
-                      },
-                      style: TextStyle(color: Color(0xff000000)),
-                      controller: numberController,
-                      keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color: Color(0xffCCCCCC),
-                              width: 2.0,
+                      Text(
+                        '*compulsory',
+                        style: TextStyle(
+                            color: Color(0xffB3B3B3),
+                            fontSize: 12,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w400),
+                      ),
+                      SizedBox(
+                          height:
+                              MediaQuery.of(context).size.height * (113 / 844)),
+                      Container(
+                        width: (300 / 390) * MediaQuery.of(context).size.width,
+                        child: TextField(
+                          onChanged: (value) {
+                            if (widget.type && widget.id < 5) {
+                              widget.data2['"${widget.id}"'] = {
+                                '"answer"': '"${numberController.text}"'
+                              };
+                            } else {
+                              widget.data['"${widget.id}"'] = {
+                                '"answer"': '"${numberController.text}"'
+                              };
+                            }
+                            setState(() {
+                              if (value != '') {
+                                isbutton = true;
+                              }
+                              print('isbutton');
+                              print(isbutton);
+                            });
+                          },
+                          style: TextStyle(color: Color(0xff000000)),
+                          controller: numberController,
+                          keyboardType: TextInputType.number,
+                          decoration: InputDecoration(
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Color(0xffCCCCCC),
+                                  width: 2.0,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Color(0xff691A47),
+                                  width: 2.0,
+                                ),
+                              ),
+                              hintText: widget.data['"${widget.id}"'] != null
+                                  ? widget.data['"${widget.id}"']['"answer"']
+                                  : 'Enter'),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(
+                            top: MediaQuery.of(context).size.height *
+                                (200 / 844),
+                            left:
+                                MediaQuery.of(context).size.width * (20 / 390),
+                            right:
+                                MediaQuery.of(context).size.width * (20 / 390)),
+                        child: SizedBox(
+                          height:
+                              MediaQuery.of(context).size.height * (50 / 844),
+                          width:
+                              MediaQuery.of(context).size.width * (260 / 390),
+                          child: ElevatedButton(
+                            onPressed: () {
+                              FocusManager.instance.primaryFocus?.unfocus();
+                              // widget.data['${widget.id}'] = numberController.text;
+                              if ((widget.data['"${widget.id}"'] == null ||
+                                      !isbutton) ==
+                                  false) {
+                                if (numberController.text != '') {
+                                  widget.data['"${widget.id}"'] = {
+                                    '"answer"': '"${numberController.text}"'
+                                  };
+                                }
+                                print(widget.data);
+                                widget.controller.nextPage(
+                                  duration: Duration(milliseconds: 500),
+                                  curve: Curves.easeIn,
+                                );
+                              }
+                              if ((widget.data2['"${widget.id}"'] == null ||
+                                      !isbutton) ==
+                                  false) {
+                                if (numberController.text != '') {
+                                  widget.data2['"${widget.id}"'] = {
+                                    '"answer"': '"${numberController.text}"'
+                                  };
+                                }
+                                print(widget.data);
+                                widget.controller.nextPage(
+                                  duration: Duration(milliseconds: 500),
+                                  curve: Curves.easeIn,
+                                );
+                              }
+                            },
+                            child: Text(
+                              'Next',
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontFamily: 'Inter',
+                                  fontWeight: FontWeight.w300),
                             ),
+                            style: ButtonStyle(
+                                backgroundColor:
+                                    ((widget.data2['"${widget.id}"'] == null &&
+                                                widget.data['"${widget.id}"'] ==
+                                                    null) ||
+                                            !isbutton)
+                                        ? MaterialStateProperty.all<Color>(
+                                            Color(0xffCCCCCC))
+                                        : MaterialStateProperty.all<Color>(
+                                            Color(0xff691A47)),
+                                // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                                shape: MaterialStateProperty.all<
+                                        RoundedRectangleBorder>(
+                                    RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(6.0)))),
                           ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color: Color(0xff691A47),
-                              width: 2.0,
-                            ),
-                          ),
-                          hintText: widget.data['"${widget.id}"'] != null
-                              ? widget.data['"${widget.id}"']['"answer"']
-                              : 'Enter'),
-                    ),
-                  )),
-              Positioned(
-                top: MediaQuery.of(context).size.height * (678 / 844),
-                left: (65 / 390) * MediaQuery.of(context).size.width,
-                child: SizedBox(
-                  height: MediaQuery.of(context).size.height * (50 / 844),
-                  width: MediaQuery.of(context).size.width * (260 / 390),
-                  child: ElevatedButton(
-                    onPressed: () {
-                      FocusManager.instance.primaryFocus?.unfocus();
-                      // widget.data['${widget.id}'] = numberController.text;
-                      if ((widget.data['"${widget.id}"'] == null ||
-                              !isbutton) ==
-                          false) {
-                        if (numberController.text != '') {
-                          widget.data['"${widget.id}"'] = {
-                            '"answer"': '"${numberController.text}"'
-                          };
-                        }
-                        print(widget.data);
-                        widget.controller.nextPage(
-                          duration: Duration(milliseconds: 500),
-                          curve: Curves.easeIn,
-                        );
-                      }
-                      if ((widget.data2['"${widget.id}"'] == null ||
-                              !isbutton) ==
-                          false) {
-                        if (numberController.text != '') {
-                          widget.data2['"${widget.id}"'] = {
-                            '"answer"': '"${numberController.text}"'
-                          };
-                        }
-                        print(widget.data);
-                        widget.controller.nextPage(
-                          duration: Duration(milliseconds: 500),
-                          curve: Curves.easeIn,
-                        );
-                      }
-                    },
-                    child: Text(
-                      'Next',
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w300),
-                    ),
-                    style: ButtonStyle(
-                        backgroundColor: ((widget.data2['"${widget.id}"'] ==
-                                        null &&
-                                    widget.data['"${widget.id}"'] == null) ||
-                                !isbutton)
-                            ? MaterialStateProperty.all<Color>(
-                                Color(0xffCCCCCC))
-                            : MaterialStateProperty.all<Color>(
-                                Color(0xff691A47)),
-                        // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                        shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
-                                RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(6.0)))),
+                        ),
+                      ),
+                      SizedBox(
+                          height:
+                              MediaQuery.of(context).size.height * (101 / 844))
+                    ],
                   ),
                 ),
               ),

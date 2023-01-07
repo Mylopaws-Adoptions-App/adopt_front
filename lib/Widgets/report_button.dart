@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../Pages/Screens/report_screen.dart';
 
 class ReportButton extends StatelessWidget {
-  ReportButton({Key? key,  required this.idToBeReported,required this.nameToBeReported})
+  ReportButton(
+      {Key? key, required this.idToBeReported, required this.nameToBeReported})
       : super(key: key);
   String idToBeReported;
   String nameToBeReported;
@@ -17,21 +18,18 @@ class ReportButton extends StatelessWidget {
           MaterialPageRoute(
               builder: (context) => ReportScreen(
                     idToBeReported: idToBeReported,
-                nameToBeReported: nameToBeReported,
+                    nameToBeReported: nameToBeReported,
                   )),
         );
       },
-      child: Container(
-        height: 50,
-        width: MediaQuery.of(context).size.width * 0.5,
-        color: Colors.red,
-        child: Center(
-            child: Text(
-          'Report User',
-          style: TextStyle(
-              color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-        )),
-      ),
+      child: Center(
+          child: Text(
+        'Report User',
+        style: TextStyle(
+            color: Theme.of(context).primaryColor,
+            fontSize: 18,
+            decoration: TextDecoration.underline),
+      )),
     );
   }
 }

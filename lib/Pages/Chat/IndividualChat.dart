@@ -2,15 +2,18 @@
 //import 'dart:io';
 
 import 'dart:convert';
-import 'package:image_picker/image_picker.dart';
-import 'package:keyboard_dismisser/keyboard_dismisser.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
+import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:mylos_adoption_app/Pages/Chat/ChatUI/SuggestionsCard.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:web_socket_channel/io.dart';
+
 // import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../../Models/chat/ChatModel.dart';
@@ -18,14 +21,15 @@ import '../../Models/chat/MessageModel.dart';
 import '../../const.dart';
 import 'ChatUI/OwnMessage.dart';
 import 'ChatUI/ReplyCard.dart';
-
-import 'package:web_socket_channel/io.dart';
 // import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 class IndividualPage extends StatefulWidget {
   bool type;
+
   IndividualPage({required this.chatModel, required this.type});
+
   final ChatModel chatModel;
+
   // final ChatModel sourchat;
 
   @override
@@ -50,6 +54,7 @@ class _IndividualPageState extends State<IndividualPage> {
   late Stream BroadcastStream;
   bool isLoaded = true;
   bool first = true;
+
   // IO.Socket socket;
   @override
   void initState() {
@@ -260,328 +265,350 @@ class _IndividualPageState extends State<IndividualPage> {
     });
     return isLoaded
         ? CircularProgressIndicator()
-        : Stack(
-            children: [
-              KeyboardDismisser(
-                child: Scaffold(
+        : KeyboardDismisser(
+            child: Scaffold(
+              backgroundColor: Colors.white,
+              appBar: PreferredSize(
+                preferredSize: Size.fromHeight(60),
+                child: AppBar(
+                  elevation: 0,
                   backgroundColor: Colors.white,
-                  appBar: PreferredSize(
-                    preferredSize: Size.fromHeight(60),
-                    child: AppBar(
-                      elevation: 0,
-                      backgroundColor: Colors.white,
-                      leadingWidth: 70,
-                      titleSpacing: 0,
-                      leading: InkWell(
-                        onTap: () {
-                          Navigator.pop(context);
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.arrow_back,
-                              size: 24,
-                              color: Colors.black,
-                            ),
-                            SizedBox(
-                              width: 2,
-                            ),
-                            CircleAvatar(
-                              backgroundImage:
-                                  Image.network('${widget.chatModel.icon}')
-                                      .image,
-                              radius: 20,
-                              backgroundColor: Colors.blueGrey,
-                            ),
-                          ],
+                  leadingWidth: 70,
+                  titleSpacing: 0,
+                  leading: InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.arrow_back,
+                          size: 24,
+                          color: Colors.black,
+                        ),
+                        SizedBox(
+                          width: 2,
+                        ),
+                        CircleAvatar(
+                          backgroundImage:
+                              Image.network('${widget.chatModel.icon}').image,
+                          radius: 20,
+                          backgroundColor: Colors.blueGrey,
+                        ),
+                      ],
+                    ),
+                  ),
+                  title: InkWell(
+                    onTap: () {},
+                    child: Container(
+                      margin: EdgeInsets.all(6),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.chatModel.name,
+                            style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  actions: [
+                    InkWell(
+                      onTap: () async {
+                        var whatsappUrl = "whatsapp://send?phone=+919036608453" +
+                            "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaw services')}";
+                        try {
+                          launch(whatsappUrl);
+                        } catch (e) {
+                          //To handle error and display error message
+                          print(e);
+                          print('error');
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            top: 8.0, right: 15, bottom: 10),
+                        child: SizedBox(
+                            width: 25,
+                            child: Image.asset('images/whatsapp.png')),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              body: Container(
+                height: MediaQuery.of(context).size.height,
+                width: MediaQuery.of(context).size.width,
+                child: WillPopScope(
+                  child: Column(
+                    children: [
+                      Expanded(
+                        // height: MediaQuery.of(context).size.height - 150,
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          controller: _scrollController,
+                          itemCount: messages.length + 1,
+                          itemBuilder: (context, index) {
+                            if (index == messages.length) {
+                              return Container(
+                                height: 70,
+                              );
+                            }
+                            if (messages[index].message != null) {
+                              if (messages[index].type == "source") {
+                                return OwnMessageCard(
+                                  network: messages[index].netwrok,
+                                  message: messages[index].message!,
+                                  time: messages[index].time,
+                                );
+                              } else {
+                                return ReplyCard(
+                                  message: messages[index].message!,
+                                  time: messages[index].time,
+                                );
+                              }
+                            } else {
+                              if (messages[index].type == "source") {
+                                return OwnMessageCard(
+                                  network: messages[index].netwrok,
+                                  image: messages[index].image!,
+                                  time: messages[index].time,
+                                );
+                              } else {
+                                return ReplyCard(
+                                  image: messages[index].image!,
+                                  time: messages[index].time,
+                                );
+                              }
+                            }
+                          },
                         ),
                       ),
-                      title: InkWell(
-                        onTap: () {},
+                      Center(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 20.0),
+                          child: Text(
+                            'Suggestions',
+                            style: TextStyle(
+                                color: Color.fromRGBO(105, 26, 71, 1),
+                                fontFamily: 'Inter',
+                                fontSize: 12,
+                                letterSpacing:
+                                    0 /*percentages not used in flutter. defaulting to zero*/,
+                                fontWeight: FontWeight.normal,
+                                height: 1),
+                          ),
+                        ),
+                      ),
+                      // Figma Flutter Generator Frame319Widget - FRAME - HORIZONTAL
+                      Container(
+                          padding: EdgeInsets.symmetric(horizontal: 8),
+                          height: 95,
+                          width: MediaQuery.of(context).size.width,
+                          child: Center(
+                            child: ListView(
+                              physics: BouncingScrollPhysics(),
+                              scrollDirection: Axis.horizontal,
+                              children: [
+                                SuggestionsCard(
+                                    text:
+                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+                                    controller: _controller),
+                                SuggestionsCard(
+                                    text:
+                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+                                    controller: _controller),
+                                SuggestionsCard(
+                                    text:
+                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+                                    controller: _controller),
+                                SuggestionsCard(
+                                    text:
+                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+                                    controller: _controller),
+                                SuggestionsCard(
+                                    text:
+                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+                                    controller: _controller),
+                              ],
+                            ),
+                          )),
+                      Align(
+                        alignment: Alignment.bottomCenter,
                         child: Container(
-                          margin: EdgeInsets.all(6),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          height: 70,
+                          child: Row(
                             children: [
-                              Text(
-                                widget.chatModel.name,
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.black),
+                              Container(
+                                width: MediaQuery.of(context).size.width - 60,
+                                child: Card(
+                                  color: Color(0xffF2F2F2),
+                                  margin: EdgeInsets.only(
+                                      left: 10, right: 2, bottom: 5),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: TextFormField(
+                                    cursorColor: Color(0xff999999),
+                                    controller: _controller,
+                                    focusNode: focusNode,
+                                    textAlignVertical: TextAlignVertical.center,
+                                    keyboardType: TextInputType.multiline,
+                                    maxLines: 1,
+                                    minLines: 1,
+                                    onChanged: (value) {
+                                      if (value.length > 0) {
+                                        setState(() {
+                                          sendButton = true;
+                                        });
+                                      } else {
+                                        setState(() {
+                                          sendButton = false;
+                                        });
+                                      }
+                                    },
+                                    decoration: InputDecoration(
+                                      border: InputBorder.none,
+                                      hintText: !isC1
+                                          ? "Type a message"
+                                          : "Image Selected",
+                                      hintStyle: TextStyle(color: Colors.grey),
+                                      prefixIcon: IconButton(
+                                        color: Color(0xff999999),
+                                        icon: Icon(show
+                                            ? Icons.keyboard
+                                            : Icons.keyboard),
+                                        onPressed: () {
+                                          if (!show) {
+                                            focusNode.unfocus();
+                                            focusNode.canRequestFocus = false;
+                                            emojiSelect();
+                                          }
+                                          setState(() {
+                                            show = !show;
+                                          });
+                                        },
+                                      ),
+                                      suffixIcon: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton(
+                                            icon: Icon(Icons.image),
+                                            color: Color(0xff999999),
+                                            onPressed: () async {
+                                              final XFile? photo =
+                                                  await _picker.pickImage(
+                                                      source:
+                                                          ImageSource.gallery);
+                                              image = photo!.path;
+                                              final String path =
+                                                  (await getApplicationDocumentsDirectory())
+                                                      .path;
+                                              final fileName =
+                                                  (image.split('/').last);
+                                              await photo
+                                                  .saveTo('$path/$fileName');
+                                              setState(() {
+                                                isC1 = true;
+                                                image1 = '$image';
+                                                send = '$path/$fileName';
+                                                sendButton = true;
+                                              });
+                                            },
+                                          ),
+                                          // IconButton(
+                                          //   icon: Icon(Icons.camera_alt),
+                                          //   onPressed: () {
+                                          //     // Navigator.push(
+                                          //     //     context,
+                                          //     //     MaterialPageRoute(
+                                          //     //         builder: (builder) =>
+                                          //     //             CameraApp()));
+                                          //   },
+                                          // ),
+                                        ],
+                                      ),
+                                      contentPadding: EdgeInsets.all(5),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  bottom: 8,
+                                  right: 2,
+                                  left: 2,
+                                ),
+                                child: CircleAvatar(
+                                  radius: 25,
+                                  backgroundColor: Color(0xFF691A47),
+                                  child: IconButton(
+                                    icon: Icon(
+                                      sendButton ? Icons.send : Icons.send,
+                                      color: Colors.white,
+                                    ),
+                                    onPressed: () {
+                                      if (sendButton) {
+                                        if (!isC1) {
+                                          sendMessage(false, _controller.text);
+                                          _controller.clear();
+                                          if (_scrollController.hasClients) {
+                                            _scrollController.animateTo(
+                                                _scrollController
+                                                    .position.maxScrollExtent,
+                                                duration:
+                                                    Duration(milliseconds: 300),
+                                                curve: Curves.easeOut);
+                                          }
+                                          setState(() {
+                                            sendButton = false;
+                                          });
+                                        } else {
+                                          sendMessage(true, send);
+                                          isC1 = false;
+                                          if (_scrollController.hasClients) {
+                                            _scrollController.animateTo(
+                                                _scrollController
+                                                    .position.maxScrollExtent,
+                                                duration:
+                                                    Duration(milliseconds: 300),
+                                                curve: Curves.easeOut);
+                                          }
+                                          setState(() {
+                                            sendButton = false;
+                                          });
+                                        }
+                                      }
+                                    },
+                                  ),
+                                ),
                               ),
                             ],
                           ),
                         ),
                       ),
-                      actions: [
-                        InkWell(
-                          onTap: () async {
-                            var whatsappUrl =
-                                "whatsapp://send?phone=+919036608453" +
-                                    "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaw services')}";
-                            try {
-                              launch(whatsappUrl);
-                            } catch (e) {
-                              //To handle error and display error message
-                              print(e);
-                              print('error');
-                            }
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                                top: 8.0, right: 15, bottom: 10),
-                            child: SizedBox(
-                                width: 25,
-                                child: Image.asset('images/whatsapp.png')),
-                          ),
-                        )
-                      ],
-                    ),
+                      SizedBox(height: 10)
+                    ],
                   ),
-                  body: Container(
-                    height: MediaQuery.of(context).size.height,
-                    width: MediaQuery.of(context).size.width,
-                    child: WillPopScope(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            // height: MediaQuery.of(context).size.height - 150,
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              controller: _scrollController,
-                              itemCount: messages.length + 1,
-                              itemBuilder: (context, index) {
-                                if (index == messages.length) {
-                                  return Container(
-                                    height: 70,
-                                  );
-                                }
-                                if (messages[index].message != null) {
-                                  if (messages[index].type == "source") {
-                                    return OwnMessageCard(
-                                      network: messages[index].netwrok,
-                                      message: messages[index].message!,
-                                      time: messages[index].time,
-                                    );
-                                  } else {
-                                    return ReplyCard(
-                                      message: messages[index].message!,
-                                      time: messages[index].time,
-                                    );
-                                  }
-                                } else {
-                                  if (messages[index].type == "source") {
-                                    return OwnMessageCard(
-                                      network: messages[index].netwrok,
-                                      image: messages[index].image!,
-                                      time: messages[index].time,
-                                    );
-                                  } else {
-                                    return ReplyCard(
-                                      image: messages[index].image!,
-                                      time: messages[index].time,
-                                    );
-                                  }
-                                }
-                              },
-                            ),
-                          ),
-                          Align(
-                            alignment: Alignment.bottomCenter,
-                            child: Container(
-                              height: 70,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Container(
-                                        width:
-                                            MediaQuery.of(context).size.width -
-                                                60,
-                                        child: Card(
-                                          color: Color(0xffF2F2F2),
-                                          margin: EdgeInsets.only(
-                                              left: 10, right: 2, bottom: 5),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                          ),
-                                          child: TextFormField(
-                                            cursorColor: Color(0xff999999),
-                                            controller: _controller,
-                                            focusNode: focusNode,
-                                            textAlignVertical:
-                                                TextAlignVertical.center,
-                                            keyboardType:
-                                                TextInputType.multiline,
-                                            maxLines: 3,
-                                            minLines: 1,
-                                            onChanged: (value) {
-                                              if (value.length > 0) {
-                                                setState(() {
-                                                  sendButton = true;
-                                                });
-                                              } else {
-                                                setState(() {
-                                                  sendButton = false;
-                                                });
-                                              }
-                                            },
-                                            decoration: InputDecoration(
-                                              border: InputBorder.none,
-                                              hintText: !isC1
-                                                  ? "Type a message"
-                                                  : "Image Selected",
-                                              hintStyle:
-                                                  TextStyle(color: Colors.grey),
-                                              prefixIcon: IconButton(
-                                                color: Color(0xff999999),
-                                                icon: Icon(show
-                                                    ? Icons.keyboard
-                                                    : Icons.keyboard),
-                                                onPressed: () {
-                                                  if (!show) {
-                                                    focusNode.unfocus();
-                                                    focusNode.canRequestFocus =
-                                                        false;
-                                                    emojiSelect();
-                                                  }
-                                                  setState(() {
-                                                    show = !show;
-                                                  });
-                                                },
-                                              ),
-                                              suffixIcon: Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  IconButton(
-                                                    icon: Icon(Icons.image),
-                                                    color: Color(0xff999999),
-                                                    onPressed: () async {
-                                                      final XFile? photo =
-                                                          await _picker.pickImage(
-                                                              source:
-                                                                  ImageSource
-                                                                      .gallery);
-                                                      image = photo!.path;
-                                                      final String path =
-                                                          (await getApplicationDocumentsDirectory())
-                                                              .path;
-                                                      final fileName = (image
-                                                          .split('/')
-                                                          .last);
-                                                      await photo.saveTo(
-                                                          '$path/$fileName');
-                                                      setState(() {
-                                                        isC1 = true;
-                                                        image1 = '$image';
-                                                        send =
-                                                            '$path/$fileName';
-                                                        sendButton = true;
-                                                      });
-                                                    },
-                                                  ),
-                                                  // IconButton(
-                                                  //   icon: Icon(Icons.camera_alt),
-                                                  //   onPressed: () {
-                                                  //     // Navigator.push(
-                                                  //     //     context,
-                                                  //     //     MaterialPageRoute(
-                                                  //     //         builder: (builder) =>
-                                                  //     //             CameraApp()));
-                                                  //   },
-                                                  // ),
-                                                ],
-                                              ),
-                                              contentPadding: EdgeInsets.all(5),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          bottom: 8,
-                                          right: 2,
-                                          left: 2,
-                                        ),
-                                        child: CircleAvatar(
-                                          radius: 25,
-                                          backgroundColor: Color(0xFF691A47),
-                                          child: IconButton(
-                                            icon: Icon(
-                                              sendButton
-                                                  ? Icons.send
-                                                  : Icons.send,
-                                              color: Colors.white,
-                                            ),
-                                            onPressed: () {
-                                              if (sendButton) {
-                                                if (!isC1) {
-                                                  sendMessage(
-                                                      false, _controller.text);
-                                                  _controller.clear();
-                                                  if (_scrollController
-                                                      .hasClients) {
-                                                    _scrollController.animateTo(
-                                                        _scrollController
-                                                            .position
-                                                            .maxScrollExtent,
-                                                        duration: Duration(
-                                                            milliseconds: 300),
-                                                        curve: Curves.easeOut);
-                                                  }
-                                                  setState(() {
-                                                    sendButton = false;
-                                                  });
-                                                } else {
-                                                  sendMessage(true, send);
-                                                  isC1 = false;
-                                                  if (_scrollController
-                                                      .hasClients) {
-                                                    _scrollController.animateTo(
-                                                        _scrollController
-                                                            .position
-                                                            .maxScrollExtent,
-                                                        duration: Duration(
-                                                            milliseconds: 300),
-                                                        curve: Curves.easeOut);
-                                                  }
-                                                  setState(() {
-                                                    sendButton = false;
-                                                  });
-                                                }
-                                              }
-                                            },
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      onWillPop: () {
-                        if (show) {
-                          setState(() {
-                            show = false;
-                          });
-                        } else {
-                          Navigator.pop(context);
-                        }
-                        return Future.value(false);
-                      },
-                    ),
-                  ),
+                  onWillPop: () {
+                    if (show) {
+                      setState(() {
+                        show = false;
+                      });
+                    } else {
+                      Navigator.pop(context);
+                    }
+                    return Future.value(false);
+                  },
                 ),
               ),
-            ],
+            ),
           );
   }
 
@@ -676,5 +703,22 @@ class _IndividualPageState extends State<IndividualPage> {
             _controller.text = _controller.text + emoji.toString();
           });
         });
+  }
+}
+
+class SuggestionsBox extends StatefulWidget {
+  SuggestionsBox({Key? key, required this.text, required this.controller})
+      : super(key: key);
+  String text;
+  TextEditingController controller;
+
+  @override
+  State<SuggestionsBox> createState() => _SuggestionsBoxState();
+}
+
+class _SuggestionsBoxState extends State<SuggestionsBox> {
+  @override
+  Widget build(BuildContext context) {
+    return Container();
   }
 }

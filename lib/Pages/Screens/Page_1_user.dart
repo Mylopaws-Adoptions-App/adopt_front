@@ -126,7 +126,7 @@ class _Page1OwnerState extends State<Page1Owner> {
                       left: MediaQuery.of(context).size.width * (8 / 40),
                       child: Container(
                         child: Text(
-                          'No one left to swipe.\n Please click refresh button on top left.',
+                          'No one left to swipe.',
                           textAlign: TextAlign.center,
                         ),
                       )),
