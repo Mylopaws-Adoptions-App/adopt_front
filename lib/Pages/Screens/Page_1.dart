@@ -4,9 +4,11 @@ import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
+import 'package:mylos_adoption_app/Handlers/SwipeHandler.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
 import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Widgets/swipe_card.dart';
@@ -384,17 +386,25 @@ class _Page1State extends State<Page1> {
                       child: AppinioSwiper(
                         cards: cards,
                         controller: swiperController,
-                        onSwipe: (int index, AppinioSwiperDirection direction) {
-                          // print("LENGTH ------> " + cards.length.toString());
-                          if (direction == AppinioSwiperDirection.right) {
-                            print("RIGHT SWIPED");
-                            print(index);
-                            checkmatch(ids[index], "Liked");
-                            print(ids[index]);
-                          } else {
-                            checkmatch(ids[index], "Disliked");
-                            print("LEFT SWIPED");
+                        onSwipe: (int index,
+                            AppinioSwiperDirection direction) async {
+                          bool a = await handleSwipe();
+                          if(a){
+                            if (direction == AppinioSwiperDirection.right) {
+                              print("RIGHT SWIPED");
+                              print(index);
+                              checkmatch(ids[index], "Liked");
+                              print(ids[index]);
+                            } else {
+                              checkmatch(ids[index], "Disliked");
+                              print("LEFT SWIPED");
+                            }
                           }
+                          else{
+                            swiperController.unswipe();
+                          }
+                          // print("LENGTH ------> " + cards.length.toString());
+
                         },
                       ),
                     ),
