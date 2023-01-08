@@ -54,6 +54,14 @@ class _IndividualPageState extends State<IndividualPage> {
   late Stream BroadcastStream;
   bool isLoaded = true;
   bool first = true;
+  List<String> chatSuggestionsList = [
+    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
+    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit"
+  ];
+
 
   // IO.Socket socket;
   @override
@@ -390,55 +398,47 @@ class _IndividualPageState extends State<IndividualPage> {
                           },
                         ),
                       ),
-                      Center(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: 20.0),
-                          child: Text(
-                            'Suggestions',
-                            style: TextStyle(
-                                color: Color.fromRGBO(105, 26, 71, 1),
-                                fontFamily: 'Inter',
-                                fontSize: 12,
-                                letterSpacing:
-                                    0 /*percentages not used in flutter. defaulting to zero*/,
-                                fontWeight: FontWeight.normal,
-                                height: 1),
-                          ),
-                        ),
-                      ),
-                      // Figma Flutter Generator Frame319Widget - FRAME - HORIZONTAL
-                      Container(
-                          padding: EdgeInsets.symmetric(horizontal: 8),
-                          height: 95,
-                          width: MediaQuery.of(context).size.width,
-                          child: Center(
-                            child: ListView(
-                              physics: BouncingScrollPhysics(),
-                              scrollDirection: Axis.horizontal,
-                              children: [
-                                SuggestionsCard(
-                                    text:
-                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    function: suggestionsTextFunction),
-                                SuggestionsCard(
-                                    text:
-                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    function: suggestionsTextFunction),
-                                SuggestionsCard(
-                                    text:
-                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    function: suggestionsTextFunction),
-                                SuggestionsCard(
-                                    text:
-                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    function: suggestionsTextFunction),
-                                SuggestionsCard(
-                                    text:
-                                        "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-                                    function: suggestionsTextFunction),
-                              ],
+                      (chatSuggestionsList.isNotEmpty)?
+                        Column(
+                          children: [
+                            Center(
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(vertical: 20.0),
+                                child: Text(
+                                  'Suggestions',
+                                  style: TextStyle(
+                                      color: Color.fromRGBO(105, 26, 71, 1),
+                                      fontFamily: 'Inter',
+                                      fontSize: 12,
+                                      letterSpacing:
+                                          0 /*percentages not used in flutter. defaulting to zero*/,
+                                      fontWeight: FontWeight.normal,
+                                      height: 1),
+                                ),
+                              ),
                             ),
-                          )),
+                            Container(
+                                padding: EdgeInsets.symmetric(horizontal: 8),
+                                height: 95,
+                                width: MediaQuery.of(context).size.width,
+                                child: Center(
+                                  child: ListView.builder(
+                                    physics: BouncingScrollPhysics(),
+                                    scrollDirection: Axis.horizontal,
+                                    itemBuilder:
+                                        (BuildContext context, int index) {
+                                      return SuggestionsCard(
+                                          text: chatSuggestionsList[index],
+                                          function: suggestionsTextFunction,
+                                          index: index);
+                                    },
+                                    itemCount: chatSuggestionsList.length,
+                                  ),
+                                ))
+                          ],
+                        ):Container(),
+                      // Figma Flutter Generator Frame319Widget - FRAME - HORIZONTAL
+
                       Align(
                         alignment: Alignment.bottomCenter,
                         child: Container(
@@ -612,10 +612,12 @@ class _IndividualPageState extends State<IndividualPage> {
           );
   }
 
-  void suggestionsTextFunction(String text) {
+  void suggestionsTextFunction(int index) {
+    String text = chatSuggestionsList[index];
     if (text.length > 0) {
       _controller.text = _controller.value.text + text;
       setState(() {
+        chatSuggestionsList.removeAt(index);
         sendButton = true;
       });
     } else {
@@ -735,3 +737,4 @@ class _SuggestionsBoxState extends State<SuggestionsBox> {
     return Container();
   }
 }
+
