@@ -54,13 +54,7 @@ class _IndividualPageState extends State<IndividualPage> {
   late Stream BroadcastStream;
   bool isLoaded = true;
   bool first = true;
-  List<String> chatSuggestionsList = [
-    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit",
-    "Lorem ipsum dolor sit amet consectetur. Ut maecenas massa fringilla hendrerit placerat tempus et nunc massa fringilla hendrerit"
-  ];
+  late List<String> chatSuggestionsList = [];
 
   // IO.Socket socket;
   @override
@@ -73,6 +67,27 @@ class _IndividualPageState extends State<IndividualPage> {
         });
       }
     });
+  }
+
+  void getSuggestions() async {
+    var request = http.MultipartRequest(
+        'GET', Uri.parse('${Constants.baseUrl}/api/suggestion/'));
+    String job = widget.type ? 'Rescuer' : 'Adopter';
+    print(job);
+
+    request.fields.addAll({'job': '$job'});
+
+    http.StreamedResponse response = await request.send();
+
+    if (response.statusCode == 200) {
+      var jsonResponse = await response.stream.bytesToString();
+      var finalJson = jsonDecode(jsonResponse);
+      for (int i = 0; i < finalJson['message'].length; i++) {
+        chatSuggestionsList.add(finalJson['message'][i]);
+      }
+    } else {
+      print(response.reasonPhrase);
+    }
   }
 
   void getPrevMessage() async {
@@ -159,7 +174,7 @@ class _IndividualPageState extends State<IndividualPage> {
     print(widget.chatModel.roomId);
     channel = IOWebSocketChannel.connect(
         Uri.parse(
-            'ws://35.154.38.236:1337/ws/chatroom/detail/${widget.chatModel.roomId}/'),
+            '${Constants.websocket}/chatroom/detail/${widget.chatModel.roomId}/'),
         headers: {"Authorization": "token $token"});
     setState(() {
       isLoaded = false;
@@ -263,6 +278,7 @@ class _IndividualPageState extends State<IndividualPage> {
   Widget build(BuildContext context) {
     Future.delayed(Duration(seconds: 0), () async {
       if (first) {
+        getSuggestions();
         getPrevMessage();
         connect();
         setState(() {
@@ -414,8 +430,8 @@ class _IndividualPageState extends State<IndividualPage> {
                                       child: Text(
                                         'Suggestions',
                                         style: TextStyle(
-                                            color: Color.fromRGBO(
-                                                105, 26, 71, 1),
+                                            color:
+                                                Color.fromRGBO(105, 26, 71, 1),
                                             fontFamily: 'Inter',
                                             fontSize: 12,
                                             letterSpacing:
@@ -439,8 +455,8 @@ class _IndividualPageState extends State<IndividualPage> {
                                           icon: Icon(
                                             Icons.close,
                                             size: 18,
-                                            color: Color.fromRGBO(
-                                                105, 26, 71, 1),
+                                            color:
+                                                Color.fromRGBO(105, 26, 71, 1),
                                           )),
                                     )
                                   ],
