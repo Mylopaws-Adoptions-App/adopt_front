@@ -5,8 +5,11 @@ import '../IndividualChat.dart';
 
 class CustomCard extends StatelessWidget {
   bool type;
+
   CustomCard({required this.chatModel, required this.type});
+
   final ChatModel chatModel;
+
   // final ChatModel sourchat;
 
   @override
@@ -44,11 +47,15 @@ class CustomCard extends StatelessWidget {
                 //   width: 3,
                 // ),
                 (chatModel.currentMessage != null)
-                    ? Text(
-                        chatModel.currentMessage!,
-                        style: TextStyle(
-                            fontSize: 13, fontWeight: FontWeight.w400),
-                      )
+                    ? SizedBox(
+                  width: MediaQuery.of(context).size.width*0.72,
+                      child: Text(
+                          chatModel.currentMessage!,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 13, fontWeight: FontWeight.w400),
+                        ),
+                    )
                     : Container()
               ],
             ),

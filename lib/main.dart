@@ -1,18 +1,16 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
 import 'package:mylos_adoption_app/Bloc/owner_profile/owner_profile_bloc.dart';
-import 'package:mylos_adoption_app/Models/animal_profile.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
-import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:http/http.dart' as http;
+
+import 'const.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // If you're going to use other Firebase services in the background, such as Firestore,
@@ -88,6 +86,7 @@ Future<void> main() async {
 
 class MyApp extends StatefulWidget {
   FlutterSecureStorage secu;
+
   MyApp({Key? key, required this.secu}) : super(key: key);
 
   @override
@@ -142,6 +141,7 @@ class _MyAppState extends State<MyApp> {
   @override
   late bool type;
   bool check = false;
+
   void initState() {
     super.initState();
     tokencheck();
@@ -155,7 +155,7 @@ class _MyAppState extends State<MyApp> {
     print(notif);
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'PATCH', Uri.parse('http://35.154.38.236:1337/api/profile/'));
+        'PATCH', Uri.parse('${Constants.baseUrl}/api/profile/'));
     request.fields.addAll({'reg_token': '$notif'});
 
     request.headers.addAll(headers);

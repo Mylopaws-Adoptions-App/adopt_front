@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/UpdateQuestionaire/UpdatedDesc.dart';
 
+import '../../const.dart';
 import '../UpdateQuestionaire/UpdateBinary.dart';
 import '../UpdateQuestionaire/UpdateOptions.dart';
 
@@ -79,7 +80,7 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
     var headers = {'Authorization': 'token $token'};
     print(widget.id);
     var request = http.MultipartRequest('PATCH',
-        Uri.parse('http://35.154.38.236:1337/api/rescuer_adopt/${widget.id}/'));
+        Uri.parse('${Constants.baseUrl}/api/rescuer_adopt/${widget.id}/'));
 
     request.headers.addAll(headers);
 

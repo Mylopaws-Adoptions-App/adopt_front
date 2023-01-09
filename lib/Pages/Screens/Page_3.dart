@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
 import '../../Models/chat/ChatModel.dart';
+import '../../const.dart';
 import '../Chat/ChatPage.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
@@ -29,7 +30,7 @@ class _ChatscreenState extends State<Chatscreen>
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://35.154.38.236:1337/api/liked_people/'));
+        'GET', Uri.parse('${Constants.baseUrl}/api/liked_people/'));
 
     request.headers.addAll(headers);
 
@@ -57,7 +58,7 @@ class _ChatscreenState extends State<Chatscreen>
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://35.154.38.236:1337/api/chatroom/list'));
+        'GET', Uri.parse('${Constants.baseUrl}/api/chatroom/list'));
 
     request.headers.addAll(headers);
 

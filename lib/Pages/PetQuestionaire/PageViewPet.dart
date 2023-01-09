@@ -17,6 +17,8 @@ import 'package:mylos_adoption_app/Pages/Questionare/Options.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Video.dart';
 
+import '../../const.dart';
+
 class PetQuestionPages extends StatefulWidget {
   @override
   State<PetQuestionPages> createState() => _PetQuestionPagesState();
@@ -37,7 +39,7 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
   Future<List<Widget>> getPages() async {
     List<Widget> pages = [];
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://35.154.38.236:1337/api/question/?job=pet'));
+        'GET', Uri.parse('${Constants.baseUrl}/api/question/?job=pet'));
     // http.StreamedResponse response = await request.send();
 
     var streamedResponse = await request.send();
@@ -204,7 +206,7 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
     print(token);
     var headers = {'Authorization': 'token $token'};
     String reqType = 'POST';
-    String url = 'http://35.154.38.236:1337/api/pet/';
+    String url = '${Constants.baseUrl}/api/pet/';
     var request = http.MultipartRequest(reqType, Uri.parse(url));
     request.fields.addAll({'data': '$data'});
     print('image data');

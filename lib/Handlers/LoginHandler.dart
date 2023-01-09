@@ -8,6 +8,9 @@ import 'dart:convert';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../Pages/Questionare/PageView.dart';
+import '../const.dart';
+
 FirebaseAuth auth = FirebaseAuth.instance;
 void verifyNumber(String mobile, String verificationIDRecieved, bool type,
     BuildContext context) async {
@@ -51,7 +54,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
   String encryptedBase64 = encrypted.base64;
   print('Encrypted data in base64 encoding: $encryptedBase64');
   var request = http.MultipartRequest(
-      'POST', Uri.parse('http://35.154.38.236:1337/api/login/'));
+      'POST', Uri.parse('${Constants.baseUrl}/api/login/'));
   request.fields.addAll({
     'username': mobile,
     'password': encryptedBase64,
@@ -78,7 +81,15 @@ void login(String mobile, String verificationIDRecieved, bool type,
     }
   } else {
     print(response.reasonPhrase);
-    register(mobile, type, context);
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (
+      context,
+    ) {
+      return QuestionPages(
+        mobile: mobile,
+        type: type,
+      );
+    }));
+    // register(mobile, type, context);
   }
 }
 

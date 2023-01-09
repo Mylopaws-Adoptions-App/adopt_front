@@ -1,16 +1,19 @@
 import 'dart:convert';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:http/http.dart' as http;
-
 import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
+import 'package:mylos_adoption_app/Handlers/SwipeHandler.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
 import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Widgets/swipe_card.dart';
+
+import '../../const.dart';
 
 class Page1 extends StatefulWidget {
   @override
@@ -28,7 +31,7 @@ class _Page1State extends State<Page1> {
   List ids = [];
   List ownphotos = [];
 
-  void checkmatch(String id) async {
+  void checkmatch(String id, String type) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
     var image = await storage.read(key: 'photo');
@@ -38,12 +41,14 @@ class _Page1State extends State<Page1> {
     print('in page 1');
     print(token);
     var request = http.MultipartRequest(
-        'POST', Uri.parse('http://35.154.38.236:1337/api/swipe/add_pet/$id/'));
-
-    request.headers.addAll(headers);
-
+        'POST', Uri.parse('${Constants.baseUrl}/api/swipe/add_pet/$id/'));
+    request.fields.addAll({
+      'type': type,
+    });
+    request.headers.addAll(
+      headers,
+    );
     http.StreamedResponse response = await request.send();
-
     if (response.statusCode == 200) {
       var checkresponse = await response.stream.bytesToString();
       var jsonresponse = jsonDecode(checkresponse);
@@ -138,24 +143,15 @@ class _Page1State extends State<Page1> {
                     height: MediaQuery.of(context).size.height,
                     width: MediaQuery.of(context).size.width,
                   ),
-                  Positioned(
-                      top: MediaQuery.of(context).size.height * 0.45,
-                      left: MediaQuery.of(context).size.width * (8 / 40),
-                      child: Container(
-                        child: Text(
-                          'No one left to swipe.\n Please click refresh button on top left.',
-                          textAlign: TextAlign.center,
-                        ),
-                      )),
-                  Positioned(
-                    top: MediaQuery.of(context).size.height * (76 / 844),
-                    left: (20.89 / 390) * MediaQuery.of(context).size.width,
-                    child: IconButton(
-                        onPressed: () {
-                          setState(() {});
-                        },
-                        icon: Icon(Icons.refresh_sharp)),
+                  Center(
+                    child: Container(
+                      child: Text(
+                        'No one left to swipe.\n ',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
                   ),
+
                   // Positioned(
                   //     top: MediaQuery.of(context).size.height * (76 / 844),
                   //     left: (65.81 / 390) * MediaQuery.of(context).size.width,
@@ -389,16 +385,25 @@ class _Page1State extends State<Page1> {
                       child: AppinioSwiper(
                         cards: cards,
                         controller: swiperController,
-                        onSwipe: (int index, AppinioSwiperDirection direction) {
-                          // print("LENGTH ------> " + cards.length.toString());
-                          if (direction == AppinioSwiperDirection.right) {
-                            print("RIGHT SWIPED");
-                            print(index);
-                            checkmatch(ids[index]);
-                            print(ids[index]);
-                          } else {
-                            print("LEFT SWIPED");
+                        onSwipe: (int index,
+                            AppinioSwiperDirection direction) async {
+                          bool a = await handleSwipe();
+                          if(a){
+                            if (direction == AppinioSwiperDirection.right) {
+                              print("RIGHT SWIPED");
+                              print(index);
+                              checkmatch(ids[index], "Liked");
+                              print(ids[index]);
+                            } else {
+                              checkmatch(ids[index], "Disliked");
+                              print("LEFT SWIPED");
+                            }
                           }
+                          else{
+                            swiperController.unswipe();
+                          }
+                          // print("LENGTH ------> " + cards.length.toString());
+
                         },
                       ),
                     ),

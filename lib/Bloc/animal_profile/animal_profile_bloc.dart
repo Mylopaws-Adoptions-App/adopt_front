@@ -6,6 +6,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
 
+import '../../const.dart';
+
 part 'animal_profile_event.dart';
 part 'animal_profile_state.dart';
 
@@ -21,7 +23,7 @@ class AnimalProfileBloc extends Bloc<AnimalProfileEvent, AnimalProfileState> {
         print(token);
 
         Response response = await get(
-            Uri.parse("http://35.154.38.236:1337/api/pet/"),
+            Uri.parse("${Constants.baseUrl}/api/pet/"),
             headers: {"Authorization": "token $token"});
         var responseData = jsonDecode(response.body);
         print('response data');

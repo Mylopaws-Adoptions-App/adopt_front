@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Pages/UpdateQuestionaire/UpdateOptions.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../const.dart';
 import '../UpdateQuestionaire/UpdateBinary.dart';
 
 class Page4 extends StatefulWidget {
@@ -27,7 +28,7 @@ class _Page4State extends State<Page4> {
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://35.154.38.236:1337/api/profile/'));
+        'GET', Uri.parse('${Constants.baseUrl}/api/profile/'));
 
     request.headers.addAll(headers);
 

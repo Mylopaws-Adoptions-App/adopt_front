@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:whatsapp_unilink/whatsapp_unilink.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../const.dart';
 import '../OnoardingScreen.dart';
 
 class Page4Adopter extends StatefulWidget {
@@ -26,7 +27,7 @@ class _Page4AdopterState extends State<Page4Adopter> {
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://35.154.38.236:1337/api/profile/'));
+        'GET', Uri.parse('${Constants.baseUrl}/api/profile/'));
 
     request.headers.addAll(headers);
 

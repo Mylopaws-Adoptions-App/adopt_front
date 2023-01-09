@@ -18,9 +18,13 @@ import 'package:mylos_adoption_app/Pages/Questionare/Options.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Video.dart';
 
+import '../../Handlers/RegisterHandler.dart';
+import '../../const.dart';
+
 class QuestionPages extends StatefulWidget {
   bool type;
-  QuestionPages({required this.type});
+  String mobile;
+  QuestionPages({required this.type, required this.mobile});
   @override
   State<QuestionPages> createState() => _QuestionPagesState();
 }
@@ -42,7 +46,7 @@ class _QuestionPagesState extends State<QuestionPages> {
     job = widget.type ? 'rescuer' : 'adopter';
     print(job);
     var request = http.MultipartRequest(
-        'GET', Uri.parse('http://35.154.38.236:1337/api/question/?job=$job'));
+        'GET', Uri.parse('${Constants.baseUrl}/api/question/?job=$job'));
     // http.StreamedResponse response = await request.send();
 
     var streamedResponse = await request.send();
@@ -209,6 +213,7 @@ class _QuestionPagesState extends State<QuestionPages> {
   }
 
   void sendData() async {
+    await register(widget.mobile, widget.type, context);
     FlutterSecureStorage _secu = FlutterSecureStorage();
     // print(videoData[0]);
     // List finaldata = [];
@@ -221,12 +226,12 @@ class _QuestionPagesState extends State<QuestionPages> {
     if (widget.type) {
       setState(() {
         reqType = 'POST';
-        url = 'http://35.154.38.236:1337/api/pet/';
+        url = '${Constants.baseUrl}/api/pet/';
       });
     } else {
       setState(() {
         reqType = 'PATCH';
-        url = 'http://35.154.38.236:1337/api/profile/';
+        url = '${Constants.baseUrl}/api/profile/';
       });
     }
     print(reqType);
@@ -281,7 +286,7 @@ class _QuestionPagesState extends State<QuestionPages> {
     print(token);
     var headers = {'Authorization': 'token $token'};
     String reqType = 'PATCH';
-    String url = 'http://35.154.38.236:1337/api/profile/';
+    String url = '${Constants.baseUrl}/api/profile/';
     print(reqType);
     print(url);
     print(data2);

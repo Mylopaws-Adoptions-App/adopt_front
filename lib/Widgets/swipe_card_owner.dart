@@ -1,13 +1,14 @@
 // import 'dart:convert';
 
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:mylos_adoption_app/Models/owner_profile.dart';
+import 'package:mylos_adoption_app/Widgets/report_button.dart';
 
 class SwipeCard extends StatefulWidget {
   final OwnerProfile ownerProfile;
+
   SwipeCard({super.key, required this.ownerProfile});
+
   get id => OwnerProfile;
 
   @override
@@ -36,8 +37,8 @@ class _SwipeCardState extends State<SwipeCard> {
         child: Container(
           // padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
           height: widget.ownerProfile.photos.length > 3
-              ? MediaQuery.of(context).size.height * 4.65
-              : MediaQuery.of(context).size.height * 3.9,
+              ? MediaQuery.of(context).size.height * 4.9
+              : MediaQuery.of(context).size.height * 4.1,
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10), color: Colors.white),
@@ -691,6 +692,9 @@ class _SwipeCardState extends State<SwipeCard> {
                   ),
                 ],
               ),
+              ReportButton(
+                  idToBeReported: widget.ownerProfile.id,
+                  nameToBeReported: widget.ownerProfile.name)
             ],
           ),
         ),
@@ -701,6 +705,7 @@ class _SwipeCardState extends State<SwipeCard> {
 
 class SpecialityChip extends StatelessWidget {
   String? speciality;
+
   SpecialityChip({super.key, required this.speciality});
 
   @override

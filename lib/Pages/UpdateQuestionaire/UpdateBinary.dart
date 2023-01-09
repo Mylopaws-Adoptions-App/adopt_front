@@ -3,6 +3,8 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
+import '../../const.dart';
+
 class UpdateBinary extends StatefulWidget {
   String question;
   //  List data = [];
@@ -32,8 +34,8 @@ class _UpdateBinaryState extends State<UpdateBinary> {
     var request = http.MultipartRequest(
         'PATCH',
         Uri.parse(widget.ispet
-            ? "http://35.154.38.236:1337/api/update_question_pet/${widget.petid}/"
-            : 'http://35.154.38.236:1337/api/update_question/'));
+            ? "${Constants.baseUrl}/api/update_question_pet/${widget.petid}/"
+            : '${Constants.baseUrl}/api/update_question/'));
     request.fields.addAll({'id': '${widget.id}', 'answer': answer});
 
     request.headers.addAll(headers);

@@ -6,6 +6,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart';
 import 'package:mylos_adoption_app/Models/owner_profile.dart';
 
+import '../../const.dart';
+
 part 'owner_profile_event.dart';
 part 'owner_profile_state.dart';
 
@@ -19,7 +21,7 @@ class OwnerProfileBloc extends Bloc<OwnerProfileEvent, OwnerProfileState> {
         var token = await storage.read(key: 'token');
 
         Response response = await get(
-            Uri.parse("http://35.154.38.236:1337/api/owner/list/"),
+            Uri.parse("${Constants.baseUrl}/api/owner/list/"),
             headers: {"Authorization": "token $token"});
         var responseData = jsonDecode(response.body);
         List<dynamic> _ownerProfiles =

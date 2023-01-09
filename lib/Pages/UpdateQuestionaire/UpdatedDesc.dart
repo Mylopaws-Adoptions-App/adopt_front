@@ -3,6 +3,8 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
+import '../../const.dart';
+
 class UpdatedDescriptive extends StatefulWidget {
   String question;
   //  List data = [];
@@ -28,7 +30,7 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
     var request = http.MultipartRequest(
         'PATCH',
         Uri.parse(
-            "http://35.154.38.236:1337/api/update_question_pet/${widget.petid}/"));
+            "${Constants.baseUrl}/api/update_question_pet/${widget.petid}/"));
     request.fields.addAll({'id': '${widget.id}', 'answer': answer});
 
     request.headers.addAll(headers);
