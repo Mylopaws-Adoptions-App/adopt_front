@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.mylos_adoption_app">
+    package="com.mylopaws_adoptionsV1.app">
     <uses-permission android:name="android.permission.INTERNET"/>
    <application
         android:label="Mylopaws"

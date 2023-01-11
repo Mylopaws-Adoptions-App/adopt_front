@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyB9A5YSY6u9DmlCS4DvySEAqiPeMDfBdVg',
-    appId: '1:802587643947:android:1138e915f0eba605539a6e',
+    appId: '1:802587643947:android:d3449401bfc0b769539a6e',
     messagingSenderId: '802587643947',
     projectId: 'presto-fae6e',
     databaseURL: 'https://presto-fae6e-default-rtdb.firebaseio.com',
@@ -60,7 +60,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAWG0kXF49MBhYKbldt4SSzqFb33LeBxLk',
-    appId: '1:802587643947:ios:de3bd7ccb3687376539a6e',
+    appId: '1:802587643947:ios:eb969d9578c90355539a6e',
     messagingSenderId: '802587643947',
     projectId: 'presto-fae6e',
     databaseURL: 'https://presto-fae6e-default-rtdb.firebaseio.com',
