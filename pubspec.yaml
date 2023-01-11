@@ -58,6 +58,7 @@ dependencies:
   url_launcher: ^6.1.7
   whatsapp_unilink: ^2.1.0
   keyboard_dismisser: ^3.0.0
+  cloud_firestore: ^3.5.1
 
 
 dev_dependencies:

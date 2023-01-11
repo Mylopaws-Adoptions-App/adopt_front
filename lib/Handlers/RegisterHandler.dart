@@ -7,6 +7,7 @@ import 'package:encrypt/encrypt.dart' as enc;
 
 import '../Pages/Questionare/PageView.dart';
 import '../const.dart';
+import 'FirebaseHandler.dart';
 
 Future<void> register(String mobile, bool type, BuildContext context) async {
   final storage = new FlutterSecureStorage();
@@ -32,6 +33,7 @@ Future<void> register(String mobile, bool type, BuildContext context) async {
     print("Registered");
     print(response.body);
     var jsonResponse = json.decode(response.body);
+    cloudDebug('register', '$jsonResponse');
     if (jsonResponse != null) {
       await storage.write(key: 'token', value: jsonResponse['key']);
       print('before jobset');
@@ -39,6 +41,7 @@ Future<void> register(String mobile, bool type, BuildContext context) async {
     }
   } else {
     print(response.reasonPhrase);
+    cloudDebug('register failed', '${response.reasonPhrase}');
   }
 }
 

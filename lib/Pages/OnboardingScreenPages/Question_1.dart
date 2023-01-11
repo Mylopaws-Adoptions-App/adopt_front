@@ -62,6 +62,14 @@ class _QuestionFirstState extends State<QuestionFirst> {
                       padding: const EdgeInsets.only(
                           top: 350, left: 45, right: 45, bottom: 20),
                       child: ListTile(
+                        onTap: () {
+                          setState(() {
+                            _title = Role.rescurer;
+                            is_rescurer = true;
+                            is_adopter = false;
+                            type = true;
+                          });
+                        },
                         tileColor:
                             is_rescurer ? Color(0xff691A47) : Colors.white,
                         textColor:
@@ -81,20 +89,21 @@ class _QuestionFirstState extends State<QuestionFirst> {
                           activeColor: Colors.white,
                           value: Role.rescurer,
                           groupValue: _title,
-                          onChanged: (Role? value) {
-                            setState(() {
-                              _title = value;
-                              is_rescurer = true;
-                              is_adopter = false;
-                              type = true;
-                            });
-                          },
+                          onChanged: (Role? value) {},
                         ),
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 45, right: 45),
                       child: ListTile(
+                        onTap: () {
+                          setState(() {
+                            _title = Role.adopter;
+                            is_rescurer = false;
+                            is_adopter = true;
+                            type = false;
+                          });
+                        },
                         tileColor:
                             is_adopter ? Color(0xff691A47) : Colors.white,
                         textColor:
@@ -114,14 +123,7 @@ class _QuestionFirstState extends State<QuestionFirst> {
                           activeColor: Colors.white,
                           value: Role.adopter,
                           groupValue: _title,
-                          onChanged: (Role? value) {
-                            setState(() {
-                              _title = value;
-                              is_rescurer = false;
-                              is_adopter = true;
-                              type = false;
-                            });
-                          },
+                          onChanged: (Role? value) {},
                         ),
                       ),
                     ),

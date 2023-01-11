@@ -102,6 +102,7 @@ class _Page1OwnerState extends State<Page1Owner> {
           //TODO: THIS FUNCTIONALITY NEEDS TO BE ADDED IN BLOC AFTER CHANGE IN API FOR ANIMAL TYPE
           state.ownerProfiles.forEach((owner) {
             if (owner['data'] != null) {
+              print('yash');
               print(owner['data']['1']);
               OwnerProfile _ownerProfile = OwnerProfile(
                   id: owner['user'].toString(),

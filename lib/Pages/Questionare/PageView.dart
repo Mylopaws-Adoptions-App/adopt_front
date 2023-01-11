@@ -1,6 +1,7 @@
 import 'dart:ffi';
 import 'dart:math';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:mylos_adoption_app/Handlers/FirebaseHandler.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:flutter/material.dart';
@@ -58,15 +59,8 @@ class _QuestionPagesState extends State<QuestionPages> {
       var jsonResponse = json.decode(response.body);
       if (jsonResponse != null) {
         print(jsonResponse.length);
-        for (int i = 0;
-            i < (widget.type ? (jsonResponse.length + 1) : jsonResponse.length);
-            i++) {
+        for (int i = 0; i < (jsonResponse.length); i++) {
           // print(jsonResponse["${i + 1}"]['type']);
-          if (widget.type) {
-            if (i == 8) {
-              continue;
-            }
-          }
           if (jsonResponse["${i + 1}"]['type'] == 'Boolean') {
             pages.add(Binary(
               id: i + 1,
@@ -248,6 +242,8 @@ class _QuestionPagesState extends State<QuestionPages> {
           .add(await http.MultipartFile.fromPath('photo', imagesData[i]));
     }
 
+    cloudDebug('Json sent', '$data');
+
     request.headers.addAll(headers);
     print('hello2');
     http.StreamedResponse response = await request.send();
@@ -256,6 +252,7 @@ class _QuestionPagesState extends State<QuestionPages> {
       // print(await response.stream.bytesToString());
       var jsonResponse1 = await response.stream.bytesToString();
       print(jsonResponse1);
+      cloudDebug('Success response', '$jsonResponse1');
       var jsonResponse = jsonDecode(jsonResponse1);
       print('success');
       if (!widget.type) {
@@ -276,6 +273,7 @@ class _QuestionPagesState extends State<QuestionPages> {
       print('failed');
       print(response.reasonPhrase);
       print(response.request);
+      cloudDebug('error response', '${response.reasonPhrase}');
     }
   }
 
@@ -292,10 +290,9 @@ class _QuestionPagesState extends State<QuestionPages> {
     print(data2);
     var request = http.MultipartRequest(reqType, Uri.parse(url));
     request.fields.addAll({'data': '$data2'});
-    for (var i = 0; i < min(imagesData2.length, 4); i++) {
-      request.files
-          .add(await http.MultipartFile.fromPath('photo', imagesData2[i]));
-    }
+    int c = (imagesData2.length - 1);
+    request.files
+        .add(await http.MultipartFile.fromPath('photo', imagesData2[c]));
     request.headers.addAll(headers);
     print('hello2');
     http.StreamedResponse response = await request.send();
@@ -304,6 +301,7 @@ class _QuestionPagesState extends State<QuestionPages> {
       // print(await response.stream.bytesToString());
       var jsonResponse1 = await response.stream.bytesToString();
       print(jsonResponse1);
+      cloudDebug('rescuer data', '$jsonResponse1');
       var jsonResponse = jsonDecode(jsonResponse1);
       print('success of 2');
       await _secu.write(key: 'photo', value: jsonResponse['photo'][0]['path']);
@@ -318,7 +316,8 @@ class _QuestionPagesState extends State<QuestionPages> {
     } else {
       print('failed of 2');
       print(response.reasonPhrase);
-      print(response.request);
+      // print(response.request);
+      cloudDebug('rescuer failed', '${response.reasonPhrase}');
     }
   }
 }
