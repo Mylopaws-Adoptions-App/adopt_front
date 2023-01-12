@@ -126,8 +126,8 @@ class _DescriptiveState extends State<Descriptive> {
                       ),
                       Padding(
                         padding: EdgeInsets.only(
-                            top: MediaQuery.of(context).size.height *
-                                (130 / 844),
+                            top:
+                                MediaQuery.of(context).size.height * (40 / 844),
                             left:
                                 (20 / 390) * MediaQuery.of(context).size.width),
                         child: SizedBox(

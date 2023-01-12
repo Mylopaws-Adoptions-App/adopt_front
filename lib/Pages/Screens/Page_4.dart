@@ -107,7 +107,8 @@ class _Page4State extends State<Page4> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => UserDetails(details)),
+                                  builder: (context) =>
+                                      UserDetails(details, false)),
                             );
                           }),
                           child: SizedBox(
@@ -158,7 +159,7 @@ class _Page4State extends State<Page4> {
                             onTap: () async {
                               var whatsappUrl =
                                   "whatsapp://send?phone=+919036608453" +
-                                      "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaw services')}";
+                                      "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaws services')}";
                               try {
                                 launch(whatsappUrl);
                               } catch (e) {

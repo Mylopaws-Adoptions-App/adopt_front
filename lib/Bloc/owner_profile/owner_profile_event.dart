@@ -25,11 +25,11 @@ class AddOwnerProfile extends OwnerProfileEvent {
   List<Object> get props => [ownerProfiles];
 }
 
-class RemoveAnimalProfile extends OwnerProfileEvent {
-  final List<OwnerProfile> animalProfiles;
+class RemoveOwnerProfile extends OwnerProfileEvent {
+  final List<OwnerProfile> ownerProfiles;
 
-  RemoveAnimalProfile({this.animalProfiles = const <OwnerProfile>[]});
+  RemoveOwnerProfile({this.ownerProfiles = const <OwnerProfile>[]});
 
   @override
-  List<Object> get props => [animalProfiles];
+  List<Object> get props => [ownerProfiles];
 }

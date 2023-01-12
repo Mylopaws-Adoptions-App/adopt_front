@@ -347,7 +347,7 @@ class _IndividualPageState extends State<IndividualPage> {
                     InkWell(
                       onTap: () async {
                         var whatsappUrl = "whatsapp://send?phone=+919036608453" +
-                            "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaw services')}";
+                            "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaws services')}";
                         try {
                           launch(whatsappUrl);
                         } catch (e) {

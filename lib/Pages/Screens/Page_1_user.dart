@@ -35,6 +35,12 @@ class _Page1OwnerState extends State<Page1Owner> {
   List ids = [];
   List ownphoto = [];
 
+  @override
+  void initState() {
+    super.initState();
+    setState(() {});
+  }
+
   void checkmatch(String id) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
