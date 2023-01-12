@@ -99,7 +99,7 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                           '${widget.question}',
                           style: TextStyle(
                               color: Color(0xff333333),
-                              fontSize: 40,
+                              fontSize: 30,
                               fontFamily: 'Inter',
                               fontWeight: FontWeight.w600),
                         ),
@@ -117,7 +117,7 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                 ),
                 Padding(
                   padding: EdgeInsets.only(
-                    top: MediaQuery.of(context).size.height * (298 / 844),
+                    top: MediaQuery.of(context).size.height * (328 / 844),
                   ),
                   child: SizedBox(
                     height: MediaQuery.of(context).size.height * (300 / 844),

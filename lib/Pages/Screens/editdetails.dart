@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -9,8 +10,9 @@ import 'package:http/http.dart' as http;
 import '../../const.dart';
 
 class UserDetails extends StatefulWidget {
+  bool type;
   List details;
-  UserDetails(this.details);
+  UserDetails(this.details, this.type);
   @override
   State<UserDetails> createState() => _UserDetailsState();
 }
@@ -106,7 +108,12 @@ class _UserDetailsState extends State<UserDetails> {
                 InkWell(
                   onTap: (() async {
                     await saveInfo();
-                    Navigator.of(context).pop();
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) =>
+                                TestScreen(type: widget.type, pageIndex: 3)),
+                        (route) => false);
                   }),
                   child: SizedBox(
                     child: Padding(

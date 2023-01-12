@@ -151,7 +151,7 @@ class _InputState extends State<Input> {
                       Padding(
                         padding: EdgeInsets.only(
                             top: MediaQuery.of(context).size.height *
-                                (200 / 844),
+                                (120 / 844),
                             left:
                                 MediaQuery.of(context).size.width * (20 / 390),
                             right:
@@ -220,7 +220,10 @@ class _InputState extends State<Input> {
                           ),
                         ),
                       ),
-                      SizedBox(height:  MediaQuery.of(context).size.height * (101 / 844),)
+                      SizedBox(
+                        height:
+                            MediaQuery.of(context).size.height * (101 / 844),
+                      )
                     ],
                   ),
                 ),

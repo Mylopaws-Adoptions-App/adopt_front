@@ -76,7 +76,7 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
                     '${widget.question}',
                     style: TextStyle(
                         color: Color(0xff333333),
-                        fontSize: 36,
+                        fontSize: 32,
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w600),
                   ),

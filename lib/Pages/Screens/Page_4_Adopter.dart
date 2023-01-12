@@ -61,176 +61,184 @@ class _Page4AdopterState extends State<Page4Adopter> {
             color: Color(0xff691A47),
           ))
         : SafeArea(
-            child: Container(
-                color: Colors.white,
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: 260,
-                      width: MediaQuery.of(context).size.width,
-                      child: Image.network(
-                        "${details[0]['photo'][0]['path']}",
+            child: RefreshIndicator(
+              onRefresh: () async {
+                setState(() {});
+              },
+              child: Container(
+                  color: Colors.white,
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 260,
                         width: MediaQuery.of(context).size.width,
-                        loadingBuilder: (context, child, loadingProgress) {
-                          if (loadingProgress == null) return child;
-                          return Center(
-                            child: CircularProgressIndicator(
-                              value: loadingProgress.expectedTotalBytes != null
-                                  ? loadingProgress.cumulativeBytesLoaded /
-                                      loadingProgress.expectedTotalBytes!
-                                  : null,
-                            ),
+                        child: Image.network(
+                          "${details[0]['photo'][0]['path']}",
+                          width: MediaQuery.of(context).size.width,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) return child;
+                            return Center(
+                              child: CircularProgressIndicator(
+                                value: loadingProgress.expectedTotalBytes !=
+                                        null
+                                    ? loadingProgress.cumulativeBytesLoaded /
+                                        loadingProgress.expectedTotalBytes!
+                                    : null,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(20.0),
+                        child: Text(
+                          "${details[0]["name"]}, ${details[0]["age"]}",
+                          style: TextStyle(
+                              fontFamily: "Inter",
+                              fontWeight: FontWeight.w500,
+                              fontSize: 20),
+                        ),
+                      ),
+                      InkWell(
+                        onTap: (() {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    UserDetails(details, true)),
                           );
-                        },
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Text(
-                        "${details[0]["name"]}, ${details[0]["age"]}",
-                        style: TextStyle(
-                            fontFamily: "Inter",
-                            fontWeight: FontWeight.w500,
-                            fontSize: 20),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: (() {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => UserDetails(details)),
-                        );
-                      }),
-                      child: SizedBox(
-                        height: 29,
-                        width: 85,
-                        child: Container(
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(5),
-                              color: Color(0xff691A47)),
-                          child: Center(
-                              child: Text(
-                            "Edit Details",
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400),
-                          )),
-                        ),
-                      ),
-                    ),
-                    // Padding(
-                    //   padding:
-                    //       const EdgeInsets.only(top: 50.0, left: 30, right: 30),
-                    //   child: Row(
-                    //     children: [
-                    //       Text(
-                    //         'Hide Profile',
-                    //         style: TextStyle(
-                    //             fontWeight: FontWeight.w600, fontSize: 16),
-                    //       ),
-                    //       Padding(
-                    //         padding: const EdgeInsets.only(left: 165.0),
-                    //         child: Switch(
-                    //             value: value,
-                    //             onChanged: ((val) {
-                    //               setState(() {
-                    //                 value = val;
-                    //               });
-                    //             })),
-                    //       )
-                    //     ],
-                    //   ),
-                    // ),
-                    Padding(
-                      padding:
-                          const EdgeInsets.only(top: 40.0, left: 30, right: 30),
-                      child: InkWell(
-                        onTap: () async {
-                          var whatsappUrl = "whatsapp://send?phone=+919036608453" +
-                              "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaw services')}";
-                          try {
-                            launch(whatsappUrl);
-                          } catch (e) {
-                            //To handle error and display error message
-                            print(e);
-                            print('error');
-                          }
-                        },
-                        child: Row(
-                          children: [
-                            Text(
-                              'Contact Us',
+                        }),
+                        child: SizedBox(
+                          height: 29,
+                          width: 85,
+                          child: Container(
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                color: Color(0xff691A47)),
+                            child: Center(
+                                child: Text(
+                              "Edit Details",
                               style: TextStyle(
-                                  fontWeight: FontWeight.w600, fontSize: 16),
-                            ),
-                            Padding(
-                                padding: const EdgeInsets.only(left: 195.0),
-                                child: Icon(Icons.arrow_forward_ios))
-                          ],
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400),
+                            )),
+                          ),
                         ),
                       ),
-                    ),
-                    Padding(
-                      padding:
-                          const EdgeInsets.only(top: 50.0, left: 30, right: 30),
-                      child: Row(
-                        children: [
-                          Text(
-                            'Edit Pet Details',
-                            style: TextStyle(
-                                fontWeight: FontWeight.w600, fontSize: 16),
+                      // Padding(
+                      //   padding:
+                      //       const EdgeInsets.only(top: 50.0, left: 30, right: 30),
+                      //   child: Row(
+                      //     children: [
+                      //       Text(
+                      //         'Hide Profile',
+                      //         style: TextStyle(
+                      //             fontWeight: FontWeight.w600, fontSize: 16),
+                      //       ),
+                      //       Padding(
+                      //         padding: const EdgeInsets.only(left: 165.0),
+                      //         child: Switch(
+                      //             value: value,
+                      //             onChanged: ((val) {
+                      //               setState(() {
+                      //                 value = val;
+                      //               });
+                      //             })),
+                      //       )
+                      //     ],
+                      //   ),
+                      // ),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            top: 40.0, left: 30, right: 30),
+                        child: InkWell(
+                          onTap: () async {
+                            var whatsappUrl =
+                                "whatsapp://send?phone=+919036608453" +
+                                    "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaws services')}";
+                            try {
+                              launch(whatsappUrl);
+                            } catch (e) {
+                              //To handle error and display error message
+                              print(e);
+                              print('error');
+                            }
+                          },
+                          child: Row(
+                            children: [
+                              Text(
+                                'Contact Us',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 16),
+                              ),
+                              Padding(
+                                  padding: const EdgeInsets.only(left: 195.0),
+                                  child: Icon(Icons.arrow_forward_ios))
+                            ],
                           ),
-                          Padding(
-                              padding: const EdgeInsets.only(left: 165.0),
-                              child: InkWell(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              PetDetails(details)),
-                                    );
-                                  },
-                                  child: Icon(Icons.arrow_forward_ios)))
-                        ],
+                        ),
                       ),
-                    ),
-                    Padding(
-                      padding:
-                          const EdgeInsets.only(top: 60.0, left: 30, right: 30),
-                      child: InkWell(
-                        onTap: (() async {
-                          final storage = new FlutterSecureStorage();
-                          await storage.deleteAll();
-                          Navigator.pushAndRemoveUntil(
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            top: 50.0, left: 30, right: 30),
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => OnboardingScreen()),
-                              (route) => false);
-                        }),
-                        child: Row(
-                          children: [
-                            Text(
-                              'Logout',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16,
-                                  color: Color(0xffFF0000)),
-                            ),
-                            Padding(
-                                padding: const EdgeInsets.only(left: 215.0),
-                                child: Icon(
-                                  Icons.power_settings_new_rounded,
-                                  color: Color(0xffFF0000),
-                                ))
-                          ],
+                                  builder: (context) => PetDetails(details)),
+                            );
+                          },
+                          child: Row(
+                            children: [
+                              Text(
+                                'Edit Pet Details',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 16),
+                              ),
+                              Padding(
+                                  padding: const EdgeInsets.only(left: 165.0),
+                                  child: Icon(Icons.arrow_forward_ios))
+                            ],
+                          ),
                         ),
                       ),
-                    )
-                  ],
-                )),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            top: 60.0, left: 30, right: 30),
+                        child: InkWell(
+                          onTap: (() async {
+                            final storage = new FlutterSecureStorage();
+                            await storage.deleteAll();
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => OnboardingScreen()),
+                                (route) => false);
+                          }),
+                          child: Row(
+                            children: [
+                              Text(
+                                'Logout',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 16,
+                                    color: Color(0xffFF0000)),
+                              ),
+                              Padding(
+                                  padding: const EdgeInsets.only(left: 215.0),
+                                  child: Icon(
+                                    Icons.power_settings_new_rounded,
+                                    color: Color(0xffFF0000),
+                                  ))
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
+                  )),
+            ),
           );
   }
 }

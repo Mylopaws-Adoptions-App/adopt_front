@@ -46,4 +46,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-
+#constants and Json
+/lib/const.dart
+/android/app/google-services.json

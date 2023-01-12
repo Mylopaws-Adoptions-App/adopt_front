@@ -138,7 +138,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.ownerProfile.data['7']['answer'],
+                                widget.ownerProfile.data['5']['answer'],
                                 // "q1",
                                 style: TextStyle(
                                     fontSize: 14,
@@ -195,7 +195,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.ownerProfile.data['5']['answer'],
+                                widget.ownerProfile.data['6']['answer'],
                                 // "q2",
                                 style: TextStyle(
                                     fontSize: 14,
@@ -298,7 +298,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.ownerProfile.data['8']['answer'],
+                                widget.ownerProfile.data['7']['answer'],
                                 // "q3",
                                 style: TextStyle(
                                     fontSize: 14,
@@ -355,7 +355,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.ownerProfile.data['15']['answer'],
+                                widget.ownerProfile.data['8']['answer'],
                                 // "q4",
                                 style: TextStyle(
                                     fontSize: 14,
@@ -458,7 +458,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.ownerProfile.data['4']['answer'],
+                                widget.ownerProfile.data['9']['answer'],
                                 // "q5",
                                 style: TextStyle(
                                     fontSize: 14,
@@ -515,7 +515,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.ownerProfile.data['9']['answer'],
+                                widget.ownerProfile.data['10']['answer'],
                                 // "q6",
                                 style: TextStyle(
                                     fontSize: 14,
@@ -622,7 +622,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.ownerProfile.data['10']['answer'],
+                                widget.ownerProfile.data['11']['answer'],
                                 // "q7",
                                 style: TextStyle(
                                     fontSize: 14,
@@ -679,7 +679,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.ownerProfile.data['11']['answer'],
+                                widget.ownerProfile.data['12']['answer'],
                                 // "q8",
                                 style: TextStyle(
                                     fontSize: 14,

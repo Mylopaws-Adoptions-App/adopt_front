@@ -82,6 +82,8 @@ class _IndividualPageState extends State<IndividualPage> {
     if (response.statusCode == 200) {
       var jsonResponse = await response.stream.bytesToString();
       var finalJson = jsonDecode(jsonResponse);
+      print('chat message');
+      print(finalJson);
       for (int i = 0; i < finalJson['message'].length; i++) {
         chatSuggestionsList.add(finalJson['message'][i]);
       }
@@ -345,7 +347,7 @@ class _IndividualPageState extends State<IndividualPage> {
                     InkWell(
                       onTap: () async {
                         var whatsappUrl = "whatsapp://send?phone=+919036608453" +
-                            "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaw services')}";
+                            "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaws services')}";
                         try {
                           launch(whatsappUrl);
                         } catch (e) {
@@ -506,7 +508,7 @@ class _IndividualPageState extends State<IndividualPage> {
                                     focusNode: focusNode,
                                     textAlignVertical: TextAlignVertical.center,
                                     keyboardType: TextInputType.multiline,
-                                    maxLines: 1,
+                                    maxLines: 5,
                                     minLines: 1,
                                     onChanged: (value) {
                                       if (value.length > 0) {

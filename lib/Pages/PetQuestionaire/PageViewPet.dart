@@ -48,13 +48,10 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
     if (response.statusCode >= 200 && response.statusCode < 300) {
       var jsonResponse = json.decode(response.body);
       if (jsonResponse != null) {
+        print(jsonResponse);
         print(jsonResponse.length);
-        for (int i = 4; i < ((jsonResponse.length + 5)); i++) {
+        for (int i = 4; i < ((jsonResponse.length + 4)); i++) {
           // print(jsonResponse["${i + 1}"]['type']);
-          if (i == 8) {
-            print(i + 1);
-            continue;
-          }
           if (jsonResponse["${i + 1}"]['type'] == 'Boolean') {
             print(i + 1);
             pages.add(Binary(

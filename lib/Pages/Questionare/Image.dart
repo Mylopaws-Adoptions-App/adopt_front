@@ -307,15 +307,12 @@ class _ImagePageState extends State<ImagePage> {
                     ),
                     Padding(
                       padding: EdgeInsets.only(
-                          left:
-                              (40 / 390) * MediaQuery.of(context).size.width,
+                          left: (40 / 390) * MediaQuery.of(context).size.width,
                           right:
                               (40 / 390) * MediaQuery.of(context).size.width),
                       child: SizedBox(
-                        height:
-                            MediaQuery.of(context).size.height * (50 / 844),
-                        width:
-                            MediaQuery.of(context).size.width * (260 / 390),
+                        height: MediaQuery.of(context).size.height * (50 / 844),
+                        width: MediaQuery.of(context).size.width * (260 / 390),
                         child: ElevatedButton(
                           onPressed: () {
                             print(widget.data);
@@ -328,7 +325,12 @@ class _ImagePageState extends State<ImagePage> {
                                 );
                               }
                             } else {
-                              if (numImage >= 1) {
+                              if (widget.id < 5 && numImage >= 1) {
+                                widget.controller.nextPage(
+                                  duration: Duration(milliseconds: 500),
+                                  curve: Curves.easeIn,
+                                );
+                              } else if (widget.id > 5 && numImage >= 3) {
                                 widget.controller.nextPage(
                                   duration: Duration(milliseconds: 500),
                                   curve: Curves.easeIn,
@@ -350,11 +352,17 @@ class _ImagePageState extends State<ImagePage> {
                                           Color(0xff691A47))
                                       : MaterialStateProperty.all<Color>(
                                           Color(0xffCCCCCC))
-                                  : numImage >= 1
-                                      ? MaterialStateProperty.all<Color>(
-                                          Color(0xff691A47))
-                                      : MaterialStateProperty.all<Color>(
-                                          Color(0xffCCCCCC)),
+                                  : widget.id > 5
+                                      ? numImage >= 3
+                                          ? MaterialStateProperty.all<Color>(
+                                              Color(0xff691A47))
+                                          : MaterialStateProperty.all<Color>(
+                                              Color(0xffCCCCCC))
+                                      : numImage >= 1
+                                          ? MaterialStateProperty.all<Color>(
+                                              Color(0xff691A47))
+                                          : MaterialStateProperty.all<Color>(
+                                              Color(0xffCCCCCC)),
                               shape: MaterialStateProperty.all<
                                       RoundedRectangleBorder>(
                                   RoundedRectangleBorder(
@@ -363,7 +371,9 @@ class _ImagePageState extends State<ImagePage> {
                         ),
                       ),
                     ),
-                    SizedBox(height:  MediaQuery.of(context).size.height * (116 / 844),)
+                    SizedBox(
+                      height: MediaQuery.of(context).size.height * (116 / 844),
+                    )
                   ],
                 ),
               ),

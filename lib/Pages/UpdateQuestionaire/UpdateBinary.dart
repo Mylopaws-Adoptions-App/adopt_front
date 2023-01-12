@@ -82,7 +82,7 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                           '${widget.question}',
                           style: TextStyle(
                               color: Color(0xff333333),
-                              fontSize: 40,
+                              fontSize: 30,
                               fontFamily: 'Inter',
                               fontWeight: FontWeight.w600),
                         ),
