@@ -325,7 +325,7 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
                                       builder: (context) => UpdateBinary(
                                             ispet: true,
                                             petid: widget.id,
-                                            id: 17,
+                                            id: 9,
                                             question:
                                                 "Does the pawchild have separation anxiety from you?",
                                           )),
@@ -348,7 +348,7 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
                                         left:
                                             MediaQuery.of(context).size.width *
                                                 0.22),
-                                    child: Text(widget.detials[0]['data']['17']
+                                    child: Text(widget.detials[0]['data']['9']
                                         ['answer']),
                                   )
                                 ],
@@ -559,9 +559,9 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => UpdatedDescriptive(
-                                          hint: widget.detials[0]['data']['18']
+                                          hint: widget.detials[0]['data']['17']
                                               ['answer'],
-                                          id: 18,
+                                          id: 17,
                                           question:
                                               'If the pup/kitten is outdoors, will he/she be independent or dependent on the pet parent?',
                                           petid: widget.id)),
@@ -604,9 +604,9 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => UpdatedDescriptive(
-                                          hint: widget.detials[0]['data']['19']
+                                          hint: widget.detials[0]['data']['18']
                                               ['answer'],
-                                          id: 19,
+                                          id: 18,
                                           question:
                                               'Any other behavioral traits you would like to mention?',
                                           petid: widget.id)),

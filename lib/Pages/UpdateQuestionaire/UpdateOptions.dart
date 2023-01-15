@@ -129,46 +129,49 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                       separatorBuilder: (_, __) => const SizedBox(height: 20),
                       itemBuilder: (context, index) => Padding(
                         padding: const EdgeInsets.only(left: 45.0, right: 45.0),
-                        child: Container(
-                          height: 59,
-                          decoration: BoxDecoration(
-                            color: is_click[index]
-                                ? Color(0xff691A47)
-                                : Colors.white,
-                            border: Border.all(
-                              width: 2,
-                              color: Color(0xff691A47),
+                        child: InkWell(
+                          onTap: () {
+                            setState(() {
+                              _initialValue = widget.options[index].toString();
+                              setFalse(is_click);
+                              is_click[index] = true;
+                            });
+                          },
+                          child: Container(
+                            height: 59,
+                            decoration: BoxDecoration(
+                              color: is_click[index]
+                                  ? Color(0xff691A47)
+                                  : Colors.white,
+                              border: Border.all(
+                                width: 2,
+                                color: Color(0xff691A47),
+                              ),
+                              borderRadius: BorderRadius.circular(8),
                             ),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Row(
-                            children: [
-                              Radio(
-                                activeColor: Colors.white,
-                                value: widget.options[index].toString(),
-                                groupValue: _initialValue.toString(),
-                                onChanged: (value) {
-                                  setState(() {
-                                    _initialValue = value.toString();
-                                    setFalse(is_click);
-                                    is_click[index] = true;
-                                  });
-                                },
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 10.0),
-                                child: Text(
-                                  '${widget.options[index]}',
-                                  style: TextStyle(
-                                      color: is_click[index]
-                                          ? Colors.white
-                                          : Color(0xff333333),
-                                      fontSize: 16,
-                                      fontFamily: 'Inter',
-                                      fontWeight: FontWeight.w400),
+                            child: Row(
+                              children: [
+                                Radio(
+                                  activeColor: Colors.white,
+                                  value: widget.options[index].toString(),
+                                  groupValue: _initialValue.toString(),
+                                  onChanged: (value) {},
                                 ),
-                              ),
-                            ],
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 10.0),
+                                  child: Text(
+                                    '${widget.options[index]}',
+                                    style: TextStyle(
+                                        color: is_click[index]
+                                            ? Colors.white
+                                            : Color(0xff333333),
+                                        fontSize: 16,
+                                        fontFamily: 'Inter',
+                                        fontWeight: FontWeight.w400),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

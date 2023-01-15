@@ -216,7 +216,7 @@ class _Page4State extends State<Page4> {
                                   );
                                 },
                                 child: Container(
-                                  height: 35,
+                                  height: 40,
                                   width: 110,
                                   decoration: BoxDecoration(
                                       border: Border.all(
@@ -248,7 +248,7 @@ class _Page4State extends State<Page4> {
                                   );
                                 },
                                 child: Container(
-                                  height: 35,
+                                  height: 40,
                                   width: 90,
                                   decoration: BoxDecoration(
                                       border: Border.all(
@@ -278,7 +278,7 @@ class _Page4State extends State<Page4> {
                                   );
                                 },
                                 child: Container(
-                                  height: 35,
+                                  height: 40,
                                   width: 90,
                                   decoration: BoxDecoration(
                                       border: Border.all(
@@ -316,7 +316,7 @@ class _Page4State extends State<Page4> {
                                   );
                                 },
                                 child: Container(
-                                  height: 60,
+                                  height: 70,
                                   width: 119,
                                   decoration: BoxDecoration(
                                       border: Border.all(
@@ -346,7 +346,7 @@ class _Page4State extends State<Page4> {
                                   );
                                 },
                                 child: Container(
-                                  height: 60,
+                                  height: 70,
                                   width: 119,
                                   decoration: BoxDecoration(
                                       border: Border.all(

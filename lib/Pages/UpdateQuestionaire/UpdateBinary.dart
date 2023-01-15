@@ -106,6 +106,13 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                         padding: const EdgeInsets.only(
                             top: 350, left: 45, right: 45, bottom: 20),
                         child: ListTile(
+                          onTap: () {
+                            setState(() {
+                              _title = Role.yes;
+                              is_yes = true;
+                              is_no = false;
+                            });
+                          },
                           tileColor: is_yes ? Color(0xff691A47) : Colors.white,
                           textColor: is_yes ? Colors.white : Color(0xff333333),
                           shape: RoundedRectangleBorder(
@@ -123,19 +130,20 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                             activeColor: Colors.white,
                             value: Role.yes,
                             groupValue: _title,
-                            onChanged: (Role? value) {
-                              setState(() {
-                                _title = value;
-                                is_yes = true;
-                                is_no = false;
-                              });
-                            },
+                            onChanged: (Role? value) {},
                           ),
                         ),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(left: 45, right: 45),
                         child: ListTile(
+                          onTap: () {
+                            setState(() {
+                              _title = Role.no;
+                              is_yes = false;
+                              is_no = true;
+                            });
+                          },
                           tileColor: is_no ? Color(0xff691A47) : Colors.white,
                           textColor: is_no ? Colors.white : Color(0xff333333),
                           shape: RoundedRectangleBorder(
@@ -153,13 +161,7 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                             activeColor: Colors.white,
                             value: Role.no,
                             groupValue: _title,
-                            onChanged: (Role? value) {
-                              setState(() {
-                                _title = value;
-                                is_yes = false;
-                                is_no = true;
-                              });
-                            },
+                            onChanged: (Role? value) {},
                           ),
                         ),
                       ),

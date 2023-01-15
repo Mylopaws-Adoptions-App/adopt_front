@@ -261,7 +261,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.animalProfile.data['17']['answer'],
+                                widget.animalProfile.data['9']['answer'],
                                 style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
@@ -807,7 +807,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.animalProfile.data['18']['answer'],
+                                widget.animalProfile.data['17']['answer'],
                                 style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
@@ -863,7 +863,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             Padding(
                               padding: const EdgeInsets.only(top: 20.0),
                               child: Text(
-                                widget.animalProfile.data['19']['answer'],
+                                widget.animalProfile.data['18']['answer'],
                                 style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
@@ -875,7 +875,9 @@ class _SwipeCardState extends State<SwipeCard> {
                   ),
                 ],
               ),
-              ReportButton(idToBeReported: widget.animalProfile.id,nameToBeReported:widget.animalProfile.name)
+              ReportButton(
+                  idToBeReported: widget.animalProfile.id,
+                  nameToBeReported: widget.animalProfile.name)
             ],
           ),
         ),
