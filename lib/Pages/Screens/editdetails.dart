@@ -285,7 +285,8 @@ class _UserDetailsState extends State<UserDetails> {
                             child: GestureDetector(
                               onTap: () async {
                                 final XFile? photo = await _picker.pickImage(
-                                    source: ImageSource.gallery);
+                                    source: ImageSource.gallery,
+                                    imageQuality: 20);
                                 image = photo!.path;
                                 final String path =
                                     (await getApplicationDocumentsDirectory())
@@ -338,7 +339,8 @@ class _UserDetailsState extends State<UserDetails> {
                                     onTap: () async {
                                       final XFile? photo =
                                           await _picker.pickImage(
-                                              source: ImageSource.gallery);
+                                              source: ImageSource.gallery,
+                                              imageQuality: 20);
                                       image = photo!.path;
                                       final String path =
                                           (await getApplicationDocumentsDirectory())
@@ -390,7 +392,8 @@ class _UserDetailsState extends State<UserDetails> {
                                     onTap: () async {
                                       final XFile? photo =
                                           await _picker.pickImage(
-                                              source: ImageSource.gallery);
+                                              source: ImageSource.gallery,
+                                              imageQuality: 20);
                                       image = photo!.path;
                                       final String path =
                                           (await getApplicationDocumentsDirectory())
@@ -442,7 +445,8 @@ class _UserDetailsState extends State<UserDetails> {
                                     onTap: () async {
                                       final XFile? photo =
                                           await _picker.pickImage(
-                                              source: ImageSource.gallery);
+                                              source: ImageSource.gallery,
+                                              imageQuality: 20);
                                       image = photo!.path;
                                       final String path =
                                           (await getApplicationDocumentsDirectory())

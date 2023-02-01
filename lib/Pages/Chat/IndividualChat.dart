@@ -46,6 +46,7 @@ class _IndividualPageState extends State<IndividualPage> {
   FocusNode focusNode = FocusNode();
   bool sendButton = false;
   List<MessageModel> messages = [];
+  late List<String> petnames = [];
 
   List<MessageModel> messages2 = [];
   TextEditingController _controller = TextEditingController();
@@ -109,11 +110,16 @@ class _IndividualPageState extends State<IndividualPage> {
       var finalJson = jsonDecode(jsonResponse);
       print(finalJson);
       print('here');
-      print(finalJson['messages'][0]);
+      print(finalJson);
       print('here2');
-      print(finalJson['messages'][0]['user']);
+      print(finalJson['pets']);
 
       print(finalJson['messages'].length);
+      if (finalJson['pets'].length > 0) {
+        for (int i = 0; i < finalJson['pets'].length; i++) {
+          petnames.add(finalJson['pets'][i]['data']['6']['answer']);
+        }
+      }
       if (finalJson['messages'].length > 0) {
         for (int i = 0; i < finalJson['messages'].length; i++) {
           if (finalJson['messages'][i]['name'].toString() ==
@@ -182,6 +188,8 @@ class _IndividualPageState extends State<IndividualPage> {
       isLoaded = false;
     });
     print('connected web');
+    print(channel);
+    print(widget.chatModel.roomId);
     channel.stream.listen((event) {
       print('got message');
       var jsonResponse = jsonDecode(event);
@@ -333,7 +341,7 @@ class _IndividualPageState extends State<IndividualPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.chatModel.name,
+                            '${widget.chatModel.name} ${petnames}',
                             style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
