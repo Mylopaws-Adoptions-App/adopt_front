@@ -212,7 +212,7 @@ class _MyAppState extends State<MyApp> {
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Mylos Adoption',
+        title: 'Mylopaws',
         navigatorKey: widget.navigatorKey,
         theme: ThemeData(
           primarySwatch: Colors.blue,

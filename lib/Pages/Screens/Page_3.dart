@@ -68,7 +68,10 @@ class _ChatscreenState extends State<Chatscreen>
       print('got chat');
       var jsonResponse = await response.stream.bytesToString();
       var result = jsonDecode(jsonResponse);
-      print(result["results"]);
+      print(widget.type);
+      print(result["results"][0]);
+      print(result["results"][0]['user']);
+      // print(result["results"][0]['user']['rescued_pets'][2]);
       // print(result["results"][0]['static_id']);
       if (result['results'] != []) {
         for (int i = 0; i < result['count']; i++) {

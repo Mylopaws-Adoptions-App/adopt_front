@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'dart:math';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
@@ -208,7 +209,7 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
     request.fields.addAll({'data': '$data'});
     print('image data');
     print(imagesData.length);
-    for (var i = 0; i < imagesData.length; i++) {
+    for (var i = 0; i < min(imagesData.length, 4); i++) {
       print('image data');
       print(imagesData[i]);
       request.files

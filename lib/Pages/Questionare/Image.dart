@@ -114,7 +114,7 @@ class _ImagePageState extends State<ImagePage> {
                       child: GestureDetector(
                         onTap: () async {
                           final XFile? photo = await _picker.pickImage(
-                              source: ImageSource.gallery);
+                              source: ImageSource.gallery, imageQuality: 20);
                           image = photo!.path;
                           final String path =
                               (await getApplicationDocumentsDirectory()).path;
@@ -164,8 +164,10 @@ class _ImagePageState extends State<ImagePage> {
                           !widget.type || widget.id > 5
                               ? GestureDetector(
                                   onTap: () async {
-                                    final XFile? photo = await _picker
-                                        .pickImage(source: ImageSource.gallery);
+                                    final XFile? photo =
+                                        await _picker.pickImage(
+                                            source: ImageSource.gallery,
+                                            imageQuality: 20);
                                     image = photo!.path;
                                     final String path =
                                         (await getApplicationDocumentsDirectory())
@@ -211,8 +213,10 @@ class _ImagePageState extends State<ImagePage> {
                           !widget.type || widget.id > 5
                               ? GestureDetector(
                                   onTap: () async {
-                                    final XFile? photo = await _picker
-                                        .pickImage(source: ImageSource.gallery);
+                                    final XFile? photo =
+                                        await _picker.pickImage(
+                                            source: ImageSource.gallery,
+                                            imageQuality: 20);
                                     image = photo!.path;
                                     final String path =
                                         (await getApplicationDocumentsDirectory())
@@ -258,8 +262,10 @@ class _ImagePageState extends State<ImagePage> {
                           !widget.type || widget.id > 5
                               ? GestureDetector(
                                   onTap: () async {
-                                    final XFile? photo = await _picker
-                                        .pickImage(source: ImageSource.gallery);
+                                    final XFile? photo =
+                                        await _picker.pickImage(
+                                            source: ImageSource.gallery,
+                                            imageQuality: 20);
                                     image = photo!.path;
                                     final String path =
                                         (await getApplicationDocumentsDirectory())
