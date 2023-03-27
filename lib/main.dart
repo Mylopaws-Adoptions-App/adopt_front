@@ -11,8 +11,7 @@ import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart'
 import 'package:mylos_adoption_app/Bloc/owner_profile/owner_profile_bloc.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
-import 'package:mylos_adoption_app/routes/app_pages.dart';
-
+import 'app/routes/app_pages.dart';
 import 'const.dart';
 
 GetIt sl = GetIt.instance;

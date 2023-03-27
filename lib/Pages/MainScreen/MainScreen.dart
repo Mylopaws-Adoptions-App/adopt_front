@@ -11,8 +11,8 @@ import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4_Adopter.dart';
 import 'dart:convert';
+import '../../app/modules/market_place_home/views/market_place_home_view.dart';
 
-import '../../marketplace/app/modules/MarketPlaceHome/views/market_place_home_view.dart';
 // import 'dart:ffi';
 
 class TestScreen extends StatefulWidget {

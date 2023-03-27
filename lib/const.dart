@@ -1,5 +1,6 @@
+import 'app/core/api_service/api_provider.dart';
 import 'main.dart';
-import 'marketplace/api_service/api_provider.dart';
+
 
 class Constants {
   static String baseUrl = 'http://65.0.57.201:1337'; // dev
