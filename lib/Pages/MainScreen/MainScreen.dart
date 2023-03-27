@@ -11,6 +11,8 @@ import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4_Adopter.dart';
 import 'dart:convert';
+
+import '../../marketplace/app/modules/MarketPlaceHome/views/market_place_home_view.dart';
 // import 'dart:ffi';
 
 class TestScreen extends StatefulWidget {
@@ -22,7 +24,7 @@ class TestScreen extends StatefulWidget {
 }
 
 class _TestScreenState extends State<TestScreen> {
-  late List<StatefulWidget> pages;
+  late List pages;
 
   @override
   void initState() {
@@ -30,7 +32,7 @@ class _TestScreenState extends State<TestScreen> {
     pages = [
       widget.type ? Page1Owner() : Page1(),
       //rescuer if true
-      Page2(),
+      MarketPlaceHomeView(),
       // QuestionPages(type: true),
       Chatscreen(widget.type),
       widget.type ? Page4Adopter() : Page4(),

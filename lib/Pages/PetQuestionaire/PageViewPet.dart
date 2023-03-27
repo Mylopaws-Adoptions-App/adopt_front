@@ -1,4 +1,3 @@
-import 'dart:ffi';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';

@@ -121,8 +121,6 @@ class _LoginPageState extends State<LoginPage> {
                       setState(() {
                         circle = true;
                       });
-                      // login('+91${mobileController.text}', verificationIDRecieved,
-                      //     widget.type, context);
                       verifyNumber('+91${mobileController.text}',
                           verificationIDRecieved, widget.type, context);
                       print('insidegetotp');

@@ -4,19 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
 import 'package:mylos_adoption_app/Bloc/owner_profile/owner_profile_bloc.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
+import 'package:mylos_adoption_app/routes/app_pages.dart';
 
 import 'const.dart';
 
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // If you're going to use other Firebase services in the background, such as Firestore,
-  // make sure you call `initializeApp` before using other Firebase services.
-  // await Firebase.initializeApp();
+GetIt sl = GetIt.instance;
 
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   print("Handling a background message: ${message.messageId}");
 }
 
@@ -35,19 +36,16 @@ Future<void> main() async {
   );
 
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  FlutterLocalNotificationsPlugin();
 
   await flutterLocalNotificationsPlugin
       .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+      AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(channel);
 
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
     RemoteNotification notification = message.notification!;
     AndroidNotification android = message.notification!.android!;
-
-    // If `onMessage` is triggered with a notification, construct our own
-    // local notification to show to users using the created channel.
     if (notification != null && android != null) {
       print('notification!!!!');
       print(notification);
@@ -120,7 +118,7 @@ class _MyAppState extends State<MyApp> {
     // Get any messages which caused the application to open from
     // a terminated state.
     RemoteMessage? initialMessage =
-        await FirebaseMessaging.instance.getInitialMessage();
+    await FirebaseMessaging.instance.getInitialMessage();
 
     // If the message also contains a data property with a "type" of "chat",
     // navigate to a chat screen
@@ -206,22 +204,29 @@ class _MyAppState extends State<MyApp> {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-            create: (context) => AnimalProfileBloc()..add(LoadAnimalProfile())),
+            create: (context) =>
+            AnimalProfileBloc()
+              ..add(LoadAnimalProfile())),
         BlocProvider(
-            create: (context) => OwnerProfileBloc()..add(LoadOwnerProfile()))
+            create: (context) =>
+            OwnerProfileBloc()
+              ..add(LoadOwnerProfile()))
       ],
-      child: MaterialApp(
+      child: GetMaterialApp(
+
         debugShowCheckedModeBanner: false,
         title: 'Mylopaws',
         navigatorKey: widget.navigatorKey,
         theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
-        home: check
+
+
+            primarySwatch: Colors.blue, fontFamily: "Inter"),
+        getPages: AppPages.routes,
+        home: !check
             ? TestScreen(
-                type: type,
-                pageIndex: 0,
-              )
+          type: type,
+          pageIndex: 1,
+        )
             : const OnboardingScreen(),
       ),
     );
