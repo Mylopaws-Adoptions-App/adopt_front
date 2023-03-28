@@ -1,65 +1,192 @@
 import 'package:flutter/material.dart';
 
-class FontSize {
-  static const double xxSmall = 10;
-  static const double xSmall = 12;
-  static const double small = 14;
-  static const double xxMedium = 16;
-  static const double xMedium = 18;
-  static const double medium = 20;
-  static const double large = 22;
-  static const double xlarge = 24;
-  static const double xxLarge = 26;
-  static const double largePlus = 28;
-  static const double xLargePlus = 30;
-  static const double xxLargePlus = 32;
-  static const double xxxLargePlus = 40;
-  static const double xBig = 36;
-  static const double big = 57;
+
+TextStyle interText() {
+  return TextStyle(fontFamily: TextFontFamily.inter);
 }
 
-class AppStyle {
-/*
 
-================================================================================
-                        AppStyle FORMAT AND NAME
-================================================================================
-
-<------------------------------------ FORMAT ---------------------------------->
-  static const TextStyle demoStyle =
-  TextStyle(
-    color: [COLOR NAME],
-    fontWeight: [FONT WEIGHT],
-    fontSize:[FONT SIZE],
-    fontFamily: [FONT FAMILY]
-      [OTHER PROPERTIES]
-  );
-
-<------------------------------------ NAME ------------------------------------>
-  static TextStyle blackBoldXMedium = TextStyle(
-      color: AppColors.black,
-      fontWeight: FontWeight.bold,
-      fontSize: xMedium,
-      );
-
-
-<----------------------------------- Note ------------------------------------->
- - if you want to change some textStyle properties then you also need to change
-        style name with [Shift + F6] as per TextStyle properties.
-
-================================================================================
-
-*/
-
+class TextFontFamily {
 //==============================================================================
 // ** Font Names **
 //==============================================================================
+  static const String inter = "inter";
+}
 
-  static const String roboto = "inter";
+extension TextStyleExtensions on TextStyle {
+//==============================================================================
+// ** Weights **
+//==============================================================================
+  TextStyle get bold => weight(FontWeight.w600);
 
 //==============================================================================
-// ** TextStyle List **
+// ** Style List **
 //==============================================================================
+  TextStyle get normal10w400 =>
+      customStyle(
+        fontSize: 10,
+        letterSpacing: 0.0,
+        weight: FontWeight.w400,
+      );
+
+  TextStyle get normal17w700 =>
+      customStyle(
+        fontSize: 17.5,
+        letterSpacing: 0.0,
+        weight: FontWeight.w700,
+      );
+
+  TextStyle get normal12w400 =>
+      customStyle(
+        fontSize: 12,
+        letterSpacing: 0.0,
+        weight: FontWeight.w400,
+      );
+
+  TextStyle get normal12w500 =>
+      customStyle(
+        fontSize: 12,
+        letterSpacing: 0.0,
+        weight: FontWeight.w500,
+      );
+
+  TextStyle get normal12w600 =>
+      customStyle(
+        fontSize: 12,
+        letterSpacing: 0.0,
+        weight: FontWeight.w600,
+      );
+
+  TextStyle get normal14w400 =>
+      customStyle(
+        fontSize: 14,
+        letterSpacing: 0.0,
+        weight: FontWeight.w400,
+      );
+
+  TextStyle get normal14w500 =>
+      customStyle(
+        fontSize: 14,
+        letterSpacing: 0.0,
+        weight: FontWeight.w500,
+      );
+
+  TextStyle get normal14w600 =>
+      customStyle(
+        fontSize: 14,
+        letterSpacing: 0.0,
+        weight: FontWeight.w600,
+      );
+
+  TextStyle get normal16w600 =>
+      customStyle(
+        fontSize: 16,
+        letterSpacing: 0.4,
+        weight: FontWeight.w600,
+      );
+
+  TextStyle get normal16w500 =>
+      customStyle(
+        fontSize: 16,
+        letterSpacing: 0.4,
+        weight: FontWeight.w500,
+      );
+
+  TextStyle get normal32w600 =>
+      customStyle(
+        fontSize: 32,
+        letterSpacing: 0.4,
+        weight: FontWeight.w600,
+      );
+
+  TextStyle get medium12w500 =>
+      customStyle(
+        fontSize: 12,
+        letterSpacing: 0.0,
+        weight: FontWeight.w500,
+      );
+
+  TextStyle get medium14w500 =>
+      customStyle(
+        fontSize: 14,
+        letterSpacing: 0.0,
+        weight: FontWeight.w500,
+      );
+
+  TextStyle get medium24w500 =>
+      customStyle(
+        fontSize: 24,
+        letterSpacing: 0.0,
+        weight: FontWeight.w500,
+      );
+
+  TextStyle get semiBold16w600 =>
+      customStyle(
+        fontSize: 16,
+        letterSpacing: 0.0,
+        weight: FontWeight.w600,
+      );
+
+  TextStyle get semiBold20w600 =>
+      customStyle(
+        fontSize: 20,
+        letterSpacing: 0.0,
+        weight: FontWeight.w600,
+      );
+
+  TextStyle get bold18w700 =>
+      customStyle(
+        fontSize: 18,
+        letterSpacing: 0.0,
+        weight: FontWeight.w700,
+      );
+
+  TextStyle get get20w500 =>
+      customStyle(
+        fontSize: 20,
+        letterSpacing: 0.0,
+        weight: FontWeight.w500,
+      );
 
 
+  TextStyle get bold24w700 =>
+      customStyle(
+        fontSize: 24,
+        letterSpacing: 0.0,
+        weight: FontWeight.w700,
+      );
+
+//==============================================================================
+// ** Shortcut for color **
+//==============================================================================
+  TextStyle textColor(Color v) => copyWith(color: v);
+
+//==============================================================================
+// ** Shortcut for fontWeight **
+//==============================================================================
+  TextStyle weight(FontWeight v) => copyWith(fontWeight: v);
+
+//==============================================================================
+// ** Shortcut for fontSize **
+//==============================================================================
+  TextStyle size(double v) => copyWith(fontSize: v);
+
+//==============================================================================
+// ** Shortcut for letterSpacing **
+//==============================================================================
+  TextStyle letterSpace(double v) => copyWith(letterSpacing: v);
+
+//==============================================================================
+// ** App Custom Style **
+//==============================================================================
+  TextStyle customStyle({
+    required double letterSpacing,
+    required double fontSize,
+    required FontWeight weight,
+  }) =>
+      copyWith(
+          letterSpacing: letterSpacing,
+          fontSize: fontSize,
+          fontWeight: weight,
+          fontFamily: TextFontFamily.inter);
 }

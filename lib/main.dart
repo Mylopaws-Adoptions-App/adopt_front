@@ -11,6 +11,7 @@ import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart'
 import 'package:mylos_adoption_app/Bloc/owner_profile/owner_profile_bloc.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
+import 'app/app_theme/meterial_theme.dart';
 import 'app/routes/app_pages.dart';
 import 'const.dart';
 
@@ -35,11 +36,11 @@ Future<void> main() async {
   );
 
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
 
   await flutterLocalNotificationsPlugin
       .resolvePlatformSpecificImplementation<
-      AndroidFlutterLocalNotificationsPlugin>()
+          AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(channel);
 
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -117,7 +118,7 @@ class _MyAppState extends State<MyApp> {
     // Get any messages which caused the application to open from
     // a terminated state.
     RemoteMessage? initialMessage =
-    await FirebaseMessaging.instance.getInitialMessage();
+        await FirebaseMessaging.instance.getInitialMessage();
 
     // If the message also contains a data property with a "type" of "chat",
     // navigate to a chat screen
@@ -203,29 +204,21 @@ class _MyAppState extends State<MyApp> {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-            create: (context) =>
-            AnimalProfileBloc()
-              ..add(LoadAnimalProfile())),
+            create: (context) => AnimalProfileBloc()..add(LoadAnimalProfile())),
         BlocProvider(
-            create: (context) =>
-            OwnerProfileBloc()
-              ..add(LoadOwnerProfile()))
+            create: (context) => OwnerProfileBloc()..add(LoadOwnerProfile()))
       ],
       child: GetMaterialApp(
-
         debugShowCheckedModeBanner: false,
         title: 'Mylopaws',
         navigatorKey: widget.navigatorKey,
-        theme: ThemeData(
-
-
-            primarySwatch: Colors.blue, fontFamily: "Inter"),
+        theme: customTheme,
         getPages: AppPages.routes,
         home: !check
             ? TestScreen(
-          type: type,
-          pageIndex: 1,
-        )
+                type: type,
+                pageIndex: 1,
+              )
             : const OnboardingScreen(),
       ),
     );

@@ -6,7 +6,6 @@ import 'package:lottie/lottie.dart';
 import '../../app_theme/assets.dart';
 import '../../app_theme/string.dart';
 
-
 class DefaultImage extends StatelessWidget {
   final EdgeInsets margin;
   final double? width;
@@ -65,9 +64,7 @@ class DefaultImage extends StatelessWidget {
       height: height,
       imageUrl: imageUrl!,
       fit: fit,
-      placeholder: (context, _) => Center(
-        child: CircularProgressIndicator()
-      ),
+      placeholder: (context, _) => Center(child: CircularProgressIndicator()),
       errorWidget: (context, url, error) => _placeholderImage(),
     );
   }
@@ -145,13 +142,13 @@ class DefaultImage extends StatelessWidget {
 //==============================================================================
 
   Widget _getImageType() {
-    if (imageUrl!.startsWith('images') && imageUrl!.endsWith('svg')) {
+    if (imageUrl!.startsWith('assets') && imageUrl!.endsWith('svg')) {
       return _svgAssetImage();
     }
     if (imageUrl!.startsWith('http') && imageUrl!.endsWith('svg')) {
       return _svgNetworkImage();
     }
-    if (imageUrl!.startsWith('images') && imageUrl!.endsWith('json')) {
+    if (imageUrl!.startsWith('assets') && imageUrl!.endsWith('json')) {
       return _lottieAssetImage();
     }
     if (imageUrl == null || imageUrl == emptyString) {
@@ -162,7 +159,7 @@ class DefaultImage extends StatelessWidget {
       return _networkImage();
     }
 
-    if (imageUrl!.startsWith('images')) {
+    if (imageUrl!.startsWith('assets')) {
       return _assetImage();
     }
 

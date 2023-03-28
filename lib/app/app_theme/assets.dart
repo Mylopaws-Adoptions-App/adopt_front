@@ -1,14 +1,11 @@
 class AssetsString {
-  static const String clock = "images/icons/alarmIcon.png";
-
-  static const String menu = "images/icons/menu.png";
-  static const String star = "images/icons/star.png";
-  static const String cart = "images/icons/cartIcon.png";
-  static const String arrowBack = "images/icons/arrowBack.png";
-  static const String boxWive = "images/icons/arrowBack.png";
-  static const String search = "images/icons/search.png";
-  static const String back = "images/icons/arrowBack.png";
-  static const String filter = "images/icons/filter.png";
-  static const String wive = "images/icons/wive.png";
-  static const String placeHolder = "images/placeHolder.svg";
+  static const String clock = "assets/icons/alarmIcon.png";
+  static const String sort = "assets/icons/shorting.svg";
+  static const String star = "assets/icons/star.svg";
+  static const String cart = "assets/icons/cart.svg";
+  static const String back = "assets/icons/back.svg";
+  static const String search = "assets/icons/search.svg";
+  static const String filter = "assets/icons/filter.svg";
+  static const String wive = "assets/icons/wive.png";
+  static const String placeHolder = "assets/images/placeHolder.svg";
 }

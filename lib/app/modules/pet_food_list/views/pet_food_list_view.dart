@@ -1,22 +1,26 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-
+import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
+import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
+import '../../../reusable/app_bar/app_bar.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/pet_food_list_controller.dart';
 
 class PetFoodListView extends GetView<PetFoodListController> {
   const PetFoodListView({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     final double itemHeight = (Get.height - kToolbarHeight - 24) / 2.2;
     final double itemWidth = Get.width / 2;
     return Scaffold(
-        appBar: _appBar(context),
+        appBar: LopawsAppBar(
+            appBarType: BarType.normal,
+            titleText: "Pet Food",
+            actionIcon: [AssetsString.filter, AssetsString.search]),
         body: Stack(
           children: [
             SingleChildScrollView(
@@ -33,45 +37,29 @@ class PetFoodListView extends GetView<PetFoodListController> {
                           return _filterOption(i);
                         }),
                   ),
-                  CarouselSlider(
-                    options: CarouselOptions(
-                      height: 150.0,
-                      enlargeCenterPage: true,
-                      autoPlay: true,
-                      aspectRatio: 2.75 / 1,
-                      autoPlayCurve: Curves.fastOutSlowIn,
-                      enableInfiniteScroll: true,
-                      autoPlayAnimationDuration: Duration(milliseconds: 800),
-                      viewportFraction: 0.8,
-                      onPageChanged: (index, reason) {
-                        controller.sliderIndex.value = index;
-                      },
-                    ),
-                    items: controller.bannerList.map((imageUrl) {
-                      return Builder(
-                        builder: (BuildContext context) {
-                          return AspectRatio(
-                            aspectRatio: 2.75 / 1,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(30),
-                              child: Image.network(
-                                imageUrl,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
+                  Obx(() => AppSlider(
+                        itemCount: controller.bannerList.length,
+                        items: controller.bannerList.map((imageUrl) {
+                          return Builder(
+                            builder: (BuildContext context) {
+                              return AspectRatio(
+                                aspectRatio: 2.75 / 1,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(30),
+                                  child: Image.network(
+                                    imageUrl,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              );
+                            },
                           );
+                        }).toList(),
+                        onPageChanged: (index, reason) {
+                          controller.sliderIndex.value = index;
                         },
-                      );
-                    }).toList(),
-                  ),
-                  Obx(() => Padding(
-                    padding:
-                    EdgeInsets.symmetric(vertical: Get.height * 0.02),
-                    child: CustomIndicator(
-                      itemCount: controller.bannerList.length,
-                      currentIndex: controller.sliderIndex.value,
-                    ),
-                  )),
+                        currentIndex: controller.sliderIndex.value,
+                      )),
                   GridView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
@@ -95,7 +83,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                 decoration: BoxDecoration(
                     color: AppColors.purple,
                     borderRadius:
-                    BorderRadius.vertical(top: Radius.circular(30))),
+                        BorderRadius.vertical(top: Radius.circular(30))),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
                     vertical: Get.height * 0.02,
@@ -110,7 +98,11 @@ class PetFoodListView extends GetView<PetFoodListController> {
                           Padding(
                             padding: EdgeInsets.symmetric(
                                 horizontal: Get.width * 0.06),
-                            child: Image.asset(AssetsString.cart),
+                            child: DefaultImage(
+                              AssetsString.cart,
+                              height: 20,
+                              width: 20,
+                            ),
                           ),
                           RichText(
                             text: TextSpan(
@@ -133,7 +125,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                       ),
                       Padding(
                         padding:
-                        EdgeInsets.symmetric(horizontal: Get.width * 0.08),
+                            EdgeInsets.symmetric(horizontal: Get.width * 0.08),
                         child: Text(
                           "₹100",
                           style: TextStyle(
@@ -200,7 +192,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                     children: [
                       Padding(
                         padding:
-                        EdgeInsets.symmetric(vertical: Get.height * 0.01),
+                            EdgeInsets.symmetric(vertical: Get.height * 0.01),
                         child: Text(
                           "Brand name",
                           style: TextStyle(
@@ -211,7 +203,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                       ),
                       Padding(
                         padding:
-                        EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                            EdgeInsets.symmetric(vertical: Get.height * 0.005),
                         child: Text(
                           "Fresh Kisses Dog chews",
                           style: TextStyle(
@@ -220,7 +212,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                       ),
                       Padding(
                         padding:
-                        EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                            EdgeInsets.symmetric(vertical: Get.height * 0.005),
                         child: Text(
                           "200 gm",
                           style: TextStyle(
@@ -250,12 +242,12 @@ class PetFoodListView extends GetView<PetFoodListController> {
                                     vertical: Get.height * 0.01),
                                 child: Center(
                                     child: Text(
-                                      "Add",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 14,
-                                          color: AppColors.appWhite),
-                                    )),
+                                  "Add",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 14,
+                                      color: AppColors.appWhite),
+                                )),
                               ),
                             )
                           ],
@@ -310,68 +302,17 @@ class PetFoodListView extends GetView<PetFoodListController> {
           onTap: () {
             Navigator.pop(context);
           },
-          child: Image.asset(AssetsString.back),
+          child: DefaultImage(
+            AssetsString.back,
+            margin: EdgeInsets.all(10),
+          ),
         ),
         title: Text(
           "Pet Food",
           style: TextStyle(
               color: Colors.black, fontSize: 20, fontWeight: FontWeight.w500),
         ),
-        actions: [Image.asset(AssetsString.filter), Image.asset(AssetsString.search)],
       ),
-    );
-  }
-}
-
-class CustomIndicator extends StatelessWidget {
-  final int itemCount;
-  final int currentIndex;
-  final double dotSize;
-  final double dotSpacing;
-  final Color dotColor;
-  final Color activeDotColor;
-
-  CustomIndicator({
-    required this.itemCount,
-    required this.currentIndex,
-    this.dotSize = 14.0,
-    this.dotSpacing = 14.0,
-    this.dotColor = AppColors.smokeGray,
-    this.activeDotColor = Colors.black,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(itemCount, (index) {
-        return currentIndex == index
-            ? Container(
-          width: 28,
-          height: dotSize + 2,
-          decoration: BoxDecoration(
-              color: AppColors.purple,
-              borderRadius: BorderRadius.circular(10)),
-          child: Center(
-            child: Text(
-              "${currentIndex + 1}/${itemCount}",
-              style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 8,
-                  color: Colors.white),
-            ),
-          ),
-        )
-            : Container(
-          width: dotSize,
-          height: dotSize,
-          margin: EdgeInsets.symmetric(horizontal: dotSpacing / 2),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: dotColor,
-          ),
-        );
-      }),
     );
   }
 }

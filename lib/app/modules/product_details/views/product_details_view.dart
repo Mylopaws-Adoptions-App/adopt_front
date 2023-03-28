@@ -1,24 +1,26 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
+import '../../../reusable/app_bar/app_bar.dart';
 import '../../market_place_home/controllers/market_place_home_controller.dart';
 import '../controllers/product_details_controller.dart';
 
 class ProductDetailsView extends GetView<ProductDetailsController> {
-   ProductDetailsView({Key? key}) : super(key: key);
-
+  ProductDetailsView({Key? key}) : super(key: key);
 
   MarketPlaceHomeController _controller = MarketPlaceHomeController();
 
   @override
   Widget build(BuildContext context) {
-    final double itemHeight = (Get.height - kToolbarHeight - 24) / 2.2;
-    final double itemWidth = Get.width / 2;
     return Scaffold(
-        appBar: _appBar(context),
+        appBar: LopawsAppBar(
+          appBarType: BarType.normal,
+          titleText: "",
+        ),
         body: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
           child: Column(
@@ -27,44 +29,30 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                 padding: EdgeInsets.all(Get.height * 0.05),
                 child: Column(
                   children: [
-                    CarouselSlider(
-                      options: CarouselOptions(
-                        height: 250.0,
-                        enlargeCenterPage: true,
+                    Obx(() => AppSlider(
+                        carouselHeight: 250.0,
                         aspectRatio: 2.75 / 1,
-                        autoPlayCurve: Curves.fastOutSlowIn,
-                        enableInfiniteScroll: true,
-                        autoPlayAnimationDuration: Duration(milliseconds: 800),
-                        viewportFraction: 0.9,
+                        itemCount: controller.bannerList.length,
+                        items: controller.bannerList.map((imageUrl) {
+                          return Builder(
+                            builder: (BuildContext context) {
+                              return AspectRatio(
+                                aspectRatio: 2.75 / 1,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20),
+                                  child: Image.network(
+                                    imageUrl,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                        }).toList(),
                         onPageChanged: (index, reason) {
                           controller.sliderIndex.value = index;
                         },
-                      ),
-                      items: controller.bannerList.map((imageUrl) {
-                        return Builder(
-                          builder: (BuildContext context) {
-                            return AspectRatio(
-                              aspectRatio: 2.75 / 1,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(20),
-                                child: Image.network(
-                                  imageUrl,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            );
-                          },
-                        );
-                      }).toList(),
-                    ),
-                    Obx(() => Padding(
-                      padding:
-                      EdgeInsets.symmetric(vertical: Get.height * 0.02),
-                      child: CustomIndicator(
-                        itemCount: controller.bannerList.length,
-                        currentIndex: controller.sliderIndex.value,
-                      ),
-                    )),
+                        currentIndex: controller.sliderIndex.value)),
                   ],
                 ),
               ),
@@ -128,12 +116,12 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                       vertical: Get.height * 0.01),
                                   child: Center(
                                       child: Text(
-                                        "Add",
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 14,
-                                            color: AppColors.appWhite),
-                                      )),
+                                    "Add",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14,
+                                        color: AppColors.appWhite),
+                                  )),
                                 ),
                               ),
                               Padding(
@@ -153,7 +141,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                     ),
                     Padding(
                       padding:
-                      EdgeInsets.symmetric(vertical: Get.height * 0.05),
+                          EdgeInsets.symmetric(vertical: Get.height * 0.05),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -238,7 +226,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                     children: [
                       Padding(
                         padding:
-                        EdgeInsets.symmetric(vertical: Get.height * 0.01),
+                            EdgeInsets.symmetric(vertical: Get.height * 0.01),
                         child: Text(
                           "Brand name",
                           style: TextStyle(
@@ -249,7 +237,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                       ),
                       Padding(
                         padding:
-                        EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                            EdgeInsets.symmetric(vertical: Get.height * 0.005),
                         child: Text(
                           "Fresh Kisses Dog chews",
                           style: TextStyle(
@@ -258,7 +246,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                       ),
                       Padding(
                         padding:
-                        EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                            EdgeInsets.symmetric(vertical: Get.height * 0.005),
                         child: Text(
                           "200 gm",
                           style: TextStyle(
@@ -288,12 +276,12 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                     vertical: Get.height * 0.01),
                                 child: Center(
                                     child: Text(
-                                      "Add",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 14,
-                                          color: AppColors.appWhite),
-                                    )),
+                                  "Add",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 14,
+                                      color: AppColors.appWhite),
+                                )),
                               ),
                             )
                           ],
@@ -323,59 +311,6 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
           child: Image.asset(AssetsString.back),
         ),
       ),
-    );
-  }
-}
-
-class CustomIndicator extends StatelessWidget {
-  final int itemCount;
-  final int currentIndex;
-  final double dotSize;
-  final double dotSpacing;
-  final Color dotColor;
-  final Color activeDotColor;
-
-  CustomIndicator({
-    required this.itemCount,
-    required this.currentIndex,
-    this.dotSize = 14.0,
-    this.dotSpacing = 14.0,
-    this.dotColor = AppColors.smokeGray,
-    this.activeDotColor = Colors.black,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(itemCount, (index) {
-        return currentIndex == index
-            ? Container(
-          width: 28,
-          height: dotSize + 2,
-          decoration: BoxDecoration(
-              color: AppColors.purple,
-              borderRadius: BorderRadius.circular(10)),
-          child: Center(
-            child: Text(
-              "${currentIndex + 1}/${itemCount}",
-              style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 8,
-                  color: Colors.white),
-            ),
-          ),
-        )
-            : Container(
-          width: dotSize,
-          height: dotSize,
-          margin: EdgeInsets.symmetric(horizontal: dotSpacing / 2),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: dotColor,
-          ),
-        );
-      }),
     );
   }
 }

@@ -1,8 +1,11 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
+import '../../../reusable/app_bar/app_bar.dart';
+import '../../../reusable/app_slider/app_slider.dart';
 import '../controllers/fosters_details_controller.dart';
 
 class FostersDetailsView extends GetView<FostersDetailsController> {
@@ -11,29 +14,27 @@ class FostersDetailsView extends GetView<FostersDetailsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: _appBar(context),
+        appBar: LopawsAppBar(
+            appBarType: BarType.normal,
+            titleText: "Fosters",
+            actionIcon: [
+              AssetsString.sort,
+              AssetsString.filter,
+              AssetsString.search
+            ]),
         body: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(vertical: Get.height * 0.03),
-                child: Column(
-                  children: [
-                    CarouselSlider(
-                      options: CarouselOptions(
-                        height: 150.0,
-                        enlargeCenterPage: true,
-                        autoPlay: true,
-                        aspectRatio: 2.75 / 1,
-                        autoPlayCurve: Curves.fastOutSlowIn,
-                        enableInfiniteScroll: true,
-                        autoPlayAnimationDuration: Duration(milliseconds: 800),
-                        viewportFraction: 0.9,
-                        onPageChanged: (index, reason) {
-                          controller.sliderIndex.value = index;
-                        },
-                      ),
+                  padding: EdgeInsets.symmetric(vertical: Get.height * 0.03),
+                  child: Obx(
+                    () => AppSlider(
+                      itemCount: controller.bannerList.length,
+                      onPageChanged: (index, reason) {
+                        controller.sliderIndex.value = index;
+                      },
+                      currentIndex: controller.sliderIndex.value,
                       items: controller.bannerList.map((imageUrl) {
                         return Builder(
                           builder: (BuildContext context) {
@@ -41,7 +42,7 @@ class FostersDetailsView extends GetView<FostersDetailsController> {
                               aspectRatio: 2.75 / 1,
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(30),
-                                child: Image.network(
+                                child: DefaultImage(
                                   imageUrl,
                                   fit: BoxFit.cover,
                                 ),
@@ -51,17 +52,7 @@ class FostersDetailsView extends GetView<FostersDetailsController> {
                         );
                       }).toList(),
                     ),
-                    Obx(() => Padding(
-                      padding:
-                      EdgeInsets.symmetric(vertical: Get.height * 0.02),
-                      child: CustomIndicator(
-                        itemCount: controller.bannerList.length,
-                        currentIndex: controller.sliderIndex.value,
-                      ),
-                    )),
-                  ],
-                ),
-              ),
+                  )),
               ListView.separated(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
@@ -93,7 +84,11 @@ class FostersDetailsView extends GetView<FostersDetailsController> {
                                   vertical: Get.height * 0.005),
                               child: Row(
                                 children: [
-                                  Image.asset(AssetsString.star),
+                                  DefaultImage(
+                                    AssetsString.star,
+                                    height: 15,
+                                    width: 15,
+                                  ),
                                   Text(
                                     " 4.8",
                                     style: TextStyle(
@@ -197,12 +192,12 @@ class FostersDetailsView extends GetView<FostersDetailsController> {
                                       vertical: Get.height * 0.01),
                                   child: Center(
                                       child: Text(
-                                        "Book",
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 14,
-                                            color: AppColors.appWhite),
-                                      )),
+                                    "Book",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14,
+                                        color: AppColors.appWhite),
+                                  )),
                                 ),
                               ),
                             ),
@@ -219,86 +214,5 @@ class FostersDetailsView extends GetView<FostersDetailsController> {
             ],
           ),
         ));
-  }
-
-  PreferredSize _appBar(BuildContext context) {
-    return PreferredSize(
-      preferredSize: Size.fromHeight(60),
-      child: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        leadingWidth: 70,
-        titleSpacing: 0,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Image.asset(AssetsString.back),
-        ),
-        title: Text(
-          "Fosters",
-          style: TextStyle(
-              color: Colors.black, fontSize: 20, fontWeight: FontWeight.w500),
-        ),
-        actions: [
-          Image.asset(AssetsString.menu),
-          Image.asset(AssetsString.filter),
-          Image.asset(AssetsString.search)
-        ],
-      ),
-    );
-  }
-}
-
-class CustomIndicator extends StatelessWidget {
-  final int itemCount;
-  final int currentIndex;
-  final double dotSize;
-  final double dotSpacing;
-  final Color dotColor;
-  final Color activeDotColor;
-
-  CustomIndicator({
-    required this.itemCount,
-    required this.currentIndex,
-    this.dotSize = 14.0,
-    this.dotSpacing = 14.0,
-    this.dotColor = AppColors.smokeGray,
-    this.activeDotColor = Colors.black,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(itemCount, (index) {
-        return currentIndex == index
-            ? Container(
-          width: 28,
-          height: dotSize + 2,
-          decoration: BoxDecoration(
-              color: AppColors.purple,
-              borderRadius: BorderRadius.circular(10)),
-          child: Center(
-            child: Text(
-              "${currentIndex + 1}/${itemCount}",
-              style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 8,
-                  color: Colors.white),
-            ),
-          ),
-        )
-            : Container(
-          width: dotSize,
-          height: dotSize,
-          margin: EdgeInsets.symmetric(horizontal: dotSpacing / 2),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: dotColor,
-          ),
-        );
-      }),
-    );
   }
 }

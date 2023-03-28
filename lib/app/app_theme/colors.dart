@@ -1,6 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class AppColors {
+abstract class AppColors {
+  const AppColors._();
+
+  static bool isDarkTheme() {
+    return Get.isDarkMode;
+  }
+
+  static changeThemeMode() {
+    if (Get.isDarkMode) {
+      Get.changeThemeMode(ThemeMode.light);
+      // AppPref().isDark = false;
+    } else {
+      Get.changeThemeMode(ThemeMode.dark);
+      // AppPref().isDark = true;
+    }
+  }
+
+  static Color blackWhiteColor() {
+    return isDarkTheme()
+        ? DarkTheme.chipSelectedDark
+        : LightTheme.chipSelectedDark;
+  }
+
+//==============================================================================
+// ** Single Colors **
+//==============================================================================
+
+  static const Color trans = Colors.transparent;
   static const Color red = Colors.red;
   static const Color green = Colors.green;
   static const Color white = Colors.white;
@@ -35,4 +63,12 @@ class AppColors {
   static const Color purple = Color(0XFF691A47);
   static const Color productBorder = Color(0XFFE6E6E6);
   static const Color brandName = Color(0XFF999999);
+}
+
+class DarkTheme {
+  static const chipSelectedDark = Color(0xffFFFFFF);
+}
+
+class LightTheme {
+  static const chipSelectedDark = Color(0xff000000);
 }

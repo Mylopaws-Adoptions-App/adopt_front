@@ -26,6 +26,7 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                 SearchField(
                     controller: controller.searchController,
                     lableText: "Search for services and pet essentials"),
+
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: Get.height * 0.02),
                   child: GridView.builder(
