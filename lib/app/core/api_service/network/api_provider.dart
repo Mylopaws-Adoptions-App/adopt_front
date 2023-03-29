@@ -1,16 +1,18 @@
-/*
-This is api provider
-This page is used to get data from API
- */
 import 'package:dio/dio.dart';
 import 'package:encrypt/encrypt.dart' as enc;
-import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'dart:convert';
+import '../../../../const.dart';
+import '../../../utils/utils.dart';
+import '../../models/server_response/category_list.dart';
 
 class ApiProvider {
   ApiProvider({Dio? dio}) : _dio = dio!;
   final Dio _dio;
 
+//==============================================================================
+// ** Headers **
+//==============================================================================
   final iv = enc.IV.fromLength(8);
   final encrypter = enc.Encrypter(enc.Salsa20(enc.Key.fromLength(32)));
 
@@ -19,9 +21,8 @@ class ApiProvider {
     if (token != null) {
       return Options(
         headers: {
-          'Authorization': 'Bearer ' + token,
+          'Authorization': 'Token 01e95ffa992a114e564c8021c4530b499480e263',
           'Accept': 'application/json',
-
         },
       );
     } else {
@@ -29,21 +30,18 @@ class ApiProvider {
         Options(
           headers: {
             'Accept': 'application/json',
-
           },
         ),
       );
     }
   }
 
-  late Response response;
-  String connErr = 'Please check your internet connection and try again';
-
-
-
+//==============================================================================
+// ** Get Token **
+//==============================================================================
   Future<String> getToken() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? token = prefs.getString('token');
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: 'token');
     try {
       token = encrypter.decrypt64(token ?? "", iv: iv);
     } catch (e) {
@@ -52,5 +50,130 @@ class ApiProvider {
     return Future.value(token);
   }
 
+//==============================================================================
+// ** Get Method Without Param **
+//==============================================================================
+  Future<Response> getCall(
+    String url,
+  ) async {
+    String uri = Constants.baseUrl + url;
+    final Response response =
+        await _dio.get(uri, options: await _httpHeaders());
+    throwIfNoSuccess(response);
+    return response;
+  }
 
+//==============================================================================
+// ** Get Method With Param **
+//==============================================================================
+  Future<Response<dynamic>> getWithParam(
+    String url,
+    dynamic data,
+  ) async {
+    String uri = Constants.baseUrl + url;
+    final Response<dynamic> response = await _dio.get(uri,
+        queryParameters: data as Map<String, dynamic>,
+        options: await _httpHeaders());
+    throwIfNoSuccess(response);
+    return response;
+  }
+
+//==============================================================================
+// ** Post Method **
+//==============================================================================
+  Future<Response<dynamic>> postCall(
+    String url,
+    dynamic data,
+  ) async {
+    String uri = Constants.baseUrl + url;
+    Response<dynamic> response = await _dio.post(uri,
+        data: jsonEncode(data), options: await _httpHeaders());
+    throwIfNoSuccess(response);
+    return response;
+  }
+
+//==============================================================================
+// ** Post Method Without Data **
+//==============================================================================
+  Future<Response<dynamic>> postWithOutParam(
+    String url,
+  ) async {
+    String uri = Constants.baseUrl + url;
+    Response<dynamic> response =
+        await _dio.post(uri, options: await _httpHeaders());
+    throwIfNoSuccess(response);
+    return response;
+  }
+
+//==============================================================================
+// ** Delete Method Without Data **
+//==============================================================================
+  Future<Response<dynamic>> deleteCall(String url, dynamic data) async {
+    String uri = Constants.baseUrl + url;
+    final Response<dynamic> response =
+        await _dio.delete(uri, data: data, options: await _httpHeaders());
+    throwIfNoSuccess(response);
+    return response;
+  }
+
+//==============================================================================
+// ** Put Method With Param **
+//==============================================================================
+  Future<Response<dynamic>> putAPICall(String url, dynamic data) async {
+    String uri = Constants.baseUrl + url;
+    final Response<dynamic> response =
+        await _dio.put(uri, data: data, options: await _httpHeaders());
+    throwIfNoSuccess(response);
+    return response;
+  }
+
+//==============================================================================
+// ** Call Exception **
+//==============================================================================
+  void throwIfNoSuccess(response) {
+    appPrint("Response statusCode==================> ${response.statusCode}");
+    if (response.statusCode! < 200 || response.statusCode! > 299) {
+      throw HttpException(response);
+    }
+  }
+
+  void throwIfNoSuccessInMultipart(response) {
+    appPrint("Response statusCode==================> ${response["code"]}");
+    if (response["code"]! > 100 || response["code"]! >= 500) {
+      appPrint(response["code"]);
+      throw HttpException(response);
+    }
+  }
+
+//==============================================================================
+// ** Get CateGory List **
+//==============================================================================
+
+  Future<CategoryList?> getCategoryList() async {
+    try {
+      final res = await getCall("/api/categories/list/");
+      return CategoryList.fromJson(res.data);
+    } catch (error) {
+      handleDioError(error);
+    }
+    return null;
+  }
+}
+
+class HttpException implements Exception {
+  HttpException(this.response);
+
+  Response<dynamic> response;
+}
+
+String handleDioError(Object? error) {
+  appPrint("error is =============> ${error.toString()}");
+  if (error is DioError) {
+    if (error.response?.statusCode == 400) {
+      return "Error in Register With statusCode ${error.response?.statusCode}";
+    } else {
+      return "Something went wrong!";
+    }
+  }
+  return error.toString();
 }

@@ -1,38 +1,11 @@
 name: mylos_adoption_app
-description: A new Flutter project.
-
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-
-# The following defines the version and build number for your application.
-# A version number is three numbers separated by dots, like 1.2.43
-# followed by an optional build number separated by a +.
-# Both the version and the builder number may be overridden in flutter
-# build by specifying --build-name and --build-number, respectively.
-# In Android, build-name is used as versionName while build-number used as versionCode.
-# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
-# In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
-# Read more about iOS versioning at
-# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 version: 1.0.0+1
-
+publish_to: none
+description: A new Flutter project.
 environment:
-  sdk: ">=2.17.6 <3.0.0"
+  sdk: '>=2.17.6 <3.0.0'
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
 dependencies:
-  flutter:
-    sdk: flutter
-
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
   flutter_otp_text_field: ^1.1.1
   firebase_core: ^1.23.0
@@ -41,13 +14,9 @@ dependencies:
   http: ^0.13.5
   flutter_secure_storage: ^6.0.0
   encrypt: ^5.0.1
-  # icon_forest: ^1.1.8
-  # iconly: ^1.0.1
   image_picker: ^0.8.5+3
   path_provider: ^2.0.11
-  #  video_thumbnail: ^0.5.3
   step_progress_indicator: ^1.0.2
-  # coolicons: ^1.0.0
   appinio_swiper: ^1.1.1
   equatable: ^2.0.0
   flutter_bloc: ^8.1.1
@@ -67,42 +36,29 @@ dependencies:
   cached_network_image: ^3.2.3
   lottie: ^2.3.0
   flutter_svg: ^2.0.4
-
+  flutter:
+    sdk: flutter
+  shimmer: ^2.0.0
 
 dev_dependencies:
+  flutter_lints: ^2.0.0
+  flutter_native_splash: ^2.2.9
   flutter_test:
     sdk: flutter
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
-  flutter_lints: ^2.0.0
-  flutter_native_splash: ^2.2.9
-
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tofols/pub/pubspec
-
 flutter_native_splash:
-  color: "#691A47"
+  color: '#691A47'
   image: images/splash.png
   android_12:
     image: images/splash.png
-    color: "#691A47"
+    color: '#691A47'
 
-
-
-# The following section is specific to Flutter packages.
 flutter:
-  uses-material-design: true
   assets:
     - assets/icons/
     - assets/images/
     - assets/fonts/
     - images/
-
   fonts:
     - family: inter
       fonts:
@@ -124,4 +80,5 @@ flutter:
           weight: 800
         - asset: assets/fonts/Inter-Black.ttf
           weight: 900
+  uses-material-design: true
 

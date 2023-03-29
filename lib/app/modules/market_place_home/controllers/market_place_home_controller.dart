@@ -1,27 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mylos_adoption_app/app/core/api_service/repo/dcg_repo.dart';
+import '../../../core/models/server_response/category_list.dart';
+import '../../../utils/utils.dart';
 
 class MarketPlaceHomeController extends GetxController {
-  //TODO: Implement MarketPlaceHomeController
-
-  final count = 0.obs;
-  final sliderIndex = 0.obs;
+  var isDataLoading = true.obs;
+  CategoryList categoryList = CategoryList();
   final TextEditingController searchController = TextEditingController();
-
-  List<String> filterTitle = ["Top Deals", "Breakfast", "Lunch", "Dinner"];
-
-  final List<String> bannerList = [
-    'https://images.unsplash.com/photo-1679762904520-e27c4553c3ac?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80',
-    'https://images.unsplash.com/photo-1679599441274-6dcac44dba0a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1173&q=80',
-    'https://images.unsplash.com/photo-1661956603025-8310b2e3036d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    'https://images.unsplash.com/photo-1679762904520-e27c4553c3ac?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80',
-    'https://images.unsplash.com/photo-1679599441274-6dcac44dba0a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1173&q=80',
-    'https://images.unsplash.com/photo-1661956603025-8310b2e3036d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-  ];
 
   @override
   void onInit() {
     super.onInit();
+    getCategoryList();
   }
 
   @override
@@ -34,5 +25,20 @@ class MarketPlaceHomeController extends GetxController {
     super.onClose();
   }
 
-  void increment() => count.value++;
+  Future<void> getCategoryList() async {
+    try {
+      isDataLoading(true);
+      await UserRepo.getInstance().getCategoryList().then((response) {
+        categoryList = response!;
+
+        isDataLoading(false);
+      }, onError: (error) {
+        isDataLoading(false);
+        errorSnack(error);
+      });
+    } catch (e) {
+      isDataLoading(false);
+      errorSnack(e.toString());
+    }
+  }
 }

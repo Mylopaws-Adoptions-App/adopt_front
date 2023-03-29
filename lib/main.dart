@@ -13,6 +13,7 @@ import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
 import 'app/app_theme/meterial_theme.dart';
 import 'app/routes/app_pages.dart';
+import 'app/utils/initial_bindings.dart';
 import 'const.dart';
 
 GetIt sl = GetIt.instance;
@@ -213,6 +214,7 @@ class _MyAppState extends State<MyApp> {
         title: 'Mylopaws',
         navigatorKey: widget.navigatorKey,
         theme: customTheme,
+        initialBinding: InitialBinding(),
         getPages: AppPages.routes,
         home: !check
             ? TestScreen(

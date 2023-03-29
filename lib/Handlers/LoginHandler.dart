@@ -12,6 +12,7 @@ import '../Pages/Questionare/PageView.dart';
 import '../const.dart';
 
 FirebaseAuth auth = FirebaseAuth.instance;
+
 void verifyNumber(String mobile, String verificationIDRecieved, bool type,
     BuildContext context) async {
   await auth.verifyPhoneNumber(
@@ -30,9 +31,8 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
         verificationIDRecieved = verificationId;
         print('Place 3');
         print(verificationIDRecieved);
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-          context,
-        ) {
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (context,) {
           return OtpPage(
             id: verificationIDRecieved,
             mobile: mobile,
@@ -70,9 +70,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
     var jsonResponse = json.decode(response.body);
     if (jsonResponse != null) {
       await storage.write(key: 'token', value: jsonResponse['key']);
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-        context,
-      ) {
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context,) {
         return TestScreen(
           type: type,
           pageIndex: 0,
@@ -81,9 +79,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
     }
   } else {
     print(response.reasonPhrase);
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-      context,
-    ) {
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context,) {
       return QuestionPages(
         mobile: mobile,
         type: type,
@@ -97,11 +93,11 @@ void login(String mobile, String verificationIDRecieved, bool type,
 enc.Encrypted encryptWithAES(String key, String plainText) {
   final cipherKey = enc.Key.fromUtf8(key);
   final encryptService =
-      enc.Encrypter(enc.AES(cipherKey, mode: enc.AESMode.cbc));
+  enc.Encrypter(enc.AES(cipherKey, mode: enc.AESMode.cbc));
   final initVector = enc.IV.fromUtf8(key.substring(0,
       16)); //Here the IV is generated from key. This is for example only. Use some other text or random data as IV for better security.
 
   enc.Encrypted encryptedData =
-      encryptService.encrypt(plainText, iv: initVector);
+  encryptService.encrypt(plainText, iv: initVector);
   return encryptedData;
 }
