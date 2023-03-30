@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mylos_adoption_app/app/core/api_service/repo/dcg_repo.dart';
+import 'package:mylos_adoption_app/app/core/api_service/repo/user_repo.dart';
 import '../../../core/models/server_response/category_list.dart';
 import '../../../utils/utils.dart';
 

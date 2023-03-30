@@ -4,7 +4,11 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:convert';
 import '../../../../const.dart';
 import '../../../utils/utils.dart';
+import '../../models/server_response/adds_list.dart';
 import '../../models/server_response/category_list.dart';
+import '../../models/server_response/productList.dart';
+import '../../models/server_response/product_details.dart';
+import 'app_dio.dart';
 
 class ApiProvider {
   ApiProvider({Dio? dio}) : _dio = dio!;
@@ -158,22 +162,46 @@ class ApiProvider {
     }
     return null;
   }
-}
 
-class HttpException implements Exception {
-  HttpException(this.response);
+//==============================================================================
+// ** Get Adds List **
+//==============================================================================
 
-  Response<dynamic> response;
-}
-
-String handleDioError(Object? error) {
-  appPrint("error is =============> ${error.toString()}");
-  if (error is DioError) {
-    if (error.response?.statusCode == 400) {
-      return "Error in Register With statusCode ${error.response?.statusCode}";
-    } else {
-      return "Something went wrong!";
+  Future<AddsList?> getAddsList() async {
+    try {
+      final res = await getCall("/api/ads/");
+      return AddsList.fromJson(res.data);
+    } catch (error) {
+      handleDioError(error);
     }
+    return null;
   }
-  return error.toString();
+
+//==============================================================================
+// ** Get Product List **
+//==============================================================================
+
+  Future<ProductList?> getProductList() async {
+    try {
+      final res = await getCall("/api/products/list/");
+      return ProductList.fromJson(res.data);
+    } catch (error) {
+      handleDioError(error);
+    }
+    return null;
+  }
+
+//==============================================================================
+// ** Get Product Details **
+//==============================================================================
+
+  Future<ProductDetails?> getProductDetails(int id) async {
+    try {
+      final res = await getCall("/api/products/$id");
+      return ProductDetails.fromJson(res.data);
+    } catch (error) {
+      handleDioError(error);
+    }
+    return null;
+  }
 }

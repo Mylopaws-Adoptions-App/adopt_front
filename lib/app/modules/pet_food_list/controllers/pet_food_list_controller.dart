@@ -1,27 +1,28 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../core/api_service/repo/user_repo.dart';
+import '../../../core/models/server_response/adds_list.dart';
+import '../../../core/models/server_response/productList.dart';
+import '../../../utils/utils.dart';
+import '../../market_place_home/controllers/market_place_home_controller.dart';
+
 class PetFoodListController extends GetxController {
   //TODO: Implement MarketPlaceHomeController
-
+  var isBanner = false.obs;
+  var isProduct = false.obs;
   final count = 0.obs;
   final sliderIndex = 0.obs;
+  AddsList addsList = AddsList();
+  ProductList productList = ProductList();
   final TextEditingController searchController = TextEditingController();
-
-  List<String> filterTitle = ["Top Deals", "Breakfast", "Lunch", "Dinner"];
-
-  final List<String> bannerList = [
-    'https://images.unsplash.com/photo-1679762904520-e27c4553c3ac?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80',
-    'https://images.unsplash.com/photo-1679599441274-6dcac44dba0a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1173&q=80',
-    'https://images.unsplash.com/photo-1661956603025-8310b2e3036d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    'https://images.unsplash.com/photo-1679762904520-e27c4553c3ac?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80',
-    'https://images.unsplash.com/photo-1679599441274-6dcac44dba0a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1173&q=80',
-    'https://images.unsplash.com/photo-1661956603025-8310b2e3036d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-  ];
+  final MarketPlaceHomeController marketData =
+      Get.find<MarketPlaceHomeController>();
 
   @override
   void onInit() {
     super.onInit();
+    getAddsList().then((value) => getProductList());
   }
 
   @override
@@ -34,5 +35,37 @@ class PetFoodListController extends GetxController {
     super.onClose();
   }
 
-  void increment() => count.value++;
+  Future<void> getAddsList() async {
+    try {
+      isBanner(false);
+      await UserRepo.getInstance().getAddsList().then((response) {
+        addsList = response!;
+
+        isBanner(true);
+      }, onError: (error) {
+        isBanner(false);
+        errorSnack(error);
+      });
+    } catch (e) {
+      isBanner(false);
+      errorSnack(e.toString());
+    }
+  }
+
+  Future<void> getProductList() async {
+    try {
+      isProduct(false);
+      await UserRepo.getInstance().getProductList().then((response) {
+        productList = response!;
+
+        isProduct(true);
+      }, onError: (error) {
+        isProduct(false);
+        errorSnack(error);
+      });
+    } catch (e) {
+      isProduct(false);
+      errorSnack(e.toString());
+    }
+  }
 }

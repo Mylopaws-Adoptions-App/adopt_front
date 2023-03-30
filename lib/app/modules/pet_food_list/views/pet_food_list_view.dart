@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mylos_adoption_app/app/app_theme/string.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart'
+    as product;
 import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import '../../../app_theme/assets.dart';
@@ -16,6 +20,10 @@ class PetFoodListView extends GetView<PetFoodListController> {
   Widget build(BuildContext context) {
     final double itemHeight = (Get.height - kToolbarHeight - 24) / 2.2;
     final double itemWidth = Get.width / 2;
+
+    var item = controller.marketData.categoryList.results!
+        .where((element) => element.parent != null)
+        .toList();
     return Scaffold(
         appBar: LopawsAppBar(
             appBarType: BarType.normal,
@@ -26,20 +34,27 @@ class PetFoodListView extends GetView<PetFoodListController> {
             SingleChildScrollView(
               physics: BouncingScrollPhysics(),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
                     height: Get.height * 0.15,
-                    child: ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: controller.filterTitle.length,
-                        scrollDirection: Axis.horizontal,
-                        itemBuilder: (context, i) {
-                          return _filterOption(i);
-                        }),
+                    child: Row(
+                      children: [
+                        ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: item.length,
+                            scrollDirection: Axis.horizontal,
+                            itemBuilder: (context, i) {
+                              return _filterOption(i, item);
+                            }),
+                      ],
+                    ),
                   ),
-                  Obx(() => AppSlider(
-                        itemCount: controller.bannerList.length,
-                        items: controller.bannerList.map((imageUrl) {
+                  Obx(() {
+                    if (controller.isBanner.isTrue) {
+                      return AppSlider(
+                        itemCount: controller.addsList.results?.length ?? 0,
+                        items: controller.addsList.results?.map((imageUrl) {
                           return Builder(
                             builder: (BuildContext context) {
                               return AspectRatio(
@@ -47,7 +62,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(30),
                                   child: Image.network(
-                                    imageUrl,
+                                    imageUrl.image ?? "",
                                     fit: BoxFit.cover,
                                   ),
                                 ),
@@ -59,19 +74,32 @@ class PetFoodListView extends GetView<PetFoodListController> {
                           controller.sliderIndex.value = index;
                         },
                         currentIndex: controller.sliderIndex.value,
-                      )),
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: (itemWidth / itemHeight),
-                    ),
-                    itemCount: 10,
-                    itemBuilder: (context, index) {
-                      return _product(index);
-                    },
-                  )
+                      );
+                    } else {
+                      return Center(child: CircularProgressIndicator());
+                    }
+                  }),
+                  Obx(() {
+                    if (controller.isProduct.isTrue) {
+                      return GridView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: (itemWidth / itemHeight),
+                        ),
+                        itemCount: controller.productList.count,
+                        itemBuilder: (context, index) {
+                          return _product(
+                              index, controller.productList.results);
+                        },
+                      );
+                    } else {
+                      return Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
+                  })
                 ],
               ),
             ),
@@ -143,10 +171,13 @@ class PetFoodListView extends GetView<PetFoodListController> {
         ));
   }
 
-  InkWell _product(int index) {
+  InkWell _product(
+    int i,
+    List<product.Result>? results,
+  ) {
     return InkWell(
         onTap: () {
-          Get.toNamed(Routes.PRODUCT_DETAILS);
+          Get.toNamed(Routes.PRODUCT_DETAILS, arguments: results?[i].id);
         },
         child: Container(
           height: H.h20,
@@ -177,8 +208,8 @@ class PetFoodListView extends GetView<PetFoodListController> {
                   ),
                   child: AspectRatio(
                       aspectRatio: 1 / 1,
-                      child: Image.network(
-                        "https://images.unsplash.com/photo-1679746556827-a4722297a613?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
+                      child: DefaultImage(
+                        results?[i].productImg ?? "",
                         fit: BoxFit.cover,
                       )),
                 ),
@@ -194,7 +225,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                         padding:
                             EdgeInsets.symmetric(vertical: Get.height * 0.01),
                         child: Text(
-                          "Brand name",
+                          results?[i].brandName ?? emptyString,
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
@@ -205,7 +236,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                         padding:
                             EdgeInsets.symmetric(vertical: Get.height * 0.005),
                         child: Text(
-                          "Fresh Kisses Dog chews",
+                          results?[i].categoryName ?? emptyString,
                           style: TextStyle(
                               fontSize: 14, fontWeight: FontWeight.w500),
                         ),
@@ -214,7 +245,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                         padding:
                             EdgeInsets.symmetric(vertical: Get.height * 0.005),
                         child: Text(
-                          "200 gm",
+                          "${results?[i].weight} ${results?[i].weightUnitName}",
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
@@ -228,7 +259,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              "₹100",
+                              "₹${results?[i].price ?? emptyString}",
                               style: TextStyle(
                                   fontSize: 16, fontWeight: FontWeight.w600),
                             ),
@@ -262,7 +293,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
         ));
   }
 
-  Widget _filterOption(int i) {
+  Widget _filterOption(int i, List<Result>? results) {
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: Get.height * 0.01,
@@ -272,17 +303,24 @@ class PetFoodListView extends GetView<PetFoodListController> {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            height: 60,
-            width: 60,
-            decoration: BoxDecoration(
-                shape: BoxShape.circle, color: AppColors.smokeGray),
+          CircleAvatar(
+            radius: 30,
+            backgroundImage: NetworkImage(results?[i].categoryImg ?? ""),
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: Get.height * 0.01),
-            child: Text(
-              controller.filterTitle[i],
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+            child: SizedBox(
+              width: 60,
+              child: Text(
+                results?[i].name ?? "",
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
           )
         ],
