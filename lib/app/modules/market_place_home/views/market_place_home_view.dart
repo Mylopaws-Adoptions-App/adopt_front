@@ -86,7 +86,7 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
   Widget _marketPlaceBox(int i, List<Result> item) {
     return InkWell(
       onTap: () {
-        Get.toNamed(Routes.PET_FOOD_LIST, arguments: i);
+        Get.toNamed(Routes.PET_FOOD_LIST, arguments: [i, item]);
       },
       child: Stack(
         children: [

@@ -7,7 +7,7 @@ import '../../../core/models/server_response/productList.dart';
 import '../../../utils/utils.dart';
 import '../../market_place_home/controllers/market_place_home_controller.dart';
 
-class PetFoodListController extends GetxController {
+class SubCategoryController extends GetxController {
   //TODO: Implement MarketPlaceHomeController
   var isBanner = false.obs;
   var isProduct = false.obs;
@@ -55,7 +55,8 @@ class PetFoodListController extends GetxController {
   Future<void> getProductList() async {
     try {
       isProduct(false);
-      await UserRepo.getInstance().getProductList().then((response) {
+      await UserRepo.getInstance().getProductList(id: Get.arguments[1][Get.arguments[0]].id).then(
+          (response) {
         productList = response!;
 
         isProduct(true);

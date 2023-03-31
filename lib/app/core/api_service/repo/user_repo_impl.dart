@@ -22,8 +22,8 @@ class UserRepoImpl extends DcgRepository {
   }
 
   @override
-  Future<ProductList?> getProductList() {
-    return _apiProvider.getProductList();
+  Future<ProductList?> getProductList({int? id}) {
+    return _apiProvider.getProductList( id: id ?? 0);
   }
 
   @override

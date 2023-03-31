@@ -31,7 +31,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:802587643947:ios:de3bd7ccb3687376539a6e</string>
+	<string>1:802587643947:ios:eb969d9578c90355539a6e</string>
 	<key>DATABASE_URL</key>
 	<string>https://presto-fae6e-default-rtdb.firebaseio.com</string>
 </dict>

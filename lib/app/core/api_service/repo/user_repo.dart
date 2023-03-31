@@ -21,7 +21,7 @@ abstract class DcgRepository {
 
   Future<AddsList?> getAddsList();
 
-  Future<ProductList?> getProductList();
+  Future<ProductList?> getProductList( {int id});
 
   Future<ProductDetails?> getProductDetails(int id);
 }

@@ -181,9 +181,9 @@ class ApiProvider {
 // ** Get Product List **
 //==============================================================================
 
-  Future<ProductList?> getProductList() async {
+  Future<ProductList?> getProductList({required int id}) async {
     try {
-      final res = await getCall("/api/products/list/");
+      final res = await getCall("/api/products/list/?category_id=$id");
       return ProductList.fromJson(res.data);
     } catch (error) {
       handleDioError(error);

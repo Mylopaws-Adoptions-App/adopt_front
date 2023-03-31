@@ -11,10 +11,10 @@ import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../routes/app_pages.dart';
-import '../controllers/pet_food_list_controller.dart';
+import '../controllers/sub_category_controller.dart';
 
-class PetFoodListView extends GetView<PetFoodListController> {
-  const PetFoodListView({Key? key}) : super(key: key);
+class SubCategory extends GetView<SubCategoryController> {
+  const SubCategory({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +24,14 @@ class PetFoodListView extends GetView<PetFoodListController> {
     var item = controller.marketData.categoryList.results!
         .where((element) => element.parent != null)
         .toList();
+
+    var selectedItem = item
+        .where((element) => element.parent == Get.arguments[1][Get.arguments[0]].id)
+        .toList();
     return Scaffold(
         appBar: LopawsAppBar(
             appBarType: BarType.normal,
-            titleText: "Pet Food",
+            titleText: Get.arguments[1][Get.arguments[0]].name,
             actionIcon: [AssetsString.filter, AssetsString.search]),
         body: Stack(
           children: [
@@ -36,20 +40,20 @@ class PetFoodListView extends GetView<PetFoodListController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    height: Get.height * 0.15,
-                    child: Row(
-                      children: [
-                        ListView.builder(
-                            shrinkWrap: true,
-                            itemCount: item.length,
-                            scrollDirection: Axis.horizontal,
-                            itemBuilder: (context, i) {
-                              return _filterOption(i, item);
-                            }),
-                      ],
-                    ),
-                  ),
+                  selectedItem.length == 0
+                      ? SizedBox(
+                          height: Get.height * 0.04,
+                        )
+                      : SizedBox(
+                          height: Get.height * 0.15,
+                          child: ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: selectedItem.length,
+                              scrollDirection: Axis.horizontal,
+                              itemBuilder: (context, i) {
+                                return _filterOption(i, selectedItem);
+                              }),
+                        ),
                   Obx(() {
                     if (controller.isBanner.isTrue) {
                       return AppSlider(
@@ -81,19 +85,26 @@ class PetFoodListView extends GetView<PetFoodListController> {
                   }),
                   Obx(() {
                     if (controller.isProduct.isTrue) {
-                      return GridView.builder(
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: (itemWidth / itemHeight),
-                        ),
-                        itemCount: controller.productList.count,
-                        itemBuilder: (context, index) {
-                          return _product(
-                              index, controller.productList.results);
-                        },
-                      );
+                      return controller.productList.count == 0
+                          ? Container(
+                              height: Get.height / 2,
+                              width: Get.width,
+                              child:
+                                  Center(child: Text("product not available")))
+                          : GridView.builder(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                childAspectRatio: (itemWidth / itemHeight),
+                              ),
+                              itemCount: controller.productList.count,
+                              itemBuilder: (context, index) {
+                                return _product(
+                                    index, controller.productList.results);
+                              },
+                            );
                     } else {
                       return Center(
                         child: CircularProgressIndicator(),
@@ -207,7 +218,7 @@ class PetFoodListView extends GetView<PetFoodListController> {
                     horizontal: Get.width * 0.02,
                   ),
                   child: AspectRatio(
-                      aspectRatio: 1 / 1,
+                      aspectRatio: 1 / 0.9,
                       child: DefaultImage(
                         results?[i].productImg ?? "",
                         fit: BoxFit.cover,
