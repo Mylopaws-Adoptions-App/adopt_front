@@ -8,8 +8,10 @@ import 'package:shimmer/shimmer.dart';
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
+import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_field/searchField.dart';
 import '../../../routes/app_pages.dart';
+import '../../sub_category/views/filter_view.dart';
 import '../controllers/market_place_home_controller.dart';
 
 class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
@@ -18,7 +20,12 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: _appBar(context),
+        appBar: LopawsAppBar(
+          appBarType: BarType.normal,
+          leadingWidget: SizedBox.shrink(),
+          centerTitle: true,
+          titleText: "Marketplace",
+        ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: W.w6),
           child: SingleChildScrollView(
@@ -28,6 +35,11 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                 SearchField(
                     controller: controller.searchController,
                     lableText: "Search for services and pet essentials"),
+                ElevatedButton(
+                    onPressed: () {
+                      Get.toNamed(Routes.CART);
+                    },
+                    child: Text("Cart")),
                 Obx(() {
                   if (controller.isDataLoading.isTrue) {
                     return _categoryList(4,
@@ -119,24 +131,6 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
               child:
                   SizedBox(height: 100, child: Image.asset(AssetsString.wive)))
         ],
-      ),
-    );
-  }
-
-  PreferredSize _appBar(BuildContext context) {
-    return PreferredSize(
-      preferredSize: Size.fromHeight(60),
-      child: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        leadingWidth: 70,
-        titleSpacing: 0,
-        centerTitle: true,
-        title: Text(
-          "Marketplace",
-          style: TextStyle(
-              fontSize: 20, fontWeight: FontWeight.w500, color: Colors.black),
-        ),
       ),
     );
   }

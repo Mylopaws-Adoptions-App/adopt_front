@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/reusable/app_icon/custom_icon.dart';
 import 'package:mylos_adoption_app/app/reusable/global_widget.dart';
-import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import '../../app_theme/assets.dart';
 import '../../app_theme/string.dart';
 
@@ -14,12 +13,12 @@ AppBar LopawsAppBar({
   String? trailingIcon,
   Widget? trailingWidget,
   Widget? leadingWidget,
+  bool? centerTitle,
   void Function()? trailingTap,
   Color? backGroundColor,
   Widget? content,
   PreferredSizeWidget? bottom,
   List<Widget>? actionWidget,
-  List<String>? actionIcon,
   String? titleText,
   TextStyle? titleStyle,
 }) {
@@ -28,21 +27,18 @@ AppBar LopawsAppBar({
 //==============================================================================
   AppBar normalBar() {
     return AppBar(
-        leading: ImageButton(
-            path: AssetsString.back,
-            onPressed: () {
-              Get.back();
-            }),
+        leading: leadingWidget ??
+            ImageButton(
+                path: AssetsString.back,
+                onPressed: () {
+                  Get.back();
+                }),
+        centerTitle: centerTitle ?? false,
         title: content ??
-            appText(titleText ?? AppString.appBar, style: titleStyle),
+            AppText(titleText ?? AppString.appBar, style: titleStyle),
         bottom: bottom,
         backgroundColor: backGroundColor,
-        actions: actionWidget ??
-            List.generate(
-                actionIcon?.length ?? 0,
-                (index) => ImageButton(
-                    path: actionIcon?[index] ?? AssetsString.search,
-                    onPressed: () {})));
+        actions: actionWidget);
   }
 
 //==============================================================================
@@ -50,7 +46,7 @@ AppBar LopawsAppBar({
 //==============================================================================
   AppBar defaultBar() {
     return AppBar(
-      title: appText(AppString.undefinedAppBar),
+      title: AppText(AppString.undefinedAppBar),
       centerTitle: true,
     );
   }

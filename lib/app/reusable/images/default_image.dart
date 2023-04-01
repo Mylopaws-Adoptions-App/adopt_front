@@ -18,8 +18,7 @@ class DefaultImage extends StatelessWidget {
   final String? placeholderAsset;
   final Alignment alignment;
 
-  const DefaultImage(
-    this.imageUrl, {
+  const DefaultImage(this.imageUrl, {
     Key? key,
     this.margin = EdgeInsets.zero,
     this.width = double.infinity,
@@ -100,6 +99,7 @@ class DefaultImage extends StatelessWidget {
       height: height,
       fit: fit,
       color: color,
+
       alignment: alignment,
     );
   }

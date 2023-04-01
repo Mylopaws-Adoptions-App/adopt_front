@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/string.dart';
+import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart'
     as product;
@@ -10,8 +11,10 @@ import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
 import '../../../reusable/app_bar/app_bar.dart';
+import '../../../reusable/app_icon/custom_icon.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/sub_category_controller.dart';
+import 'filter_view.dart';
 
 class SubCategory extends GetView<SubCategoryController> {
   const SubCategory({Key? key}) : super(key: key);
@@ -26,13 +29,11 @@ class SubCategory extends GetView<SubCategoryController> {
         .toList();
 
     var selectedItem = item
-        .where((element) => element.parent == Get.arguments[1][Get.arguments[0]].id)
+        .where((element) =>
+            element.parent == Get.arguments[1][Get.arguments[0]].id)
         .toList();
     return Scaffold(
-        appBar: LopawsAppBar(
-            appBarType: BarType.normal,
-            titleText: Get.arguments[1][Get.arguments[0]].name,
-            actionIcon: [AssetsString.filter, AssetsString.search]),
+        appBar: _appBar(context),
         body: Stack(
           children: [
             SingleChildScrollView(
@@ -40,149 +41,185 @@ class SubCategory extends GetView<SubCategoryController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  selectedItem.length == 0
-                      ? SizedBox(
-                          height: Get.height * 0.04,
-                        )
-                      : SizedBox(
-                          height: Get.height * 0.15,
-                          child: ListView.builder(
-                              shrinkWrap: true,
-                              itemCount: selectedItem.length,
-                              scrollDirection: Axis.horizontal,
-                              itemBuilder: (context, i) {
-                                return _filterOption(i, selectedItem);
-                              }),
-                        ),
-                  Obx(() {
-                    if (controller.isBanner.isTrue) {
-                      return AppSlider(
-                        itemCount: controller.addsList.results?.length ?? 0,
-                        items: controller.addsList.results?.map((imageUrl) {
-                          return Builder(
-                            builder: (BuildContext context) {
-                              return AspectRatio(
-                                aspectRatio: 2.75 / 1,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(30),
-                                  child: Image.network(
-                                    imageUrl.image ?? "",
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              );
-                            },
-                          );
-                        }).toList(),
-                        onPageChanged: (index, reason) {
-                          controller.sliderIndex.value = index;
-                        },
-                        currentIndex: controller.sliderIndex.value,
-                      );
-                    } else {
-                      return Center(child: CircularProgressIndicator());
-                    }
-                  }),
-                  Obx(() {
-                    if (controller.isProduct.isTrue) {
-                      return controller.productList.count == 0
-                          ? Container(
-                              height: Get.height / 2,
-                              width: Get.width,
-                              child:
-                                  Center(child: Text("product not available")))
-                          : GridView.builder(
-                              shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                childAspectRatio: (itemWidth / itemHeight),
-                              ),
-                              itemCount: controller.productList.count,
-                              itemBuilder: (context, index) {
-                                return _product(
-                                    index, controller.productList.results);
-                              },
-                            );
-                    } else {
-                      return Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    }
-                  })
+                  _subCategory(selectedItem),
+                  _addBanner(),
+                  _productList(itemWidth, itemHeight)
                 ],
               ),
             ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Container(
-                height: Get.height * 0.08,
-                width: Get.width,
-                decoration: BoxDecoration(
-                    color: AppColors.purple,
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(30))),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: Get.height * 0.02,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: Get.width * 0.06),
-                            child: DefaultImage(
-                              AssetsString.cart,
-                              height: 20,
-                              width: 20,
-                            ),
-                          ),
-                          RichText(
-                            text: TextSpan(
-                              text: 'Cart total ',
-                              style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.appWhite),
-                              children: <TextSpan>[
-                                TextSpan(
-                                    text: '(1 item)',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w400,
-                                        color: AppColors.appWhite,
-                                        fontSize: 12)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: Get.width * 0.08),
-                        child: Text(
-                          "₹100",
-                          style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.appWhite),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            )
+            _cartView()
           ],
         ));
   }
 
-  InkWell _product(
+  Widget _subCategory(List<Result> selectedItem) {
+    return Column(
+      children: [
+        selectedItem.length == 0
+            ? SizedBox(
+                height: Get.height * 0.04,
+              )
+            : SizedBox(
+                height: Get.height * 0.15,
+                child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: selectedItem.length,
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (context, i) {
+                      return _filterOption(i, selectedItem);
+                    }),
+              ),
+      ],
+    );
+  }
+
+  Widget _cartView() {
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: Container(
+        height: Get.height * 0.08,
+        width: Get.width,
+        decoration: BoxDecoration(
+            color: AppColors.purple,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: Get.height * 0.02,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
+                    child: DefaultImage(
+                      AssetsString.cart,
+                      height: 20,
+                      width: 20,
+                    ),
+                  ),
+                  RichText(
+                    text: TextSpan(
+                      text: 'Cart total ',
+                      style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.appWhite),
+                      children: <TextSpan>[
+                        TextSpan(
+                            text: '(1 item)',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.appWhite,
+                                fontSize: 12)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: Get.width * 0.08),
+                child: Text(
+                  "₹100",
+                  style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.appWhite),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _productList(double itemWidth, double itemHeight) {
+    return Obx(() {
+      if (controller.isProduct.isTrue) {
+        return controller.productList.count == 0
+            ? Container(
+                height: Get.height / 2,
+                width: Get.width,
+                child: Center(
+                    child: Text(
+                  "There are no product yet",
+                  style: inter.get14.purple.w500.space03,
+                )))
+            : GridView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: (itemWidth / itemHeight),
+                ),
+                itemCount: controller.productList.count,
+                itemBuilder: (context, index) {
+                  return _product(index, controller.productList.results);
+                },
+              );
+      } else {
+        return Center(
+          child: CircularProgressIndicator(),
+        );
+      }
+    });
+  }
+
+  Widget _addBanner() {
+    return Obx(() {
+      if (controller.isBanner.isTrue) {
+        return AppSlider(
+          itemCount: controller.addsList.results?.length ?? 0,
+          items: controller.addsList.results?.map((imageUrl) {
+            return Builder(
+              builder: (BuildContext context) {
+                return AspectRatio(
+                  aspectRatio: 2.75 / 1,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(30),
+                    child: Image.network(
+                      imageUrl.image ?? "",
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                );
+              },
+            );
+          }).toList(),
+          onPageChanged: (index, reason) {
+            controller.sliderIndex.value = index;
+          },
+          currentIndex: controller.sliderIndex.value,
+        );
+      } else {
+        return Center(child: CircularProgressIndicator());
+      }
+    });
+  }
+
+  AppBar _appBar(BuildContext context) {
+    return LopawsAppBar(
+        appBarType: BarType.normal,
+        titleText: Get.arguments[1][Get.arguments[0]].name,
+        actionWidget: [
+          ImageButton(
+              path: AssetsString.filter,
+              onPressed: () {
+                showModalBottomSheet(
+                    context: context,
+                    backgroundColor: AppColors.white,
+                    isScrollControlled: true,
+                    builder: (context) => FilterView());
+              }),
+          ImageButton(path: AssetsString.search, onPressed: () {})
+        ]);
+  }
+
+  Widget _product(
     int i,
     List<product.Result>? results,
   ) {
@@ -196,11 +233,11 @@ class SubCategory extends GetView<SubCategoryController> {
           decoration: BoxDecoration(
             border: Border(
               top: BorderSide(
-                color: AppColors.productBorder,
+                color: AppColors.skyGrey,
                 width: 1,
               ),
               right: BorderSide(
-                color: AppColors.productBorder,
+                color: AppColors.skyGrey,
                 width: 1,
               ),
             ),
@@ -240,7 +277,7 @@ class SubCategory extends GetView<SubCategoryController> {
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
-                              color: AppColors.brandName),
+                              color: AppColors.lightGrey),
                         ),
                       ),
                       Padding(
@@ -260,7 +297,7 @@ class SubCategory extends GetView<SubCategoryController> {
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
-                              color: AppColors.brandName),
+                              color: AppColors.lightGrey),
                         ),
                       ),
                       Padding(
@@ -335,32 +372,6 @@ class SubCategory extends GetView<SubCategoryController> {
             ),
           )
         ],
-      ),
-    );
-  }
-
-  PreferredSize _appBar(BuildContext context) {
-    return PreferredSize(
-      preferredSize: Size.fromHeight(60),
-      child: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        leadingWidth: 70,
-        titleSpacing: 0,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: DefaultImage(
-            AssetsString.back,
-            margin: EdgeInsets.all(10),
-          ),
-        ),
-        title: Text(
-          "Pet Food",
-          style: TextStyle(
-              color: Colors.black, fontSize: 20, fontWeight: FontWeight.w500),
-        ),
       ),
     );
   }

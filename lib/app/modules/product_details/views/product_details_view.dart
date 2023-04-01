@@ -1,14 +1,10 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/string.dart';
 import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
-import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
-import '../../../constants/get_size.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/images/default_image.dart';
-import '../../market_place_home/controllers/market_place_home_controller.dart';
 import '../controllers/product_details_controller.dart';
 
 class ProductDetailsView extends GetView<ProductDetailsController> {
@@ -82,7 +78,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                       style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
-                                          color: AppColors.brandName),
+                                          color: AppColors.lightGrey),
                                     ),
                                   ),
                                   Padding(
@@ -104,7 +100,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                       style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
-                                          color: AppColors.brandName),
+                                          color: AppColors.lightGrey),
                                     ),
                                   ),
                                 ],
@@ -176,7 +172,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                     style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w400,
-                                        color: AppColors.brandName),
+                                        color: AppColors.lightGrey),
                                   ),
                                 ),
                               ],

@@ -39,6 +39,7 @@ dependencies:
   flutter:
     sdk: flutter
   shimmer: ^2.0.0
+  syncfusion_flutter_sliders: ^21.1.37
 
 dev_dependencies:
   flutter_lints: ^2.0.0

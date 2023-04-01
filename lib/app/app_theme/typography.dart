@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'colors.dart';
 
-TextStyle interText() {
-  return TextStyle(fontFamily: TextFontFamily.inter);
-}
-
+TextStyle inter = TextStyle(fontFamily: TextFontFamily.inter);
 
 class TextFontFamily {
 //==============================================================================
@@ -14,179 +12,157 @@ class TextFontFamily {
 }
 
 extension TextStyleExtensions on TextStyle {
+  //==============================================================================
+// ** Common Weight **
 //==============================================================================
-// ** Weights **
-//==============================================================================
-  TextStyle get bold => weight(FontWeight.w600);
+  TextStyle get bold => weight(FontWeight.w700);
 
-//==============================================================================
-// ** Style List **
-//==============================================================================
-  TextStyle get normal10w400 =>
-      customStyle(
-        fontSize: 10,
-        letterSpacing: 0.0,
-        weight: FontWeight.w400,
-      );
+  TextStyle get normal => weight(FontWeight.w400);
 
-  TextStyle get normal17w700 =>
-      customStyle(
-        fontSize: 17.5,
-        letterSpacing: 0.0,
-        weight: FontWeight.w700,
-      );
-
-  TextStyle get normal12w400 =>
-      customStyle(
-        fontSize: 12,
-        letterSpacing: 0.0,
-        weight: FontWeight.w400,
-      );
-
-  TextStyle get normal12w500 =>
-      customStyle(
-        fontSize: 12,
-        letterSpacing: 0.0,
-        weight: FontWeight.w500,
-      );
-
-  TextStyle get normal12w600 =>
-      customStyle(
-        fontSize: 12,
-        letterSpacing: 0.0,
-        weight: FontWeight.w600,
-      );
-
-  TextStyle get normal14w400 =>
-      customStyle(
-        fontSize: 14,
-        letterSpacing: 0.0,
-        weight: FontWeight.w400,
-      );
-
-  TextStyle get normal14w500 =>
-      customStyle(
-        fontSize: 14,
-        letterSpacing: 0.0,
-        weight: FontWeight.w500,
-      );
-
-  TextStyle get normal14w600 =>
-      customStyle(
-        fontSize: 14,
-        letterSpacing: 0.0,
-        weight: FontWeight.w600,
-      );
-
-  TextStyle get normal16w600 =>
-      customStyle(
-        fontSize: 16,
-        letterSpacing: 0.4,
-        weight: FontWeight.w600,
-      );
-
-  TextStyle get normal16w500 =>
-      customStyle(
-        fontSize: 16,
-        letterSpacing: 0.4,
-        weight: FontWeight.w500,
-      );
-
-  TextStyle get normal32w600 =>
-      customStyle(
-        fontSize: 32,
-        letterSpacing: 0.4,
-        weight: FontWeight.w600,
-      );
-
-  TextStyle get medium12w500 =>
-      customStyle(
-        fontSize: 12,
-        letterSpacing: 0.0,
-        weight: FontWeight.w500,
-      );
-
-  TextStyle get medium14w500 =>
-      customStyle(
-        fontSize: 14,
-        letterSpacing: 0.0,
-        weight: FontWeight.w500,
-      );
-
-  TextStyle get medium24w500 =>
-      customStyle(
-        fontSize: 24,
-        letterSpacing: 0.0,
-        weight: FontWeight.w500,
-      );
-
-  TextStyle get semiBold16w600 =>
-      customStyle(
-        fontSize: 16,
-        letterSpacing: 0.0,
-        weight: FontWeight.w600,
-      );
-
-  TextStyle get semiBold20w600 =>
-      customStyle(
-        fontSize: 20,
-        letterSpacing: 0.0,
-        weight: FontWeight.w600,
-      );
-
-  TextStyle get bold18w700 =>
-      customStyle(
-        fontSize: 18,
-        letterSpacing: 0.0,
-        weight: FontWeight.w700,
-      );
-
-  TextStyle get get20w500 =>
-      customStyle(
-        fontSize: 20,
-        letterSpacing: 0.0,
-        weight: FontWeight.w500,
-      );
-
-
-  TextStyle get bold24w700 =>
-      customStyle(
-        fontSize: 24,
-        letterSpacing: 0.0,
-        weight: FontWeight.w700,
-      );
+  TextStyle get thin => weight(FontWeight.w100);
 
 //==============================================================================
-// ** Shortcut for color **
-//==============================================================================
-  TextStyle textColor(Color v) => copyWith(color: v);
-
-//==============================================================================
-// ** Shortcut for fontWeight **
-//==============================================================================
-  TextStyle weight(FontWeight v) => copyWith(fontWeight: v);
-
-//==============================================================================
-// ** Shortcut for fontSize **
+// ** FontSize **
 //==============================================================================
   TextStyle size(double v) => copyWith(fontSize: v);
 
+  TextStyle get get10 => size(10);
+
+  TextStyle get get11 => size(11);
+
+  TextStyle get get12 => size(12);
+
+  TextStyle get get13 => size(13);
+
+  TextStyle get get14 => size(14);
+
+  TextStyle get get15 => size(15);
+
+  TextStyle get get16 => size(16);
+
+  TextStyle get get17 => size(17);
+
+  TextStyle get get18 => size(18);
+
+  TextStyle get get19 => size(19);
+
+  TextStyle get get20 => size(20);
+
+  TextStyle get get21 => size(21);
+
+  TextStyle get get22 => size(22);
+
+  TextStyle get get23 => size(23);
+
+  TextStyle get get24 => size(24);
+
+  TextStyle get get25 => size(25);
+
+  TextStyle get get26 => size(26);
+
+  TextStyle get get27 => size(27);
+
+  TextStyle get get28 => size(28);
+
+  TextStyle get get29 => size(29);
+
+  TextStyle get get30 => size(30);
+
+  TextStyle get get31 => size(31);
+
+  TextStyle get get32 => size(32);
+
+  TextStyle get get33 => size(33);
+
+  TextStyle get get34 => size(34);
+
+  TextStyle get get35 => size(35);
+
+  TextStyle get get36 => size(36);
+
+  TextStyle get get37 => size(37);
+
+  TextStyle get get38 => size(38);
+
+  TextStyle get get39 => size(39);
+
+  TextStyle get get40 => size(40);
+
 //==============================================================================
-// ** Shortcut for letterSpacing **
+// ** FontWeight **
+//==============================================================================
+  TextStyle weight(FontWeight v) => copyWith(fontWeight: v);
+
+  TextStyle get w100 => weight(FontWeight.w100);
+
+  TextStyle get w200 => weight(FontWeight.w200);
+
+  TextStyle get w300 => weight(FontWeight.w300);
+
+  TextStyle get w400 => weight(FontWeight.w400);
+
+  TextStyle get w500 => weight(FontWeight.w500);
+
+  TextStyle get w600 => weight(FontWeight.w600);
+
+  TextStyle get w700 => weight(FontWeight.w700);
+
+  TextStyle get w800 => weight(FontWeight.w800);
+
+  TextStyle get w900 => weight(FontWeight.w900);
+
+//==============================================================================
+// ** TextColor **
+//==============================================================================
+  TextStyle textColor(Color v) => copyWith(color: v);
+
+  TextStyle get black => textColor(AppColors.black);
+
+  TextStyle get white => textColor(AppColors.white);
+
+  TextStyle get purple => textColor(AppColors.purple);
+
+  TextStyle get lightGrey => textColor(AppColors.lightGrey);
+
+//==============================================================================
+// ** letterSpace **
 //==============================================================================
   TextStyle letterSpace(double v) => copyWith(letterSpacing: v);
 
+  TextStyle get space01 => letterSpace(0.1);
+
+  TextStyle get space02 => letterSpace(0.2);
+
+  TextStyle get space03 => letterSpace(0.3);
+
+  TextStyle get space04 => letterSpace(0.4);
+
+  TextStyle get space05 => letterSpace(0.5);
+
+  TextStyle get space06 => letterSpace(0.6);
+
+  TextStyle get space07 => letterSpace(0.7);
+
+  TextStyle get space08 => letterSpace(0.8);
+
+  TextStyle get space09 => letterSpace(0.9);
+
 //==============================================================================
-// ** App Custom Style **
+// ** TextHeight **
+//==============================================================================
+  TextStyle textHeight(double v) => copyWith(height: v);
+
+//==============================================================================
+// **  Custom TextStyle **
 //==============================================================================
   TextStyle customStyle({
-    required double letterSpacing,
-    required double fontSize,
-    required FontWeight weight,
+    double? letterSpacing,
+    double? fontSize,
+    FontWeight? weight,
   }) =>
       copyWith(
-          letterSpacing: letterSpacing,
-          fontSize: fontSize,
-          fontWeight: weight,
-          fontFamily: TextFontFamily.inter);
+        letterSpacing: letterSpacing,
+        fontSize: fontSize,
+        fontWeight: weight,
+      );
 }

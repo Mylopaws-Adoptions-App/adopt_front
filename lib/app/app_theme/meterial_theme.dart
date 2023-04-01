@@ -32,7 +32,8 @@ OutlinedButtonThemeData _outlineButtonTheme() {
   return OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       side: BorderSide(color: AppColors.purple),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
+      foregroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
   );
 }
@@ -41,7 +42,8 @@ ElevatedButtonThemeData _elevatedButtonTheme() {
   return ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: AppColors.purple,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
+      foregroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
   );
 }
@@ -78,10 +80,10 @@ BottomNavigationBarThemeData _bottomBarTheme() =>
 AppBarTheme _appBarTheme() {
   return AppBarTheme(
     backgroundColor: AppColors.white,
-    titleTextStyle: interText().get20w500.textColor(AppColors.black),
+    titleTextStyle: inter.get20.w500.black,
     elevation: 0,
     centerTitle: false,
-    actionsIconTheme: IconThemeData(color: AppColors.appBlack, size: 20),
+    actionsIconTheme: IconThemeData(color: AppColors.black, size: 20),
     iconTheme: const IconThemeData(color: AppColors.black),
     systemOverlayStyle: const SystemUiOverlayStyle(
       statusBarColor: AppColors.white,

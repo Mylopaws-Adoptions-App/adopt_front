@@ -981,6 +981,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.0"
+  syncfusion_flutter_core:
+    dependency: transitive
+    description:
+      name: syncfusion_flutter_core
+      sha256: f23067e46b781d488abf8e22e5608ca9972b49562e95f9e46cb6134e968f721b
+      url: "https://pub.dev"
+    source: hosted
+    version: "21.1.37"
+  syncfusion_flutter_sliders:
+    dependency: "direct main"
+    description:
+      name: syncfusion_flutter_sliders
+      sha256: be8455f09f7f9dc3b480a5e36624ae2bdffe08ebd6bfb8d064c57c94dcf22273
+      url: "https://pub.dev"
+    source: hosted
+    version: "21.1.37"
   synchronized:
     dependency: transitive
     description:

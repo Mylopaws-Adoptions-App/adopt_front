@@ -7,6 +7,7 @@ abstract class Routes {
   static const MARKET_PLACE_HOME = _Paths.MARKET_PLACE_HOME;
   static const PET_FOOD_LIST = _Paths.PET_FOOD_LIST;
   static const PRODUCT_DETAILS = _Paths.PRODUCT_DETAILS;
+  static const CART = _Paths.CART;
 }
 
 abstract class _Paths {
@@ -15,4 +16,5 @@ abstract class _Paths {
   static const MARKET_PLACE_HOME = '/market-place-home';
   static const PET_FOOD_LIST = '/pet-food-list';
   static const PRODUCT_DETAILS = '/product-details';
+  static const CART = '/cart';
 }
