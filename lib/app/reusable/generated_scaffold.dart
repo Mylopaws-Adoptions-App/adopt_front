@@ -1,6 +1,6 @@
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 
 //============================================================
 // ** App Scaffold **
@@ -43,6 +43,7 @@ Widget appScaffold({
       top: false,
       bottom: false,
       child: Scaffold(
+
         key: key,
         appBar: appBar,
         body: body,
@@ -51,13 +52,13 @@ Widget appScaffold({
         floatingActionButtonAnimator: floatingActionButtonAnimator,
         persistentFooterButtons: persistentFooterButtons,
         persistentFooterAlignment: persistentFooterAlignment,
-        drawer: drawer ,
+        drawer: drawer,
         onDrawerChanged: onDrawerChanged,
         endDrawer: endDrawer,
         onEndDrawerChanged: onEndDrawerChanged,
         bottomNavigationBar: bottomNavigationBar,
         bottomSheet: bottomSheet,
-        backgroundColor: backgroundColor,
+        backgroundColor: backgroundColor ?? AppColors.white,
         resizeToAvoidBottomInset: resizeToAvoidBottomInset,
         primary: primary,
         drawerDragStartBehavior: drawerDragStartBehavior,

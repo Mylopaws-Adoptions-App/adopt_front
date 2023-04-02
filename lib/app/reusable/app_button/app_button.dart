@@ -107,7 +107,7 @@ class AppTextButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton(
       onPressed: onPressed,
-      child: AppText(title, style: textStyle ?? inter.get16.w500.purple),
+      child: AppText(title, style: textStyle ?? inter.get13.w700.purple),
     );
   }
 }

@@ -124,6 +124,12 @@ extension TextStyleExtensions on TextStyle {
 
   TextStyle get lightGrey => textColor(AppColors.lightGrey);
 
+  TextStyle get darkGrey => textColor(AppColors.darkGrey);
+
+  TextStyle get red => textColor(AppColors.red);
+
+  TextStyle get windGrey => textColor(AppColors.windGrey);
+
 //==============================================================================
 // ** letterSpace **
 //==============================================================================

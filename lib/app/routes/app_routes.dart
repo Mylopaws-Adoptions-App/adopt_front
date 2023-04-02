@@ -8,6 +8,10 @@ abstract class Routes {
   static const PET_FOOD_LIST = _Paths.PET_FOOD_LIST;
   static const PRODUCT_DETAILS = _Paths.PRODUCT_DETAILS;
   static const CART = _Paths.CART;
+  static const PAST_ORDERS = _Paths.PAST_ORDERS;
+  static const MANAGE_ADDRESS = _Paths.MANAGE_ADDRESS;
+  static const COUPONS = _Paths.COUPONS;
+  static const NO_ADDRESS = _Paths.NO_ADDRESS;
 }
 
 abstract class _Paths {
@@ -17,4 +21,8 @@ abstract class _Paths {
   static const PET_FOOD_LIST = '/pet-food-list';
   static const PRODUCT_DETAILS = '/product-details';
   static const CART = '/cart';
+  static const PAST_ORDERS = '/past-orders';
+  static const MANAGE_ADDRESS = '/manage-address';
+  static const COUPONS = '/coupons';
+  static const NO_ADDRESS = '/no-address';
 }

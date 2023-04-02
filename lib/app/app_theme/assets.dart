@@ -3,6 +3,7 @@ class AssetsString {
   static const String min = "assets/icons/min.svg";
   static const String plus = "assets/icons/plus.png";
   static const String dotted_line = "assets/icons/dotted_line.svg";
+  static const String home = "assets/icons/home.svg";
   static const String down_drop = "assets/icons/down_drop.svg";
   static const String right_arrow = "assets/icons/right_arrow.svg";
   static const String gift = "assets/icons/gift.svg";

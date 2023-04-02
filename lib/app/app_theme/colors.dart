@@ -43,6 +43,8 @@ abstract class AppColors {
   static const Color appGrey = Color(0xff707070);
   static const Color lookGrey = Color(0xffCCCCCC);
   static const Color skyBlue = Color(0xff18A0FB);
+  static const Color windGrey = Color(0xff898989);
+  static const Color darkGrey = Color(0xff454545);
 }
 
 class DarkTheme {

@@ -1,4 +1,3 @@
-// ignore_for_file: must_be_immutable
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/string.dart';
@@ -11,7 +10,7 @@ import '../../../constants/get_size.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_field/searchField.dart';
 import '../../../routes/app_pages.dart';
-import '../../sub_category/views/filter_view.dart';
+import '../../no_address/views/no_address_view.dart';
 import '../controllers/market_place_home_controller.dart';
 
 class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
@@ -40,6 +39,31 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                       Get.toNamed(Routes.CART);
                     },
                     child: Text("Cart")),
+                ElevatedButton(
+                    onPressed: () {
+                      Get.toNamed(Routes.COUPONS);
+                    },
+                    child: Text("Coupons")),
+                ElevatedButton(
+                    onPressed: () {
+                      Get.toNamed(Routes.PAST_ORDERS);
+                    },
+                    child: Text("Past Orders")),
+                ElevatedButton(
+                    onPressed: () {
+                      Get.toNamed(Routes.MANAGE_ADDRESS);
+                    },
+                    child: Text("Manage Address")),
+                ElevatedButton(
+                    onPressed: () {
+                      showDialog(
+                          context: context,
+                          builder: (context) =>
+                              NoAddressView()
+
+                      );
+                    },
+                    child: Text("No Address Dialog")),
                 Obx(() {
                   if (controller.isDataLoading.isTrue) {
                     return _categoryList(4,
@@ -106,7 +130,7 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
               height: H.h20,
               width: W.w40,
               decoration:
-                  BoxDecoration(borderRadius: BorderRadius.circular(20)),
+              BoxDecoration(borderRadius: BorderRadius.circular(20)),
               child: DefaultImage(
                 item[i].categoryImg,
                 borderRadius: BorderRadius.circular(20),
@@ -117,19 +141,19 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                 borderRadius: BorderRadius.circular(20)),
             child: Center(
                 child: Text(
-              item[i].name ?? emptyString,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontFamily: 'Inter',
-                  fontWeight: FontWeight.w500),
-            )),
+                  item[i].name ?? emptyString,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w500),
+                )),
           ),
           Align(
               alignment: Alignment.bottomRight,
               child:
-                  SizedBox(height: 100, child: Image.asset(AssetsString.wive)))
+              SizedBox(height: 100, child: Image.asset(AssetsString.wive)))
         ],
       ),
     );
