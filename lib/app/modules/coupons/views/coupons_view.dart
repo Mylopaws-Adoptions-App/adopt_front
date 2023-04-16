@@ -25,7 +25,7 @@ class CouponsView extends GetView<CouponsController> {
               padding: EdgeInsets.symmetric(vertical: Get.height * 0.01),
               child: ListView.separated(
                 physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
+                shrinkWrap: true,vvvvvvvv
                 itemCount: controller.couponList.length,
                 itemBuilder: (context, i) {
                   return Padding(
