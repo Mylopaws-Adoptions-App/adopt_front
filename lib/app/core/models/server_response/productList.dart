@@ -44,6 +44,7 @@ class ProductList {
 
 class Result {
   Result({
+
     this.id,
     this.productImages,
     this.categoryName,
@@ -63,6 +64,7 @@ class Result {
     this.brand,
     this.seller,
   });
+
 
   int? id;
   List<String>? productImages;

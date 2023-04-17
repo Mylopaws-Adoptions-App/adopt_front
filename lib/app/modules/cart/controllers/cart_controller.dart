@@ -1,12 +1,17 @@
 import 'package:get/get.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/cart_view.dart';
+
+import '../../../core/api_service/repo/user_repo.dart';
+import '../../../utils/utils.dart';
 
 class CartController extends GetxController {
-  //TODO: Implement CartController
 
-  final count = 0.obs;
+  CartData cartData = CartData();
+
   @override
   void onInit() {
     super.onInit();
+    cartData=Get.arguments;
   }
 
   @override
@@ -19,5 +24,4 @@ class CartController extends GetxController {
     super.onClose();
   }
 
-  void increment() => count.value++;
 }

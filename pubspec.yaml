@@ -41,6 +41,7 @@ dependencies:
   shimmer: ^2.0.0
   syncfusion_flutter_sliders: ^21.1.37
   dotted_border: ^2.0.0+3
+  dartz: ^0.10.1
 
 dev_dependencies:
   flutter_lints: ^2.0.0

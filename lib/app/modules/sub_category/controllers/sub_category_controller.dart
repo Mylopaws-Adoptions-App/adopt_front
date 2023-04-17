@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/cart_view.dart';
 import 'package:syncfusion_flutter_sliders/sliders.dart';
 
 import '../../../core/api_service/repo/user_repo.dart';
+import '../../../core/models/server_response/add_to_cart.dart';
 import '../../../core/models/server_response/adds_list.dart';
 import '../../../core/models/server_response/productList.dart';
 import '../../../utils/utils.dart';
@@ -11,21 +15,26 @@ import '../../market_place_home/controllers/market_place_home_controller.dart';
 import '../views/filter_view.dart';
 
 class SubCategoryController extends GetxController {
-  //TODO: Implement MarketPlaceHomeController
   var isBanner = false.obs;
+  var isCart = false.obs;
   var isProduct = false.obs;
+
+  var cartData = CartData().obs;
   final count = 0.obs;
+  final List<int> cartId = [];
   final sliderIndex = 0.obs;
+
   var selectedValue = 0.obs;
   AddsList addsList = AddsList();
   ProductList productList = ProductList();
+  AddToCart cartResponse = AddToCart();
   final TextEditingController searchController = TextEditingController();
   final ScrollController scrollController = ScrollController();
   final MarketPlaceHomeController marketData =
       Get.find<MarketPlaceHomeController>();
   final min = 100.0;
   final max = 1000.0;
-
+  final textStreamController = StreamController<String>();
   final currentRange = SfRangeValues(100.0, 1000.0).obs;
 
   List<ListedItem> filterOptions = [
@@ -45,7 +54,9 @@ class SubCategoryController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getAddsList().then((value) => getProductList());
+
+    getCartList()
+        .then((value) => getAddsList().then((value) => getProductList()));
   }
 
   @override
@@ -54,7 +65,13 @@ class SubCategoryController extends GetxController {
   }
 
   @override
-  void onClose() {
+  Future<void> onClose() async {
+    if (cartId.isNotEmpty) {
+      for (int i = 0; i < cartId.length; i++) {
+        await UserRepo.getInstance().emptyCart(cartId[i]);
+      }
+    }
+
     super.onClose();
   }
 
@@ -90,6 +107,54 @@ class SubCategoryController extends GetxController {
       });
     } catch (e) {
       isProduct(false);
+      errorSnack(e.toString());
+    }
+  }
+
+  Future<void> addToCart(int id, int quantity) async {
+    try {
+      await UserRepo.getInstance().addToCart(id, quantity).then((response) {
+        response.fold((l) {
+          errorSnack(l.error.toString());
+        }, (r) {
+          cartResponse = r!;
+        });
+      }, onError: (error) {
+        errorSnack(error);
+      });
+    } catch (e) {
+      errorSnack(e.toString());
+    }
+  }
+
+  Future<void> getCartList() async {
+    try {
+      await UserRepo.getInstance().cartList().then((response) {
+        response.fold((l) {
+          isCart(false);
+        }, (r) {
+          cartData.value = r;
+
+          for (int i = 0; i < r.orderItems!.length; i++) {
+            cartId.add(r.orderItems?[i].id);
+          }
+        });
+
+        isCart(true);
+      }, onError: (error) {
+        isCart(false);
+        errorSnack(error);
+      });
+    } catch (e) {
+      isCart(false);
+      errorSnack(e.toString());
+    }
+  }
+
+  Future<void> clearCart() async {
+    try {
+      await UserRepo.getInstance().cartList();
+    } catch (e) {
       errorSnack(e.toString());
     }
   }

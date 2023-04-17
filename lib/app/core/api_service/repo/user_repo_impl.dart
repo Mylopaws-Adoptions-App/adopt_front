@@ -1,8 +1,12 @@
+import 'package:dartz/dartz.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/add_to_cart.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/adds_list.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/cart_view.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/product_details.dart';
 
+import '../../models/server_response/error_model.dart';
 import '../network/api_provider.dart';
 import 'user_repo.dart';
 
@@ -29,5 +33,22 @@ class UserRepoImpl extends DcgRepository {
   @override
   Future<ProductDetails?> getProductDetails(int id) {
     return _apiProvider.getProductDetails(id);
+  }
+
+
+
+  @override
+  Future<Either<Failure, AddToCart?>> addToCart(int id, int quantity) {
+    return _apiProvider.addToCart(id, quantity);
+  }
+
+  @override
+  Future<Either<Failure, CartData>> cartList({String? coupon}) {
+return _apiProvider.cartList(coupon:coupon );
+  }
+
+  @override
+  Future<void> emptyCart( int id) {
+   return _apiProvider.emptyCart(id);
   }
 }

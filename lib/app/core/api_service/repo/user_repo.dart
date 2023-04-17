@@ -1,5 +1,10 @@
+import 'package:dartz/dartz.dart';
+
+import '../../models/server_response/add_to_cart.dart';
 import '../../models/server_response/adds_list.dart';
+import '../../models/server_response/cart_view.dart';
 import '../../models/server_response/category_list.dart';
+import '../../models/server_response/error_model.dart';
 import '../../models/server_response/productList.dart';
 import '../../models/server_response/product_details.dart';
 import '../network/api_provider.dart';
@@ -24,4 +29,10 @@ abstract class DcgRepository {
   Future<ProductList?> getProductList( {int id});
 
   Future<ProductDetails?> getProductDetails(int id);
+
+  Future<Either<Failure,AddToCart?>>  addToCart(int id,int quantity);
+
+  Future<Either<Failure,CartData>> cartList({String? coupon});
+
+  Future<void> emptyCart(int id);
 }

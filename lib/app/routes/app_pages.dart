@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-
 import '../../app/modules/product_details/bindings/product_details_binding.dart';
 import '../../app/modules/product_details/views/product_details_view.dart';
 import '../modules/cart/bindings/cart_binding.dart';
@@ -44,6 +43,9 @@ class AppPages {
       name: _Paths.CART,
       page: () => const CartView(),
       binding: CartBinding(),
+      transition: Transition.downToUp,
+      transitionDuration: Duration(milliseconds: 200),
+
     ),
     GetPage(
       name: _Paths.PAST_ORDERS,

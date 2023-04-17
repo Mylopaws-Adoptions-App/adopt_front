@@ -34,11 +34,7 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                 SearchField(
                     controller: controller.searchController,
                     lableText: "Search for services and pet essentials"),
-                ElevatedButton(
-                    onPressed: () {
-                      Get.toNamed(Routes.CART);
-                    },
-                    child: Text("Cart")),
+
                 ElevatedButton(
                     onPressed: () {
                       Get.toNamed(Routes.COUPONS);

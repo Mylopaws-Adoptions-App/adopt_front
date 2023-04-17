@@ -54,7 +54,7 @@ class AppSlider extends StatelessWidget {
             options: CarouselOptions(
                 height: carouselHeight ?? 150.0,
                 enlargeCenterPage: true,
-                autoPlay: true,
+                autoPlay: false,
                 aspectRatio: aspectRatio ?? 2.75 / 1,
                 autoPlayCurve: Curves.fastOutSlowIn,
                 enableInfiniteScroll: true,

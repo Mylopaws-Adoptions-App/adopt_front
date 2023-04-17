@@ -7,11 +7,14 @@ import 'package:mylos_adoption_app/app/core/models/server_response/productList.d
     as product;
 import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
+import 'package:mylos_adoption_app/app/utils/utils.dart';
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
+import '../../../core/api_service/repo/user_repo.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_icon/custom_icon.dart';
+import '../../../reusable/global_widget.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/sub_category_controller.dart';
 import 'filter_view.dart';
@@ -74,72 +77,97 @@ class SubCategory extends GetView<SubCategoryController> {
   }
 
   Widget _cartView() {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: Container(
-        height: Get.height * 0.08,
-        width: Get.width,
-        decoration: BoxDecoration(
-            color: AppColors.purple,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: Get.height * 0.02,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
-                    child: DefaultImage(
-                      AssetsString.cart,
-                      height: 20,
-                      width: 20,
-                    ),
+    return Obx(() {
+        if(controller.isCart.isTrue){
+var itemLength =0.obs;
+itemLength.value= controller.cartData.value.orderItems?.length??0;
+
+          return  Align(
+            alignment: Alignment.bottomCenter,
+            child: InkWell(
+              onTap: (){
+                if(controller.cartData.value.orderItems!.isNotEmpty){
+                  Get.toNamed(Routes.CART,arguments: controller.cartData.value);
+                }
+
+              },
+              child: AnimatedContainer(
+                duration: Duration(milliseconds: 500),
+                height:itemLength==0?0.0: Get.height * 0.08,
+                width: Get.width,
+                decoration: BoxDecoration(
+                    color: AppColors.purple,
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: Get.height * 0.02,
                   ),
-                  RichText(
-                    text: TextSpan(
-                      text: 'Cart total ',
-                      style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.appWhite),
-                      children: <TextSpan>[
-                        TextSpan(
-                            text: '(1 item)',
-                            style: TextStyle(
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.appWhite,
-                                fontSize: 12)),
-                      ],
-                    ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
+                            child: DefaultImage(
+                              AssetsString.cart,
+                              height: 20,
+                              width: 20,
+                            ),
+                          ),
+                          RichText(
+                            text: TextSpan(
+                              text: 'Cart total ',
+                              style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.appWhite),
+                              children: <TextSpan>[
+                                TextSpan(
+                                    text: '(${controller.cartData.value.orderItems?.length??0} item)',
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w400,
+                                        color: AppColors.appWhite,
+                                        fontSize: 12)),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: Get.width * 0.08),
+                        child: Text(
+                          "₹${controller.cartData.value.payableAmount??00.00}",
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.appWhite),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: Get.width * 0.08),
-                child: Text(
-                  "₹100",
-                  style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.appWhite),
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
-    );
+            ),
+          );
+        }else{
+          return Empty();
+        }
+      });
+
+
   }
 
   Widget _productList(double itemWidth, double itemHeight) {
+    RxList<bool> isAdded = <bool>[].obs;
     return Obx(() {
       if (controller.isProduct.isTrue) {
+
+        for(int i =0; i<=controller.productList.results!.length ;i++){
+          isAdded.add(false);
+        }
         return controller.productList.count == 0
             ? Container(
                 height: Get.height / 2,
@@ -158,7 +186,7 @@ class SubCategory extends GetView<SubCategoryController> {
                 ),
                 itemCount: controller.productList.count,
                 itemBuilder: (context, index) {
-                  return _product(index, controller.productList.results);
+                  return _product(index, controller.productList.results,isAdded);
                 },
               );
       } else {
@@ -221,124 +249,176 @@ class SubCategory extends GetView<SubCategoryController> {
 
   Widget _product(
     int i,
-    List<product.Result>? results,
+    List<product.Result>? results, RxList isAdded,
   ) {
-    return InkWell(
-        onTap: () {
-          Get.toNamed(Routes.PRODUCT_DETAILS, arguments: results?[i].id);
-        },
-        child: Container(
-          height: H.h20,
-          width: W.w40,
-          decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(
-                color: AppColors.skyGrey,
-                width: 1,
-              ),
-              right: BorderSide(
-                color: AppColors.skyGrey,
-                width: 1,
-              ),
-            ),
+    return Container(
+      height: H.h20,
+      width: W.w40,
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(
+            color: AppColors.skyGrey,
+            width: 1,
           ),
-          child: Padding(
-            padding: EdgeInsets.only(
-              top: Get.height * 0.02,
-              right: Get.width * 0.04,
-              left: Get.width * 0.04,
+          right: BorderSide(
+            color: AppColors.skyGrey,
+            width: 1,
+          ),
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(
+          top: Get.height * 0.02,
+          right: Get.width * 0.04,
+          left: Get.width * 0.04,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              onTap:(){
+        Get.toNamed(Routes.PRODUCT_DETAILS, arguments: results?[i].id);
+        },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Get.width * 0.02,
+                    ),
+                    child: AspectRatio(
+                        aspectRatio: 1 / 0.9,
+                        child: DefaultImage(
+                          results?[i].productImg ?? "",
+                          fit: BoxFit.cover,
+                        )),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: Get.height * 0.02,
+                    ),
+                    child: Column(      mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(vertical: Get.height * 0.01),
+                          child: Text(
+                            results?[i].brandName?? emptyString,
+                            style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.lightGrey),
+                          ),
+                        ),
+                        Padding(
+                          padding:
+                          EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                          child: Text(
+                            results?[i].categoryName ?? emptyString,
+                            style: TextStyle(
+                                fontSize: 14, fontWeight: FontWeight.w500),
+                          ),
+                        ),
+                        Padding(
+                          padding:
+                          EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                          child: Text(
+                            "${results?[i].weight} ${results?[i].weightUnitName}",
+                            style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.lightGrey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+
+                ],
+              ),
             ),
-            child: Column(
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Get.width * 0.02,
+
+            Padding(
+              padding: EdgeInsets.only(top: Get.height * 0.02),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    "₹${results?[i].price ?? emptyString}",
+                    style: TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.w600),
                   ),
-                  child: AspectRatio(
-                      aspectRatio: 1 / 0.9,
-                      child: DefaultImage(
-                        results?[i].productImg ?? "",
-                        fit: BoxFit.cover,
-                      )),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(
-                    top: Get.height * 0.02,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding:
-                            EdgeInsets.symmetric(vertical: Get.height * 0.01),
-                        child: Text(
-                          results?[i].brandName ?? emptyString,
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.lightGrey),
-                        ),
-                      ),
-                      Padding(
-                        padding:
-                            EdgeInsets.symmetric(vertical: Get.height * 0.005),
-                        child: Text(
-                          results?[i].categoryName ?? emptyString,
-                          style: TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w500),
-                        ),
-                      ),
-                      Padding(
-                        padding:
-                            EdgeInsets.symmetric(vertical: Get.height * 0.005),
-                        child: Text(
-                          "${results?[i].weight} ${results?[i].weightUnitName}",
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.lightGrey),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(top: Get.height * 0.02),
+
+                  Obx(() {
+                    if(isAdded[i]==true){
+                      return  Container(
+                        height: 30,
+                        width: 82,
+                        padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
+                        decoration: BoxDecoration(
+                            color: AppColors.purple,
+                            borderRadius: BorderRadius.circular(5)),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text(
-                              "₹${results?[i].price ?? emptyString}",
-                              style: TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w600),
+                            DefaultImage(
+                              AssetsString.min,
+                              height: 2,
+                              width: 2,
                             ),
-                            Container(
-                              decoration: BoxDecoration(
-                                  color: AppColors.purple,
-                                  borderRadius: BorderRadius.circular(5)),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: Get.width * 0.03,
-                                    vertical: Get.height * 0.01),
-                                child: Center(
-                                    child: Text(
-                                  "Add",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                      color: AppColors.appWhite),
-                                )),
-                              ),
-                            )
+                            AppText(
+                              "1",
+                              style: inter.get13.w500.white,
+                            ),
+                            DefaultImage(
+                              AssetsString.plus,
+                              height: 14,
+                              width: 14,
+                            ),
                           ],
                         ),
-                      ),
-                    ],
-                  ),
-                )
-              ],
+                      );
+                    }else{
+                      return  InkWell(
+                        onTap:(){
+
+                          controller.addToCart(results?[i].id??0, 1).then((value){
+                            isAdded[i]=true;
+                            controller.getCartList();
+                          });
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                              color: AppColors.purple,
+                              borderRadius: BorderRadius.circular(5)),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: Get.width * 0.03,
+                                vertical: Get.height * 0.01),
+                            child: Center(
+                                child: Text(
+                                  "Add",
+                                  style:inter.get14.w500.white
+                                  ,
+                                )),
+                          ),
+                        ),
+                      );
+                    }
+                  })
+
+                ],
+              ),
             ),
-          ),
-        ));
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _filterOption(int i, List<Result>? results) {

@@ -1,11 +1,15 @@
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:encrypt/encrypt.dart' as enc;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:convert';
 import '../../../../const.dart';
 import '../../../utils/utils.dart';
+import '../../models/server_response/add_to_cart.dart';
 import '../../models/server_response/adds_list.dart';
+import '../../models/server_response/cart_view.dart';
 import '../../models/server_response/category_list.dart';
+import '../../models/server_response/error_model.dart';
 import '../../models/server_response/productList.dart';
 import '../../models/server_response/product_details.dart';
 import 'app_dio.dart';
@@ -87,12 +91,11 @@ class ApiProvider {
 //==============================================================================
   Future<Response<dynamic>> postCall(
     String url,
-    dynamic data,
-  ) async {
+      {Map<String, dynamic>? data}) async {
     String uri = Constants.baseUrl + url;
     Response<dynamic> response = await _dio.post(uri,
-        data: jsonEncode(data), options: await _httpHeaders());
-    throwIfNoSuccess(response);
+        data: data==null?FormData(): FormData.fromMap(data), options: await _httpHeaders());
+
     return response;
   }
 
@@ -112,10 +115,10 @@ class ApiProvider {
 //==============================================================================
 // ** Delete Method Without Data **
 //==============================================================================
-  Future<Response<dynamic>> deleteCall(String url, dynamic data) async {
+  Future<Response<dynamic>> deleteCall(String url,) async {
     String uri = Constants.baseUrl + url;
     final Response<dynamic> response =
-        await _dio.delete(uri, data: data, options: await _httpHeaders());
+        await _dio.delete(uri,  options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -204,4 +207,47 @@ class ApiProvider {
     }
     return null;
   }
+
+//==============================================================================
+// ** Add to cart **
+//==============================================================================
+  Future<Either<Failure,AddToCart>> addToCart(int id,int quantity) async {
+    try {
+      Response  res = await postCall("/api/order/cart/",data: {"product_id":id,"quantity":quantity});
+        return Right(AddToCart.fromJson(res.data));
+
+    } catch ( e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
+    }
+
+  }
+//==============================================================================
+// ** Cart List **
+//==============================================================================
+  Future<Either<Failure,CartData>> cartList({String? coupon}) async {
+    try {
+      Response  res = await postCall("/api/order/my-cart-items/",data:coupon==null?null:{"coupon_code":coupon});
+      return Right(CartData.fromJson(res.data));
+
+    } catch (e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
+    }
+
+  }
+
+//==============================================================================
+// ** Empty Cart **
+//==============================================================================
+  Future<void> emptyCart(int id) async {
+    try {
+    await deleteCall("/api/order/cart/$id/");
+
+    } catch (e) {
+      handleDioError(e);
+    }
+
+  }
+
 }
