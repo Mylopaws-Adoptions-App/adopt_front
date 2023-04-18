@@ -51,4 +51,15 @@ return _apiProvider.cartList(coupon:coupon );
   Future<void> emptyCart( int id) {
    return _apiProvider.emptyCart(id);
   }
+
+  @override
+  Future<void> updateCartItem(String cartId, {String? productId, String? quantity}) {
+   return  _apiProvider.updateCartItem(cartId,productId:productId,quantity: quantity );
+  }
+
+
+  @override
+  Future<void> deleteCartItem(String cartId, {String? productId, String? quantity}) {
+    return _apiProvider.deleteCartItem(cartId,productId:productId,quantity: quantity );
+  }
 }

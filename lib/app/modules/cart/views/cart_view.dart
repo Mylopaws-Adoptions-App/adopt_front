@@ -9,6 +9,7 @@ import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_button/app_button.dart';
 import '../../../reusable/global_widget.dart';
+import '../../sub_category/controllers/sub_category_controller.dart';
 import '../controllers/cart_controller.dart';
 
 class CartView extends GetView<CartController> {
@@ -16,191 +17,207 @@ class CartView extends GetView<CartController> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
           centerTitle: true,
           titleText: "Cart",
         ),
-        body:   Padding(
-            padding: EdgeInsets.symmetric(vertical: Get.height * 0.02),
-            child: ListView(
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
-                  child: Column(
-                    children: [
-                      _cartTile(
-                          leadingIcon: AssetsString.gift,
-                          title: "Apply Coupon",
-                          trailingIcon: AssetsString.right_arrow),
-                      _cartTile(
-                          leadingIcon: AssetsString.cart,
-                          title: "Review Items",
-                          trailingWidget: SizedBox.shrink()),
-                      ListView.builder(
-                          physics: NeverScrollableScrollPhysics(),
-                          shrinkWrap: true,
-                          itemCount: controller.cartData.orderItems?.length,
-                          itemBuilder:(context,i){
-                            return _productList(i);
-                          })
-                    ],
+        body: Obx(() {
+          if (controller.isCart.isTrue) {
+            return Padding(
+              padding: EdgeInsets.symmetric(vertical: Get.height * 0.02),
+              child: ListView(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
+                    child: Column(
+                      children: [
+                        _cartTile(
+                            leadingIcon: AssetsString.gift,
+                            title: "Apply Coupon",
+                            trailingIcon: AssetsString.right_arrow),
+                        _cartTile(
+                            leadingIcon: AssetsString.cart,
+                            title: "Review Items",
+                            trailingWidget: SizedBox.shrink()),
+                        ListView.builder(
+                            physics: NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            itemCount:
+                                controller.cartData.value.orderItems?.length,
+                            itemBuilder: (context, i) {
+                              return _productList(i);
+                            })
+                      ],
+                    ),
                   ),
-                ),
-                _divider(),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                      horizontal: Get.width * 0.06, vertical: Get.height * 0.03),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: AppText(
-                          "Subtotal",
-                          style: inter.get16.w500.black,
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                            right: Get.width * 0.03,
-                            left: Get.width * 0.03,
-                            top: Get.height * 0.03),
-                        child: Column(
-                          children: [
-                            _priceTile(title: 'MRP Total', price: '₹ ${controller.cartData.mrpTotal}'),
-                            _priceTile(
-                              title: 'Delivery Charges',
-                              price: '₹ ${controller.cartData.deliveryCost}',
-                              leadingColor: AppColors.purple,
-                              trailingColor: AppColors.purple,
-                            ),
-                            _priceTile(
-                                title: 'Discount',
-                                subText: " (Coupon applied)",
-                                price: '₹ ${controller.cartData.discountCouponAmount}',
-                                sign: "- ",
-                                trailingColor: AppColors.red),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              child: DefaultImage(
-                                AssetsString.dotted_line,
-                                width: Get.width,
-                              ),
-                            ),
-                            _priceTile(
-                                title: 'Subtotal',
-                                price: '₹ ${controller.cartData.payableAmount}',
-                                style: inter.get16.w600.black),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                _divider(),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _cartTile(
-                          leadingIcon: AssetsString.alarm,
-                          title: "Cancelation Policy",
-                          trailingWidget: SizedBox.shrink()),
-                      Padding(
-                        padding:
-                        EdgeInsets.symmetric(horizontal: Get.width * 0.03),
-                        child: AppText(
-                          "Orders cannot be cancelled and are non-refundable once packed for delivery",
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: inter.get14.w400.black,
-                        ),
-                      ),
-                      Padding(
-                        padding:
-                        EdgeInsets.symmetric(vertical: Get.height * 0.03),
-                        child: Divider(
-                          color: AppColors.lookGrey,
-                          thickness: 1,
-                        ),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          RichText(
-                            text: TextSpan(
-                              text: 'Deliver to ',
-                              style: inter.w400.black,
-                              children: <TextSpan>[
-                                TextSpan(text: 'WORK', style: inter.w600.black),
-                              ],
-                            ),
+                  _divider(),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: Get.width * 0.06,
+                        vertical: Get.height * 0.03),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: AppText(
+                            "Subtotal",
+                            style: inter.get16.w500.black,
                           ),
-                          Container(
-                            height: 30,
-                            width: 80,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                                border: Border.all(color: AppColors.lightGrey)),
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: Get.width * 0.01),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  AppText(
-                                    "SELECT",
-                                    style: inter.get13.w500.purple,
-                                  ),
-                                  DefaultImage(
-                                    AssetsString.down_drop,
-                                    width: 10,
-                                    height: 6,
-                                  ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                              right: Get.width * 0.03,
+                              left: Get.width * 0.03,
+                              top: Get.height * 0.03),
+                          child: Column(
+                            children: [
+                              _priceTile(
+                                  title: 'MRP Total',
+                                  price:
+                                      '₹ ${controller.cartData.value.mrpTotal}'),
+                              _priceTile(
+                                title: 'Delivery Charges',
+                                price:
+                                    '₹ ${controller.cartData.value.deliveryCost}',
+                                leadingColor: AppColors.purple,
+                                trailingColor: AppColors.purple,
+                              ),
+                              _priceTile(
+                                  title: 'Discount',
+                                  subText: " (Coupon applied)",
+                                  price:
+                                      '₹ ${controller.cartData.value.discountCouponAmount}',
+                                  sign: "- ",
+                                  trailingColor: AppColors.red),
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                child: DefaultImage(
+                                  AssetsString.dotted_line,
+                                  width: Get.width,
+                                ),
+                              ),
+                              _priceTile(
+                                  title: 'Subtotal',
+                                  price:
+                                      '₹ ${controller.cartData.value.payableAmount}',
+                                  style: inter.get16.w600.black),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  _divider(),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _cartTile(
+                            leadingIcon: AssetsString.alarm,
+                            title: "Cancelation Policy",
+                            trailingWidget: SizedBox.shrink()),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: Get.width * 0.03),
+                          child: AppText(
+                            "Orders cannot be cancelled and are non-refundable once packed for delivery",
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: inter.get14.w400.black,
+                          ),
+                        ),
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(vertical: Get.height * 0.03),
+                          child: Divider(
+                            color: AppColors.lookGrey,
+                            thickness: 1,
+                          ),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            RichText(
+                              text: TextSpan(
+                                text: 'Deliver to ',
+                                style: inter.w400.black,
+                                children: <TextSpan>[
+                                  TextSpan(
+                                      text: 'WORK', style: inter.w600.black),
                                 ],
                               ),
                             ),
-                          )
-                        ],
-                      ),
-                      Padding(
-                        padding:
-                        EdgeInsets.symmetric(vertical: Get.height * 0.02),
-                        child: AppText(
-                          "7th Floor, Delta Block, Embassy Tech Square, ...",
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: inter.get13.w400.lightGrey,
+                            Container(
+                              height: 30,
+                              width: 80,
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  border:
+                                      Border.all(color: AppColors.lightGrey)),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: Get.width * 0.01),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    AppText(
+                                      "SELECT",
+                                      style: inter.get13.w500.purple,
+                                    ),
+                                    DefaultImage(
+                                      AssetsString.down_drop,
+                                      width: 10,
+                                      height: 6,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          ],
                         ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                            top: Get.height * 0.02, bottom: Get.height * 0.02),
-                        child: Align(
-                          alignment: Alignment.center,
-                          child: AppButton(
-                            "PAY",
-                            onPressed: () {},
-                            padding: EdgeInsets.symmetric(
-                                vertical: Get.height * 0.02,
-                                horizontal: Get.width * 0.35),
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(vertical: Get.height * 0.02),
+                          child: AppText(
+                            "7th Floor, Delta Block, Embassy Tech Square, ...",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: inter.get13.w400.lightGrey,
                           ),
                         ),
-                      )
-                    ],
+                        Padding(
+                          padding: EdgeInsets.only(
+                              top: Get.height * 0.02,
+                              bottom: Get.height * 0.02),
+                          child: Align(
+                            alignment: Alignment.center,
+                            child: AppButton(
+                              "PAY",
+                              onPressed: () {},
+                              padding: EdgeInsets.symmetric(
+                                  vertical: Get.height * 0.02,
+                                  horizontal: Get.width * 0.35),
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-          )
-
-
-
-       );
+                ],
+              ),
+            );
+          } else {
+            return Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+        }));
   }
 
   Container _divider() {
@@ -218,8 +235,8 @@ class CartView extends GetView<CartController> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           DefaultImage(
-
-            controller.cartData.orderItems?[i].product?.productImg,borderRadius: BorderRadius.circular(10),
+            controller.cartData.value.orderItems?[i].product?.productImg,
+            borderRadius: BorderRadius.circular(10),
             height: 50,
             width: 50,
           ),
@@ -229,14 +246,16 @@ class CartView extends GetView<CartController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  controller.cartData.orderItems?[i].product?.categoryName??""  ,
+                  controller.cartData.value.orderItems?[i].product
+                          ?.categoryName ??
+                      "",
                   maxLines: 2,
                   style: inter.get14.w400.black,
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
                   child: AppText(
-                    "${controller.cartData.orderItems?[i].product?.weight??""} ${controller.cartData.orderItems![i].product?.weightUnitName??""}",
+                    "${controller.cartData.value.orderItems?[i].product?.weight ?? ""} ${controller.cartData.value.orderItems![i].product?.weightUnitName ?? ""}",
                     maxLines: 1,
                     style: inter.get13.w400.lightGrey,
                   ),
@@ -244,37 +263,72 @@ class CartView extends GetView<CartController> {
               ],
             ),
           ),
-          Container(
-            height: 30,
-            width: 82,
-            padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
-            decoration: BoxDecoration(
-                color: AppColors.purple,
-                borderRadius: BorderRadius.circular(5)),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                DefaultImage(
-                  AssetsString.min,
-                  height: 2,
-                  width: 2,
-                ),
-                AppText(
-                  "1",
-                  style: inter.get13.w500.white,
-                ),
-                DefaultImage(
-                  AssetsString.plus,
-                  height: 14,
-                  width: 14,
-                ),
-              ],
-            ),
-          ),
+          _updateButton(controller.cartData.value.orderItems![i].quantity, i,
+              onMin: () {
+            controller.cartData.value.orderItems![i].quantity =
+                controller.cartData.value.orderItems![i].quantity - 1;
+            Get.find<SubCategoryController>()
+                .updateCartItem(
+                    controller.cartData.value.orderItems![i].id.toString(),
+                    productId: controller
+                        .cartData.value.orderItems![i].product?.id
+                        .toString(),
+                    quantity: controller.cartData.value.orderItems![i].quantity
+                        .toString())
+                .then((value) => controller.getCartList().then((value) {
+              Get.find<SubCategoryController>().getCartList();
+            })
+            );
+
+          }, onPlus: () {
+            controller.cartData.value.orderItems![i].quantity =
+                controller.cartData.value.orderItems![i].quantity + 1;
+            Get.find<SubCategoryController>()
+                .updateCartItem(
+                    controller.cartData.value.orderItems![i].id.toString(),
+                    productId: controller
+                        .cartData.value.orderItems![i].product?.id
+                        .toString(),
+                    quantity: controller.cartData.value.orderItems![i].quantity
+                        .toString())
+                .then((value) => controller.getCartList().then((value) =>
+                    Get.find<SubCategoryController>().getCartList()));
+          }),
           AppText(
-            "₹${controller.cartData.orderItems![i].productPrice??""}",
+            "₹${controller.cartData.value.orderItems![i].orderAmount ?? ""}",
             style: inter.get16.w500.black,
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _updateButton(
+    int productCount,
+    int i, {
+    required void Function() onMin,
+    required void Function() onPlus,
+  }) {
+    return Container(
+      height: 30,
+      width: 82,
+      padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
+      decoration: BoxDecoration(
+          color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          InkWell(
+              onTap: onMin,
+              child: Icon(Icons.remove, color: AppColors.white, size: 20)),
+          AppText(
+            productCount.toString(),
+            style: inter.get13.w500.white,
+          ),
+          InkWell(
+              onTap: onPlus,
+              child: Icon(Icons.add, color: AppColors.white, size: 20))
         ],
       ),
     );

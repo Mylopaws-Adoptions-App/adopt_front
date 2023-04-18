@@ -11,7 +11,6 @@ import 'package:mylos_adoption_app/app/utils/utils.dart';
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
-import '../../../core/api_service/repo/user_repo.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_icon/custom_icon.dart';
 import '../../../reusable/global_widget.dart';
@@ -78,95 +77,99 @@ class SubCategory extends GetView<SubCategoryController> {
 
   Widget _cartView() {
     return Obx(() {
-        if(controller.isCart.isTrue){
-var itemLength =0.obs;
-itemLength.value= controller.cartData.value.orderItems?.length??0;
+      if (controller.isCart.isTrue) {
+        var itemLength = 0.obs;
+        itemLength.value = controller.cartData.value.orderItems?.length ?? 0;
 
-          return  Align(
-            alignment: Alignment.bottomCenter,
-            child: InkWell(
-              onTap: (){
-                if(controller.cartData.value.orderItems!.isNotEmpty){
-                  Get.toNamed(Routes.CART,arguments: controller.cartData.value);
-                }
-
-              },
-              child: AnimatedContainer(
-                duration: Duration(milliseconds: 500),
-                height:itemLength==0?0.0: Get.height * 0.08,
-                width: Get.width,
-                decoration: BoxDecoration(
-                    color: AppColors.purple,
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: Get.height * 0.02,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
-                            child: DefaultImage(
-                              AssetsString.cart,
-                              height: 20,
-                              width: 20,
-                            ),
+        return Align(
+          alignment: Alignment.bottomCenter,
+          child: InkWell(
+            onTap: () {
+              if (controller.cartData.value.orderItems!.isNotEmpty) {
+                Get.toNamed(Routes.CART, arguments: controller.cartData.value);
+              }
+            },
+            child: AnimatedContainer(
+              duration: Duration(milliseconds: 500),
+              height: itemLength == 0 ? 0.0 : Get.height * 0.08,
+              width: Get.width,
+              decoration: BoxDecoration(
+                  color: AppColors.purple,
+                  borderRadius:
+                      BorderRadius.vertical(top: Radius.circular(30))),
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: Get.height * 0.02,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: Get.width * 0.06),
+                          child: DefaultImage(
+                            AssetsString.cart,
+                            height: 20,
+                            width: 20,
                           ),
-                          RichText(
-                            text: TextSpan(
-                              text: 'Cart total ',
-                              style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.appWhite),
-                              children: <TextSpan>[
-                                TextSpan(
-                                    text: '(${controller.cartData.value.orderItems?.length??0} item)',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w400,
-                                        color: AppColors.appWhite,
-                                        fontSize: 12)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: Get.width * 0.08),
-                        child: Text(
-                          "₹${controller.cartData.value.payableAmount??00.00}",
-                          style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.appWhite),
                         ),
+                        RichText(
+                          text: TextSpan(
+                            text: 'Cart total ',
+                            style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.appWhite),
+                            children: <TextSpan>[
+                              TextSpan(
+                                  text:
+                                      '(${controller.cartData.value.orderItems?.length ?? 0} item)',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.appWhite,
+                                      fontSize: 12)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: Get.width * 0.08),
+                      child: Text(
+                        "₹${controller.cartData.value.payableAmount ?? 00.00}",
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.appWhite),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
-          );
-        }else{
-          return Empty();
-        }
-      });
-
-
+          ),
+        );
+      } else {
+        return Empty();
+      }
+    });
   }
 
   Widget _productList(double itemWidth, double itemHeight) {
     RxList<bool> isAdded = <bool>[].obs;
+    RxList<int> productCount = <int>[].obs;
+    RxList<int> cartId = <int>[].obs;
     return Obx(() {
       if (controller.isProduct.isTrue) {
-
-        for(int i =0; i<=controller.productList.results!.length ;i++){
+        for (int i = 0; i <= controller.productList.results!.length; i++) {
           isAdded.add(false);
+          productCount.add(1);
+          cartId.add(0);
         }
         return controller.productList.count == 0
             ? Container(
@@ -186,7 +189,8 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
                 ),
                 itemCount: controller.productList.count,
                 itemBuilder: (context, index) {
-                  return _product(index, controller.productList.results,isAdded);
+                  return _product(index, controller.productList.results,
+                      isAdded, productCount,cartId);
                 },
               );
       } else {
@@ -249,7 +253,9 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
 
   Widget _product(
     int i,
-    List<product.Result>? results, RxList isAdded,
+    List<product.Result>? results,
+    RxList isAdded,
+    RxList<int> productCount, RxList<int> cartId,
   ) {
     return Container(
       height: H.h20,
@@ -277,9 +283,9 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             InkWell(
-              onTap:(){
-        Get.toNamed(Routes.PRODUCT_DETAILS, arguments: results?[i].id);
-        },
+              onTap: () {
+                Get.toNamed(Routes.PRODUCT_DETAILS, arguments: results?[i].id);
+              },
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -299,14 +305,15 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
                     padding: EdgeInsets.only(
                       top: Get.height * 0.02,
                     ),
-                    child: Column(      mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
                           padding:
                               EdgeInsets.symmetric(vertical: Get.height * 0.01),
                           child: Text(
-                            results?[i].brandName?? emptyString,
+                            results?[i].brandName ?? emptyString,
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w400,
@@ -314,8 +321,8 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
                           ),
                         ),
                         Padding(
-                          padding:
-                          EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                          padding: EdgeInsets.symmetric(
+                              vertical: Get.height * 0.005),
                           child: Text(
                             results?[i].categoryName ?? emptyString,
                             style: TextStyle(
@@ -323,8 +330,8 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
                           ),
                         ),
                         Padding(
-                          padding:
-                          EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                          padding: EdgeInsets.symmetric(
+                              vertical: Get.height * 0.005),
                           child: Text(
                             "${results?[i].weight} ${results?[i].weightUnitName}",
                             style: TextStyle(
@@ -336,12 +343,9 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
                       ],
                     ),
                   ),
-
-
                 ],
               ),
             ),
-
             Padding(
               padding: EdgeInsets.only(top: Get.height * 0.02),
               child: Row(
@@ -350,72 +354,92 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
                 children: [
                   Text(
                     "₹${results?[i].price ?? emptyString}",
-                    style: TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.w600),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
-
                   Obx(() {
-                    if(isAdded[i]==true){
-                      return  Container(
-                        height: 30,
-                        width: 82,
-                        padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
-                        decoration: BoxDecoration(
-                            color: AppColors.purple,
-                            borderRadius: BorderRadius.circular(5)),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            DefaultImage(
-                              AssetsString.min,
-                              height: 2,
-                              width: 2,
-                            ),
-                            AppText(
-                              "1",
-                              style: inter.get13.w500.white,
-                            ),
-                            DefaultImage(
-                              AssetsString.plus,
-                              height: 14,
-                              width: 14,
-                            ),
-                          ],
-                        ),
-                      );
-                    }else{
-                      return  InkWell(
-                        onTap:(){
-
-                          controller.addToCart(results?[i].id??0, 1).then((value){
-                            isAdded[i]=true;
-                            controller.getCartList();
-                          });
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                              color: AppColors.purple,
-                              borderRadius: BorderRadius.circular(5)),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: Get.width * 0.03,
-                                vertical: Get.height * 0.01),
-                            child: Center(
-                                child: Text(
-                                  "Add",
-                                  style:inter.get14.w500.white
-                                  ,
-                                )),
-                          ),
-                        ),
-                      );
+                    if (isAdded[i] == true) {
+                      return _updateButton(productCount, i, onMin: () {
+                        if (productCount[i] <= 1) {
+                          isAdded[i] = false;
+                        }
+                        productCount[i] = productCount[i] - 1;
+                        controller.updateCartItem(cartId[i].toString(),
+                            productId: results?[i].id.toString(),
+                            quantity: productCount[i].toString()).then((value) =>  controller.getCartList());
+                      }, onPlus: () {
+                        productCount[i] = productCount[i] + 1;
+                        controller.updateCartItem(cartId[i].toString(),
+                            productId: results?[i].id.toString(),
+                            quantity: productCount[i].toString()).then((value) => controller.getCartList());
+                      });
+                    } else {
+                      return _addButton(results, i, isAdded, onTap: () {
+                        controller
+                            .addToCart(results?[i].id ?? 0, 1)
+                            .then((value) {
+                          cartId[i]= controller.cartResponse.id??0;
+                          isAdded[i] = true;
+                          controller.getCartList();
+                        });
+                      });
                     }
                   })
-
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _updateButton(
+    RxList<int> productCount,
+    int i, {
+    required void Function() onMin,
+    required void Function() onPlus,
+  }) {
+    return Container(
+      height: 30,
+      width: 82,
+      padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
+      decoration: BoxDecoration(
+          color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          InkWell(
+              onTap: onMin,
+              child: Icon(Icons.remove, color: AppColors.white, size: 20)),
+          AppText(
+            productCount[i].toString(),
+            style: inter.get13.w500.white,
+          ),
+          InkWell(
+              onTap: onPlus,
+              child: Icon(Icons.add, color: AppColors.white, size: 20))
+        ],
+      ),
+    );
+  }
+
+  Widget _addButton(
+      List<product.Result>? results, int i, RxList<dynamic> isAdded,
+      {required void Function() onTap}) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+            color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+              horizontal: Get.width * 0.03, vertical: Get.height * 0.01),
+          child: Center(
+              child: Text(
+            "Add",
+            style: inter.get14.w500.white,
+          )),
         ),
       ),
     );
@@ -433,7 +457,9 @@ itemLength.value= controller.cartData.value.orderItems?.length??0;
         children: [
           CircleAvatar(
             radius: 30,
-            backgroundImage: NetworkImage(results?[i].categoryImg ?? ""),
+            backgroundImage: NetworkImage(
+              results?[i].categoryImg ?? "",
+            ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: Get.height * 0.01),

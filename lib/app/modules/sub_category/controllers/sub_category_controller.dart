@@ -118,6 +118,7 @@ class SubCategoryController extends GetxController {
           errorSnack(l.error.toString());
         }, (r) {
           cartResponse = r!;
+          return AddToCart;
         });
       }, onError: (error) {
         errorSnack(error);
@@ -136,7 +137,10 @@ class SubCategoryController extends GetxController {
           cartData.value = r;
 
           for (int i = 0; i < r.orderItems!.length; i++) {
-            cartId.add(r.orderItems?[i].id);
+            if (!cartId.contains(r.orderItems![i].id)) {
+              cartId.add(r.orderItems?[i].id);
+            }
+
           }
         });
 
@@ -154,6 +158,26 @@ class SubCategoryController extends GetxController {
   Future<void> clearCart() async {
     try {
       await UserRepo.getInstance().cartList();
+    } catch (e) {
+      errorSnack(e.toString());
+    }
+  }
+
+  Future<void> updateCartItem(String cartId,
+      {String? productId, String? quantity}) async {
+    try {
+      await UserRepo.getInstance()
+          .updateCartItem(cartId, productId: productId, quantity: quantity);
+    } catch (e) {
+      errorSnack(e.toString());
+    }
+  }
+
+  Future<void> deleteCartItem(String cartId,
+      {String? productId, String? quantity}) async {
+    try {
+      await UserRepo.getInstance()
+          .deleteCartItem(cartId, productId: productId, quantity: quantity);
     } catch (e) {
       errorSnack(e.toString());
     }

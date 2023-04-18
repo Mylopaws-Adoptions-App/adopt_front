@@ -35,4 +35,10 @@ abstract class DcgRepository {
   Future<Either<Failure,CartData>> cartList({String? coupon});
 
   Future<void> emptyCart(int id);
+
+  Future<void> updateCartItem(String cartId,
+      {String? productId, String? quantity});
+
+  Future<void> deleteCartItem(String cartId,
+      {String? productId, String? quantity});
 }

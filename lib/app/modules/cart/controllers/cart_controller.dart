@@ -6,12 +6,12 @@ import '../../../utils/utils.dart';
 
 class CartController extends GetxController {
 
-  CartData cartData = CartData();
-
+  var cartData = CartData().obs;
+var isCart =false.obs;
   @override
   void onInit() {
     super.onInit();
-    cartData=Get.arguments;
+    getCartList();
   }
 
   @override
@@ -22,6 +22,27 @@ class CartController extends GetxController {
   @override
   void onClose() {
     super.onClose();
+  }
+  Future<void> getCartList() async {
+    try {
+      await UserRepo.getInstance().cartList().then((response) {
+        response.fold((l) {
+          isCart(false);
+        }, (r) {
+          cartData.value = r;
+
+
+        });
+
+        isCart(true);
+      }, onError: (error) {
+        isCart(false);
+        errorSnack(error);
+      });
+    } catch (e) {
+      isCart(false);
+      errorSnack(e.toString());
+    }
   }
 
 }

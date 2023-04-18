@@ -18,9 +18,9 @@ class ApiProvider {
   ApiProvider({Dio? dio}) : _dio = dio!;
   final Dio _dio;
 
-//==============================================================================
-// ** Headers **
-//==============================================================================
+  ///==============================================================================
+  /// ** Headers **
+  ///==============================================================================
   final iv = enc.IV.fromLength(8);
   final encrypter = enc.Encrypter(enc.Salsa20(enc.Key.fromLength(32)));
 
@@ -44,9 +44,9 @@ class ApiProvider {
     }
   }
 
-//==============================================================================
-// ** Get Token **
-//==============================================================================
+  ///==============================================================================
+  /// ** Get Token **
+  ///==============================================================================
   Future<String> getToken() async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
@@ -58,9 +58,9 @@ class ApiProvider {
     return Future.value(token);
   }
 
-//==============================================================================
-// ** Get Method Without Param **
-//==============================================================================
+  ///==============================================================================
+  /// ** Get Method Without Param **
+  ///==============================================================================
   Future<Response> getCall(
     String url,
   ) async {
@@ -71,9 +71,9 @@ class ApiProvider {
     return response;
   }
 
-//==============================================================================
-// ** Get Method With Param **
-//==============================================================================
+  ///==============================================================================
+  /// ** Get Method With Param **
+  ///==============================================================================
   Future<Response<dynamic>> getWithParam(
     String url,
     dynamic data,
@@ -86,22 +86,22 @@ class ApiProvider {
     return response;
   }
 
-//==============================================================================
-// ** Post Method **
-//==============================================================================
-  Future<Response<dynamic>> postCall(
-    String url,
+  ///==============================================================================
+  /// ** Post Method **
+  ///==============================================================================
+  Future<Response<dynamic>> postCall(String url,
       {Map<String, dynamic>? data}) async {
     String uri = Constants.baseUrl + url;
     Response<dynamic> response = await _dio.post(uri,
-        data: data==null?FormData(): FormData.fromMap(data), options: await _httpHeaders());
+        data: data == null ? FormData() : FormData.fromMap(data),
+        options: await _httpHeaders());
 
     return response;
   }
 
-//==============================================================================
-// ** Post Method Without Data **
-//==============================================================================
+  ///==============================================================================
+  /// ** Post Method Without Data **
+  ///==============================================================================
   Future<Response<dynamic>> postWithOutParam(
     String url,
   ) async {
@@ -112,20 +112,47 @@ class ApiProvider {
     return response;
   }
 
-//==============================================================================
-// ** Delete Method Without Data **
-//==============================================================================
-  Future<Response<dynamic>> deleteCall(String url,) async {
+  ///==============================================================================
+  /// ** Patch Method Without Data **
+  ///==============================================================================
+  Future<Response<dynamic>> patchCall(String url,
+      {Map<String, dynamic>? data}) async {
+    String uri = Constants.baseUrl + url;
+    Response<dynamic> response = await _dio.patch(uri,
+        data: data == null ? FormData() : FormData.fromMap(data),
+        options: await _httpHeaders());
+
+    return response;
+  }
+
+  ///==============================================================================
+  /// ** Delete Method Without Data **
+  ///==============================================================================
+  Future<Response<dynamic>> deleteCall(
+    String url,
+  ) async {
     String uri = Constants.baseUrl + url;
     final Response<dynamic> response =
-        await _dio.delete(uri,  options: await _httpHeaders());
+        await _dio.delete(uri, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
 
-//==============================================================================
-// ** Put Method With Param **
-//==============================================================================
+  ///==============================================================================
+  /// ** Delete Method Without Data **
+  ///==============================================================================
+  Future<Response<dynamic>> deleteWithData(String url,
+      {Map<String, dynamic>? data}) async {
+    String uri = Constants.baseUrl + url;
+    final Response<dynamic> response =
+        await _dio.delete(uri, data: data, options: await _httpHeaders());
+    throwIfNoSuccess(response);
+    return response;
+  }
+
+  ///==============================================================================
+  /// ** Put Method With Param **
+  ///==============================================================================
   Future<Response<dynamic>> putAPICall(String url, dynamic data) async {
     String uri = Constants.baseUrl + url;
     final Response<dynamic> response =
@@ -134,9 +161,9 @@ class ApiProvider {
     return response;
   }
 
-//==============================================================================
-// ** Call Exception **
-//==============================================================================
+  ///==============================================================================
+  /// ** Call Exception **
+  ///==============================================================================
   void throwIfNoSuccess(response) {
     appPrint("Response statusCode==================> ${response.statusCode}");
     if (response.statusCode! < 200 || response.statusCode! > 299) {
@@ -155,7 +182,6 @@ class ApiProvider {
 //==============================================================================
 // ** Get CateGory List **
 //==============================================================================
-
   Future<CategoryList?> getCategoryList() async {
     try {
       final res = await getCall("/api/categories/list/");
@@ -169,7 +195,6 @@ class ApiProvider {
 //==============================================================================
 // ** Get Adds List **
 //==============================================================================
-
   Future<AddsList?> getAddsList() async {
     try {
       final res = await getCall("/api/ads/");
@@ -183,7 +208,6 @@ class ApiProvider {
 //==============================================================================
 // ** Get Product List **
 //==============================================================================
-
   Future<ProductList?> getProductList({required int id}) async {
     try {
       final res = await getCall("/api/products/list/?category_id=$id");
@@ -197,7 +221,6 @@ class ApiProvider {
 //==============================================================================
 // ** Get Product Details **
 //==============================================================================
-
   Future<ProductDetails?> getProductDetails(int id) async {
     try {
       final res = await getCall("/api/products/$id");
@@ -211,30 +234,29 @@ class ApiProvider {
 //==============================================================================
 // ** Add to cart **
 //==============================================================================
-  Future<Either<Failure,AddToCart>> addToCart(int id,int quantity) async {
+  Future<Either<Failure, AddToCart>> addToCart(int id, int quantity) async {
     try {
-      Response  res = await postCall("/api/order/cart/",data: {"product_id":id,"quantity":quantity});
-        return Right(AddToCart.fromJson(res.data));
-
-    } catch ( e) {
-      handleDioError(e);
-      return Left(Failure(error: e.toString()));
-    }
-
-  }
-//==============================================================================
-// ** Cart List **
-//==============================================================================
-  Future<Either<Failure,CartData>> cartList({String? coupon}) async {
-    try {
-      Response  res = await postCall("/api/order/my-cart-items/",data:coupon==null?null:{"coupon_code":coupon});
-      return Right(CartData.fromJson(res.data));
-
+      Response res = await postCall("/api/order/cart/",
+          data: {"product_id": id, "quantity": quantity});
+      return Right(AddToCart.fromJson(res.data));
     } catch (e) {
       handleDioError(e);
       return Left(Failure(error: e.toString()));
     }
+  }
 
+//==============================================================================
+// ** Cart List **
+//==============================================================================
+  Future<Either<Failure, CartData>> cartList({String? coupon}) async {
+    try {
+      Response res = await postCall("/api/order/my-cart-items/",
+          data: coupon == null ? null : {"coupon_code": coupon});
+      return Right(CartData.fromJson(res.data));
+    } catch (e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
+    }
   }
 
 //==============================================================================
@@ -242,12 +264,35 @@ class ApiProvider {
 //==============================================================================
   Future<void> emptyCart(int id) async {
     try {
-    await deleteCall("/api/order/cart/$id/");
-
+      await deleteCall("/api/order/cart/$id/");
     } catch (e) {
       handleDioError(e);
     }
-
   }
 
+//==============================================================================
+// ** Update item in Cart **
+//==============================================================================
+  Future<void> updateCartItem(String cartId,
+      {String? productId, String? quantity}) async {
+    try {
+      await patchCall("/api/order/cart/$cartId/",
+          data: {"product_id": productId, "quantity": quantity});
+    } catch (e) {
+      handleDioError(e);
+    }
+  }
+
+//==============================================================================
+// ** Delete item in Cart **
+//==============================================================================
+  Future<void> deleteCartItem(String cartId,
+      {String? productId, String? quantity}) async {
+    try {
+      await deleteWithData("/api/order/cart/$cartId/",
+          data: {"product_id": productId, "quantity": quantity});
+    } catch (e) {
+      handleDioError(e);
+    }
+  }
 }
