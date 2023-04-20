@@ -10,6 +10,7 @@ import '../../../core/api_service/repo/user_repo.dart';
 import '../../../core/models/server_response/add_to_cart.dart';
 import '../../../core/models/server_response/adds_list.dart';
 import '../../../core/models/server_response/productList.dart';
+import '../../../core/models/server_response/product_details.dart';
 import '../../../utils/utils.dart';
 import '../../market_place_home/controllers/market_place_home_controller.dart';
 import '../views/filter_view.dart';
@@ -18,12 +19,15 @@ class SubCategoryController extends GetxController {
   var isBanner = false.obs;
   var isCart = false.obs;
   var isProduct = false.obs;
-
+  RxList<int> productCount = <int>[].obs;
   var cartData = CartData().obs;
   final count = 0.obs;
   final List<int> cartId = [];
+  final RxList<int> quantity = <int>[].obs;
   final sliderIndex = 0.obs;
-
+  final innerSliderIndex = 0.obs;
+  var isLoading = false.obs;
+  ProductDetails productDetails = ProductDetails();
   var selectedValue = 0.obs;
   AddsList addsList = AddsList();
   ProductList productList = ProductList();
@@ -140,8 +144,9 @@ class SubCategoryController extends GetxController {
             if (!cartId.contains(r.orderItems![i].id)) {
               cartId.add(r.orderItems?[i].id);
             }
-
           }
+
+
         });
 
         isCart(true);

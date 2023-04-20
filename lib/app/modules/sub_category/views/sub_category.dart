@@ -15,6 +15,8 @@ import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_icon/custom_icon.dart';
 import '../../../reusable/global_widget.dart';
 import '../../../routes/app_pages.dart';
+import '../../product_details/controllers/product_details_controller.dart';
+import '../../product_details/views/product_details_view.dart';
 import '../controllers/sub_category_controller.dart';
 import 'filter_view.dart';
 
@@ -162,15 +164,16 @@ class SubCategory extends GetView<SubCategoryController> {
 
   Widget _productList(double itemWidth, double itemHeight) {
     RxList<bool> isAdded = <bool>[].obs;
-    RxList<int> productCount = <int>[].obs;
     RxList<int> cartId = <int>[].obs;
+
     return Obx(() {
       if (controller.isProduct.isTrue) {
         for (int i = 0; i <= controller.productList.results!.length; i++) {
           isAdded.add(false);
-          productCount.add(1);
+          controller.productCount.add(1);
           cartId.add(0);
         }
+
         return controller.productList.count == 0
             ? Container(
                 height: Get.height / 2,
@@ -190,7 +193,7 @@ class SubCategory extends GetView<SubCategoryController> {
                 itemCount: controller.productList.count,
                 itemBuilder: (context, index) {
                   return _product(index, controller.productList.results,
-                      isAdded, productCount,cartId);
+                      isAdded, controller.productCount, cartId);
                 },
               );
       } else {
@@ -255,7 +258,8 @@ class SubCategory extends GetView<SubCategoryController> {
     int i,
     List<product.Result>? results,
     RxList isAdded,
-    RxList<int> productCount, RxList<int> cartId,
+    RxList<int> productCount,
+    RxList<int> cartId,
   ) {
     return Container(
       height: H.h20,
@@ -284,7 +288,14 @@ class SubCategory extends GetView<SubCategoryController> {
           children: [
             InkWell(
               onTap: () {
-                Get.toNamed(Routes.PRODUCT_DETAILS, arguments: results?[i].id);
+                Get.toNamed(Routes.PRODUCT_DETAILS,
+                    arguments: ProductArgument(
+                        id: results?[i].id ?? 0,
+                        quantity: productCount[i],
+                        cartId: cartId[i],
+                        isAdded: isAdded[i],
+                        productId: results?[i].id ?? 0,
+                    index: i));
               },
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -363,21 +374,25 @@ class SubCategory extends GetView<SubCategoryController> {
                           isAdded[i] = false;
                         }
                         productCount[i] = productCount[i] - 1;
-                        controller.updateCartItem(cartId[i].toString(),
-                            productId: results?[i].id.toString(),
-                            quantity: productCount[i].toString()).then((value) =>  controller.getCartList());
+                        controller
+                            .updateCartItem(cartId[i].toString(),
+                                productId: results?[i].id.toString(),
+                                quantity: productCount[i].toString())
+                            .then((value) => controller.getCartList());
                       }, onPlus: () {
                         productCount[i] = productCount[i] + 1;
-                        controller.updateCartItem(cartId[i].toString(),
-                            productId: results?[i].id.toString(),
-                            quantity: productCount[i].toString()).then((value) => controller.getCartList());
+                        controller
+                            .updateCartItem(cartId[i].toString(),
+                                productId: results?[i].id.toString(),
+                                quantity: productCount[i].toString())
+                            .then((value) => controller.getCartList());
                       });
                     } else {
                       return _addButton(results, i, isAdded, onTap: () {
                         controller
                             .addToCart(results?[i].id ?? 0, 1)
                             .then((value) {
-                          cartId[i]= controller.cartResponse.id??0;
+                          cartId[i] = controller.cartResponse.id ?? 0;
                           isAdded[i] = true;
                           controller.getCartList();
                         });

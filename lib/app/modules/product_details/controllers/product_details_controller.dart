@@ -5,15 +5,35 @@ import '../../../core/api_service/repo/user_repo.dart';
 import '../../../core/models/server_response/product_details.dart';
 import '../../../utils/utils.dart';
 
+class ProductArgument {
+   int? id;
+  late  bool ?isAdded;
+   int? cartId;
+   int? productId;
+  late  int? quantity;
+  int? index;
+
+  ProductArgument({
+     this.id,
+     this.isAdded,
+     this.cartId,
+     this.productId,
+     this.quantity,this.index
+  });
+}
+
 class ProductDetailsController extends GetxController {
   final sliderIndex = 0.obs;
   var isLoading = false.obs;
-  ProductDetails productDetails = ProductDetails();
+  var productDetails = ProductDetails().obs;
+  var productArgument = ProductArgument().obs;
+
 
   @override
   void onInit() {
     super.onInit();
-    getProductDetails(Get.arguments);
+    productArgument.value=Get.arguments;
+    getProductDetails(productArgument.value.id??0);
   }
 
   @override
@@ -30,7 +50,7 @@ class ProductDetailsController extends GetxController {
     try {
       isLoading(true);
       await UserRepo.getInstance().getProductDetails(id).then((response) {
-        productDetails = response!;
+        productDetails.value = response!;
 
         isLoading(false);
       }, onError: (error) {

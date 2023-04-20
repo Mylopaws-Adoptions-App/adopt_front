@@ -12,7 +12,7 @@ import '../../../reusable/global_widget.dart';
 import '../../sub_category/controllers/sub_category_controller.dart';
 import '../controllers/cart_controller.dart';
 
-class CartView extends GetView<CartController> {
+class CartView extends GetView<SubCategoryController> {
   const CartView({Key? key}) : super(key: key);
 
   @override
@@ -265,34 +265,31 @@ class CartView extends GetView<CartController> {
           ),
           _updateButton(controller.cartData.value.orderItems![i].quantity, i,
               onMin: () {
-            controller.cartData.value.orderItems![i].quantity =
-                controller.cartData.value.orderItems![i].quantity - 1;
-            Get.find<SubCategoryController>()
-                .updateCartItem(
+           controller.productCount[i] =
+               controller.productCount[i] - 1;
+            controller.updateCartItem(
                     controller.cartData.value.orderItems![i].id.toString(),
                     productId: controller
                         .cartData.value.orderItems![i].product?.id
                         .toString(),
-                    quantity: controller.cartData.value.orderItems![i].quantity
-                        .toString())
+                    quantity: controller.productCount[i].toString())
                 .then((value) => controller.getCartList().then((value) {
-              Get.find<SubCategoryController>().getCartList();
+              controller.getCartList();
             })
             );
 
           }, onPlus: () {
-            controller.cartData.value.orderItems![i].quantity =
-                controller.cartData.value.orderItems![i].quantity + 1;
-            Get.find<SubCategoryController>()
-                .updateCartItem(
+                controller.productCount[i] =
+                    controller.productCount[i] + 1;
+
+               controller.updateCartItem(
                     controller.cartData.value.orderItems![i].id.toString(),
                     productId: controller
                         .cartData.value.orderItems![i].product?.id
                         .toString(),
-                    quantity: controller.cartData.value.orderItems![i].quantity
-                        .toString())
+                    quantity: controller.productCount[i].toString())
                 .then((value) => controller.getCartList().then((value) =>
-                    Get.find<SubCategoryController>().getCartList()));
+                   controller.getCartList()));
           }),
           AppText(
             "₹${controller.cartData.value.orderItems![i].orderAmount ?? ""}",

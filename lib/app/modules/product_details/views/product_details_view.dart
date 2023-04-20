@@ -3,9 +3,15 @@ import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/string.dart';
 import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
 import '../../../app_theme/colors.dart';
+import '../../../app_theme/typography.dart';
 import '../../../reusable/app_bar/app_bar.dart';
+import '../../../reusable/global_widget.dart';
 import '../../../reusable/images/default_image.dart';
+
 import '../controllers/product_details_controller.dart';
+
+
+
 
 class ProductDetailsView extends GetView<ProductDetailsController> {
   ProductDetailsView({Key? key}) : super(key: key);
@@ -31,9 +37,9 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                               carouselHeight: 250.0,
                               aspectRatio: 2.75 / 1,
                               itemCount: controller
-                                      .productDetails.productImages?.length ??
+                                      .productDetails.value.productImages?.length ??
                                   0,
-                              items: controller.productDetails.productImages
+                              items: controller.productDetails.value.productImages
                                   ?.map((imageUrl) {
                                 return Builder(
                                   builder: (BuildContext context) {
@@ -73,7 +79,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                     padding: EdgeInsets.symmetric(
                                         vertical: Get.height * 0.01),
                                     child: Text(
-                                      controller.productDetails.brandName ??
+                                      controller.productDetails.value.brandName ??
                                           emptyString,
                                       style: TextStyle(
                                           fontSize: 16,
@@ -85,7 +91,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                     padding: EdgeInsets.symmetric(
                                         vertical: Get.height * 0.005),
                                     child: Text(
-                                      controller.productDetails.categoryName ??
+                                      controller.productDetails.value.categoryName ??
                                           emptyString,
                                       style: TextStyle(
                                           fontSize: 20,
@@ -96,7 +102,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                     padding: EdgeInsets.symmetric(
                                         vertical: Get.height * 0.005),
                                     child: Text(
-                                      " ${controller.productDetails.weight} ${controller.productDetails.weightUnitName}",
+                                      " ${controller.productDetails.value.weight} ${controller.productDetails.value.weightUnitName}",
                                       style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
@@ -113,30 +119,36 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                       MainAxisAlignment.spaceBetween,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    Container(
-                                      decoration: BoxDecoration(
-                                          color: AppColors.purple,
-                                          borderRadius:
-                                              BorderRadius.circular(5)),
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: Get.width * 0.06,
-                                            vertical: Get.height * 0.01),
-                                        child: Center(
-                                            child: Text(
-                                          "Add",
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 14,
-                                              color: AppColors.appWhite),
-                                        )),
-                                      ),
-                                    ),
+                                    // Obx(() {
+                                    //   if (isAdded == true) {
+                                    //     return _updateButton(productCount, i, onMin: () {
+                                    //       if (productCount <= 1) {
+                                    //         isAdded = false;
+                                    //       }
+                                    //       productCount[i] = productCount[i] - 1;
+                                    //       controller.updateCartItem(cartId[i].toString(),
+                                    //           productId: results?[i].id.toString(),
+                                    //           quantity: productCount[i].toString()).then((value) =>  controller.getCartList());
+                                    //     }, onPlus: () {
+                                    //       productCount[i] = productCount[i] + 1;
+                                    //       controller.updateCartItem(cartId[i].toString(),
+                                    //           productId: results?[i].id.toString(),
+                                    //           quantity: productCount[i].toString()).then((value) => controller.getCartList());
+                                    //     });
+                                    //   } else {
+                                    //     return _addButton(results, i, isAdded, onTap: () {
+                                    //       controller
+                                    //           .addToCart(results?[i].id ?? 0, 1)
+                                    //           .then((value) {
+                                    //         cartId[i]= controller.cartResponse.id??0;
+                                    //         isAdded[i] = true;
+                                    //         controller.getCartList();
+                                    //       });}}}),
                                     Padding(
                                       padding: EdgeInsets.symmetric(
                                           vertical: Get.height * 0.02),
                                       child: Text(
-                                        "₹${controller.productDetails.price}",
+                                        "₹${controller.productDetails.value.price}",
                                         style: TextStyle(
                                             fontSize: 24,
                                             fontWeight: FontWeight.w600),
@@ -167,7 +179,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                   padding: EdgeInsets.symmetric(
                                       vertical: Get.height * 0.02),
                                   child: Text(
-                                    controller.productDetails.description ??
+                                    controller.productDetails.value.description ??
                                         emptyString,
                                     style: TextStyle(
                                         fontSize: 14,
@@ -189,5 +201,57 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                 );
               }
             })));
+  }
+
+  Widget _updateButton(
+     int productCount,
+      {
+        required void Function() onMin,
+        required void Function() onPlus,
+      }) {
+    return Container(
+      height: 30,
+      width: 82,
+      padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
+      decoration: BoxDecoration(
+          color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          InkWell(
+              onTap: onMin,
+              child: Icon(Icons.remove, color: AppColors.white, size: 20)),
+          AppText(
+            productCount.toString(),
+            style: inter.get13.w500.white,
+          ),
+          InkWell(
+              onTap: onPlus,
+              child: Icon(Icons.add, color: AppColors.white, size: 20))
+        ],
+      ),
+    );
+  }
+
+  Widget _addButton(
+   int i, RxList<dynamic> isAdded,
+      {required void Function() onTap}) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+            color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+              horizontal: Get.width * 0.03, vertical: Get.height * 0.01),
+          child: Center(
+              child: Text(
+                "Add",
+                style: inter.get14.w500.white,
+              )),
+        ),
+      ),
+    );
   }
 }
