@@ -18,7 +18,8 @@ class ProductArgument {
      this.isAdded,
      this.cartId,
      this.productId,
-     this.quantity,this.index
+     this.quantity,
+    this.index
   });
 }
 
@@ -28,12 +29,18 @@ class ProductDetailsController extends GetxController {
   var productDetails = ProductDetails().obs;
   var productArgument = ProductArgument().obs;
 
+  var count = 1.obs;
+  var isUpdate = false.obs;
+  var cartId = 0.obs;
+
 
   @override
   void onInit() {
     super.onInit();
     productArgument.value=Get.arguments;
     getProductDetails(productArgument.value.id??0);
+    isUpdate.value =productArgument.value.isAdded!;
+    count.value =productArgument.value.quantity!;
   }
 
   @override
@@ -51,7 +58,6 @@ class ProductDetailsController extends GetxController {
       isLoading(true);
       await UserRepo.getInstance().getProductDetails(id).then((response) {
         productDetails.value = response!;
-
         isLoading(false);
       }, onError: (error) {
         isLoading(false);

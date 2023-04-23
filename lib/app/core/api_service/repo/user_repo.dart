@@ -39,6 +39,5 @@ abstract class DcgRepository {
   Future<void> updateCartItem(String cartId,
       {String? productId, String? quantity});
 
-  Future<void> deleteCartItem(String cartId,
-      {String? productId, String? quantity});
+  Future<void> deleteCartItem(String cartId);
 }

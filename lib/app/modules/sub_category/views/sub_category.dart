@@ -163,15 +163,15 @@ class SubCategory extends GetView<SubCategoryController> {
   }
 
   Widget _productList(double itemWidth, double itemHeight) {
-    RxList<bool> isAdded = <bool>[].obs;
-    RxList<int> cartId = <int>[].obs;
+
 
     return Obx(() {
       if (controller.isProduct.isTrue) {
+
         for (int i = 0; i <= controller.productList.results!.length; i++) {
-          isAdded.add(false);
+          controller.isAdded.add(false);
           controller.productCount.add(1);
-          cartId.add(0);
+          controller.cartId.add(0);
         }
 
         return controller.productList.count == 0
@@ -193,7 +193,7 @@ class SubCategory extends GetView<SubCategoryController> {
                 itemCount: controller.productList.count,
                 itemBuilder: (context, index) {
                   return _product(index, controller.productList.results,
-                      isAdded, controller.productCount, cartId);
+                      controller.isAdded, controller.productCount, controller.cartId);
                 },
               );
       } else {
@@ -295,7 +295,7 @@ class SubCategory extends GetView<SubCategoryController> {
                         cartId: cartId[i],
                         isAdded: isAdded[i],
                         productId: results?[i].id ?? 0,
-                    index: i));
+                        index: i));
               },
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -372,13 +372,18 @@ class SubCategory extends GetView<SubCategoryController> {
                       return _updateButton(productCount, i, onMin: () {
                         if (productCount[i] <= 1) {
                           isAdded[i] = false;
+                          controller
+                              .deleteCartItem(cartId[i].toString())
+                              .then((value) => controller.getCartList());
+                        }else{
+                          productCount[i] = productCount[i] - 1;
+                          controller
+                              .updateCartItem(cartId[i].toString(),
+                              productId: results?[i].id.toString(),
+                              quantity: productCount[i].toString())
+                              .then((value) => controller.getCartList());
                         }
-                        productCount[i] = productCount[i] - 1;
-                        controller
-                            .updateCartItem(cartId[i].toString(),
-                                productId: results?[i].id.toString(),
-                                quantity: productCount[i].toString())
-                            .then((value) => controller.getCartList());
+
                       }, onPlus: () {
                         productCount[i] = productCount[i] + 1;
                         controller

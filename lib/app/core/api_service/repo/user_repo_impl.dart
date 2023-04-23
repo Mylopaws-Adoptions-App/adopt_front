@@ -59,7 +59,7 @@ return _apiProvider.cartList(coupon:coupon );
 
 
   @override
-  Future<void> deleteCartItem(String cartId, {String? productId, String? quantity}) {
-    return _apiProvider.deleteCartItem(cartId,productId:productId,quantity: quantity );
+  Future<void> deleteCartItem(String cartId) {
+    return _apiProvider.deleteCartItem(cartId);
   }
 }

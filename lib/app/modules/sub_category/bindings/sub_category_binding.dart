@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-
 import '../controllers/sub_category_controller.dart';
 
 class PetFoodListBinding extends Bindings {
@@ -8,5 +7,6 @@ class PetFoodListBinding extends Bindings {
     Get.lazyPut<SubCategoryController>(
       () => SubCategoryController(),
     );
+
   }
 }

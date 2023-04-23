@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:encrypt/encrypt.dart' as enc;
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:convert';
 import '../../../../const.dart';
@@ -13,6 +13,26 @@ import '../../models/server_response/error_model.dart';
 import '../../models/server_response/productList.dart';
 import '../../models/server_response/product_details.dart';
 import 'app_dio.dart';
+import 'package:encrypt/encrypt.dart' as enc;
+
+class HttpException implements Exception {
+  HttpException(this.response);
+
+  Response<dynamic> response;
+}
+
+String handleDioError(Object? error) {
+  appPrint("error is =============> ${error.toString()}");
+  if (error is DioError) {
+    if (error.response?.statusCode == 400) {
+      return "Error in Register With statusCode ${error.response?.statusCode}";
+    } else {
+      return "Something went wrong!";
+    }
+  }
+  return error.toString();
+}
+
 
 class ApiProvider {
   ApiProvider({Dio? dio}) : _dio = dio!;
@@ -286,11 +306,9 @@ class ApiProvider {
 //==============================================================================
 // ** Delete item in Cart **
 //==============================================================================
-  Future<void> deleteCartItem(String cartId,
-      {String? productId, String? quantity}) async {
+  Future<void> deleteCartItem(String cartId) async {
     try {
-      await deleteWithData("/api/order/cart/$cartId/",
-          data: {"product_id": productId, "quantity": quantity});
+      await deleteWithData("/api/order/cart/$cartId/",);
     } catch (e) {
       handleDioError(e);
     }

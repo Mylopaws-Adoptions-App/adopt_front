@@ -22,8 +22,11 @@ class SubCategoryController extends GetxController {
   RxList<int> productCount = <int>[].obs;
   var cartData = CartData().obs;
   final count = 0.obs;
-  final List<int> cartId = [];
+  RxList<bool> isAdded = <bool>[].obs;
   final RxList<int> quantity = <int>[].obs;
+  RxList<int> cartId = <int>[].obs;
+  RxList<int> cartIdForDelete = <int>[].obs;
+
   final sliderIndex = 0.obs;
   final innerSliderIndex = 0.obs;
   var isLoading = false.obs;
@@ -70,9 +73,9 @@ class SubCategoryController extends GetxController {
 
   @override
   Future<void> onClose() async {
-    if (cartId.isNotEmpty) {
-      for (int i = 0; i < cartId.length; i++) {
-        await UserRepo.getInstance().emptyCart(cartId[i]);
+    if (cartIdForDelete.isNotEmpty) {
+      for (int i = 0; i < cartIdForDelete.length; i++) {
+        await UserRepo.getInstance().emptyCart(cartIdForDelete[i]);
       }
     }
 
@@ -141,15 +144,16 @@ class SubCategoryController extends GetxController {
           cartData.value = r;
 
           for (int i = 0; i < r.orderItems!.length; i++) {
-            if (!cartId.contains(r.orderItems![i].id)) {
+            if (!cartIdForDelete.contains(r.orderItems![i].id)) {
+              cartIdForDelete.add(r.orderItems?[i].id);
               cartId.add(r.orderItems?[i].id);
             }
           }
 
-
+          isCart(true);
         });
 
-        isCart(true);
+
       }, onError: (error) {
         isCart(false);
         errorSnack(error);
@@ -179,10 +183,10 @@ class SubCategoryController extends GetxController {
   }
 
   Future<void> deleteCartItem(String cartId,
-      {String? productId, String? quantity}) async {
+      ) async {
     try {
       await UserRepo.getInstance()
-          .deleteCartItem(cartId, productId: productId, quantity: quantity);
+          .deleteCartItem(cartId);
     } catch (e) {
       errorSnack(e.toString());
     }
