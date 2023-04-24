@@ -35,31 +35,27 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                     controller: controller.searchController,
                     lableText: "Search for services and pet essentials"),
 
-                ElevatedButton(
-                    onPressed: () {
-                      Get.toNamed(Routes.COUPONS);
-                    },
-                    child: Text("Coupons")),
-                ElevatedButton(
-                    onPressed: () {
-                      Get.toNamed(Routes.PAST_ORDERS);
-                    },
-                    child: Text("Past Orders")),
-                ElevatedButton(
-                    onPressed: () {
-                      Get.toNamed(Routes.MANAGE_ADDRESS);
-                    },
-                    child: Text("Manage Address")),
-                ElevatedButton(
-                    onPressed: () {
-                      showDialog(
-                          context: context,
-                          builder: (context) =>
-                              NoAddressView()
-
-                      );
-                    },
-                    child: Text("No Address Dialog")),
+                // ElevatedButton(
+                //     onPressed: () {
+                //       Get.toNamed(Routes.COUPONS);
+                //     },
+                //     child: Text("Coupons")),
+                // ElevatedButton(
+                //     onPressed: () {
+                //       Get.toNamed(Routes.PAST_ORDERS);
+                //     },
+                //     child: Text("Past Orders")),
+                //
+                // ElevatedButton(
+                //     onPressed: () {
+                //       showDialog(
+                //           context: context,
+                //           builder: (context) =>
+                //               NoAddressView()
+                //
+                //       );
+                //     },
+                //     child: Text("No Address Dialog")),
                 Obx(() {
                   if (controller.isDataLoading.isTrue) {
                     return _categoryList(4,

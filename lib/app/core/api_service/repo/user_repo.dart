@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../../models/server_response/add_to_cart.dart';
+import '../../models/server_response/address_list.dart';
 import '../../models/server_response/adds_list.dart';
 import '../../models/server_response/cart_view.dart';
 import '../../models/server_response/category_list.dart';
@@ -33,6 +34,7 @@ abstract class DcgRepository {
   Future<Either<Failure,AddToCart?>>  addToCart(int id,int quantity);
 
   Future<Either<Failure,CartData>> cartList({String? coupon});
+  Future<Either<Failure,GetAddressList>> getAddressList();
 
   Future<void> emptyCart(int id);
 

@@ -8,6 +8,7 @@ import 'package:mylos_adoption_app/app/core/models/server_response/productList.d
 import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import 'package:mylos_adoption_app/app/utils/utils.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
@@ -16,7 +17,6 @@ import '../../../reusable/app_icon/custom_icon.dart';
 import '../../../reusable/global_widget.dart';
 import '../../../routes/app_pages.dart';
 import '../../product_details/controllers/product_details_controller.dart';
-import '../../product_details/views/product_details_view.dart';
 import '../controllers/sub_category_controller.dart';
 import 'filter_view.dart';
 
@@ -197,11 +197,43 @@ class SubCategory extends GetView<SubCategoryController> {
                 },
               );
       } else {
-        return Center(
-          child: CircularProgressIndicator(),
-        );
+
+        return _productSimmer(itemWidth, itemHeight);;
       }
     });
+  }
+
+  GridView _productSimmer(double itemWidth, double itemHeight) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    childAspectRatio: (itemWidth / itemHeight),
+    ),
+    itemCount: 6,
+    itemBuilder: (context, index) {
+    return   Shimmer.fromColors( baseColor: Color(0xffE6E6E6),
+    highlightColor: AppColors.appGrey.withOpacity(0.2),
+      child: Container(
+          height: H.h20,
+          width: W.w40,
+          decoration: BoxDecoration(
+            color: AppColors.appGrey.withOpacity(0.2),
+          border: Border(
+          top: BorderSide(
+          color: AppColors.skyGrey,
+          width: 1,
+      ),
+        right: BorderSide(
+        color: AppColors.skyGrey,
+        width: 1,
+        ),
+        ),
+        ),),
+    );
+    },
+    );
   }
 
   Widget _addBanner() {
@@ -231,7 +263,7 @@ class SubCategory extends GetView<SubCategoryController> {
           currentIndex: controller.sliderIndex.value,
         );
       } else {
-        return Center(child: CircularProgressIndicator());
+        return _addSimmer();
       }
     });
   }
@@ -499,6 +531,52 @@ class SubCategory extends GetView<SubCategoryController> {
           )
         ],
       ),
+    );
+  }
+}
+
+class _addSimmer extends StatelessWidget {
+  const _addSimmer({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Shimmer.fromColors(
+          baseColor: Color(0xffE6E6E6),
+          highlightColor: AppColors.appGrey.withOpacity(0.2),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: AspectRatio(
+              aspectRatio: 2.75 / 1,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
+                child: Container(
+                  color: Colors.white,
+                )
+              ),
+            ),
+          )
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          child: Shimmer.fromColors(
+            baseColor: Color(0xffE6E6E6),
+            highlightColor: AppColors.appGrey.withOpacity(0.2),
+            child: Container(
+              width: 14.0,
+              height: 14.0,
+              margin: EdgeInsets.symmetric(horizontal: 14.0 / 2),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.smokeGray,
+              ),
+            ),
+          ),
+        )
+      ],
     );
   }
 }

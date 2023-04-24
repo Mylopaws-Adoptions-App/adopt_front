@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/add_to_cart.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/address_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/adds_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/cart_view.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
@@ -61,5 +62,10 @@ return _apiProvider.cartList(coupon:coupon );
   @override
   Future<void> deleteCartItem(String cartId) {
     return _apiProvider.deleteCartItem(cartId);
+  }
+
+  @override
+  Future<Either<Failure, GetAddressList>> getAddressList() {
+    return _apiProvider.getAddressList();
   }
 }

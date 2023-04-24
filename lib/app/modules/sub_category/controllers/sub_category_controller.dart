@@ -22,11 +22,13 @@ class SubCategoryController extends GetxController {
   RxList<int> productCount = <int>[].obs;
   var cartData = CartData().obs;
   final count = 0.obs;
+  final isCoupon = false.obs;
+  var  address = "".obs;
   RxList<bool> isAdded = <bool>[].obs;
   final RxList<int> quantity = <int>[].obs;
   RxList<int> cartId = <int>[].obs;
   RxList<int> cartIdForDelete = <int>[].obs;
-
+  final formKey = GlobalKey<FormState>();
   final sliderIndex = 0.obs;
   final innerSliderIndex = 0.obs;
   var isLoading = false.obs;
@@ -135,9 +137,9 @@ class SubCategoryController extends GetxController {
     }
   }
 
-  Future<void> getCartList() async {
+  Future<void> getCartList({String? coupon}) async {
     try {
-      await UserRepo.getInstance().cartList().then((response) {
+      await UserRepo.getInstance().cartList(coupon: coupon).then((response) {
         response.fold((l) {
           isCart(false);
         }, (r) {

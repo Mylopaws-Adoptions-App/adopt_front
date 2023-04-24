@@ -6,6 +6,7 @@ import 'dart:convert';
 import '../../../../const.dart';
 import '../../../utils/utils.dart';
 import '../../models/server_response/add_to_cart.dart';
+import '../../models/server_response/address_list.dart';
 import '../../models/server_response/adds_list.dart';
 import '../../models/server_response/cart_view.dart';
 import '../../models/server_response/category_list.dart';
@@ -311,6 +312,19 @@ class ApiProvider {
       await deleteWithData("/api/order/cart/$cartId/",);
     } catch (e) {
       handleDioError(e);
+    }
+  }
+
+//==============================================================================
+// ** Get Address List **
+//==============================================================================
+  Future<Either<Failure, GetAddressList>> getAddressList() async {
+    try {
+      Response res = await getCall("/api/profile/address/");
+      return Right(GetAddressList.fromJson(res.data));
+    } catch (e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
     }
   }
 }

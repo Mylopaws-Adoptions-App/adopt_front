@@ -5,10 +5,12 @@ import 'package:mylos_adoption_app/app/app_theme/assets.dart';
 import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
+import 'package:mylos_adoption_app/app/utils/utils.dart';
 
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_button/app_button.dart';
 import '../../../reusable/global_widget.dart';
+import '../../../routes/app_pages.dart';
 import '../../sub_category/controllers/sub_category_controller.dart';
 import '../controllers/cart_controller.dart';
 
@@ -17,6 +19,16 @@ class CartView extends GetView<SubCategoryController> {
 
   @override
   Widget build(BuildContext context) {
+    final couponController = TextEditingController();
+    String? _validateInput(String? value) {
+      if (value == null || value.isEmpty) {
+        return 'Please enter coupons code';
+      }
+      return null;
+    }
+
+    var couponApplied = false.obs;
+    String coupon = "";
     return Scaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
@@ -33,10 +45,98 @@ class CartView extends GetView<SubCategoryController> {
                     padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
                     child: Column(
                       children: [
-                        _cartTile(
-                            leadingIcon: AssetsString.gift,
-                            title: "Apply Coupon",
-                            trailingIcon: AssetsString.right_arrow),
+                        Obx(
+                          () => controller.isCoupon.isTrue
+                              ? Form(
+                                  key: controller.formKey,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(
+                                          child: TextFormField(
+                                        controller: couponController,
+                                        validator: _validateInput,
+                                        maxLength: 10,
+                                        onChanged: (value) {
+                                          coupon = value ?? "";
+                                        },
+                                        readOnly: !couponApplied.isFalse
+                                            ? true
+                                            : false,
+                                        decoration: InputDecoration(
+                                          counterText: "",
+                                          enabledBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                                color: AppColors.purple),
+                                          ),
+                                          focusedBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                                color: AppColors.purple),
+                                          ),
+                                        ),
+                                      )),
+                                      couponApplied.isFalse
+                                          ? Row(
+                                              children: [
+                                                Button(
+                                                  "Apply ",
+                                                  onTap: () {
+                                                    if (controller
+                                                        .formKey.currentState!
+                                                        .validate()) {
+                                                      controller
+                                                          .getCartList(
+                                                              coupon: coupon)
+                                                          .then((value) {
+                                                        couponApplied(true);
+                                                      });
+                                                    }
+                                                  },
+                                                  buttonColor: AppColors.purple,
+                                                ),
+                                                Button("Cancel", onTap: () {
+                                                  controller.isCoupon(false);
+                                                },
+                                                    buttonColor:
+                                                        AppColors.smokeGray,
+                                                    textColor: AppColors.black),
+                                              ],
+                                            )
+                                          : InkWell(
+                                              onTap: () {
+                                                controller.isCoupon(false);
+                                                couponApplied(false);
+                                                couponController.clear();
+                                              },
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: AppColors.purple),
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(5.0),
+                                                  child: Icon(
+                                                    Icons.close,
+                                                    color: AppColors.appWhite,
+                                                    size: 20,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                    ],
+                                  ),
+                                )
+                              : InkWell(
+                                  onTap: () {
+                                    controller.isCoupon(true);
+                                  },
+                                  child: _cartTile(
+                                      leadingIcon: AssetsString.gift,
+                                      title: "Apply Coupon",
+                                      trailingIcon: AssetsString.right_arrow),
+                                ),
+                        ),
                         _cartTile(
                             leadingIcon: AssetsString.cart,
                             title: "Review Items",
@@ -152,40 +252,18 @@ class CartView extends GetView<SubCategoryController> {
                                 ],
                               ),
                             ),
-                            Container(
-                              height: 30,
-                              width: 80,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(5),
-                                  border:
-                                      Border.all(color: AppColors.lightGrey)),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: Get.width * 0.01),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    AppText(
-                                      "SELECT",
-                                      style: inter.get13.w500.purple,
-                                    ),
-                                    DefaultImage(
-                                      AssetsString.down_drop,
-                                      width: 10,
-                                      height: 6,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
+                            InkWell(
+                                onTap: (){
+                                  Get.toNamed(Routes.MANAGE_ADDRESS);
+                                },
+                                child: _selectButton())
                           ],
                         ),
                         Padding(
                           padding:
                               EdgeInsets.symmetric(vertical: Get.height * 0.02),
                           child: AppText(
-                            "7th Floor, Delta Block, Embassy Tech Square, ...",
+                            controller.address.value,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: inter.get13.w400.lightGrey,
@@ -220,11 +298,66 @@ class CartView extends GetView<SubCategoryController> {
         }));
   }
 
+  Widget _selectButton() {
+    return Container(
+      height: 30,
+      width: 80,
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5),
+          border: Border.all(color: AppColors.lightGrey)),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: Get.width * 0.01),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            AppText(
+              "SELECT",
+              style: inter.get13.w500.purple,
+            ),
+            DefaultImage(
+              AssetsString.down_drop,
+              width: 10,
+              height: 6,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Container _divider() {
     return Container(
       height: 15,
       width: Get.width,
       color: AppColors.deepWhite,
+    );
+  }
+
+  Widget Button(
+    String text, {
+    required void Function() onTap,
+    Color? textColor,
+    Color? buttonColor,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+              color: buttonColor ?? AppColors.purple,
+              borderRadius: BorderRadius.circular(5)),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: Get.width * 0.03, vertical: Get.height * 0.01),
+            child: Center(
+                child: Text(
+              text,
+              style: inter.get14.w500.textColor(textColor ?? AppColors.white),
+            )),
+          ),
+        ),
+      ),
     );
   }
 
@@ -265,31 +398,30 @@ class CartView extends GetView<SubCategoryController> {
           ),
           _updateButton(controller.cartData.value.orderItems![i].quantity, i,
               onMin: () {
-           controller.productCount[i] =
-               controller.productCount[i] - 1;
-            controller.updateCartItem(
+            controller.productCount[i] = controller.productCount[i] - 1;
+            controller
+                .updateCartItem(
                     controller.cartData.value.orderItems![i].id.toString(),
                     productId: controller
                         .cartData.value.orderItems![i].product?.id
                         .toString(),
                     quantity: controller.productCount[i].toString())
                 .then((value) => controller.getCartList().then((value) {
-              controller.getCartList();
-            })
-            );
-
+                      controller.getCartList();
+                    }));
           }, onPlus: () {
-                controller.productCount[i] =
-                    controller.productCount[i] + 1;
+            controller.productCount[i] = controller.productCount[i] + 1;
 
-               controller.updateCartItem(
+            controller
+                .updateCartItem(
                     controller.cartData.value.orderItems![i].id.toString(),
                     productId: controller
                         .cartData.value.orderItems![i].product?.id
                         .toString(),
                     quantity: controller.productCount[i].toString())
-                .then((value) => controller.getCartList().then((value) =>
-                   controller.getCartList()));
+                .then((value) => controller
+                    .getCartList()
+                    .then((value) => controller.getCartList()));
           }),
           AppText(
             "₹${controller.cartData.value.orderItems![i].orderAmount ?? ""}",

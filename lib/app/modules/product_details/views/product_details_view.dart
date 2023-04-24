@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/string.dart';
 import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../app_theme/colors.dart';
 import '../../../app_theme/typography.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/global_widget.dart';
 import '../../../reusable/images/default_image.dart';
-
 import '../../sub_category/controllers/sub_category_controller.dart';
 import '../controllers/product_details_controller.dart';
 
@@ -70,47 +70,52 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: Get.height * 0.01),
-                                    child: Text(
-                                      controller
-                                              .productDetails.value.brandName ??
-                                          emptyString,
-                                      style: TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.lightGrey),
+                              SizedBox(
+                                width: Get.width / 2,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: Get.height * 0.01),
+                                      child: Text(
+                                        controller.productDetails.value
+                                                .brandName ??
+                                            emptyString,
+                                        style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.lightGrey),
+                                      ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: Get.height * 0.005),
-                                    child: Text(
-                                      controller.productDetails.value
-                                              .categoryName ??
-                                          emptyString,
-                                      style: TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.w500),
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: Get.height * 0.005),
+                                      child: Text(
+                                        controller.productDetails.value
+                                                .categoryName ??
+                                            emptyString,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w500),
+                                      ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: Get.height * 0.005),
-                                    child: Text(
-                                      " ${controller.productDetails.value.weight} ${controller.productDetails.value.weightUnitName}",
-                                      style: TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.lightGrey),
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: Get.height * 0.005),
+                                      child: Text(
+                                        " ${controller.productDetails.value.weight} ${controller.productDetails.value.weightUnitName}",
+                                        style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.lightGrey),
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                               Padding(
                                 padding:
@@ -139,9 +144,10 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                           data.quantity = data.quantity! - 1;
                                           Get.find<SubCategoryController>()
                                               .updateCartItem(
-                                              data.cartId==0?
-                                              controller.cartId.value
-                                                  .toString(): data.cartId.toString(),
+                                                  data.cartId == 0
+                                                      ? controller.cartId.value
+                                                          .toString()
+                                                      : data.cartId.toString(),
                                                   productId:
                                                       data.productId.toString(),
                                                   quantity: controller.count
@@ -164,9 +170,10 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
 
                                           Get.find<SubCategoryController>()
                                               .updateCartItem(
-                                            data.cartId==0?
-                                                  controller.cartId.value
-                                                      .toString(): data.cartId.toString(),
+                                                  data.cartId == 0
+                                                      ? controller.cartId.value
+                                                          .toString()
+                                                      : data.cartId.toString(),
                                                   productId:
                                                       data.productId.toString(),
                                                   quantity: controller.count
@@ -261,11 +268,109 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                   ],
                 );
               } else {
-                return Center(
-                  child: CircularProgressIndicator(),
-                );
+                return _detailsSimmer();
               }
             })));
+  }
+
+  Column _detailsSimmer() {
+    return Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Shimmer.fromColors(
+                      baseColor: Color(0xffE6E6E6),
+                      highlightColor: AppColors.appGrey.withOpacity(0.5),
+                      child: AppSlider(
+                          carouselHeight: 250.0,
+                          aspectRatio: 2.75 / 1,
+                          itemCount: 3,
+                          items: [
+                            Builder(
+                              builder: (BuildContext context) {
+                                return AspectRatio(
+                                  aspectRatio: 2.75 / 1,
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20),
+                                    child: Container(
+                                      color: AppColors.appWhite,
+                                    ),
+                                  ),
+                                );
+                              },
+                            )
+                          ],
+                          onPageChanged: (index, reason) {
+                            controller.sliderIndex.value = index;
+                          },
+                          currentIndex: controller.sliderIndex.value)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 80, horizontal: 30),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                textSkeleton(height: 10, width: Get.width*0.20,vertical: 20),
+                                textSkeleton(height: 15, width: Get.width / 2),
+                                textSkeleton(height: 15, width: Get.width / 2.5),
+                                textSkeleton(height: 10, width: Get.width*0.1,vertical: 10),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                textSkeleton(height: 35, width: 60,radius: 10),
+                                textSkeleton(height: 20, width: 80,vertical: 20),
+                              ],
+                            ),
+
+                          ],
+                        ),
+                        textSkeleton(height: 20, width: 120,vertical: 30),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width,),
+                        textSkeleton(height: 8, width: Get.width/2,),
+                      ],
+                    ),
+                  ),
+
+                ],
+              );
+  }
+
+  Widget textSkeleton(
+      {required double height,
+      required double width,
+      double? vertical,
+      double? horizontal,double?radius}) {
+    return Shimmer.fromColors(
+      baseColor: Color(0xffE6E6E6),
+      highlightColor: AppColors.appGrey.withOpacity(0.5),
+      child: Container(
+        height: height,
+        width: width,
+        margin: EdgeInsets.symmetric(
+            vertical: vertical ?? 5, horizontal: horizontal ?? 5),
+        decoration: BoxDecoration(
+          color: AppColors.appWhite,
+          borderRadius: BorderRadius.circular(radius??0)
+        ),
+      ),
+    );
   }
 
   Widget _updateButton(
