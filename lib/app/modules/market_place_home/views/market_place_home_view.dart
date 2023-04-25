@@ -61,11 +61,13 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                     return _categoryList(4,
                         itemBuilder: (context, index) => SimmerLoading());
                   } else {
-                    var item = controller.categoryList.results!
-                        .where((element) => element.parent == null)
+                    var item ;
+                    if(controller.categoryList!=null)
+                     item = controller.categoryList.results
+                        ?.where((element) => element.parent == null)
                         .toList();
                     return _categoryList(
-                      item.length,
+                      item.length??0,
                       itemBuilder: (context, index) {
                         if (item[index].parent != null) {
                           return SizedBox.shrink();

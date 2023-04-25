@@ -40,7 +40,7 @@ Widget appScaffold({
       FocusManager.instance.primaryFocus?.unfocus();
     },
     child: SafeArea(
-      top: false,
+      top: true,
       bottom: false,
       child: Scaffold(
 

@@ -4,7 +4,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:convert';
 import '../../../../const.dart';
+import '../../../modules/manage_address/controllers/manage_address_controller.dart';
 import '../../../utils/utils.dart';
+import '../../models/add_address.dart';
 import '../../models/server_response/add_to_cart.dart';
 import '../../models/server_response/address_list.dart';
 import '../../models/server_response/adds_list.dart';
@@ -83,11 +85,11 @@ class ApiProvider {
   /// ** Get Method Without Param **
   ///==============================================================================
   Future<Response> getCall(
-    String url,
+    String url,{String? fullUrl}
   ) async {
     String uri = Constants.baseUrl + url;
     final Response response =
-        await _dio.get(uri, options: await _httpHeaders());
+        await _dio.get(fullUrl??uri, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -320,9 +322,9 @@ class ApiProvider {
 //==============================================================================
 // ** Get Address List **
 //==============================================================================
-  Future<Either<Failure, GetAddressList>> getAddressList() async {
+  Future<Either<Failure, GetAddressList>> getAddressList({String ? fullUrl}) async {
     try {
-      Response res = await getCall("/api/profile/address/");
+      Response res = await getCall("/api/profile/address/",fullUrl:fullUrl );
       return Right(GetAddressList.fromJson(res.data));
     } catch (e) {
       handleDioError(e);
@@ -338,9 +340,33 @@ class ApiProvider {
     try {
       Response res = await postCall("/api/order/checkout/", data: {
         "shipping_address": selectedAddressID,
-        "coupon_code": coupon == "" ? "ABC":coupon
+        "coupon_code": coupon == "" ? "ABC" : coupon
       });
       return Right(CheckOut.fromJson(res.data));
+    } catch (e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
+    }
+  }
+
+//==============================================================================
+// ** Add Address **
+//==============================================================================
+  Future<Either<Failure, AddAddressResponse>> addAddress(
+      UpdateAddressArgument data) async {
+    try {
+      Response res = await postCall("/api/profile/address/", data: {
+        "fullname": data.fullName,
+        "house_no": data.houseNo,
+        "address1": data.address1,
+        "zip_code": data.zipCode,
+        "mobile_no": data.mobileNo,
+        "city": data.city,
+        "state": data.state,
+        "country": data.country,
+        "address_type": data.addressType
+      });
+      return Right(AddAddressResponse.fromJson(res.data));
     } catch (e) {
       handleDioError(e);
       return Left(Failure(error: e.toString()));

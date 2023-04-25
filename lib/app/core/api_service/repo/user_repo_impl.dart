@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:mylos_adoption_app/app/core/models/add_address.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/add_to_cart.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/address_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/adds_list.dart';
@@ -8,6 +9,7 @@ import 'package:mylos_adoption_app/app/core/models/server_response/check_out.dar
 import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/product_details.dart';
 
+import '../../../modules/manage_address/controllers/manage_address_controller.dart';
 import '../../models/server_response/error_model.dart';
 import '../network/api_provider.dart';
 import 'user_repo.dart';
@@ -66,14 +68,19 @@ return _apiProvider.cartList(coupon:coupon );
   }
 
   @override
-  Future<Either<Failure, GetAddressList>> getAddressList() {
-    return _apiProvider.getAddressList();
+  Future<Either<Failure, GetAddressList>> getAddressList({String? fullUrl}) {
+    return _apiProvider.getAddressList(fullUrl:fullUrl );
   }
 
 
     @override
   Future<Either<Failure, CheckOut>> cartCheckOut(int selectedAddressID, String? coupon) {
       return _apiProvider.checkOut(selectedAddressID, coupon);
+  }
+
+  @override
+  Future<Either<Failure, AddAddressResponse>> addAddress(UpdateAddressArgument data) {
+    return _apiProvider.addAddress(data);
   }
 
 

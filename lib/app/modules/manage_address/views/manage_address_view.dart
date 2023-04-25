@@ -20,28 +20,53 @@ class ManageAddressView extends GetView<ManageAddressController> {
 
   @override
   Widget build(BuildContext context) {
+
     return appScaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
           centerTitle: true,
           titleText: "Manage Address",
         ),
-        body: ListView(
+        body: Column(
           children: [
-            Obx(() {
-              if (controller.isLoading.isTrue) {
-                return _addressSimmer();
-              } else {
-                var data = controller.addressList.value.results;
-                return ListView.builder(
-                    physics: NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: data?.length,
-                    itemBuilder: (context, i) {
-                      return _addressList(data, i);
-                    });
-              }
-            }),
+            Expanded(
+              child: Obx(() {
+                if (controller.isLoading.isTrue) {
+                  return _addressSimmer();
+                } else {
+                  var data = controller.getAddressList;
+                  return Column(
+                    children: [
+                      Expanded(
+                        child: ScrollbarTheme(
+                          data: ScrollbarThemeData(
+                            trackColor:
+                            MaterialStateProperty.all(AppColors.smokeGray),
+                            thumbColor: MaterialStateProperty.all(AppColors.black),
+                            trackVisibility: MaterialStateProperty.all(true),
+                            radius: Radius.circular(5),
+                          ),
+                          child: Scrollbar(
+                            thumbVisibility: true,
+                            trackVisibility: true,
+                            child: ListView.builder(
+                              controller: controller.scrollController,
+                                itemCount: data.length,
+                                itemBuilder: (context, i) {
+
+                                  return _addressList(context,data, i);
+                                }),
+                          ),
+                        ),
+                      ),
+                if(controller.isMoreLoading.isTrue)
+                _addressSimmer(count: 1)
+                    ],
+                  );
+                  
+                }
+              }),
+            ),
             Padding(
               padding: EdgeInsets.only(
                   top: Get.height * 0.02, bottom: Get.height * 0.02),
@@ -49,7 +74,9 @@ class ManageAddressView extends GetView<ManageAddressController> {
                 alignment: Alignment.center,
                 child: AppButton(
                   "ADD NEW ADDRESS",
-                  onPressed: () {},
+                  onPressed: (){
+                    controller.openBottomSheet(context,false);
+                  },
                   padding: EdgeInsets.symmetric(
                       vertical: Get.height * 0.02,
                       horizontal: Get.width * 0.22),
@@ -60,11 +87,11 @@ class ManageAddressView extends GetView<ManageAddressController> {
         ));
   }
 
-  ListView _addressSimmer() {
+  ListView _addressSimmer({int? count}) {
     return ListView.builder(
         physics: NeverScrollableScrollPhysics(),
         shrinkWrap: true,
-        itemCount: 3,
+        itemCount:count?? 10,
         itemBuilder: (context, i) {
           return Padding(
             padding: const EdgeInsets.all(8.0),
@@ -82,7 +109,27 @@ class ManageAddressView extends GetView<ManageAddressController> {
         });
   }
 
-  Widget _addressList(List<Result>? data, int i) {
+  Widget _addressList(BuildContext context,List<Result>? data, int i) {
+    String icon;
+    String title;
+    switch ( data?[i].addressType) {
+      case "1":
+        icon=AssetsString.home;
+        title="Home";
+        break;
+      case "2":
+        icon=AssetsString.bag;
+        title="Work";
+        break;
+      case "3":
+        icon=AssetsString.bag;
+        title="Other";
+        break;
+      default:
+        icon=AssetsString.home;
+        title="";
+    }
+
     return Obx(
       () => GestureDetector(
           onTap: () {
@@ -128,7 +175,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: DefaultImage(
-                      AssetsString.home,
+                      icon,
                       height: 20,
                       width: 20,
                     ),
@@ -141,7 +188,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           AppText(
-                            "Home",
+                            title,
                             style: inter.get16.w500.black,
                           ),
                           Padding(
@@ -164,16 +211,15 @@ class ManageAddressView extends GetView<ManageAddressController> {
                             ),
                           ),
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.end,
                             children: [
                               AppTextButton(
                                 "EDIT",
-                                onPressed: () {},
+                                onPressed:(){
+                                  controller.openBottomSheet(context,true);
+                                },
                               ),
-                              AppTextButton(
-                                "DELETE",
-                                onPressed: () {},
-                              )
+
                             ],
                           )
                         ],

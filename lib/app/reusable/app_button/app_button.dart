@@ -18,6 +18,7 @@ class AppButton extends StatelessWidget {
   final TextStyle? textStyle;
   final OutlinedBorder? shape;
   final EdgeInsetsGeometry? padding;
+  final Widget? child;
 
   const AppButton(this.title,
       {Key? key,
@@ -28,7 +29,7 @@ class AppButton extends StatelessWidget {
       this.textStyle,
       this.borderColor,
       this.shape,
-      this.padding})
+      this.padding, this.child})
       : super(key: key);
 
   @override
@@ -46,7 +47,7 @@ class AppButton extends StatelessWidget {
             EdgeInsets.symmetric(
                 horizontal: Get.width * 0.09, vertical: Get.height * 0.015),
       ),
-      child: AppText(title, style: textStyle ?? inter.get16.w500.white),
+      child:child?? AppText(title, style: textStyle ?? inter.get16.w500.white),
     );
   }
 }
