@@ -93,6 +93,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
 
             Get.find<SubCategoryController>().address.value =
                 controller.addressArgument[i].selectedAddress ?? "";
+            Get.find<SubCategoryController>().addressID.value = data[i].id ?? 0;
             Get.back();
           },
           child: Padding(

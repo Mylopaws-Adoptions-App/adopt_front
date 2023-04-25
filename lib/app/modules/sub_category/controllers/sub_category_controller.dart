@@ -24,6 +24,7 @@ class SubCategoryController extends GetxController {
   final count = 0.obs;
   final isCoupon = false.obs;
   var  address = "".obs;
+   RxInt addressID = 0.obs;
   RxList<bool> isAdded = <bool>[].obs;
   final RxList<int> quantity = <int>[].obs;
   RxList<int> cartId = <int>[].obs;

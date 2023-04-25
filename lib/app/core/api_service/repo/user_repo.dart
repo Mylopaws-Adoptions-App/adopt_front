@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/check_out.dart';
 
 import '../../models/server_response/add_to_cart.dart';
 import '../../models/server_response/address_list.dart';
@@ -35,6 +36,7 @@ abstract class DcgRepository {
 
   Future<Either<Failure,CartData>> cartList({String? coupon});
   Future<Either<Failure,GetAddressList>> getAddressList();
+  Future<Either<Failure,CheckOut>> cartCheckOut(int selectedAddressID, String? coupon);
 
   Future<void> emptyCart(int id);
 

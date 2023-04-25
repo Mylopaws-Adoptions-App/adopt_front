@@ -10,6 +10,7 @@ import '../../models/server_response/address_list.dart';
 import '../../models/server_response/adds_list.dart';
 import '../../models/server_response/cart_view.dart';
 import '../../models/server_response/category_list.dart';
+import '../../models/server_response/check_out.dart';
 import '../../models/server_response/error_model.dart';
 import '../../models/server_response/productList.dart';
 import '../../models/server_response/product_details.dart';
@@ -33,7 +34,6 @@ String handleDioError(Object? error) {
   }
   return error.toString();
 }
-
 
 class ApiProvider {
   ApiProvider({Dio? dio}) : _dio = dio!;
@@ -309,7 +309,9 @@ class ApiProvider {
 //==============================================================================
   Future<void> deleteCartItem(String cartId) async {
     try {
-      await deleteWithData("/api/order/cart/$cartId/",);
+      await deleteWithData(
+        "/api/order/cart/$cartId/",
+      );
     } catch (e) {
       handleDioError(e);
     }
@@ -322,6 +324,23 @@ class ApiProvider {
     try {
       Response res = await getCall("/api/profile/address/");
       return Right(GetAddressList.fromJson(res.data));
+    } catch (e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
+    }
+  }
+
+//==============================================================================
+// ** Cart Check Out **
+//==============================================================================
+  Future<Either<Failure, CheckOut>> checkOut(
+      int selectedAddressID, String? coupon) async {
+    try {
+      Response res = await postCall("/api/order/checkout/", data: {
+        "shipping_address": selectedAddressID,
+        "coupon_code": coupon == "" ? "ABC":coupon
+      });
+      return Right(CheckOut.fromJson(res.data));
     } catch (e) {
       handleDioError(e);
       return Left(Failure(error: e.toString()));

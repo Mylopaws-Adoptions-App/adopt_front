@@ -28,6 +28,8 @@ Future<void> main() async {
   await Firebase.initializeApp();
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+
   runApp(MyApp(secu: _secu));
 
   const AndroidNotificationChannel channel = AndroidNotificationChannel(

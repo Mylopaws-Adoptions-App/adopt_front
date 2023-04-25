@@ -4,6 +4,7 @@ import 'package:mylos_adoption_app/app/core/models/server_response/address_list.
 import 'package:mylos_adoption_app/app/core/models/server_response/adds_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/cart_view.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/check_out.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/product_details.dart';
 
@@ -68,4 +69,14 @@ return _apiProvider.cartList(coupon:coupon );
   Future<Either<Failure, GetAddressList>> getAddressList() {
     return _apiProvider.getAddressList();
   }
+
+
+    @override
+  Future<Either<Failure, CheckOut>> cartCheckOut(int selectedAddressID, String? coupon) {
+      return _apiProvider.checkOut(selectedAddressID, coupon);
+  }
+
+
+
+
 }

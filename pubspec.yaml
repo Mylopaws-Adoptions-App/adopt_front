@@ -46,6 +46,9 @@ dependencies:
   flutter_spinkit: ^5.1.0
   connectivity_plus: ^3.0.4
 
+  #payment intor
+  paytm: ^3.0.1
+
 dev_dependencies:
   flutter_lints: ^2.0.0
   flutter_native_splash: ^2.2.9

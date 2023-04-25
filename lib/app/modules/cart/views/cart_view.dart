@@ -7,10 +7,12 @@ import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import 'package:mylos_adoption_app/app/utils/utils.dart';
 
+import '../../../core/api_service/repo/user_repo.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_button/app_button.dart';
 import '../../../reusable/global_widget.dart';
 import '../../../routes/app_pages.dart';
+import '../../no_address/views/no_address_view.dart';
 import '../../sub_category/controllers/sub_category_controller.dart';
 import '../controllers/cart_controller.dart';
 
@@ -253,7 +255,7 @@ class CartView extends GetView<SubCategoryController> {
                               ),
                             ),
                             InkWell(
-                                onTap: (){
+                                onTap: () {
                                   Get.toNamed(Routes.MANAGE_ADDRESS);
                                 },
                                 child: _selectButton())
@@ -277,7 +279,28 @@ class CartView extends GetView<SubCategoryController> {
                             alignment: Alignment.center,
                             child: AppButton(
                               "PAY",
-                              onPressed: () {},
+                              onPressed: () async {
+                                if (controller.addressID.value != 0) {
+                                  await UserRepo.getInstance().cartCheckOut(
+                                      controller.addressID.value, coupon).then((value) {
+                                        print(value);
+                                  } );
+                                } else {
+                                  Get.snackbar(
+                                    "Address",
+                                    "Please select address",
+                                    snackPosition: SnackPosition.BOTTOM,
+                                    backgroundColor: AppColors.purple,
+                                    borderRadius: 20,
+                                    margin: EdgeInsets.all(15),
+                                    colorText: Colors.white,
+                                    duration: Duration(seconds: 2),
+                                    isDismissible: true,
+                                    dismissDirection: DismissDirection.horizontal,
+                                    forwardAnimationCurve: Curves.easeOutBack,
+
+                                  );  }
+                              },
                               padding: EdgeInsets.symmetric(
                                   vertical: Get.height * 0.02,
                                   horizontal: Get.width * 0.35),
