@@ -94,7 +94,8 @@ class ManageAddressView extends GetView<ManageAddressController> {
         itemCount:count?? 10,
         itemBuilder: (context, i) {
           return Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: EdgeInsets.symmetric(
+                vertical: Get.height * 0.015, horizontal: Get.width * 0.04),
             child: Shimmer.fromColors(
               baseColor: Color(0xffE6E6E6),
               highlightColor: AppColors.appGrey.withOpacity(0.5),
