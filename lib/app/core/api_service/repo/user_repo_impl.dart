@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:mylos_adoption_app/app/core/models/add_address.dart';
+import 'package:mylos_adoption_app/app/core/models/local/argument_model.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/add_to_cart.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/address_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/adds_list.dart';
@@ -81,6 +82,11 @@ return _apiProvider.cartList(coupon:coupon );
   @override
   Future<Either<Failure, AddAddressResponse>> addAddress(UpdateAddressArgument data) {
     return _apiProvider.addAddress(data);
+  }
+
+  @override
+  Future<Either<Failure, AddAddressResponse>> updateAddress(UpdateAddressArgument data) {
+    return _apiProvider.updateAddress(data);
   }
 
 

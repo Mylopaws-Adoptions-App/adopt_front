@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/assets.dart';
+import 'package:mylos_adoption_app/app/app_theme/string.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/address_list.dart';
 import 'package:mylos_adoption_app/app/reusable/app_button/app_button.dart';
@@ -9,6 +10,7 @@ import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../app_theme/colors.dart';
+import '../../../core/models/local/argument_model.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/generated_scaffold.dart';
 import '../../../reusable/global_widget.dart';
@@ -20,7 +22,6 @@ class ManageAddressView extends GetView<ManageAddressController> {
 
   @override
   Widget build(BuildContext context) {
-
     return appScaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
@@ -38,32 +39,17 @@ class ManageAddressView extends GetView<ManageAddressController> {
                   return Column(
                     children: [
                       Expanded(
-                        child: ScrollbarTheme(
-                          data: ScrollbarThemeData(
-                            trackColor:
-                            MaterialStateProperty.all(AppColors.smokeGray),
-                            thumbColor: MaterialStateProperty.all(AppColors.black),
-                            trackVisibility: MaterialStateProperty.all(true),
-                            radius: Radius.circular(5),
-                          ),
-                          child: Scrollbar(
-                            thumbVisibility: true,
-                            trackVisibility: true,
-                            child: ListView.builder(
-                              controller: controller.scrollController,
-                                itemCount: data.length,
-                                itemBuilder: (context, i) {
-
-                                  return _addressList(context,data, i);
-                                }),
-                          ),
-                        ),
+                        child: ListView.builder(
+                            controller: controller.scrollController,
+                            itemCount: data.length,
+                            itemBuilder: (context, i) {
+                              return _addressList(context, data, i);
+                            }),
                       ),
-                if(controller.isMoreLoading.isTrue)
-                _addressSimmer(count: 1)
+                      if (controller.isMoreLoading.isTrue)
+                        _addressSimmer(count: 1)
                     ],
                   );
-                  
                 }
               }),
             ),
@@ -74,8 +60,8 @@ class ManageAddressView extends GetView<ManageAddressController> {
                 alignment: Alignment.center,
                 child: AppButton(
                   "ADD NEW ADDRESS",
-                  onPressed: (){
-                    controller.openBottomSheet(context,false);
+                  onPressed: () {
+                    controller.openBottomSheet(context, false);
                   },
                   padding: EdgeInsets.symmetric(
                       vertical: Get.height * 0.02,
@@ -91,7 +77,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
     return ListView.builder(
         physics: NeverScrollableScrollPhysics(),
         shrinkWrap: true,
-        itemCount:count?? 10,
+        itemCount: count ?? 10,
         itemBuilder: (context, i) {
           return Padding(
             padding: EdgeInsets.symmetric(
@@ -110,27 +96,28 @@ class ManageAddressView extends GetView<ManageAddressController> {
         });
   }
 
-  Widget _addressList(BuildContext context,List<Result>? data, int i) {
+  Widget _addressList(BuildContext context, List<Result>? data, int i) {
     String icon;
     String title;
-    switch ( data?[i].addressType) {
+    switch (data?[i].addressType) {
       case "1":
-        icon=AssetsString.home;
-        title="Home";
+        icon = AssetsString.home;
+        title = "Home";
         break;
       case "2":
-        icon=AssetsString.bag;
-        title="Work";
+        icon = AssetsString.bag;
+        title = "Work";
         break;
       case "3":
-        icon=AssetsString.bag;
-        title="Other";
+        icon = AssetsString.bag;
+        title = "Other";
         break;
       default:
-        icon=AssetsString.home;
-        title="";
+        icon = AssetsString.home;
+        title = "";
     }
-
+    String address =
+        "${data?[i].houseNo ?? ""}, ${data?[i].address1 ?? ""}, ${data?[i].city ?? ""}, ${data?[i].state ?? ""}, ${data?[i].country ?? ""}, (${data?[i].zipCode ?? ""}). ";
     return Obx(
       () => GestureDetector(
           onTap: () {
@@ -139,8 +126,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
             }
             controller.addressArgument[i].isSelected = true;
 
-            Get.find<SubCategoryController>().address.value =
-                controller.addressArgument[i].selectedAddress ?? "";
+            Get.find<SubCategoryController>().address.value = address ?? "";
             Get.find<SubCategoryController>().addressID.value = data[i].id ?? 0;
             Get.back();
           },
@@ -196,7 +182,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                             padding: EdgeInsets.symmetric(
                                 vertical: Get.height * 0.005),
                             child: AppText(
-                              "${data?[i].houseNo ?? ""}, ${data?[i].address1 ?? ""}, ${data?[i].city ?? ""}, ${data?[i].state ?? ""}, ${data?[i].country ?? ""}, (${data?[i].zipCode ?? ""}). ",
+                              address,
                               textAlign: TextAlign.start,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
@@ -216,11 +202,24 @@ class ManageAddressView extends GetView<ManageAddressController> {
                             children: [
                               AppTextButton(
                                 "EDIT",
-                                onPressed:(){
-                                  controller.openBottomSheet(context,true);
-                                },
-                              ),
+                                onPressed: () {
+                                  controller.openBottomSheet(context, true,
+                                      data: UpdateAddressArgument(
+                                        id:data?[i].id.toString() ?? emptyString,
+                                          fullName: data?[i].fullname ?? emptyString,
+                                          houseNo: data?[i].houseNo ?? emptyString,
+                                          address1: data?[i].address1 ?? emptyString,
+                                          zipCode: data?[i].zipCode ?? emptyString,
+                                          mobileNo: data?[i].mobileNo ?? emptyString,
+                                          city: data?[i].city ?? emptyString,
+                                          state: data?[i].state ?? emptyString,
+                                          country: data?[i].country ?? emptyString,
+                                          addressType:
+                                              data?[i].addressType ?? emptyString));
 
+                                },
+
+                              ),
                             ],
                           )
                         ],

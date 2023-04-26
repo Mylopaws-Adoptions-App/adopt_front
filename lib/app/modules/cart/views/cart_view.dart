@@ -265,10 +265,10 @@ class CartView extends GetView<SubCategoryController> {
                           padding:
                               EdgeInsets.symmetric(vertical: Get.height * 0.02),
                           child: AppText(
-                            controller.address.value,
+                            controller.address.value==""?"Please select the address":controller.address.value,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: inter.get13.w400.lightGrey,
+                            style: controller.address.value==""?inter.get13.w700.purple:inter.get13.w400.lightGrey,
                           ),
                         ),
                         Padding(
@@ -421,6 +421,17 @@ class CartView extends GetView<SubCategoryController> {
           ),
           _updateButton(controller.cartData.value.orderItems![i].quantity, i,
               onMin: () {
+                if (controller.productCount[i] <= 1) {
+                  controller
+                      .deleteCartItem(controller.cartData.value.orderItems![i].id.toString())
+                      .then((value) => controller.getCartList().then((value){
+                    if(controller.cartData.value.orderItems!.isEmpty){
+                      Get.back();
+                    }
+                  }));
+
+                }else{
+
             controller.productCount[i] = controller.productCount[i] - 1;
             controller
                 .updateCartItem(
@@ -431,7 +442,7 @@ class CartView extends GetView<SubCategoryController> {
                     quantity: controller.productCount[i].toString())
                 .then((value) => controller.getCartList().then((value) {
                       controller.getCartList();
-                    }));
+                    }));}
           }, onPlus: () {
             controller.productCount[i] = controller.productCount[i] + 1;
 

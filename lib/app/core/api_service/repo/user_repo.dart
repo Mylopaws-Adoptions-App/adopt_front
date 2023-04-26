@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:mylos_adoption_app/app/core/models/local/argument_model.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/check_out.dart';
 import 'package:mylos_adoption_app/app/modules/manage_address/controllers/manage_address_controller.dart';
 
@@ -38,7 +39,11 @@ abstract class DcgRepository {
 
   Future<Either<Failure,CartData>> cartList({String? coupon});
   Future<Either<Failure,GetAddressList>> getAddressList({String? fullUrl});
+
   Future<Either<Failure,AddAddressResponse>> addAddress(UpdateAddressArgument data);
+
+  Future<Either<Failure,AddAddressResponse>> updateAddress(UpdateAddressArgument data);
+
   Future<Either<Failure,CheckOut>> cartCheckOut(int selectedAddressID, String? coupon);
 
   Future<void> emptyCart(int id);

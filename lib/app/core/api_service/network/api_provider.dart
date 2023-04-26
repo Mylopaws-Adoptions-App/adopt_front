@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:mylos_adoption_app/app/core/models/local/argument_model.dart';
 import 'dart:convert';
 import '../../../../const.dart';
 import '../../../modules/manage_address/controllers/manage_address_controller.dart';
@@ -372,4 +373,30 @@ class ApiProvider {
       return Left(Failure(error: e.toString()));
     }
   }
+
+//==============================================================================
+// ** Update Address **
+//==============================================================================
+
+  Future<Either<Failure, AddAddressResponse>> updateAddress(
+      UpdateAddressArgument data) async {
+    try {
+      Response res = await patchCall("/api/profile/address/${data.id}/", data: {
+        "fullname": data.fullName,
+        "house_no": data.houseNo,
+        "address1": data.address1,
+        "zip_code": data.zipCode,
+        "mobile_no": data.mobileNo,
+        "city": data.city,
+        "state": data.state,
+        "country": data.country,
+        "address_type": data.addressType
+      });
+      return Right(AddAddressResponse.fromJson(res.data));
+    } catch (e) {
+      handleDioError(e);
+      return Left(Failure(error: e.toString()));
+    }
+  }
+
 }

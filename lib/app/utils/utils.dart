@@ -16,26 +16,30 @@ void appPrint(dynamic str) {
 //==============================================================================
 
 errorSnack(String error) {
-  showSnackBar(AppString.error, error, backgroundColor: AppColors.red);
+  showSnackBar(AppString.error, error);
 }
 
 successSnack(String success) {
-  showSnackBar(AppString.success, success, backgroundColor: AppColors.green);
+  showSnackBar(AppString.success, success);
 }
 
 warningSnack(String warning) {
-  showSnackBar(AppString.warning, warning,
-      backgroundColor: AppColors.yellow, textColor: AppColors.black);
+  showSnackBar(AppString.warning, warning);
 }
 
-showSnackBar(String title, String message,
-    {Color? backgroundColor, Color? textColor}) {
+showSnackBar(String title, String message) {
   Get.snackbar(
     title,
     message,
-    backgroundColor: backgroundColor,
     snackPosition: SnackPosition.BOTTOM,
-    colorText: textColor ?? AppColors.white,
+    backgroundColor: AppColors.purple,
+    borderRadius: 20,
+    margin: EdgeInsets.all(15),
+    colorText: Colors.white,
+    duration: Duration(seconds: 2),
+    isDismissible: true,
+    dismissDirection: DismissDirection.horizontal,
+    forwardAnimationCurve: Curves.easeOutBack,
   );
 }
 
