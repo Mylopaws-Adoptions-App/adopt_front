@@ -284,6 +284,7 @@ class CartView extends GetView<SubCategoryController> {
                                   await UserRepo.getInstance().cartCheckOut(
                                       controller.addressID.value, coupon).then((value) {
                                         print(value);
+
                                   } );
                                 } else {
                                   Get.snackbar(

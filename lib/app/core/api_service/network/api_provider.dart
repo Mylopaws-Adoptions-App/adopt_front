@@ -341,7 +341,7 @@ class ApiProvider {
     try {
       Response res = await postCall("/api/order/checkout/", data: {
         "shipping_address": selectedAddressID,
-        "coupon_code": coupon == "" ? "ABC" : coupon
+        "coupon_code": coupon
       });
       return Right(CheckOut.fromJson(res.data));
     } catch (e) {

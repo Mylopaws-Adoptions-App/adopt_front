@@ -47,7 +47,7 @@ dependencies:
   connectivity_plus: ^3.0.4
 
   #payment intor
-  paytm: ^3.0.1
+  paytm_allinonesdk: ^1.2.1
 
 dev_dependencies:
   flutter_lints: ^2.0.0

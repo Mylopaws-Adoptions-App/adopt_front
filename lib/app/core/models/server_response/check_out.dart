@@ -26,11 +26,11 @@ class CheckOut {
   List<Order> order;
 
   factory CheckOut.fromJson(Map<String, dynamic> json) => CheckOut(
-    mrpTotal: json["mrp_total"],
-    discountCouponAmount: json["discount_coupon_amount"],
+    mrpTotal: json["mrp_total"] ?? 0.0,
+    discountCouponAmount: json["discount_coupon_amount"] ?? 0.0,
     patymOrderUid: json["patym_order_uid"],
-    deliveryCost: json["delivery_cost"],
-    payableAmount: json["payable_amount"],
+    deliveryCost: json["delivery_cost"] ?? 0.0,
+    payableAmount: json["payable_amount"] ?? 0.0,
     order: List<Order>.from(json["order"].map((x) => Order.fromJson(x))),
   );
 
@@ -78,7 +78,7 @@ class Order {
   int coupon;
 
   factory Order.fromJson(Map<String, dynamic> json) => Order(
-    id: json["id"],
+    id: json["id"] ?? 0,
     orderDetails: List<OrderDetail>.from(json["order_details"].map((x) => OrderDetail.fromJson(x))),
     shippingAddress: ShippingAddress.fromJson(json["shipping_address"]),
     orderId: json["order_id"],
@@ -90,8 +90,8 @@ class Order {
     orderStatus: json["order_status"],
     orderedDate: DateTime.parse(json["ordered_date"]),
     paymentStatus: json["payment_status"],
-    user: json["user"],
-    coupon: json["coupon"],
+    user: json["user"] ?? 0,
+    coupon: json["coupon"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
@@ -138,7 +138,7 @@ class OrderDetail {
   int seller;
 
   factory OrderDetail.fromJson(Map<String, dynamic> json) => OrderDetail(
-    id: json["id"],
+    id: json["id"] ?? 0,
     user: json["user"],
     product: Product.fromJson(json["product"]),
     productPrice: json["product_price"],
@@ -146,8 +146,8 @@ class OrderDetail {
     orderAmount: json["order_amount"],
     createdAt: DateTime.parse(json["created_at"]),
     updatedAt: DateTime.parse(json["updated_at"]),
-    order: json["order"],
-    seller: json["seller"],
+    order: json["order"] ?? 0,
+    seller: json["seller"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
@@ -206,7 +206,7 @@ class Product {
   int seller;
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
-    id: json["id"],
+    id: json["id"] ?? 0,
     productImages: List<String>.from(json["product_images"].map((x) => x)),
     categoryName: json["category_name"],
     brandName: json["brand_name"],
@@ -215,15 +215,15 @@ class Product {
     name: json["name"],
     description: json["description"],
     price: json["price"],
-    quantity: json["quantity"],
+    quantity: json["quantity"] ?? 0,
     weight: json["weight"],
     staticId: json["static_id"],
     productImg: json["product_img"],
     isDeleted: json["is_deleted"],
-    category: json["category"],
-    weightUnit: json["weight_unit"],
-    brand: json["brand"],
-    seller: json["seller"],
+    category: json["category"] ?? 0,
+    weightUnit: json["weight_unit"] ?? 0,
+    brand: json["brand"] ?? 0,
+    seller: json["seller"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
@@ -280,7 +280,7 @@ class ShippingAddress {
   int user;
 
   factory ShippingAddress.fromJson(Map<String, dynamic> json) => ShippingAddress(
-    id: json["id"],
+    id: json["id"] ?? 0,
     fullname: json["fullname"],
     houseNo: json["house_no"],
     address1: json["address1"],
@@ -291,8 +291,8 @@ class ShippingAddress {
     state: json["state"],
     country: json["country"],
     addressType: json["address_type"],
-    order: json["order"],
-    user: json["user"],
+    order: json["order"] ?? 0 ,
+    user: json["user"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
