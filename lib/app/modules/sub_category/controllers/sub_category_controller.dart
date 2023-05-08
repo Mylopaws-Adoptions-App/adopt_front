@@ -7,8 +7,10 @@ import 'package:mylos_adoption_app/app/core/models/server_response/cart_view.dar
 import 'package:syncfusion_flutter_sliders/sliders.dart';
 
 import '../../../core/api_service/repo/user_repo.dart';
+import '../../../core/models/local/argument_model.dart';
 import '../../../core/models/server_response/add_to_cart.dart';
 import '../../../core/models/server_response/adds_list.dart';
+import '../../../core/models/server_response/productList.dart' as product;
 import '../../../core/models/server_response/productList.dart';
 import '../../../core/models/server_response/product_details.dart';
 import '../../../utils/utils.dart';
@@ -19,12 +21,13 @@ class SubCategoryController extends GetxController {
   var isBanner = false.obs;
   var isCart = false.obs;
   var isProduct = false.obs;
+  var isSearchBar = false.obs;
   RxList<int> productCount = <int>[].obs;
   var cartData = CartData().obs;
   final count = 0.obs;
   final isCoupon = false.obs;
-  var  address = "".obs;
-   RxInt addressID = 0.obs;
+  var address = "".obs;
+  RxInt addressID = 0.obs;
   RxList<bool> isAdded = <bool>[].obs;
   final RxList<int> quantity = <int>[].obs;
   RxList<int> cartId = <int>[].obs;
@@ -33,19 +36,22 @@ class SubCategoryController extends GetxController {
   final sliderIndex = 0.obs;
   final innerSliderIndex = 0.obs;
   var isLoading = false.obs;
+  var allChips = List<ChipData>.empty(growable: true).obs;
+
   ProductDetails productDetails = ProductDetails();
   var selectedValue = 0.obs;
   AddsList addsList = AddsList();
   ProductList productList = ProductList();
+  RxList<product.Result> productResult = <product.Result>[].obs;
   AddToCart cartResponse = AddToCart();
   final TextEditingController searchController = TextEditingController();
   final ScrollController scrollController = ScrollController();
-  final MarketPlaceHomeController marketData =
-      Get.find<MarketPlaceHomeController>();
-  final min = 100.0;
-  final max = 1000.0;
+  final MarketPlaceHomeController marketData = Get.find<MarketPlaceHomeController>();
+  var min = 100.0;
+  var max = 10000.0;
   final textStreamController = StreamController<String>();
-  final currentRange = SfRangeValues(100.0, 1000.0).obs;
+  final currentRange = SfRangeValues(100.0, 10000.0).obs;
+  var filterData = Get.arguments[1][Get.arguments[0]].id;
 
   List<ListedItem> filterOptions = [
     ListedItem(title: "Top Deal", isSelected: false, quantity: '105'),
@@ -61,12 +67,15 @@ class SubCategoryController extends GetxController {
     ListedItem(title: "Munchies", isSelected: false, quantity: '105'),
   ];
 
+  void deleteChip(String id) {
+    allChips.removeWhere((element) => element.id == id);
+  }
+
   @override
   void onInit() {
     super.onInit();
 
-    getCartList()
-        .then((value) => getAddsList().then((value) => getProductList()));
+    getCartList().then((value) => getAddsList().then((value) => getProductList()));
   }
 
   @override
@@ -102,13 +111,38 @@ class SubCategoryController extends GetxController {
     }
   }
 
+  void filterList(String searchQuery) {
+    productResult.value = productList.results?.where((element) => element.categoryName != null).toList() ?? [];
+    if (searchQuery.isNotEmpty) {
+      var data =
+          productResult.retainWhere((result) => result.categoryName!.toLowerCase().contains(searchQuery.toLowerCase()));
+      print(productResult.length);
+      print("data");
+    } else {
+      productResult.clear();
+      productResult.value = productList.results?.where((element) => element.categoryName != null).toList() ?? [];
+    }
+  }
+
+  void priceRange(double? min, double? max) {
+    productResult.value = productList.results?.where((element) => element.price != null).toList() ?? [];
+    if (min != null && max != null) {
+      var data = productResult
+          .retainWhere((result) => double.parse(result.price!) >= min && double.parse(result.price!) <= max);
+      print(productResult.length);
+      print("data");
+    } else {
+      productResult.clear();
+      productResult.value = productList.results?.where((element) => element.price != null).toList() ?? [];
+    }
+  }
+
   Future<void> getProductList() async {
     try {
       isProduct(false);
-      await UserRepo.getInstance()
-          .getProductList(id: Get.arguments[1][Get.arguments[0]].id)
-          .then((response) {
+      await UserRepo.getInstance().getProductList(id: Get.arguments[1][Get.arguments[0]].id).then((response) {
         productList = response!;
+        productResult.value = productList.results?.where((element) => element.categoryName != null).toList() ?? [];
 
         isProduct(true);
       }, onError: (error) {
@@ -155,8 +189,6 @@ class SubCategoryController extends GetxController {
 
           isCart(true);
         });
-
-
       }, onError: (error) {
         isCart(false);
         errorSnack(error);
@@ -175,21 +207,19 @@ class SubCategoryController extends GetxController {
     }
   }
 
-  Future<void> updateCartItem(String cartId,
-      {String? productId, String? quantity}) async {
+  Future<void> updateCartItem(String cartId, {String? productId, String? quantity}) async {
     try {
-      await UserRepo.getInstance()
-          .updateCartItem(cartId, productId: productId, quantity: quantity);
+      await UserRepo.getInstance().updateCartItem(cartId, productId: productId, quantity: quantity);
     } catch (e) {
       errorSnack(e.toString());
     }
   }
 
-  Future<void> deleteCartItem(String cartId,
-      ) async {
+  Future<void> deleteCartItem(
+    String cartId,
+  ) async {
     try {
-      await UserRepo.getInstance()
-          .deleteCartItem(cartId);
+      await UserRepo.getInstance().deleteCartItem(cartId);
     } catch (e) {
       errorSnack(e.toString());
     }

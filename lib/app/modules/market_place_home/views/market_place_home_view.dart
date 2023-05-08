@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/string.dart';
+import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
+import 'package:mylos_adoption_app/app/reusable/global_widget.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import 'package:shimmer/shimmer.dart';
+
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_field/searchField.dart';
 import '../../../routes/app_pages.dart';
-import '../../no_address/views/no_address_view.dart';
 import '../controllers/market_place_home_controller.dart';
 
 class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
@@ -27,65 +29,48 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: W.w6),
-          child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
-            child: Column(
-              children: [
-                SearchField(
-                    controller: controller.searchController,
-                    lableText: "Search for services and pet essentials"),
-
-                // ElevatedButton(
-                //     onPressed: () {
-                //       Get.toNamed(Routes.COUPONS);
-                //     },
-                //     child: Text("Coupons")),
-                // ElevatedButton(
-                //     onPressed: () {
-                //       Get.toNamed(Routes.PAST_ORDERS);
-                //     },
-                //     child: Text("Past Orders")),
-                //
-                // ElevatedButton(
-                //     onPressed: () {
-                //       showDialog(
-                //           context: context,
-                //           builder: (context) =>
-                //               NoAddressView()
-                //
-                //       );
-                //     },
-                //     child: Text("No Address Dialog")),
-                Obx(() {
+          child: Column(
+            children: [
+              SearchField(
+                  controller: controller.searchController,
+                  onChanged: controller.filterList,
+                  prefixIcon: Icon(
+                    Icons.search,
+                    color: Colors.black,
+                  ),
+                  lableText: "Search for services and pet essentials"),
+              Expanded(
+                child: Obx(() {
                   if (controller.isDataLoading.isTrue) {
-                    return _categoryList(4,
-                        itemBuilder: (context, index) => SimmerLoading());
+                    return _categoryList(4, itemBuilder: (context, index) => SimmerLoading());
                   } else {
-                    var item ;
-                    if(controller.categoryList!=null)
-                     item = controller.categoryList.results
-                        ?.where((element) => element.parent == null)
-                        .toList();
-                    return _categoryList(
-                      item.length??0,
-                      itemBuilder: (context, index) {
-                        if (item[index].parent != null) {
-                          return SizedBox.shrink();
-                        } else {
-                          return _marketPlaceBox(index, item);
-                        }
-                      },
-                    );
+                    if (controller.itemList.isNotEmpty) {
+                      return _categoryList(
+                        controller.itemList.length,
+                        itemBuilder: (context, index) {
+                          if (controller.itemList[index].parent != null) {
+                            return SizedBox.shrink();
+                          } else {
+                            return _marketPlaceBox(index, controller.itemList);
+                          }
+                        },
+                      );
+                    } else {
+                      return Center(
+                          child: AppText(
+                        "There are no Search data for now",
+                        style: inter.get12.purple.w600,
+                      ));
+                    }
                   }
-                })
-              ],
-            ),
+                }),
+              )
+            ],
           ),
         ));
   }
 
-  Padding _categoryList(int? itemCount,
-      {required Widget? Function(BuildContext, int) itemBuilder}) {
+  Padding _categoryList(int? itemCount, {required Widget? Function(BuildContext, int) itemBuilder}) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: Get.height * 0.02),
       child: GridView.builder(
@@ -123,31 +108,21 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
           Container(
               height: H.h20,
               width: W.w40,
-              decoration:
-              BoxDecoration(borderRadius: BorderRadius.circular(20)),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
               child: DefaultImage(
                 item[i].categoryImg,
                 borderRadius: BorderRadius.circular(20),
               )),
           Container(
-            decoration: BoxDecoration(
-                color: AppColors.black.withOpacity(0.5),
-                borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(color: AppColors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(20)),
             child: Center(
                 child: Text(
-                  item[i].name ?? emptyString,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w500),
-                )),
+              item[i].name ?? emptyString,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: 'Inter', fontWeight: FontWeight.w500),
+            )),
           ),
-          Align(
-              alignment: Alignment.bottomRight,
-              child:
-              SizedBox(height: 100, child: Image.asset(AssetsString.wive)))
+          Align(alignment: Alignment.bottomRight, child: SizedBox(height: 100, child: Image.asset(AssetsString.wive)))
         ],
       ),
     );

@@ -18,10 +18,10 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
   await auth.verifyPhoneNumber(
       phoneNumber: mobile,
       verificationCompleted: (PhoneAuthCredential credential) async {
-        // await auth.signInWithCredential(credential).then((value) {
-        //   print('Place 1');
-        //   login(mobile, verificationIDRecieved, type, context);
-        // });
+        await auth.signInWithCredential(credential).then((value) {
+          print('Place 1');
+          login(mobile, verificationIDRecieved, type, context);
+        });
       },
       verificationFailed: (FirebaseAuthException exception) {
         print(exception.message);

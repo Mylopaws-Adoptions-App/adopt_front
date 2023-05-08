@@ -13,7 +13,7 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   bool isChecked = false;
-  var mobileController = TextEditingController();
+  var mobileController = TextEditingController(text: "9727409439");
   bool circle = false;
   FirebaseAuth auth = FirebaseAuth.instance;
   String verificationIDRecieved = '';

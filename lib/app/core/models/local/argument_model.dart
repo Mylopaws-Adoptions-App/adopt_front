@@ -13,11 +13,17 @@ class AddressType {
   var isSelected = false.obs;
   int type;
 
-  AddressType(
-      {required this.type,
-        required this.icon,
-        bool isSelected = false,
-        required this.typeText});
+  AddressType({required this.type, required this.icon, bool isSelected = false, required this.typeText});
+}
+
+class ChipData {
+  final String id;
+  final String content;
+  final String? type;
+  final String? queryStartDate;
+  final String? queryEndDate;
+
+  ChipData({required this.id, required this.content, this.type, this.queryStartDate, this.queryEndDate});
 }
 
 class UpdateAddressArgument {

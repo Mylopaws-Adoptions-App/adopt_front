@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
+import 'package:syncfusion_flutter_core/theme.dart';
+import 'package:syncfusion_flutter_sliders/sliders.dart';
+
 import '../../../app_theme/assets.dart';
 import '../../../app_theme/colors.dart';
 import '../../../reusable/app_bar/app_bar.dart';
@@ -8,8 +11,6 @@ import '../../../reusable/app_button/app_button.dart';
 import '../../../reusable/app_icon/custom_icon.dart';
 import '../../../reusable/global_widget.dart';
 import '../controllers/sub_category_controller.dart';
-import 'package:syncfusion_flutter_sliders/sliders.dart';
-import 'package:syncfusion_flutter_core/theme.dart';
 
 class ListedItem {
   final String title;
@@ -17,8 +18,7 @@ class ListedItem {
 
   var isSelected = false.obs;
 
-  ListedItem(
-      {required this.title, bool isSelected = false, required this.quantity}) {
+  ListedItem({required this.title, bool isSelected = false, required this.quantity}) {
     this.isSelected.value = isSelected;
   }
 }
@@ -28,19 +28,23 @@ class FilterView extends GetView<SubCategoryController> {
 
   @override
   Widget build(BuildContext context) {
+    double? min;
+    double? max;
     return Container(
-      decoration: BoxDecoration(
-          color: AppColors.white, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(20)),
       child: Padding(
-        padding: EdgeInsets.symmetric(
-            vertical: Get.height * 0.02, horizontal: Get.width * 0.02),
+        padding: EdgeInsets.symmetric(vertical: Get.height * 0.02, horizontal: Get.width * 0.02),
         child: Wrap(
           children: [
             IntrinsicHeight(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [_title(), _categoryBox(), _rangeSlider(), _button()],
+                children: [
+                  _title(),
+                  _categoryBox(),
+                  _rangeSlider(min, max),
+                ],
               ),
             ),
           ],
@@ -68,11 +72,12 @@ class FilterView extends GetView<SubCategoryController> {
   }
 
   Widget _categoryBox() {
+    var item = controller.marketData.categoryList.results!.where((element) => element.parent != null).toList();
+
+    var selectedItem = item.where((element) => element.parent == controller.filterData).toList();
+    print(selectedItem);
     return Padding(
-      padding: EdgeInsets.only(
-          top: Get.height * 0.1,
-          left: Get.width * 0.01,
-          right: Get.width * 0.01),
+      padding: EdgeInsets.only(top: Get.height * 0.1, left: Get.width * 0.01, right: Get.width * 0.01),
       child: Container(
         height: Get.height * 0.35,
         width: Get.width,
@@ -104,55 +109,55 @@ class FilterView extends GetView<SubCategoryController> {
                   ),
                   child: ScrollbarTheme(
                     data: ScrollbarThemeData(
-                      trackColor:
-                          MaterialStateProperty.all(AppColors.smokeGray),
+                      trackColor: MaterialStateProperty.all(AppColors.smokeGray),
                       thumbColor: MaterialStateProperty.all(AppColors.black),
                       trackVisibility: MaterialStateProperty.all(true),
                       radius: Radius.circular(5),
                     ),
-                    child: Scrollbar(
-                      thumbVisibility: true,
-                      trackVisibility: true,
-                      controller: controller.scrollController,
-                      child: ListView.builder(
-                          controller: controller.scrollController,
-                          itemCount: controller.filterOptions.length,
-                          itemBuilder: (context, int i) {
-                            return Obx(() => GestureDetector(
-                                  onTap: () {
-                                    controller.filterOptions.forEach(
-                                        (element) =>
-                                            element.isSelected.value = false);
-                                    controller.filterOptions[i].isSelected
-                                        .value = true;
-                                  },
-                                  child: Container(
-                                    color: controller
-                                            .filterOptions[i].isSelected.value
-                                        ? AppColors.skyBlue.withOpacity(0.2)
-                                        : AppColors.white,
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: Get.height * 0.006,
-                                          horizontal: Get.width * 0.06),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          AppText(
-                                              controller.filterOptions[i].title,
-                                              style: inter.get16.w400.black),
-                                          AppText(
-                                              controller
-                                                  .filterOptions[i].quantity,
-                                              style: inter.get16.w400.black),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ));
-                          }),
-                    ),
+                    child: selectedItem.isNotEmpty
+                        ? Scrollbar(
+                            thumbVisibility: true,
+                            trackVisibility: true,
+                            controller: controller.scrollController,
+                            child: ListView.builder(
+                                controller: controller.scrollController,
+                                itemCount: selectedItem.length,
+                                itemBuilder: (context, int i) {
+                                  return Obx(() => GestureDetector(
+                                        onTap: () {
+                                          controller.filterOptions
+                                              .forEach((element) => element.isSelected.value = false);
+                                          controller.filterOptions[i].isSelected.value = true;
+                                        },
+                                        child: Container(
+                                          color: controller.filterOptions[i].isSelected.value
+                                              ? AppColors.skyBlue.withOpacity(0.2)
+                                              : AppColors.white,
+                                          child: Padding(
+                                            padding: EdgeInsets.symmetric(
+                                                vertical: Get.height * 0.006, horizontal: Get.width * 0.06),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                AppText(selectedItem[i].name ?? "", style: inter.get16.w400.black),
+                                                // AppText(controller.filterOptions[i].quantity,
+                                                //     style: inter.get16.w400.black),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ));
+                                }),
+                          )
+                        : Padding(
+                            padding: EdgeInsets.symmetric(horizontal: Get.width * 0.15),
+                            child: Center(
+                                child: Text(
+                              "There are no filter category for now please try again latter",
+                              textAlign: TextAlign.center,
+                              style: inter..w800.get10.textColor(AppColors.appGrey),
+                            )),
+                          ),
                   ),
                 ),
               )
@@ -163,13 +168,12 @@ class FilterView extends GetView<SubCategoryController> {
     );
   }
 
-  Widget _rangeSlider() {
+  Widget _rangeSlider(double? min, double? max) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(
-              horizontal: Get.width * 0.08, vertical: Get.height * 0.04),
+          padding: EdgeInsets.symmetric(horizontal: Get.width * 0.08, vertical: Get.height * 0.04),
           child: AppText(
             "Price Range",
             style: inter.get16.w400.black,
@@ -206,17 +210,16 @@ class FilterView extends GetView<SubCategoryController> {
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColors.black, width: 4)),
                   ),
-                  labelFormatterCallback:
-                      (dynamic actualValue, String formattedText) {
-                    return actualValue == 10
-                        ? 'Rs. $formattedText+'
-                        : 'Rs. $formattedText';
+                  labelFormatterCallback: (dynamic actualValue, String formattedText) {
+                    return actualValue == 10 ? 'Rs. $formattedText+' : 'Rs. $formattedText';
                   },
                   tooltipShape: SfPaddleTooltipShape(),
                   min: controller.min,
                   max: controller.max,
                   onChanged: (values) {
                     controller.currentRange.value = values;
+                    min = values.start;
+                    max = values.end;
                   },
                   showLabels: true,
                   enableTooltip: true,
@@ -224,23 +227,21 @@ class FilterView extends GetView<SubCategoryController> {
                 ),
               ),
             )),
+        Padding(
+          padding: EdgeInsets.only(top: Get.height * 0.08, bottom: Get.height * 0.02),
+          child: Align(
+            alignment: Alignment.center,
+            child: AppButton(
+              "Confirm",
+              onPressed: () {
+                controller.priceRange(min, max);
+                Get.back();
+              },
+              padding: EdgeInsets.symmetric(vertical: Get.height * 0.015, horizontal: Get.width * 0.15),
+            ),
+          ),
+        )
       ],
-    );
-  }
-
-  Widget _button() {
-    return Padding(
-      padding:
-          EdgeInsets.only(top: Get.height * 0.08, bottom: Get.height * 0.02),
-      child: Align(
-        alignment: Alignment.center,
-        child: AppButton(
-          "Confirm",
-          onPressed: () {},
-          padding: EdgeInsets.symmetric(
-              vertical: Get.height * 0.015, horizontal: Get.width * 0.15),
-        ),
-      ),
     );
   }
 }
