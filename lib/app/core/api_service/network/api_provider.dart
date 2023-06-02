@@ -53,7 +53,7 @@ class ApiProvider {
     if (token != null) {
       return Options(
         headers: {
-          'Authorization': 'Token 01e95ffa992a114e564c8021c4530b499480e263',
+          'Authorization': 'Token $token',
           'Accept': 'application/json',
         },
       );
@@ -74,11 +74,11 @@ class ApiProvider {
   Future<String> getToken() async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
-    try {
-      token = encrypter.decrypt64(token ?? "", iv: iv);
-    } catch (e) {
-      return Future.value(token);
-    }
+    // try {
+    //   token = encrypter.decrypt64(token ?? "", iv: iv);
+    // } catch (e) {
+    //   return Future.value(token);
+    // }
     return Future.value(token);
   }
 
@@ -116,6 +116,19 @@ class ApiProvider {
   Future<Response<dynamic>> postCall(String url,
       {Map<String, dynamic>? data}) async {
     String uri = Constants.baseUrl + url;
+    Response<dynamic> response = await _dio.post(uri,
+        data: data == null ? FormData() : FormData.fromMap(data),
+        options: await _httpHeaders());
+
+    return response;
+  }
+
+  ///==============================================================================
+  /// ** DEV  Post Method **
+  ///==============================================================================
+  Future<Response<dynamic>> devPostCall(String url,
+      {Map<String, dynamic>? data}) async {
+    String uri = Constants.baseUrlDev + url;
     Response<dynamic> response = await _dio.post(uri,
         data: data == null ? FormData() : FormData.fromMap(data),
         options: await _httpHeaders());
@@ -339,9 +352,16 @@ class ApiProvider {
   Future<Either<Failure, CheckOut>> checkOut(
       int selectedAddressID, String? coupon) async {
     try {
-      Response res = await postCall("/api/order/checkout/", data: {
-        "shipping_address": selectedAddressID,
-        "coupon_code": coupon
+      Response res = await devPostCall("generateTxnToken", data: {
+        "mid":"cPdTTX01741082919677" ,
+        "orderId": coupon,
+        "amount": coupon,
+        "custId": coupon,
+        "key_secret": coupon,
+        "callbackUrl": coupon,
+        "mode": coupon,
+        "website": coupon,
+        "testing": coupon,
       });
       return Right(CheckOut.fromJson(res.data));
     } catch (e) {

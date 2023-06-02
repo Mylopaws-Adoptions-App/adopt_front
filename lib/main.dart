@@ -29,7 +29,6 @@ Future<void> main() async {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-
   runApp(MyApp(secu: _secu));
 
   const AndroidNotificationChannel channel = AndroidNotificationChannel(
@@ -218,10 +217,10 @@ class _MyAppState extends State<MyApp> {
         theme: customTheme,
         initialBinding: InitialBinding(),
         getPages: AppPages.routes,
-        home: !check
+        home: check
             ? TestScreen(
                 type: type,
-                pageIndex: 1,
+                pageIndex: 0,
               )
             : const OnboardingScreen(),
       ),

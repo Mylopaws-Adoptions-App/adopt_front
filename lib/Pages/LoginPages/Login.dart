@@ -4,9 +4,14 @@ import 'package:mylos_adoption_app/Handlers/LoginHandler.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../app/app_theme/typography.dart';
+import '../../app/constants/get_size.dart';
+
 class LoginPage extends StatefulWidget {
   final bool type;
+
   LoginPage({required this.type});
+
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -17,6 +22,7 @@ class _LoginPageState extends State<LoginPage> {
   bool circle = false;
   FirebaseAuth auth = FirebaseAuth.instance;
   String verificationIDRecieved = '';
+
   Color getColor(Set<MaterialState> states) {
     const Set<MaterialState> interactiveStates = <MaterialState>{
       MaterialState.pressed,
@@ -50,17 +56,12 @@ class _LoginPageState extends State<LoginPage> {
                   icon: Icon(Icons.arrow_back)),
             ),
             Positioned(
-              top: MediaQuery.of(context).size.height * (161 / 844),
+              top: H.h27,
               left: (30 / 390) * MediaQuery.of(context).size.width,
               child: widget.type
                   ? Text(
-                      'Get your \nPup/Cat \nAdopted',
-                      style: TextStyle(
-                          color: Color(0xcc000000),
-                          fontSize:
-                              (64 / 390) * MediaQuery.of(context).size.width,
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w700),
+                      'Get your \nPup/Cat Adopted',
+                      style: inter.get40.w700.black,
                     )
                   : Text(
                       'Adopt a\ncute furball',
