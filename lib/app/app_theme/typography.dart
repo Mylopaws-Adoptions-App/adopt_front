@@ -87,6 +87,7 @@ extension TextStyleExtensions on TextStyle {
   TextStyle get get39 => size(39);
 
   TextStyle get get40 => size(40);
+  TextStyle get get48 => size(48);
   TextStyle get get50 => size(50);
 
 //==============================================================================
@@ -158,6 +159,7 @@ extension TextStyleExtensions on TextStyle {
 // ** TextHeight **
 //==============================================================================
   TextStyle textHeight(double v) => copyWith(height: v);
+  TextStyle textDecoration(TextDecoration v) => copyWith(decoration: v);
 
 //==============================================================================
 // **  Custom TextStyle **

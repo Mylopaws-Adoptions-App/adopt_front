@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+import '../../app/constants/app_constants.dart';
 
 class Input extends StatefulWidget {
   PageController controller;
@@ -61,7 +64,7 @@ class _InputState extends State<Input> {
                         curve: Curves.easeIn,
                       );
                     },
-                    icon: Icon(Icons.arrow_back)),
+                    icon: SvgPicture.string(SvgString.back)),
               ),
               Positioned(
                 top: MediaQuery.of(context).size.height * (165 / 844),
@@ -79,8 +82,7 @@ class _InputState extends State<Input> {
                           '${widget.question}',
                           style: TextStyle(
                               color: Color(0xff333333),
-                              fontSize: (40 / 390) *
-                                  MediaQuery.of(context).size.width,
+                              fontSize: (40 / 390) * MediaQuery.of(context).size.width,
                               fontFamily: 'Inter',
                               fontWeight: FontWeight.w600),
                         ),
@@ -90,30 +92,20 @@ class _InputState extends State<Input> {
                         child: Text(
                           '*compulsory',
                           style: TextStyle(
-                              color: Color(0xffB3B3B3),
-                              fontSize: 12,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400),
+                              color: Color(0xffB3B3B3), fontSize: 12, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.only(
-                            top: MediaQuery.of(context).size.height *
-                                (113 / 844)),
+                        padding: EdgeInsets.only(top: MediaQuery.of(context).size.height * (113 / 844)),
                         child: Container(
-                          width:
-                              (300 / 390) * MediaQuery.of(context).size.width,
+                          width: (300 / 390) * MediaQuery.of(context).size.width,
                           child: TextField(
                             maxLength: 50,
                             onChanged: (value) {
                               if (widget.type && widget.id < 5) {
-                                widget.data2['"${widget.id}"'] = {
-                                  '"answer"': '"${inputController.text}"'
-                                };
+                                widget.data2['"${widget.id}"'] = {'"answer"': '"${inputController.text}"'};
                               } else {
-                                widget.data['"${widget.id}"'] = {
-                                  '"answer"': '"${inputController.text}"'
-                                };
+                                widget.data['"${widget.id}"'] = {'"answer"': '"${inputController.text}"'};
                               }
                               setState(() {
                                 if (value != '') {
@@ -141,8 +133,7 @@ class _InputState extends State<Input> {
                                     width: 2.0,
                                   ),
                                 ),
-                                hintText: (widget.data['"${widget.id}"'] !=
-                                        null)
+                                hintText: (widget.data['"${widget.id}"'] != null)
                                     ? widget.data['"${widget.id}"']['"answer"']
                                     : 'Enter'),
                           ),
@@ -150,28 +141,19 @@ class _InputState extends State<Input> {
                       ),
                       Padding(
                         padding: EdgeInsets.only(
-                            top: MediaQuery.of(context).size.height *
-                                (120 / 844),
-                            left:
-                                MediaQuery.of(context).size.width * (20 / 390),
-                            right:
-                                MediaQuery.of(context).size.width * (20 / 390)),
+                            top: MediaQuery.of(context).size.height * (120 / 844),
+                            left: MediaQuery.of(context).size.width * (20 / 390),
+                            right: MediaQuery.of(context).size.width * (20 / 390)),
                         child: SizedBox(
-                          height:
-                              MediaQuery.of(context).size.height * (50 / 844),
-                          width:
-                              MediaQuery.of(context).size.width * (260 / 390),
+                          height: MediaQuery.of(context).size.height * (50 / 844),
+                          width: MediaQuery.of(context).size.width * (260 / 390),
                           child: ElevatedButton(
                             onPressed: () {
                               FocusManager.instance.primaryFocus?.unfocus();
                               // widget.data['${widget.id}'] = inputController.text;
-                              if ((widget.data['"${widget.id}"'] == null ||
-                                      !isbutton) ==
-                                  false) {
+                              if ((widget.data['"${widget.id}"'] == null || !isbutton) == false) {
                                 if (inputController.text != '') {
-                                  widget.data['"${widget.id}"'] = {
-                                    '"answer"': '"${inputController.text}"'
-                                  };
+                                  widget.data['"${widget.id}"'] = {'"answer"': '"${inputController.text}"'};
                                 }
                                 print(widget.data);
                                 widget.controller.nextPage(
@@ -179,13 +161,9 @@ class _InputState extends State<Input> {
                                   curve: Curves.easeIn,
                                 );
                               }
-                              if ((widget.data2['"${widget.id}"'] == null ||
-                                      !isbutton) ==
-                                  false) {
+                              if ((widget.data2['"${widget.id}"'] == null || !isbutton) == false) {
                                 if (inputController.text != '') {
-                                  widget.data2['"${widget.id}"'] = {
-                                    '"answer"': '"${inputController.text}"'
-                                  };
+                                  widget.data2['"${widget.id}"'] = {'"answer"': '"${inputController.text}"'};
                                 }
                                 print(widget.data);
                                 widget.controller.nextPage(
@@ -196,33 +174,22 @@ class _InputState extends State<Input> {
                             },
                             child: Text(
                               'Next',
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontFamily: 'Inter',
-                                  fontWeight: FontWeight.w300),
+                              style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
                             ),
                             style: ButtonStyle(
-                                backgroundColor:
-                                    ((widget.data2['"${widget.id}"'] == null &&
-                                                widget.data['"${widget.id}"'] ==
-                                                    null) ||
-                                            !isbutton)
-                                        ? MaterialStateProperty.all<Color>(
-                                            Color(0xffCCCCCC))
-                                        : MaterialStateProperty.all<Color>(
-                                            Color(0xff691A47)),
+                                backgroundColor: ((widget.data2['"${widget.id}"'] == null &&
+                                            widget.data['"${widget.id}"'] == null) ||
+                                        !isbutton)
+                                    ? MaterialStateProperty.all<Color>(Color(0xffCCCCCC))
+                                    : MaterialStateProperty.all<Color>(Color(0xff691A47)),
                                 // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                                shape: MaterialStateProperty.all<
-                                        RoundedRectangleBorder>(
-                                    RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(6.0)))),
+                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                           ),
                         ),
                       ),
                       SizedBox(
-                        height:
-                            MediaQuery.of(context).size.height * (101 / 844),
+                        height: MediaQuery.of(context).size.height * (101 / 844),
                       )
                     ],
                   ),

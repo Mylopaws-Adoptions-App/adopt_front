@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+import '../../app/constants/app_constants.dart';
 
 class Options extends StatefulWidget {
   String question;
@@ -8,11 +11,7 @@ class Options extends StatefulWidget {
   int id;
 
   Options(
-      {required this.id,
-      required this.question,
-      required this.options,
-      required this.controller,
-      required this.data});
+      {required this.id, required this.question, required this.options, required this.controller, required this.data});
 
   @override
   State<Options> createState() => _OptionsState();
@@ -68,7 +67,7 @@ class _OptionsState extends State<Options> {
                       curve: Curves.easeIn,
                     );
                   },
-                  icon: Icon(Icons.arrow_back)),
+                  icon: SvgPicture.string(SvgString.back)),
             ),
             Positioned(
               top: MediaQuery.of(context).size.height * (165 / 844),
@@ -84,39 +83,28 @@ class _OptionsState extends State<Options> {
                       child: Text(
                         '${widget.question}',
                         style: TextStyle(
-                            color: Color(0xff333333),
-                            fontSize: 40,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w600),
+                            color: Color(0xff333333), fontSize: 40, fontFamily: 'Inter', fontWeight: FontWeight.w600),
                       ),
                     ),
                     Text(
                       '*compulsory',
                       style: TextStyle(
-                          color: Color(0xffB3B3B3),
-                          fontSize: 12,
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w400),
+                          color: Color(0xffB3B3B3), fontSize: 12, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
                         top: MediaQuery.of(context).size.height * (60 / 844),
                       ),
                       child: SizedBox(
-                        height:
-                            MediaQuery.of(context).size.height * (300 / 844),
+                        height: MediaQuery.of(context).size.height * (300 / 844),
                         child: ListView.separated(
-                          physics: widget.options.length < 4
-                              ? NeverScrollableScrollPhysics()
-                              : BouncingScrollPhysics(),
+                          physics: widget.options.length < 4 ? NeverScrollableScrollPhysics() : BouncingScrollPhysics(),
                           itemCount: widget.options.length,
-                          separatorBuilder: (_, __) =>
-                              const SizedBox(height: 20),
+                          separatorBuilder: (_, __) => const SizedBox(height: 20),
                           itemBuilder: (context, index) => GestureDetector(
                             onTap: () {
                               setState(() {
-                                _initialValue =
-                                    widget.options[index].toString();
+                                _initialValue = widget.options[index].toString();
                                 setFalse(is_click);
                                 is_click[index] = true;
                               });
@@ -124,9 +112,7 @@ class _OptionsState extends State<Options> {
                             child: Container(
                               height: 59,
                               decoration: BoxDecoration(
-                                color: is_click[index]
-                                    ? Color(0xff691A47)
-                                    : Colors.white,
+                                color: is_click[index] ? Color(0xff691A47) : Colors.white,
                                 border: Border.all(
                                   width: 2,
                                   color: Color(0xff691A47),
@@ -146,9 +132,7 @@ class _OptionsState extends State<Options> {
                                     child: Text(
                                       '${widget.options[index]}',
                                       style: TextStyle(
-                                          color: is_click[index]
-                                              ? Colors.white
-                                              : Color(0xff333333),
+                                          color: is_click[index] ? Colors.white : Color(0xff333333),
                                           fontSize: 16,
                                           fontFamily: 'Inter',
                                           fontWeight: FontWeight.w400),
@@ -164,8 +148,7 @@ class _OptionsState extends State<Options> {
                     Padding(
                       padding: EdgeInsets.only(
                         top: MediaQuery.of(context).size.height * (84 / 844),
-                        bottom:
-                            MediaQuery.of(context).size.height * (116 / 844),
+                        bottom: MediaQuery.of(context).size.height * (116 / 844),
                         left: (20 / 390) * MediaQuery.of(context).size.width,
                         right: (20 / 390) * MediaQuery.of(context).size.width,
                       ),
@@ -174,9 +157,7 @@ class _OptionsState extends State<Options> {
                         width: MediaQuery.of(context).size.width * (260 / 390),
                         child: ElevatedButton(
                           onPressed: () {
-                            widget.data['"${widget.id}"'] = {
-                              '"answer"': '"$_initialValue"'
-                            };
+                            widget.data['"${widget.id}"'] = {'"answer"': '"$_initialValue"'};
                             // widget.data.add(_initialValue);
                             print(widget.data);
                             widget.controller.nextPage(
@@ -186,19 +167,12 @@ class _OptionsState extends State<Options> {
                           },
                           child: Text(
                             'Next',
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w300),
+                            style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
                           ),
                           style: ButtonStyle(
-                              backgroundColor: MaterialStateProperty.all<Color>(
-                                  Color(0xff691A47)),
-                              shape: MaterialStateProperty.all<
-                                      RoundedRectangleBorder>(
-                                  RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(6.0)))),
+                              backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                              shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                         ),
                       ),
                     )

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
+import '../../app/constants/app_constants.dart';
 import '../../const.dart';
 
 class UpdateOptions extends StatefulWidget {
@@ -44,8 +46,7 @@ class _UpdateOptionsState extends State<UpdateOptions> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
-    var request = http.MultipartRequest(
-        'PATCH', Uri.parse('${Constants.baseUrl}/api/update_question/'));
+    var request = http.MultipartRequest('PATCH', Uri.parse('${Constants.baseUrl}/api/update_question/'));
     request.fields.addAll({'id': '${widget.id}', 'answer': answer});
 
     request.headers.addAll(headers);
@@ -85,7 +86,7 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      icon: Icon(Icons.arrow_back)),
+                      icon: SvgPicture.string(SvgString.back)),
                 ),
                 Positioned(
                   top: MediaQuery.of(context).size.height * (165 / 844),
@@ -98,19 +99,13 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                         child: Text(
                           '${widget.question}',
                           style: TextStyle(
-                              color: Color(0xff333333),
-                              fontSize: 30,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w600),
+                              color: Color(0xff333333), fontSize: 30, fontFamily: 'Inter', fontWeight: FontWeight.w600),
                         ),
                       ),
                       Text(
                         '*compulsory',
                         style: TextStyle(
-                            color: Color(0xffB3B3B3),
-                            fontSize: 12,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400),
+                            color: Color(0xffB3B3B3), fontSize: 12, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                       ),
                     ],
                   ),
@@ -122,9 +117,7 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                   child: SizedBox(
                     height: MediaQuery.of(context).size.height * (300 / 844),
                     child: ListView.separated(
-                      physics: widget.options.length < 4
-                          ? NeverScrollableScrollPhysics()
-                          : null,
+                      physics: widget.options.length < 4 ? NeverScrollableScrollPhysics() : null,
                       itemCount: widget.options.length,
                       separatorBuilder: (_, __) => const SizedBox(height: 20),
                       itemBuilder: (context, index) => Padding(
@@ -132,9 +125,7 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                         child: Container(
                           height: 59,
                           decoration: BoxDecoration(
-                            color: is_click[index]
-                                ? Color(0xff691A47)
-                                : Colors.white,
+                            color: is_click[index] ? Color(0xff691A47) : Colors.white,
                             border: Border.all(
                               width: 2,
                               color: Color(0xff691A47),
@@ -160,9 +151,7 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                                 child: Text(
                                   '${widget.options[index]}',
                                   style: TextStyle(
-                                      color: is_click[index]
-                                          ? Colors.white
-                                          : Color(0xff333333),
+                                      color: is_click[index] ? Colors.white : Color(0xff333333),
                                       fontSize: 16,
                                       fontFamily: 'Inter',
                                       fontWeight: FontWeight.w400),
@@ -188,19 +177,12 @@ class _UpdateOptionsState extends State<UpdateOptions> {
                       },
                       child: Text(
                         'Save',
-                        style: TextStyle(
-                            fontSize: 16,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w300),
+                        style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
                       ),
                       style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all<Color>(
-                              Color(0xff691A47)),
-                          shape:
-                              MaterialStateProperty.all<RoundedRectangleBorder>(
-                                  RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(6.0)))),
+                          backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                     ),
                   ),
                 ),

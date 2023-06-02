@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/LoginPages/Login.dart';
+
+import '../../app/constants/app_constants.dart';
 
 class QuestionFirst extends StatefulWidget {
   final PageController pageController;
@@ -42,7 +45,7 @@ class _QuestionFirstState extends State<QuestionFirst> {
                           curve: Curves.easeIn,
                         );
                       },
-                      icon: Icon(Icons.arrow_back)),
+                      icon: SvgPicture.string(SvgString.back)),
                 ),
                 Positioned(
                   top: MediaQuery.of(context).size.height * (155 / 844),
@@ -50,17 +53,13 @@ class _QuestionFirstState extends State<QuestionFirst> {
                   child: Text(
                     'Are you ?',
                     style: TextStyle(
-                        color: Color(0xff333333),
-                        fontSize: 40,
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w600),
+                        color: Color(0xff333333), fontSize: 40, fontFamily: 'Inter', fontWeight: FontWeight.w600),
                   ),
                 ),
                 Column(
                   children: <Widget>[
                     Padding(
-                      padding: const EdgeInsets.only(
-                          top: 350, left: 45, right: 45, bottom: 20),
+                      padding: const EdgeInsets.only(top: 350, left: 45, right: 45, bottom: 20),
                       child: ListTile(
                         onTap: () {
                           setState(() {
@@ -70,20 +69,14 @@ class _QuestionFirstState extends State<QuestionFirst> {
                             type = true;
                           });
                         },
-                        tileColor:
-                            is_rescurer ? Color(0xff691A47) : Colors.white,
-                        textColor:
-                            is_rescurer ? Colors.white : Color(0xff333333),
+                        tileColor: is_rescurer ? Color(0xff691A47) : Colors.white,
+                        textColor: is_rescurer ? Colors.white : Color(0xff333333),
                         shape: RoundedRectangleBorder(
-                            side:
-                                BorderSide(width: 2, color: Color(0xff691A47)),
+                            side: BorderSide(width: 2, color: Color(0xff691A47)),
                             borderRadius: BorderRadius.circular(8)),
                         title: const Text(
                           'A rescuer',
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400),
+                          style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                         ),
                         leading: Radio(
                           activeColor: Colors.white,
@@ -104,20 +97,14 @@ class _QuestionFirstState extends State<QuestionFirst> {
                             type = false;
                           });
                         },
-                        tileColor:
-                            is_adopter ? Color(0xff691A47) : Colors.white,
-                        textColor:
-                            is_adopter ? Colors.white : Color(0xff333333),
+                        tileColor: is_adopter ? Color(0xff691A47) : Colors.white,
+                        textColor: is_adopter ? Colors.white : Color(0xff333333),
                         shape: RoundedRectangleBorder(
-                            side:
-                                BorderSide(width: 2, color: Color(0xff691A47)),
+                            side: BorderSide(width: 2, color: Color(0xff691A47)),
                             borderRadius: BorderRadius.circular(8)),
                         title: const Text(
                           'An adopter',
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400),
+                          style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                         ),
                         leading: Radio(
                           activeColor: Colors.white,
@@ -138,28 +125,19 @@ class _QuestionFirstState extends State<QuestionFirst> {
                     child: ElevatedButton(
                       onPressed: () async {
                         final storage = new FlutterSecureStorage();
-                        await storage.write(
-                            key: 'type', value: type.toString());
-                        Navigator.push(context,
-                            MaterialPageRoute(builder: (context) {
+                        await storage.write(key: 'type', value: type.toString());
+                        Navigator.push(context, MaterialPageRoute(builder: (context) {
                           return LoginPage(type: type);
                         }));
                       },
                       child: Text(
                         'Next',
-                        style: TextStyle(
-                            fontSize: 16,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w300),
+                        style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
                       ),
                       style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all<Color>(
-                              Color(0xff691A47)),
-                          shape:
-                              MaterialStateProperty.all<RoundedRectangleBorder>(
-                                  RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(6.0)))),
+                          backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                     ),
                   ),
                 ),
