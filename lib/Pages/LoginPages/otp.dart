@@ -6,6 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 // import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Handlers/LoginHandler.dart';
+import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 
 import '../../app/constants/app_constants.dart';
 
@@ -131,7 +132,7 @@ class _OtpPageState extends State<OtpPage> {
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.CENTER,
             timeInSecForIosWeb: 1,
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.purple,
             textColor: Colors.white,
             fontSize: 16.0);
         // Navigator.pushReplacement(context, MaterialPageRoute(builder: (

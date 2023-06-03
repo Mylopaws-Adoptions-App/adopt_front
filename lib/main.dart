@@ -1,3 +1,4 @@
+import 'package:connectivity_wrapper/connectivity_wrapper.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
 
 import 'app/app_theme/meterial_theme.dart';
+import 'app/reusable/connectinWrapper/wrapper.dart';
 import 'app/routes/app_pages.dart';
 import 'app/utils/initial_bindings.dart';
 import 'const.dart';
@@ -210,19 +212,26 @@ class _MyAppState extends State<MyApp> {
         BlocProvider(create: (context) => AnimalProfileBloc()..add(LoadAnimalProfile())),
         BlocProvider(create: (context) => OwnerProfileBloc()..add(LoadOwnerProfile()))
       ],
-      child: GetMaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Mylopaws',
-        navigatorKey: widget.navigatorKey,
-        theme: customTheme,
-        initialBinding: InitialBinding(),
-        getPages: AppPages.routes,
-        home: check
-            ? TestScreen(
-                type: type,
-                pageIndex: 0,
-              )
-            : const OnboardingScreen(),
+      child: ConnectivityAppWrapper(
+        app: GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Mylopaws',
+          navigatorKey: widget.navigatorKey,
+          theme: customTheme,
+          initialBinding: InitialBinding(),
+          getPages: AppPages.routes,
+          builder: (buildContext, widget) {
+            return connectionWrapper(
+              widget: widget,
+            );
+          },
+          home: check
+              ? TestScreen(
+                  type: type,
+                  pageIndex: 0,
+                )
+              : const OnboardingScreen(),
+        ),
       ),
     );
   }
