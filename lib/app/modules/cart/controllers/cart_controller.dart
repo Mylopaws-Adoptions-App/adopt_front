@@ -5,9 +5,9 @@ import '../../../core/api_service/repo/user_repo.dart';
 import '../../../utils/utils.dart';
 
 class CartController extends GetxController {
-
   var cartData = CartData().obs;
-var isCart =false.obs;
+  var isCart = false.obs;
+  var result = "".obs;
   @override
   void onInit() {
     super.onInit();
@@ -23,6 +23,7 @@ var isCart =false.obs;
   void onClose() {
     super.onClose();
   }
+
   Future<void> getCartList() async {
     try {
       await UserRepo.getInstance().cartList().then((response) {
@@ -30,8 +31,6 @@ var isCart =false.obs;
           isCart(false);
         }, (r) {
           cartData.value = r;
-
-
         });
 
         isCart(true);
@@ -44,5 +43,4 @@ var isCart =false.obs;
       errorSnack(e.toString());
     }
   }
-
 }
