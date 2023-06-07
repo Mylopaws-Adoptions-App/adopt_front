@@ -1,6 +1,8 @@
+import 'package:connectivity_wrapper/connectivity_wrapper.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -11,7 +13,9 @@ import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart'
 import 'package:mylos_adoption_app/Bloc/owner_profile/owner_profile_bloc.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
+
 import 'app/app_theme/meterial_theme.dart';
+import 'app/reusable/connectinWrapper/wrapper.dart';
 import 'app/routes/app_pages.dart';
 import 'app/utils/initial_bindings.dart';
 import 'const.dart';
@@ -23,6 +27,11 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 Future<void> main() async {
+  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    statusBarColor: Colors.white,
+    statusBarIconBrightness: Brightness.dark, // For Android (dark icons)
+    statusBarBrightness: Brightness.light, // For iOS (dark icons)
+  ));
   FlutterSecureStorage _secu = FlutterSecureStorage();
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
@@ -37,12 +46,10 @@ Future<void> main() async {
     importance: Importance.max,
   );
 
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
   await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(channel);
 
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -119,8 +126,7 @@ class _MyAppState extends State<MyApp> {
   Future<void> setupInteractedMessage() async {
     // Get any messages which caused the application to open from
     // a terminated state.
-    RemoteMessage? initialMessage =
-        await FirebaseMessaging.instance.getInitialMessage();
+    RemoteMessage? initialMessage = await FirebaseMessaging.instance.getInitialMessage();
 
     // If the message also contains a data property with a "type" of "chat",
     // navigate to a chat screen
@@ -154,8 +160,7 @@ class _MyAppState extends State<MyApp> {
     print('notif key');
     print(notif);
     var headers = {'Authorization': 'token $token'};
-    var request = http.MultipartRequest(
-        'PATCH', Uri.parse('${Constants.baseUrl}/api/profile/'));
+    var request = http.MultipartRequest('PATCH', Uri.parse('${Constants.baseUrl}/api/profile/'));
     request.fields.addAll({'reg_token': '$notif'});
 
     request.headers.addAll(headers);
@@ -198,31 +203,35 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    precacheImage(
-        const AssetImage("images/OnboardingScreenFirstGraphic.png"), context);
+    precacheImage(const AssetImage("images/OnboardingScreenFirstGraphic.png"), context);
     precacheImage(const AssetImage("images/login_paw.png"), context);
     precacheImage(const AssetImage("images/or.png"), context);
     precacheImage(const AssetImage("images/otp_background.png"), context);
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-            create: (context) => AnimalProfileBloc()..add(LoadAnimalProfile())),
-        BlocProvider(
-            create: (context) => OwnerProfileBloc()..add(LoadOwnerProfile()))
+        BlocProvider(create: (context) => AnimalProfileBloc()..add(LoadAnimalProfile())),
+        BlocProvider(create: (context) => OwnerProfileBloc()..add(LoadOwnerProfile()))
       ],
-      child: GetMaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Mylopaws',
-        navigatorKey: widget.navigatorKey,
-        theme: customTheme,
-        initialBinding: InitialBinding(),
-        getPages: AppPages.routes,
-        home: check
-            ? TestScreen(
-                type: type,
-                pageIndex: 0,
-              )
-            : const OnboardingScreen(),
+      child: ConnectivityAppWrapper(
+        app: GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Mylopaws',
+          navigatorKey: widget.navigatorKey,
+          theme: customTheme,
+          initialBinding: InitialBinding(),
+          getPages: AppPages.routes,
+          builder: (buildContext, widget) {
+            return connectionWrapper(
+              widget: widget,
+            );
+          },
+          home: check
+              ? TestScreen(
+                  type: type,
+                  pageIndex: 0,
+                )
+              : const OnboardingScreen(),
+        ),
       ),
     );
   }

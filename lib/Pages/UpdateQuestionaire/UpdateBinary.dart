@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
+import '../../app/constants/app_constants.dart';
 import '../../const.dart';
 
 class UpdateBinary extends StatefulWidget {
@@ -11,11 +13,7 @@ class UpdateBinary extends StatefulWidget {
   int id;
   int? petid;
   bool ispet;
-  UpdateBinary(
-      {required this.id,
-      required this.question,
-      this.petid,
-      required this.ispet});
+  UpdateBinary({required this.id, required this.question, this.petid, required this.ispet});
   @override
   State<UpdateBinary> createState() => _UpdateBinaryState();
 }
@@ -68,7 +66,7 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      icon: Icon(Icons.arrow_back)),
+                      icon: SvgPicture.string(SvgString.back)),
                 ),
                 Positioned(
                   top: MediaQuery.of(context).size.height * (165 / 844),
@@ -81,19 +79,13 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                         child: Text(
                           '${widget.question}',
                           style: TextStyle(
-                              color: Color(0xff333333),
-                              fontSize: 30,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w600),
+                              color: Color(0xff333333), fontSize: 30, fontFamily: 'Inter', fontWeight: FontWeight.w600),
                         ),
                       ),
                       Text(
                         '*compulsory',
                         style: TextStyle(
-                            color: Color(0xffB3B3B3),
-                            fontSize: 12,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400),
+                            color: Color(0xffB3B3B3), fontSize: 12, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                       ),
                     ],
                   ),
@@ -103,21 +95,16 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                   child: Column(
                     children: <Widget>[
                       Padding(
-                        padding: const EdgeInsets.only(
-                            top: 350, left: 45, right: 45, bottom: 20),
+                        padding: const EdgeInsets.only(top: 350, left: 45, right: 45, bottom: 20),
                         child: ListTile(
                           tileColor: is_yes ? Color(0xff691A47) : Colors.white,
                           textColor: is_yes ? Colors.white : Color(0xff333333),
                           shape: RoundedRectangleBorder(
-                              side: BorderSide(
-                                  width: 2, color: Color(0xff691A47)),
+                              side: BorderSide(width: 2, color: Color(0xff691A47)),
                               borderRadius: BorderRadius.circular(8)),
                           title: const Text(
                             'Yes',
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400),
+                            style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                           ),
                           leading: Radio(
                             activeColor: Colors.white,
@@ -139,15 +126,11 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                           tileColor: is_no ? Color(0xff691A47) : Colors.white,
                           textColor: is_no ? Colors.white : Color(0xff333333),
                           shape: RoundedRectangleBorder(
-                              side: BorderSide(
-                                  width: 2, color: Color(0xff691A47)),
+                              side: BorderSide(width: 2, color: Color(0xff691A47)),
                               borderRadius: BorderRadius.circular(8)),
                           title: const Text(
                             'No',
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400),
+                            style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                           ),
                           leading: Radio(
                             activeColor: Colors.white,
@@ -180,19 +163,12 @@ class _UpdateBinaryState extends State<UpdateBinary> {
                       },
                       child: Text(
                         'Save',
-                        style: TextStyle(
-                            fontSize: 16,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w300),
+                        style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
                       ),
                       style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all<Color>(
-                              Color(0xff691A47)),
-                          shape:
-                              MaterialStateProperty.all<RoundedRectangleBorder>(
-                                  RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(6.0)))),
+                          backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                     ),
                   ),
                 ),

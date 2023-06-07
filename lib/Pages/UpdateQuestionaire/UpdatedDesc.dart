@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
+import '../../app/constants/app_constants.dart';
 import '../../const.dart';
 
 class UpdatedDescriptive extends StatefulWidget {
@@ -11,11 +13,7 @@ class UpdatedDescriptive extends StatefulWidget {
   int id;
   int petid;
   String hint;
-  UpdatedDescriptive(
-      {required this.id,
-      required this.question,
-      required this.petid,
-      required this.hint});
+  UpdatedDescriptive({required this.id, required this.question, required this.petid, required this.hint});
   @override
   State<UpdatedDescriptive> createState() => _UpdatedDescriptiveState();
 }
@@ -27,10 +25,8 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
-    var request = http.MultipartRequest(
-        'PATCH',
-        Uri.parse(
-            "${Constants.baseUrl}/api/update_question_pet/${widget.petid}/"));
+    var request =
+        http.MultipartRequest('PATCH', Uri.parse("${Constants.baseUrl}/api/update_question_pet/${widget.petid}/"));
     request.fields.addAll({'id': '${widget.id}', 'answer': answer});
 
     request.headers.addAll(headers);
@@ -65,7 +61,7 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    icon: Icon(Icons.arrow_back)),
+                    icon: SvgPicture.string(SvgString.back)),
               ),
               Positioned(
                 top: MediaQuery.of(context).size.height * (165 / 844),
@@ -75,10 +71,7 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
                   child: Text(
                     '${widget.question}',
                     style: TextStyle(
-                        color: Color(0xff333333),
-                        fontSize: 32,
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w600),
+                        color: Color(0xff333333), fontSize: 32, fontFamily: 'Inter', fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
@@ -109,8 +102,7 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
                               ),
                             ),
                             hintText: widget.hint,
-                            hintStyle: TextStyle(
-                                color: Color(0xff999999), fontSize: 12))),
+                            hintStyle: TextStyle(color: Color(0xff999999), fontSize: 12))),
                   )),
               Positioned(
                 top: MediaQuery.of(context).size.height * (678 / 844),
@@ -129,19 +121,13 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
                     },
                     child: Text(
                       'Save',
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w300),
+                      style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
                     ),
                     style: ButtonStyle(
-                        backgroundColor:
-                            MaterialStateProperty.all<Color>(Color(0xff691A47)),
+                        backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
                         // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                        shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
-                                RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(6.0)))),
+                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                   ),
                 ),
               ),

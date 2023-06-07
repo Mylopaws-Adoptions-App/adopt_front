@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+import '../../app/constants/app_constants.dart';
 
 class Descriptive extends StatefulWidget {
   String question;
@@ -8,11 +11,7 @@ class Descriptive extends StatefulWidget {
   var data;
   int id;
 
-  Descriptive(
-      {required this.id,
-      required this.question,
-      required this.controller,
-      required this.data});
+  Descriptive({required this.id, required this.question, required this.controller, required this.data});
 
   @override
   State<Descriptive> createState() => _DescriptiveState();
@@ -57,7 +56,7 @@ class _DescriptiveState extends State<Descriptive> {
                         curve: Curves.easeIn,
                       );
                     },
-                    icon: Icon(Icons.arrow_back)),
+                    icon: SvgPicture.string(SvgString.back)),
               ),
               Positioned(
                 top: MediaQuery.of(context).size.height * (165 / 844),
@@ -75,24 +74,18 @@ class _DescriptiveState extends State<Descriptive> {
                           '${widget.question}',
                           style: TextStyle(
                               color: Color(0xff333333),
-                              fontSize: (40 / 390) *
-                                  MediaQuery.of(context).size.width,
+                              fontSize: (40 / 390) * MediaQuery.of(context).size.width,
                               fontFamily: 'Inter',
                               fontWeight: FontWeight.w600),
                         ),
                       ),
-                      SizedBox(
-                          height:
-                              MediaQuery.of(context).size.height * (60 / 844)),
+                      SizedBox(height: MediaQuery.of(context).size.height * (60 / 844)),
                       Container(
                         width: (300 / 390) * MediaQuery.of(context).size.width,
-                        height:
-                            (250 / 844) * MediaQuery.of(context).size.height,
+                        height: (250 / 844) * MediaQuery.of(context).size.height,
                         child: TextField(
                             onChanged: (value) {
-                              widget.data['"${widget.id}"'] = {
-                                '"answer"': '"${descController.text}"'
-                              };
+                              widget.data['"${widget.id}"'] = {'"answer"': '"${descController.text}"'};
                               setState(() {
                                 if (value != '') {
                                   isbutton = true;
@@ -121,31 +114,22 @@ class _DescriptiveState extends State<Descriptive> {
                                 hintText: widget.data['"${widget.id}"'] != null
                                     ? widget.data['"${widget.id}"']['"answer"']
                                     : 'Anything you would like to write ...',
-                                hintStyle: TextStyle(
-                                    color: Color(0xff999999), fontSize: 12))),
+                                hintStyle: TextStyle(color: Color(0xff999999), fontSize: 12))),
                       ),
                       Padding(
                         padding: EdgeInsets.only(
-                            top:
-                                MediaQuery.of(context).size.height * (40 / 844),
-                            left:
-                                (20 / 390) * MediaQuery.of(context).size.width),
+                            top: MediaQuery.of(context).size.height * (40 / 844),
+                            left: (20 / 390) * MediaQuery.of(context).size.width),
                         child: SizedBox(
-                          height:
-                              MediaQuery.of(context).size.height * (50 / 844),
-                          width:
-                              MediaQuery.of(context).size.width * (260 / 390),
+                          height: MediaQuery.of(context).size.height * (50 / 844),
+                          width: MediaQuery.of(context).size.width * (260 / 390),
                           child: ElevatedButton(
                             onPressed: () {
                               FocusManager.instance.primaryFocus?.unfocus();
                               // widget.data['${widget.id}'] = descController.text;
-                              if ((widget.data['"${widget.id}"'] == null ||
-                                      !isbutton) ==
-                                  false) {
+                              if ((widget.data['"${widget.id}"'] == null || !isbutton) == false) {
                                 if (descController.text != '') {
-                                  widget.data['"${widget.id}"'] = {
-                                    '"answer"': '"${descController.text}"'
-                                  };
+                                  widget.data['"${widget.id}"'] = {'"answer"': '"${descController.text}"'};
                                 }
                                 print(widget.data);
                                 widget.controller.nextPage(
@@ -156,31 +140,19 @@ class _DescriptiveState extends State<Descriptive> {
                             },
                             child: Text(
                               'Next',
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontFamily: 'Inter',
-                                  fontWeight: FontWeight.w300),
+                              style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
                             ),
                             style: ButtonStyle(
-                                backgroundColor:
-                                    (widget.data['"${widget.id}"'] == null ||
-                                            !isbutton)
-                                        ? MaterialStateProperty.all<Color>(
-                                            Color(0xffCCCCCC))
-                                        : MaterialStateProperty.all<Color>(
-                                            Color(0xff691A47)),
+                                backgroundColor: (widget.data['"${widget.id}"'] == null || !isbutton)
+                                    ? MaterialStateProperty.all<Color>(Color(0xffCCCCCC))
+                                    : MaterialStateProperty.all<Color>(Color(0xff691A47)),
                                 // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                                shape: MaterialStateProperty.all<
-                                        RoundedRectangleBorder>(
-                                    RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(6.0)))),
+                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                           ),
                         ),
                       ),
-                      SizedBox(
-                          height:
-                              MediaQuery.of(context).size.height * (100 / 844))
+                      SizedBox(height: MediaQuery.of(context).size.height * (100 / 844))
                     ],
                   ),
                 ),

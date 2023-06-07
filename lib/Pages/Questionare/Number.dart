@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+import '../../app/constants/app_constants.dart';
 
 class Number extends StatefulWidget {
   PageController controller;
@@ -61,7 +64,7 @@ class _NumberState extends State<Number> {
                         curve: Curves.easeIn,
                       );
                     },
-                    icon: Icon(Icons.arrow_back)),
+                    icon: SvgPicture.string(SvgString.back)),
               ),
               Positioned(
                 top: MediaQuery.of(context).size.height * (165 / 844),
@@ -78,35 +81,23 @@ class _NumberState extends State<Number> {
                         child: Text(
                           '${widget.question}',
                           style: TextStyle(
-                              color: Color(0xff333333),
-                              fontSize: 40,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w600),
+                              color: Color(0xff333333), fontSize: 40, fontFamily: 'Inter', fontWeight: FontWeight.w600),
                         ),
                       ),
                       Text(
                         '*compulsory',
                         style: TextStyle(
-                            color: Color(0xffB3B3B3),
-                            fontSize: 12,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400),
+                            color: Color(0xffB3B3B3), fontSize: 12, fontFamily: 'Inter', fontWeight: FontWeight.w400),
                       ),
-                      SizedBox(
-                          height:
-                              MediaQuery.of(context).size.height * (113 / 844)),
+                      SizedBox(height: MediaQuery.of(context).size.height * (113 / 844)),
                       Container(
                         width: (300 / 390) * MediaQuery.of(context).size.width,
                         child: TextField(
                           onChanged: (value) {
                             if (widget.type && widget.id < 5) {
-                              widget.data2['"${widget.id}"'] = {
-                                '"answer"': '"${numberController.text}"'
-                              };
+                              widget.data2['"${widget.id}"'] = {'"answer"': '"${numberController.text}"'};
                             } else {
-                              widget.data['"${widget.id}"'] = {
-                                '"answer"': '"${numberController.text}"'
-                              };
+                              widget.data['"${widget.id}"'] = {'"answer"': '"${numberController.text}"'};
                             }
                             setState(() {
                               if (value != '') {
@@ -141,28 +132,19 @@ class _NumberState extends State<Number> {
                       ),
                       Padding(
                         padding: EdgeInsets.only(
-                            top: MediaQuery.of(context).size.height *
-                                (120 / 844),
-                            left:
-                                MediaQuery.of(context).size.width * (20 / 390),
-                            right:
-                                MediaQuery.of(context).size.width * (20 / 390)),
+                            top: MediaQuery.of(context).size.height * (120 / 844),
+                            left: MediaQuery.of(context).size.width * (20 / 390),
+                            right: MediaQuery.of(context).size.width * (20 / 390)),
                         child: SizedBox(
-                          height:
-                              MediaQuery.of(context).size.height * (50 / 844),
-                          width:
-                              MediaQuery.of(context).size.width * (260 / 390),
+                          height: MediaQuery.of(context).size.height * (50 / 844),
+                          width: MediaQuery.of(context).size.width * (260 / 390),
                           child: ElevatedButton(
                             onPressed: () {
                               FocusManager.instance.primaryFocus?.unfocus();
                               // widget.data['${widget.id}'] = numberController.text;
-                              if ((widget.data['"${widget.id}"'] == null ||
-                                      !isbutton) ==
-                                  false) {
+                              if ((widget.data['"${widget.id}"'] == null || !isbutton) == false) {
                                 if (numberController.text != '') {
-                                  widget.data['"${widget.id}"'] = {
-                                    '"answer"': '"${numberController.text}"'
-                                  };
+                                  widget.data['"${widget.id}"'] = {'"answer"': '"${numberController.text}"'};
                                 }
                                 print(widget.data);
                                 widget.controller.nextPage(
@@ -170,13 +152,9 @@ class _NumberState extends State<Number> {
                                   curve: Curves.easeIn,
                                 );
                               }
-                              if ((widget.data2['"${widget.id}"'] == null ||
-                                      !isbutton) ==
-                                  false) {
+                              if ((widget.data2['"${widget.id}"'] == null || !isbutton) == false) {
                                 if (numberController.text != '') {
-                                  widget.data2['"${widget.id}"'] = {
-                                    '"answer"': '"${numberController.text}"'
-                                  };
+                                  widget.data2['"${widget.id}"'] = {'"answer"': '"${numberController.text}"'};
                                 }
                                 print(widget.data);
                                 widget.controller.nextPage(
@@ -187,33 +165,21 @@ class _NumberState extends State<Number> {
                             },
                             child: Text(
                               'Next',
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontFamily: 'Inter',
-                                  fontWeight: FontWeight.w300),
+                              style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w300),
                             ),
                             style: ButtonStyle(
-                                backgroundColor:
-                                    ((widget.data2['"${widget.id}"'] == null &&
-                                                widget.data['"${widget.id}"'] ==
-                                                    null) ||
-                                            !isbutton)
-                                        ? MaterialStateProperty.all<Color>(
-                                            Color(0xffCCCCCC))
-                                        : MaterialStateProperty.all<Color>(
-                                            Color(0xff691A47)),
+                                backgroundColor: ((widget.data2['"${widget.id}"'] == null &&
+                                            widget.data['"${widget.id}"'] == null) ||
+                                        !isbutton)
+                                    ? MaterialStateProperty.all<Color>(Color(0xffCCCCCC))
+                                    : MaterialStateProperty.all<Color>(Color(0xff691A47)),
                                 // backgroundColor: MaterialStateProperty.all<Color>(Color(0xff691A47)),
-                                shape: MaterialStateProperty.all<
-                                        RoundedRectangleBorder>(
-                                    RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(6.0)))),
+                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
                           ),
                         ),
                       ),
-                      SizedBox(
-                          height:
-                              MediaQuery.of(context).size.height * (101 / 844))
+                      SizedBox(height: MediaQuery.of(context).size.height * (101 / 844))
                     ],
                   ),
                 ),

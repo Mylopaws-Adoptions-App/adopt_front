@@ -1,12 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 // import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Handlers/LoginHandler.dart';
-import 'package:mylos_adoption_app/Handlers/RegisterHandler.dart';
-import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
+import 'package:mylos_adoption_app/app/app_theme/colors.dart';
+
+import '../../app/constants/app_constants.dart';
 
 class OtpPage extends StatefulWidget {
   String id;
@@ -48,7 +50,7 @@ class _OtpPageState extends State<OtpPage> {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  icon: Icon(Icons.arrow_back)),
+                  icon: SvgPicture.string(SvgString.back)),
             ),
             Positioned(
               top: MediaQuery.of(context).size.height * (148 / 844),
@@ -66,10 +68,7 @@ class _OtpPageState extends State<OtpPage> {
               left: (115 / 390) * MediaQuery.of(context).size.width,
               child: Text(
                 widget.mobile,
-                style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                    color: Color(0x80000000)),
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: Color(0x80000000)),
               ),
             ),
             Positioned(
@@ -122,8 +121,7 @@ class _OtpPageState extends State<OtpPage> {
     // if(auth.authStateChanges())
     print('here in auth');
     print(auth.authStateChanges());
-    PhoneAuthCredential credential =
-        PhoneAuthProvider.credential(verificationId: widget.id, smsCode: otp);
+    PhoneAuthCredential credential = PhoneAuthProvider.credential(verificationId: widget.id, smsCode: otp);
 
     try {
       await auth.signInWithCredential(credential).then((value) async {
@@ -134,7 +132,7 @@ class _OtpPageState extends State<OtpPage> {
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.CENTER,
             timeInSecForIosWeb: 1,
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.purple,
             textColor: Colors.white,
             fontSize: 16.0);
         // Navigator.pushReplacement(context, MaterialPageRoute(builder: (

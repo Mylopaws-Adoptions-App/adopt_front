@@ -2,13 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Pages/Screens/editdetails.dart';
 import 'package:mylos_adoption_app/Pages/Screens/petdetails.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:http/http.dart' as http;
-import 'package:url_launcher/url_launcher_string.dart';
-import 'package:whatsapp_unilink/whatsapp_unilink.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../const.dart';
 import '../OnoardingScreen.dart';
 
@@ -26,8 +24,7 @@ class _Page4AdopterState extends State<Page4Adopter> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: 'token');
     var headers = {'Authorization': 'token $token'};
-    var request = http.MultipartRequest(
-        'GET', Uri.parse('${Constants.baseUrl}/api/profile/'));
+    var request = http.MultipartRequest('GET', Uri.parse('${Constants.baseUrl}/api/profile/'));
 
     request.headers.addAll(headers);
 
@@ -75,14 +72,13 @@ class _Page4AdopterState extends State<Page4Adopter> {
                         child: Image.network(
                           "${details[0]['photo'][0]['path']}",
                           width: MediaQuery.of(context).size.width,
+                          fit: BoxFit.cover,
                           loadingBuilder: (context, child, loadingProgress) {
                             if (loadingProgress == null) return child;
                             return Center(
                               child: CircularProgressIndicator(
-                                value: loadingProgress.expectedTotalBytes !=
-                                        null
-                                    ? loadingProgress.cumulativeBytesLoaded /
-                                        loadingProgress.expectedTotalBytes!
+                                value: loadingProgress.expectedTotalBytes != null
+                                    ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
                                     : null,
                               ),
                             );
@@ -93,35 +89,25 @@ class _Page4AdopterState extends State<Page4Adopter> {
                         padding: const EdgeInsets.all(20.0),
                         child: Text(
                           "${details[0]["name"]}, ${details[0]["age"]}",
-                          style: TextStyle(
-                              fontFamily: "Inter",
-                              fontWeight: FontWeight.w500,
-                              fontSize: 20),
+                          style: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w500, fontSize: 20),
                         ),
                       ),
                       InkWell(
                         onTap: (() {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    UserDetails(details, true)),
+                            MaterialPageRoute(builder: (context) => UserDetails(details, true)),
                           );
                         }),
                         child: SizedBox(
                           height: 29,
-                          width: 85,
+                          width: 90,
                           child: Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                                color: Color(0xff691A47)),
+                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: Color(0xff691A47)),
                             child: Center(
                                 child: Text(
                               "Edit Details",
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400),
+                              style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w400),
                             )),
                           ),
                         ),
@@ -150,13 +136,11 @@ class _Page4AdopterState extends State<Page4Adopter> {
                       //   ),
                       // ),
                       Padding(
-                        padding: const EdgeInsets.only(
-                            top: 40.0, left: 30, right: 30),
+                        padding: const EdgeInsets.only(top: 40.0, left: 30, right: 30),
                         child: InkWell(
                           onTap: () async {
-                            var whatsappUrl =
-                                "whatsapp://send?phone=+919036608453" +
-                                    "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaws services')}";
+                            var whatsappUrl = "whatsapp://send?phone=+919036608453" +
+                                "&text=${Uri.encodeComponent('Hi, I would like to enquire about Mylopaws services')}";
                             try {
                               launch(whatsappUrl);
                             } catch (e) {
@@ -169,62 +153,47 @@ class _Page4AdopterState extends State<Page4Adopter> {
                             children: [
                               Text(
                                 'Contact Us',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 16),
+                                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
                               ),
-                              Padding(
-                                  padding: const EdgeInsets.only(left: 195.0),
-                                  child: Icon(Icons.arrow_forward_ios))
+                              Padding(padding: const EdgeInsets.only(left: 195.0), child: Icon(Icons.arrow_forward_ios))
                             ],
                           ),
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(
-                            top: 50.0, left: 30, right: 30),
+                        padding: const EdgeInsets.only(top: 50.0, left: 30, right: 30),
                         child: InkWell(
                           onTap: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
-                                  builder: (context) => PetDetails(details)),
+                              MaterialPageRoute(builder: (context) => PetDetails(details)),
                             );
                           },
                           child: Row(
                             children: [
                               Text(
                                 'Edit Pet Details',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 16),
+                                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
                               ),
-                              Padding(
-                                  padding: const EdgeInsets.only(left: 165.0),
-                                  child: Icon(Icons.arrow_forward_ios))
+                              Padding(padding: const EdgeInsets.only(left: 165.0), child: Icon(Icons.arrow_forward_ios))
                             ],
                           ),
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(
-                            top: 60.0, left: 30, right: 30),
+                        padding: const EdgeInsets.only(top: 60.0, left: 30, right: 30),
                         child: InkWell(
                           onTap: (() async {
                             final storage = new FlutterSecureStorage();
                             await storage.deleteAll();
                             Navigator.pushAndRemoveUntil(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => OnboardingScreen()),
-                                (route) => false);
+                                context, MaterialPageRoute(builder: (context) => OnboardingScreen()), (route) => false);
                           }),
                           child: Row(
                             children: [
                               Text(
                                 'Logout',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 16,
-                                    color: Color(0xffFF0000)),
+                                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: Color(0xffFF0000)),
                               ),
                               Padding(
                                   padding: const EdgeInsets.only(left: 215.0),
