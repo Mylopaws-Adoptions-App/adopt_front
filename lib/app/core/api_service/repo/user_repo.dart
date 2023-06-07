@@ -9,6 +9,7 @@ import '../../models/server_response/address_list.dart';
 import '../../models/server_response/adds_list.dart';
 import '../../models/server_response/cart_view.dart';
 import '../../models/server_response/category_list.dart';
+import '../../models/server_response/create_order.dart';
 import '../../models/server_response/error_model.dart';
 import '../../models/server_response/productList.dart';
 import '../../models/server_response/product_details.dart';
@@ -44,7 +45,9 @@ abstract class DcgRepository {
 
   Future<Either<Failure,AddAddressResponse>> updateAddress(UpdateAddressArgument data);
 
-  Future<Either<Failure,CheckOut>> cartCheckOut(int selectedAddressID, String? coupon);
+  Future<Either<Failure,CheckOut>> cartCheckOut(String orderId, String txnAmount);
+
+  Future<Either<Failure,CreateOrder>> createOrder(int selectedAddressID, String? coupon);
 
   Future<void> emptyCart(int id);
 

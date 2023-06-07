@@ -265,10 +265,14 @@ class CartView extends GetView<SubCategoryController> {
                           padding:
                               EdgeInsets.symmetric(vertical: Get.height * 0.02),
                           child: AppText(
-                            controller.address.value==""?"Please select the address":controller.address.value,
+                            controller.address.value == ""
+                                ? "Please select the address"
+                                : controller.address.value,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: controller.address.value==""?inter.get13.w700.purple:inter.get13.w400.lightGrey,
+                            style: controller.address.value == ""
+                                ? inter.get13.w700.purple
+                                : inter.get13.w400.lightGrey,
                           ),
                         ),
                         Padding(
@@ -281,11 +285,26 @@ class CartView extends GetView<SubCategoryController> {
                               "PAY",
                               onPressed: () async {
                                 if (controller.addressID.value != 0) {
-                                  await UserRepo.getInstance().cartCheckOut(
-                                      controller.addressID.value, coupon).then((value) {
-                                        print(value);
-
-                                  } );
+                                  await UserRepo.getInstance()
+                                      .createOrder(
+                                          controller.addressID.value, coupon)
+                                      .then((value) async {
+                                    value.fold((l) {}, (r) {
+                                      controller.orderdata = r;
+                                      controller.update();
+                                    });
+                                    await UserRepo.getInstance()
+                                        .cartCheckOut(
+                                            controller
+                                                    .orderdata?.patymOrderUid ??
+                                                "",
+                                            controller.orderdata?.payableAmount
+                                                    .toString() ??
+                                                "")
+                                        .then((value) {
+                                      print(value);
+                                    });
+                                  });
                                 } else {
                                   Get.snackbar(
                                     "Address",
@@ -297,10 +316,11 @@ class CartView extends GetView<SubCategoryController> {
                                     colorText: Colors.white,
                                     duration: Duration(seconds: 2),
                                     isDismissible: true,
-                                    dismissDirection: DismissDirection.horizontal,
+                                    dismissDirection:
+                                        DismissDirection.horizontal,
                                     forwardAnimationCurve: Curves.easeOutBack,
-
-                                  );  }
+                                  );
+                                }
                               },
                               padding: EdgeInsets.symmetric(
                                   vertical: Get.height * 0.02,
@@ -422,28 +442,28 @@ class CartView extends GetView<SubCategoryController> {
           ),
           _updateButton(controller.cartData.value.orderItems![i].quantity, i,
               onMin: () {
-                if (controller.productCount[i] <= 1) {
-                  controller
-                      .deleteCartItem(controller.cartData.value.orderItems![i].id.toString())
-                      .then((value) => controller.getCartList().then((value){
-                    if(controller.cartData.value.orderItems!.isEmpty){
-                      Get.back();
-                    }
-                  }));
-
-                }else{
-
-            controller.productCount[i] = controller.productCount[i] - 1;
-            controller
-                .updateCartItem(
-                    controller.cartData.value.orderItems![i].id.toString(),
-                    productId: controller
-                        .cartData.value.orderItems![i].product?.id
-                        .toString(),
-                    quantity: controller.productCount[i].toString())
-                .then((value) => controller.getCartList().then((value) {
-                      controller.getCartList();
-                    }));}
+            if (controller.productCount[i] <= 1) {
+              controller
+                  .deleteCartItem(
+                      controller.cartData.value.orderItems![i].id.toString())
+                  .then((value) => controller.getCartList().then((value) {
+                        if (controller.cartData.value.orderItems!.isEmpty) {
+                          Get.back();
+                        }
+                      }));
+            } else {
+              controller.productCount[i] = controller.productCount[i] - 1;
+              controller
+                  .updateCartItem(
+                      controller.cartData.value.orderItems![i].id.toString(),
+                      productId: controller
+                          .cartData.value.orderItems![i].product?.id
+                          .toString(),
+                      quantity: controller.productCount[i].toString())
+                  .then((value) => controller.getCartList().then((value) {
+                        controller.getCartList();
+                      }));
+            }
           }, onPlus: () {
             controller.productCount[i] = controller.productCount[i] + 1;
 

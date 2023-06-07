@@ -7,6 +7,7 @@ import 'package:mylos_adoption_app/app/core/models/server_response/adds_list.dar
 import 'package:mylos_adoption_app/app/core/models/server_response/cart_view.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/check_out.dart';
+import 'package:mylos_adoption_app/app/core/models/server_response/create_order.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/product_details.dart';
 
@@ -75,8 +76,8 @@ return _apiProvider.cartList(coupon:coupon );
 
 
     @override
-  Future<Either<Failure, CheckOut>> cartCheckOut(int selectedAddressID, String? coupon) {
-      return _apiProvider.checkOut(selectedAddressID, coupon);
+  Future<Either<Failure, CheckOut>> cartCheckOut(String orderId, String amount) {
+      return _apiProvider.checkOut(orderId, amount,);
   }
 
   @override
@@ -87,6 +88,11 @@ return _apiProvider.cartList(coupon:coupon );
   @override
   Future<Either<Failure, AddAddressResponse>> updateAddress(UpdateAddressArgument data) {
     return _apiProvider.updateAddress(data);
+  }
+
+  @override
+  Future<Either<Failure, CreateOrder>> createOrder(int selectedAddressID, String? coupon) {
+    return _apiProvider.createOrderAndID(selectedAddressID, coupon,);
   }
 
 
