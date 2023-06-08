@@ -249,33 +249,48 @@ class CartView extends GetView<SubCategoryController> {
                                   await UserRepo.getInstance()
                                       .createOrder(controller.addressID.value, coupon)
                                       .then((value) async {
-                                    value.fold((l) {}, (r) {
+                                    value.fold((l) {}, (r) async {
                                       controller.orderdata = r;
                                       controller.update();
-                                    });
-                                    await UserRepo.getInstance()
-                                        .cartCheckOut(controller.orderdata?.patymOrderUid ?? "",
-                                            controller.orderdata?.payableAmount.toString() ?? "")
-                                        .then((value) {
-                                      appPrint(value);
-                                      // mid
-                                      var response = AllInOneSdk.startTransaction(
-                                          "TcNWbO81765014543279",
-                                          controller.orderdata?.patymOrderUid ?? "",
-                                          controller.orderdata!.payableAmount.toString(),
-                                          "txnToken",
-                                          "https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=${controller.orderdata?.patymOrderUid ?? ""}",
-                                          true,
-                                          true);
-                                      response.then((value) {
-                                        controller.result.value = value.toString();
-                                      }).catchError((onError) {
-                                        if (onError is PlatformException) {
-                                          controller.result.value =
-                                              onError.message ?? "" + " \n  " + onError.details.toString();
-                                        } else {
-                                          controller.result.value = onError.toString();
-                                        }
+                                      await UserRepo.getInstance()
+                                          .cartCheckOut(controller.orderdata?.patymOrderUid ?? "",
+                                              controller.orderdata?.payableAmount.toString() ?? "")
+                                          .then((value) {
+                                        value.fold((l) {
+                                          showSnackBar(
+                                            "failed",
+                                            "something want to wrong",
+                                          );
+                                        }, (r) {
+                                          var response = AllInOneSdk.startTransaction(
+                                              "TcNWbO81765014543279",
+                                              controller.orderdata?.patymOrderUid ?? "",
+                                              controller.orderdata!.payableAmount.toString(),
+                                              r.body?.txnToken ?? "",
+                                              "https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=${controller.orderdata?.patymOrderUid ?? ""}",
+                                              true,
+                                              true);
+
+                                          response.then((value) {
+                                            controller.result.value = value.toString();
+                                          }).catchError((onError) {
+                                            if (onError is PlatformException) {
+                                              showSnackBar(
+                                                "Payment Failed",
+                                                onError.message.toString(),
+                                              );
+                                              controller.result.value =
+                                                  onError.message ?? "" + " \n  " + onError.details.toString();
+                                            } else {
+                                              controller.result.value = onError.toString();
+                                              showSnackBar(
+                                                "Payment Failed",
+                                                onError.toString(),
+                                              );
+                                            }
+                                          });
+                                        });
+                                        // mid
                                       });
                                     });
                                   });

@@ -1,7 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:mylos_adoption_app/app/core/models/local/argument_model.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/check_out.dart';
-import 'package:mylos_adoption_app/app/modules/manage_address/controllers/manage_address_controller.dart';
 
 import '../../models/add_address.dart';
 import '../../models/server_response/add_to_cart.dart';
@@ -32,27 +31,26 @@ abstract class DcgRepository {
 
   Future<AddsList?> getAddsList();
 
-  Future<ProductList?> getProductList( {int id});
+  Future<ProductList?> getProductList({int id});
 
   Future<ProductDetails?> getProductDetails(int id);
 
-  Future<Either<Failure,AddToCart?>>  addToCart(int id,int quantity);
+  Future<Either<Failure, AddToCart?>> addToCart(int id, int quantity);
 
-  Future<Either<Failure,CartData>> cartList({String? coupon});
-  Future<Either<Failure,GetAddressList>> getAddressList({String? fullUrl});
+  Future<Either<Failure, CartData>> cartList({String? coupon});
+  Future<Either<Failure, GetAddressList>> getAddressList({String? fullUrl});
 
-  Future<Either<Failure,AddAddressResponse>> addAddress(UpdateAddressArgument data);
+  Future<Either<Failure, AddAddressResponse>> addAddress(UpdateAddressArgument data);
 
-  Future<Either<Failure,AddAddressResponse>> updateAddress(UpdateAddressArgument data);
+  Future<Either<Failure, AddAddressResponse>> updateAddress(UpdateAddressArgument data);
 
-  Future<Either<Failure,CheckOut>> cartCheckOut(String orderId, String txnAmount);
+  Future<Either<Failure, CheckOutModel>> cartCheckOut(String orderId, String txnAmount);
 
-  Future<Either<Failure,CreateOrder>> createOrder(int selectedAddressID, String? coupon);
+  Future<Either<Failure, CreateOrder>> createOrder(int selectedAddressID, String? coupon);
 
   Future<void> emptyCart(int id);
 
-  Future<void> updateCartItem(String cartId,
-      {String? productId, String? quantity});
+  Future<void> updateCartItem(String cartId, {String? productId, String? quantity});
 
   Future<void> deleteCartItem(String cartId);
 }

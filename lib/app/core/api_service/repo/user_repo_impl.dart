@@ -11,7 +11,6 @@ import 'package:mylos_adoption_app/app/core/models/server_response/create_order.
 import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/product_details.dart';
 
-import '../../../modules/manage_address/controllers/manage_address_controller.dart';
 import '../../models/server_response/error_model.dart';
 import '../network/api_provider.dart';
 import 'user_repo.dart';
@@ -76,7 +75,7 @@ return _apiProvider.cartList(coupon:coupon );
 
 
     @override
-  Future<Either<Failure, CheckOut>> cartCheckOut(String orderId, String amount) {
+  Future<Either<Failure, CheckOutModel>> cartCheckOut(String orderId, String amount) {
       return _apiProvider.checkOut(orderId, amount,);
   }
 
