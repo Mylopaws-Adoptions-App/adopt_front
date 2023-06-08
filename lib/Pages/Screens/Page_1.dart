@@ -4,7 +4,6 @@ import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
@@ -40,8 +39,7 @@ class _Page1State extends State<Page1> {
     var headers = {'Authorization': 'token $token'};
     print('in page 1');
     print(token);
-    var request = http.MultipartRequest(
-        'POST', Uri.parse('${Constants.baseUrl}/api/swipe/add_pet/$id/'));
+    var request = http.MultipartRequest('POST', Uri.parse('${Constants.baseUrl}/api/swipe/add_pet/$id/'));
     request.fields.addAll({
       'type': type,
     });
@@ -174,8 +172,7 @@ class _Page1State extends State<Page1> {
                               topLeft: Radius.circular(40.0),
                               topRight: Radius.circular(40.0),
                             )),
-                            builder: (context) => StatefulBuilder(
-                                builder: (context, StateSetter setModalState) {
+                            builder: (context) => StatefulBuilder(builder: (context, StateSetter setModalState) {
                               return SingleChildScrollView(
                                 child: Container(
                                   padding: EdgeInsets.all(25.0),
@@ -186,26 +183,16 @@ class _Page1State extends State<Page1> {
                                         topRight: Radius.circular(40.0),
                                       )),
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
                                     children: [
                                       Stack(children: [
                                         SizedBox(
-                                          height: MediaQuery.of(context)
-                                              .size
-                                              .height,
-                                          width:
-                                              MediaQuery.of(context).size.width,
+                                          height: MediaQuery.of(context).size.height,
+                                          width: MediaQuery.of(context).size.width,
                                         ),
                                         Positioned(
-                                            top: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
-                                                (80 / 844),
-                                            left: (10 / 390) *
-                                                MediaQuery.of(context)
-                                                    .size
-                                                    .width,
+                                            top: MediaQuery.of(context).size.height * (80 / 844),
+                                            left: (10 / 390) * MediaQuery.of(context).size.width,
                                             child: Text(
                                               'Want to change ?',
                                               style: TextStyle(
@@ -214,14 +201,8 @@ class _Page1State extends State<Page1> {
                                               ),
                                             )),
                                         Positioned(
-                                            top: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
-                                                (120 / 844),
-                                            left: (10 / 390) *
-                                                MediaQuery.of(context)
-                                                    .size
-                                                    .width,
+                                            top: MediaQuery.of(context).size.height * (120 / 844),
+                                            left: (10 / 390) * MediaQuery.of(context).size.width,
                                             child: Text(
                                               'you can change your selection any time',
                                               style: TextStyle(
@@ -231,12 +212,8 @@ class _Page1State extends State<Page1> {
                                               ),
                                             )),
                                         Positioned(
-                                          top: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              (30 / 844),
-                                          left: (300 / 390) *
-                                              MediaQuery.of(context).size.width,
+                                          top: MediaQuery.of(context).size.height * (30 / 844),
+                                          left: (300 / 390) * MediaQuery.of(context).size.width,
                                           child: IconButton(
                                               onPressed: () {
                                                 Navigator.pop(context);
@@ -244,39 +221,24 @@ class _Page1State extends State<Page1> {
                                               icon: Icon(Icons.close)),
                                         ),
                                         Positioned(
-                                          top: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              (170 / 844),
-                                          left: (1 / 390) *
-                                              MediaQuery.of(context).size.width,
+                                          top: MediaQuery.of(context).size.height * (170 / 844),
+                                          left: (1 / 390) * MediaQuery.of(context).size.width,
                                           child: Column(
                                             children: <Widget>[
                                               Container(
                                                 height: 60,
-                                                width: MediaQuery.of(context)
-                                                        .size
-                                                        .width -
-                                                    50,
+                                                width: MediaQuery.of(context).size.width - 50,
                                                 decoration: BoxDecoration(
-                                                    color: !_isDog
-                                                        ? Color(0xff691A47)
-                                                        : Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
-                                                    border: Border.all(
-                                                        width: 2,
-                                                        color:
-                                                            Color(0xff691A47))),
+                                                    color: !_isDog ? Color(0xff691A47) : Colors.white,
+                                                    borderRadius: BorderRadius.circular(8),
+                                                    border: Border.all(width: 2, color: Color(0xff691A47))),
                                                 child: Row(
                                                   children: [
                                                     Radio(
                                                       activeColor: Colors.white,
                                                       value: Animal.CAT,
                                                       groupValue: _animal,
-                                                      onChanged:
-                                                          (Animal? value) {
+                                                      onChanged: (Animal? value) {
                                                         // print(cards);
                                                         setState(() {
                                                           cards.clear();
@@ -295,14 +257,10 @@ class _Page1State extends State<Page1> {
                                                     Text(
                                                       "Cat",
                                                       style: TextStyle(
-                                                          color: !_isDog
-                                                              ? Colors.white
-                                                              : Color(
-                                                                  0xff333333),
+                                                          color: !_isDog ? Colors.white : Color(0xff333333),
                                                           fontSize: 16,
                                                           fontFamily: 'Inter',
-                                                          fontWeight:
-                                                              FontWeight.w400),
+                                                          fontWeight: FontWeight.w400),
                                                     ),
                                                   ],
                                                 ),
@@ -312,29 +270,18 @@ class _Page1State extends State<Page1> {
                                               ),
                                               Container(
                                                 height: 60,
-                                                width: MediaQuery.of(context)
-                                                        .size
-                                                        .width -
-                                                    50,
+                                                width: MediaQuery.of(context).size.width - 50,
                                                 decoration: BoxDecoration(
-                                                    color: _isDog
-                                                        ? Color(0xff691A47)
-                                                        : Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
-                                                    border: Border.all(
-                                                        width: 2,
-                                                        color:
-                                                            Color(0xff691A47))),
+                                                    color: _isDog ? Color(0xff691A47) : Colors.white,
+                                                    borderRadius: BorderRadius.circular(8),
+                                                    border: Border.all(width: 2, color: Color(0xff691A47))),
                                                 child: Row(
                                                   children: [
                                                     Radio(
                                                       activeColor: Colors.white,
                                                       value: Animal.DOG,
                                                       groupValue: _animal,
-                                                      onChanged:
-                                                          (Animal? value) {
+                                                      onChanged: (Animal? value) {
                                                         // print(cards);
                                                         setState(() {
                                                           cards.clear();
@@ -351,14 +298,10 @@ class _Page1State extends State<Page1> {
                                                     Text(
                                                       "Dog",
                                                       style: TextStyle(
-                                                          color: _isDog
-                                                              ? Colors.white
-                                                              : Color(
-                                                                  0xff333333),
+                                                          color: _isDog ? Colors.white : Color(0xff333333),
                                                           fontSize: 16,
                                                           fontFamily: 'Inter',
-                                                          fontWeight:
-                                                              FontWeight.w400),
+                                                          fontWeight: FontWeight.w400),
                                                     ),
                                                   ],
                                                 ),
@@ -385,10 +328,9 @@ class _Page1State extends State<Page1> {
                       child: AppinioSwiper(
                         cards: cards,
                         controller: swiperController,
-                        onSwipe: (int index,
-                            AppinioSwiperDirection direction) async {
+                        onSwipe: (int index, AppinioSwiperDirection direction) async {
                           bool a = await handleSwipe();
-                          if(a){
+                          if (a) {
                             if (direction == AppinioSwiperDirection.right) {
                               print("RIGHT SWIPED");
                               print(index);
@@ -398,12 +340,10 @@ class _Page1State extends State<Page1> {
                               checkmatch(ids[index], "Disliked");
                               print("LEFT SWIPED");
                             }
-                          }
-                          else{
+                          } else {
                             swiperController.unswipe();
                           }
                           // print("LENGTH ------> " + cards.length.toString());
-
                         },
                       ),
                     ),
