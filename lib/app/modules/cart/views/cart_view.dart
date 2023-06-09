@@ -421,13 +421,16 @@ class CartView extends GetView<SubCategoryController> {
           ),
           _updateButton(controller.cartData.value.orderItems![i].quantity, i, onMin: () {
             if (controller.productCount[i] <= 1) {
+              controller. isAdded[i] = false;
               controller
                   .deleteCartItem(controller.cartData.value.orderItems![i].id.toString())
-                  .then((value) => controller.getCartList().then((value) {
-                        if (controller.cartData.value.orderItems!.isEmpty) {
-                          Get.back();
-                        }
-                      }));
+                  .then((value) async => await UserRepo.getInstance().cartList().then((value){
+                   value.fold((l) {
+                     controller. isCart(false);
+                     Get.back();
+
+                   }, (r) {});
+              }));
             } else {
               controller.productCount[i] = controller.productCount[i] - 1;
               controller
