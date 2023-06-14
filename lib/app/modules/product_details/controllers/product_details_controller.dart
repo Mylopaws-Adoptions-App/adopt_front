@@ -32,6 +32,7 @@ class ProductDetailsController extends GetxController {
   var count = 1.obs;
   var isUpdate = false.obs;
   var cartId = 0.obs;
+  RxInt? index;
 
 
   @override
@@ -41,6 +42,8 @@ class ProductDetailsController extends GetxController {
     getProductDetails(productArgument.value.id??0);
     isUpdate.value =productArgument.value.isAdded!;
     count.value =productArgument.value.quantity!;
+    index?.value =productArgument.value.index??0;
+
   }
 
   @override

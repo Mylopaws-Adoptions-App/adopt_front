@@ -315,7 +315,7 @@ class ApiProvider {
 //==============================================================================
 // ** Get Address List **
 //==============================================================================
-  Future<Either<Failure, GetAddressList>> getAddressList({String? fullUrl}) async {
+  Future <Either<Failure, GetAddressList>> getAddressList({String? fullUrl}) async {
     try {
       Response res = await getCall("/api/profile/address/", fullUrl: fullUrl);
       return Right(GetAddressList.fromJson(res.data));

@@ -27,7 +27,7 @@ class SubCategory extends GetView<SubCategoryController> {
   @override
   Widget build(BuildContext context) {
     final double itemHeight = (Get.height - kToolbarHeight - 24) / 2.2;
-    final double itemWidth = Get.width / 2;
+    final double itemWidth = Get.width / 2.25;
 
     var item = controller.marketData.categoryList.results!.where((element) => element.parent != null).toList();
 
@@ -144,12 +144,13 @@ class SubCategory extends GetView<SubCategoryController> {
   Widget _productList(double itemWidth, double itemHeight) {
     return Obx(() {
       if (controller.isProduct.isTrue) {
-        for (int i = 0; i <= controller.productResult.length; i++) {
-          controller.isAdded.add(false);
-          controller.productCount.add(1);
-          controller.cartId.add(0);
-        }
-
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          for (int i = 0; i <= controller.productResult.length; i++) {
+            controller.isAdded.add(false);
+            controller.productCount.add(1);
+            controller.cartId.add(0);
+          }
+        });
         return controller.productResult.length == 0
             ? Container(
                 height: Get.height / 2,
@@ -300,18 +301,7 @@ class SubCategory extends GetView<SubCategoryController> {
     return Container(
       height: H.h20,
       width: W.w40,
-      decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(
-            color: AppColors.skyGrey,
-            width: 1,
-          ),
-          right: BorderSide(
-            color: AppColors.skyGrey,
-            width: 1,
-          ),
-        ),
-      ),
+      decoration: BoxDecoration(border: Border.all(color: AppColors.skyGrey, width: 1)),
       child: Padding(
         padding: EdgeInsets.only(
           top: Get.height * 0.02,
@@ -346,6 +336,7 @@ class SubCategory extends GetView<SubCategoryController> {
                         child: DefaultImage(
                           results?[i].productImg ?? "",
                           fit: BoxFit.cover,
+                          borderRadius: BorderRadius.circular(5),
                         )),
                   ),
                   Padding(
@@ -366,7 +357,7 @@ class SubCategory extends GetView<SubCategoryController> {
                         Padding(
                           padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
                           child: Text(
-                            results?[i].categoryName ?? emptyString,
+                            results?[i].name ?? emptyString,
                             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                           ),
                         ),

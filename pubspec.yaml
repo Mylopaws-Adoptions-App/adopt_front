@@ -51,6 +51,7 @@ dependencies:
   #payment intor
   paytm_allinonesdk: ^1.2.1
   connectivity_wrapper: ^1.1.3
+  shared_preferences: ^2.1.2
 
 dev_dependencies:
   flutter_lints: ^2.0.0

@@ -82,6 +82,7 @@ class DefaultImage extends StatelessWidget {
 
   Widget _assetImage() {
     return Image.asset(
+
       imageUrl ?? emptyString,
       width: width,
       height: height,

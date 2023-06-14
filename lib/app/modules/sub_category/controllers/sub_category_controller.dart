@@ -23,6 +23,7 @@ class SubCategoryController extends GetxController {
   var isCart = false.obs;
   var isProduct = false.obs;
   var isSearchBar = false.obs;
+  String? subCartId;
   RxList<int> productCount = <int>[].obs;
   var cartData = CartData().obs;
   final count = 0.obs;
