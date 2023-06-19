@@ -343,32 +343,37 @@ class SubCategory extends GetView<SubCategoryController> {
                     padding: EdgeInsets.only(
                       top: Get.height * 0.02,
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(vertical: Get.height * 0.01),
-                          child: Text(
-                            results?[i].brandName ?? emptyString,
-                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.lightGrey),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.symmetric(vertical: Get.height * 0.01),
+                            child: Text(
+                              results?[i].brandName ?? emptyString,
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.lightGrey),
+                            ),
                           ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
-                          child: Text(
-                            results?[i].name ?? emptyString,
-                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                          Padding(
+                            padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                            child: SizedBox(
+                              height: Get.height*0.05,
+                              child: Text(
+                                results?[i].name ?? emptyString,
+                                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                              ),
+                            ),
                           ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
-                          child: Text(
-                            "${results?[i].weight} ${results?[i].weightUnitName}",
-                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.lightGrey),
+                          Padding(
+                            padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                            child: Text(
+                              "${results?[i].weight} ${results?[i].weightUnitName}",
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.lightGrey),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ],

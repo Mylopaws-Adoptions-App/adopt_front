@@ -8,6 +8,7 @@ class CartController extends GetxController {
   var cartData = CartData().obs;
   var isCart = false.obs;
   var result = "".obs;
+
   @override
   void onInit() {
     super.onInit();

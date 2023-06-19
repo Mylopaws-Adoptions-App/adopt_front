@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/assets.dart';
 import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
+import 'package:mylos_adoption_app/app/modules/cart/views/widget/success_screen.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import 'package:mylos_adoption_app/app/utils/utils.dart';
 import 'package:paytm_allinonesdk/paytm_allinonesdk.dart';
@@ -38,6 +39,7 @@ class CartView extends GetView<SubCategoryController> {
         ),
         body: Obx(() {
           if (controller.isCart.isTrue) {
+            // return SuccessScreen(success: false,);
             return Padding(
               padding: EdgeInsets.symmetric(vertical: Get.height * 0.02),
               child: ListView(
@@ -46,6 +48,7 @@ class CartView extends GetView<SubCategoryController> {
                     padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
                     child: Column(
                       children: [
+
                         Obx(
                           () => controller.isCoupon.isTrue
                               ? Form(
@@ -262,33 +265,35 @@ class CartView extends GetView<SubCategoryController> {
                                             "something want to wrong",
                                           );
                                         }, (r) {
-                                          var response = AllInOneSdk.startTransaction(
+                                          try{
+                                            var response = AllInOneSdk.startTransaction(
                                               "TcNWbO81765014543279",
                                               controller.orderdata?.patymOrderUid ?? "",
                                               controller.orderdata!.payableAmount.toString(),
                                               r.body?.txnToken ?? "",
                                               "https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=${controller.orderdata?.patymOrderUid ?? ""}",
                                               true,
-                                              true);
+                                              true,);
 
-                                          response.then((value) {
-                                            controller.result.value = value.toString();
-                                          }).catchError((onError) {
-                                            if (onError is PlatformException) {
-                                              showSnackBar(
-                                                "Payment Failed",
-                                                onError.message.toString(),
-                                              );
-                                              controller.result.value =
-                                                  onError.message ?? "" + " \n  " + onError.details.toString();
-                                            } else {
-                                              controller.result.value = onError.toString();
-                                              showSnackBar(
-                                                "Payment Failed",
-                                                onError.toString(),
-                                              );
-                                            }
-                                          });
+                                            response.then((value) {
+                                              print(value);
+                                                print("Value is ");
+                                                print(value);
+                                                if (value!['error']) {
+                                                  controller.paymentResponse.value = value['errorMessage'];
+                                                } else {
+                                                  if (value['response'] != null) {
+                                                    controller.paymentResponse.value = value['response']['STATUS'];
+                                                  }
+                                                }
+                                              controller.paymentResponse.value += "\n" + value.toString();
+
+                                            });
+                                            appPrint( controller.paymentResponse.value);
+                                          }catch(error){
+                                            appPrint(error);
+                                          }
+
                                         });
                                         // mid
                                       });

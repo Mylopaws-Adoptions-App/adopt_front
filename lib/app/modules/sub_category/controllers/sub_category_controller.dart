@@ -32,6 +32,7 @@ class SubCategoryController extends GetxController {
   var result = "".obs;
   RxInt addressID = 0.obs;
   CreateOrder? _orderdata;
+  var paymentResponse ="".obs;
 
   CreateOrder? get orderdata => _orderdata;
 
