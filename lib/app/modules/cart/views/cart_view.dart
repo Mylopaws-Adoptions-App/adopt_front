@@ -48,13 +48,13 @@ class CartView extends GetView<SubCategoryController> {
                     padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
                     child: Column(
                       children: [
-
                         Obx(
                           () => controller.isCoupon.isTrue
                               ? Form(
                                   key: controller.formKey,
                                   child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       Expanded(
                                           child: TextFormField(
@@ -64,14 +64,18 @@ class CartView extends GetView<SubCategoryController> {
                                         onChanged: (value) {
                                           coupon = value ?? "";
                                         },
-                                        readOnly: !couponApplied.isFalse ? true : false,
+                                        readOnly: !couponApplied.isFalse
+                                            ? true
+                                            : false,
                                         decoration: InputDecoration(
                                           counterText: "",
                                           enabledBorder: UnderlineInputBorder(
-                                            borderSide: BorderSide(color: AppColors.purple),
+                                            borderSide: BorderSide(
+                                                color: AppColors.purple),
                                           ),
                                           focusedBorder: UnderlineInputBorder(
-                                            borderSide: BorderSide(color: AppColors.purple),
+                                            borderSide: BorderSide(
+                                                color: AppColors.purple),
                                           ),
                                         ),
                                       )),
@@ -81,8 +85,13 @@ class CartView extends GetView<SubCategoryController> {
                                                 Button(
                                                   "Apply ",
                                                   onTap: () {
-                                                    if (controller.formKey.currentState!.validate()) {
-                                                      controller.getCartList(coupon: coupon).then((value) {
+                                                    if (controller
+                                                        .formKey.currentState!
+                                                        .validate()) {
+                                                      controller
+                                                          .getCartList(
+                                                              coupon: coupon)
+                                                          .then((value) {
                                                         couponApplied(true);
                                                       });
                                                     }
@@ -91,7 +100,10 @@ class CartView extends GetView<SubCategoryController> {
                                                 ),
                                                 Button("Cancel", onTap: () {
                                                   controller.isCoupon(false);
-                                                }, buttonColor: AppColors.smokeGray, textColor: AppColors.black),
+                                                },
+                                                    buttonColor:
+                                                        AppColors.smokeGray,
+                                                    textColor: AppColors.black),
                                               ],
                                             )
                                           : InkWell(
@@ -101,10 +113,12 @@ class CartView extends GetView<SubCategoryController> {
                                                 couponController.clear();
                                               },
                                               child: Container(
-                                                decoration:
-                                                    BoxDecoration(shape: BoxShape.circle, color: AppColors.purple),
+                                                decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: AppColors.purple),
                                                 child: Padding(
-                                                  padding: const EdgeInsets.all(5.0),
+                                                  padding:
+                                                      const EdgeInsets.all(5.0),
                                                   child: Icon(
                                                     Icons.close,
                                                     color: AppColors.appWhite,
@@ -127,11 +141,14 @@ class CartView extends GetView<SubCategoryController> {
                                 ),
                         ),
                         _cartTile(
-                            leadingIcon: AssetsString.cart, title: "Review Items", trailingWidget: SizedBox.shrink()),
+                            leadingIcon: AssetsString.cart,
+                            title: "Review Items",
+                            trailingWidget: SizedBox.shrink()),
                         ListView.builder(
                             physics: NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
-                            itemCount: controller.cartData.value.orderItems?.length,
+                            itemCount:
+                                controller.cartData.value.orderItems?.length,
                             itemBuilder: (context, i) {
                               return _productList(i);
                             })
@@ -140,7 +157,9 @@ class CartView extends GetView<SubCategoryController> {
                   ),
                   _divider(),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06, vertical: Get.height * 0.03),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: Get.width * 0.06,
+                        vertical: Get.height * 0.03),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -152,25 +171,33 @@ class CartView extends GetView<SubCategoryController> {
                           ),
                         ),
                         Padding(
-                          padding:
-                              EdgeInsets.only(right: Get.width * 0.03, left: Get.width * 0.03, top: Get.height * 0.03),
+                          padding: EdgeInsets.only(
+                              right: Get.width * 0.03,
+                              left: Get.width * 0.03,
+                              top: Get.height * 0.03),
                           child: Column(
                             children: [
-                              _priceTile(title: 'MRP Total', price: '₹ ${controller.cartData.value.mrpTotal}'),
+                              _priceTile(
+                                  title: 'MRP Total',
+                                  price:
+                                      '₹ ${controller.cartData.value.mrpTotal}'),
                               _priceTile(
                                 title: 'Delivery Charges',
-                                price: '₹ ${controller.cartData.value.deliveryCost}',
+                                price:
+                                    '₹ ${controller.cartData.value.deliveryCost}',
                                 leadingColor: AppColors.purple,
                                 trailingColor: AppColors.purple,
                               ),
                               _priceTile(
                                   title: 'Discount',
                                   subText: " (Coupon applied)",
-                                  price: '₹ ${controller.cartData.value.discountCouponAmount}',
+                                  price:
+                                      '₹ ${controller.cartData.value.discountCouponAmount}',
                                   sign: "- ",
                                   trailingColor: AppColors.red),
                               Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 10),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10),
                                 child: DefaultImage(
                                   AssetsString.dotted_line,
                                   width: Get.width,
@@ -178,7 +205,8 @@ class CartView extends GetView<SubCategoryController> {
                               ),
                               _priceTile(
                                   title: 'Subtotal',
-                                  price: '₹ ${controller.cartData.value.payableAmount}',
+                                  price:
+                                      '₹ ${controller.cartData.value.payableAmount}',
                                   style: inter.get16.w600.black),
                             ],
                           ),
@@ -197,7 +225,8 @@ class CartView extends GetView<SubCategoryController> {
                             title: "Cancelation Policy",
                             trailingWidget: SizedBox.shrink()),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: Get.width * 0.03),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: Get.width * 0.03),
                           child: AppText(
                             "Orders cannot be cancelled and are non-refundable once packed for delivery",
                             maxLines: 2,
@@ -206,7 +235,8 @@ class CartView extends GetView<SubCategoryController> {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.symmetric(vertical: Get.height * 0.03),
+                          padding:
+                              EdgeInsets.symmetric(vertical: Get.height * 0.03),
                           child: Divider(
                             color: AppColors.lookGrey,
                             thickness: 1,
@@ -220,7 +250,8 @@ class CartView extends GetView<SubCategoryController> {
                                 text: 'Deliver to ',
                                 style: inter.w400.black,
                                 children: <TextSpan>[
-                                  TextSpan(text: 'WORK', style: inter.w600.black),
+                                  TextSpan(
+                                      text: 'WORK', style: inter.w600.black),
                                 ],
                               ),
                             ),
@@ -232,17 +263,23 @@ class CartView extends GetView<SubCategoryController> {
                           ],
                         ),
                         Padding(
-                          padding: EdgeInsets.symmetric(vertical: Get.height * 0.02),
+                          padding:
+                              EdgeInsets.symmetric(vertical: Get.height * 0.02),
                           child: AppText(
-                            controller.address.value == "" ? "Please select the address" : controller.address.value,
+                            controller.address.value == ""
+                                ? "Please select the address"
+                                : controller.address.value,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style:
-                                controller.address.value == "" ? inter.get13.w700.purple : inter.get13.w400.lightGrey,
+                            style: controller.address.value == ""
+                                ? inter.get13.w700.purple
+                                : inter.get13.w400.lightGrey,
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(top: Get.height * 0.02, bottom: Get.height * 0.02),
+                          padding: EdgeInsets.only(
+                              top: Get.height * 0.02,
+                              bottom: Get.height * 0.02),
                           child: Align(
                             alignment: Alignment.center,
                             child: AppButton(
@@ -250,14 +287,21 @@ class CartView extends GetView<SubCategoryController> {
                               onPressed: () async {
                                 if (controller.addressID.value != 0) {
                                   await UserRepo.getInstance()
-                                      .createOrder(controller.addressID.value, coupon)
+                                      .createOrder(
+                                          controller.addressID.value, coupon)
                                       .then((value) async {
                                     value.fold((l) {}, (r) async {
                                       controller.orderdata = r;
                                       controller.update();
                                       await UserRepo.getInstance()
-                                          .cartCheckOut(controller.orderdata?.patymOrderUid ?? "",
-                                              controller.orderdata?.payableAmount.toString() ?? "")
+                                          .cartCheckOut(
+                                              controller.orderdata
+                                                      ?.patymOrderUid ??
+                                                  "",
+                                              controller
+                                                      .orderdata?.payableAmount
+                                                      .toString() ??
+                                                  "")
                                           .then((value) {
                                         value.fold((l) {
                                           showSnackBar(
@@ -265,35 +309,64 @@ class CartView extends GetView<SubCategoryController> {
                                             "something want to wrong",
                                           );
                                         }, (r) {
-                                          try{
-                                            var response = AllInOneSdk.startTransaction(
+                                          try {
+                                            var response =
+                                                AllInOneSdk.startTransaction(
                                               "TcNWbO81765014543279",
-                                              controller.orderdata?.patymOrderUid ?? "",
-                                              controller.orderdata!.payableAmount.toString(),
+                                              controller.orderdata
+                                                      ?.patymOrderUid ??
+                                                  "",
+                                              controller
+                                                  .orderdata!.payableAmount
+                                                  .toString(),
                                               r.body?.txnToken ?? "",
                                               "https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=${controller.orderdata?.patymOrderUid ?? ""}",
                                               true,
-                                              true,);
+                                              true,
+                                            );
 
-                                            response.then((value) {
-                                              print(value);
-                                                print("Value is ");
-                                                print(value);
-                                                if (value!['error']) {
-                                                  controller.paymentResponse.value = value['errorMessage'];
-                                                } else {
-                                                  if (value['response'] != null) {
-                                                    controller.paymentResponse.value = value['response']['STATUS'];
-                                                  }
+                                            response.then((value) async {
+                                              if (value!["STATUS"] ==
+                                                  "TXN_SUCCESS") {
+                                                for (var i = 0;
+                                                    i <
+                                                        controller
+                                                            .cartData
+                                                            .value
+                                                            .orderItems!
+                                                            .length;
+                                                    i++) {
+                                                  Future.delayed(
+                                                      Duration(
+                                                          microseconds: 600),
+                                                      () async {
+                                                    await UserRepo.getInstance()
+                                                        .emptyCart(controller
+                                                            .cartData
+                                                            .value
+                                                            .orderItems![i]
+                                                            .id);
+                                                  });
                                                 }
-                                              controller.paymentResponse.value += "\n" + value.toString();
-
+                                                controller.isCart.value = false;
+                                                controller.count.value = 0;
+                                                controller.update();
+                                                Get.offAll(SuccessScreen(
+                                                  success: true,
+                                                ));
+                                              } else {
+                                                Get.to(SuccessScreen(
+                                                  success: false,
+                                                ));
+                                              }
+                                              print(value);
                                             });
-                                            appPrint( controller.paymentResponse.value);
-                                          }catch(error){
+                                          } catch (error) {
                                             appPrint(error);
+                                            Get.to(SuccessScreen(
+                                              success: false,
+                                            ));
                                           }
-
                                         });
                                         // mid
                                       });
@@ -310,12 +383,15 @@ class CartView extends GetView<SubCategoryController> {
                                     colorText: Colors.white,
                                     duration: Duration(seconds: 2),
                                     isDismissible: true,
-                                    dismissDirection: DismissDirection.horizontal,
+                                    dismissDirection:
+                                        DismissDirection.horizontal,
                                     forwardAnimationCurve: Curves.easeOutBack,
                                   );
                                 }
                               },
-                              padding: EdgeInsets.symmetric(vertical: Get.height * 0.02, horizontal: Get.width * 0.35),
+                              padding: EdgeInsets.symmetric(
+                                  vertical: Get.height * 0.02,
+                                  horizontal: Get.width * 0.35),
                             ),
                           ),
                         )
@@ -337,7 +413,9 @@ class CartView extends GetView<SubCategoryController> {
     return Container(
       height: 30,
       width: 80,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: AppColors.lightGrey)),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5),
+          border: Border.all(color: AppColors.lightGrey)),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: Get.width * 0.01),
         child: Row(
@@ -377,9 +455,12 @@ class CartView extends GetView<SubCategoryController> {
       child: InkWell(
         onTap: onTap,
         child: Container(
-          decoration: BoxDecoration(color: buttonColor ?? AppColors.purple, borderRadius: BorderRadius.circular(5)),
+          decoration: BoxDecoration(
+              color: buttonColor ?? AppColors.purple,
+              borderRadius: BorderRadius.circular(5)),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: Get.width * 0.03, vertical: Get.height * 0.01),
+            padding: EdgeInsets.symmetric(
+                horizontal: Get.width * 0.03, vertical: Get.height * 0.01),
             child: Center(
                 child: Text(
               text,
@@ -409,7 +490,9 @@ class CartView extends GetView<SubCategoryController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  controller.cartData.value.orderItems?[i].product?.categoryName ?? "",
+                  controller.cartData.value.orderItems?[i].product
+                          ?.categoryName ??
+                      "",
                   maxLines: 2,
                   style: inter.get14.w400.black,
                 ),
@@ -424,23 +507,28 @@ class CartView extends GetView<SubCategoryController> {
               ],
             ),
           ),
-          _updateButton(controller.cartData.value.orderItems![i].quantity, i, onMin: () {
+          _updateButton(controller.cartData.value.orderItems![i].quantity, i,
+              onMin: () {
             if (controller.productCount[i] <= 1) {
-              controller. isAdded[i] = false;
+              controller.isAdded[i] = false;
               controller
-                  .deleteCartItem(controller.cartData.value.orderItems![i].id.toString())
-                  .then((value) async => await UserRepo.getInstance().cartList().then((value){
-                   value.fold((l) {
-                     controller. isCart(false);
-                     Get.back();
-
-                   }, (r) {});
-              }));
+                  .deleteCartItem(
+                      controller.cartData.value.orderItems![i].id.toString())
+                  .then((value) async =>
+                      await UserRepo.getInstance().cartList().then((value) {
+                        value.fold((l) {
+                          controller.isCart(false);
+                          Get.back();
+                        }, (r) {});
+                      }));
             } else {
               controller.productCount[i] = controller.productCount[i] - 1;
               controller
-                  .updateCartItem(controller.cartData.value.orderItems![i].id.toString(),
-                      productId: controller.cartData.value.orderItems![i].product?.id.toString(),
+                  .updateCartItem(
+                      controller.cartData.value.orderItems![i].id.toString(),
+                      productId: controller
+                          .cartData.value.orderItems![i].product?.id
+                          .toString(),
                       quantity: controller.productCount[i].toString())
                   .then((value) => controller.getCartList().then((value) {
                         controller.getCartList();
@@ -450,10 +538,15 @@ class CartView extends GetView<SubCategoryController> {
             controller.productCount[i] = controller.productCount[i] + 1;
 
             controller
-                .updateCartItem(controller.cartData.value.orderItems![i].id.toString(),
-                    productId: controller.cartData.value.orderItems![i].product?.id.toString(),
+                .updateCartItem(
+                    controller.cartData.value.orderItems![i].id.toString(),
+                    productId: controller
+                        .cartData.value.orderItems![i].product?.id
+                        .toString(),
                     quantity: controller.productCount[i].toString())
-                .then((value) => controller.getCartList().then((value) => controller.getCartList()));
+                .then((value) => controller
+                    .getCartList()
+                    .then((value) => controller.getCartList()));
           }),
           AppText(
             "₹${controller.cartData.value.orderItems![i].orderAmount ?? ""}",
@@ -474,23 +567,32 @@ class CartView extends GetView<SubCategoryController> {
       height: 30,
       width: 82,
       padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
-      decoration: BoxDecoration(color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
+      decoration: BoxDecoration(
+          color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          InkWell(onTap: onMin, child: Icon(Icons.remove, color: AppColors.white, size: 20)),
+          InkWell(
+              onTap: onMin,
+              child: Icon(Icons.remove, color: AppColors.white, size: 20)),
           AppText(
             productCount.toString(),
             style: inter.get13.w500.white,
           ),
-          InkWell(onTap: onPlus, child: Icon(Icons.add, color: AppColors.white, size: 20))
+          InkWell(
+              onTap: onPlus,
+              child: Icon(Icons.add, color: AppColors.white, size: 20))
         ],
       ),
     );
   }
 
-  Widget _cartTile({required String leadingIcon, required String title, String? trailingIcon, Widget? trailingWidget}) {
+  Widget _cartTile(
+      {required String leadingIcon,
+      required String title,
+      String? trailingIcon,
+      Widget? trailingWidget}) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: Get.height * 0.023),
       child: Row(
@@ -542,7 +644,8 @@ class CartView extends GetView<SubCategoryController> {
             children: [
               AppText(
                 title,
-                style: style ?? inter.get14.w400.textColor(leadingColor ?? AppColors.black),
+                style: style ??
+                    inter.get14.w400.textColor(leadingColor ?? AppColors.black),
               ),
               if (subText != null)
                 AppText(
@@ -556,13 +659,16 @@ class CartView extends GetView<SubCategoryController> {
               if (sign != null)
                 AppText(
                   sign,
-                  style: inter.get14.w400.textColor(trailingColor ?? AppColors.black),
+                  style: inter.get14.w400
+                      .textColor(trailingColor ?? AppColors.black),
                 ),
               SizedBox(
                 width: 80,
                 child: AppText(
                   price,
-                  style: style ?? inter.get14.w400.textColor(trailingColor ?? AppColors.black),
+                  style: style ??
+                      inter.get14.w400
+                          .textColor(trailingColor ?? AppColors.black),
                 ),
               ),
             ],

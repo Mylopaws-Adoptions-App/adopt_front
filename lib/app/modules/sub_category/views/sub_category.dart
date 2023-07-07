@@ -3,7 +3,8 @@ import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/app_theme/string.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
-import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart' as product;
+import 'package:mylos_adoption_app/app/core/models/server_response/productList.dart'
+    as product;
 import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import 'package:mylos_adoption_app/app/utils/utils.dart';
@@ -29,16 +30,25 @@ class SubCategory extends GetView<SubCategoryController> {
     final double itemHeight = (Get.height - kToolbarHeight - 24) / 2.2;
     final double itemWidth = Get.width / 2.25;
 
-    var item = controller.marketData.categoryList.results!.where((element) => element.parent != null).toList();
+    var item = controller.marketData.categoryList.results!
+        .where((element) => element.parent != null)
+        .toList();
 
-    var selectedItem = item.where((element) => element.parent == Get.arguments[1][Get.arguments[0]].id).toList();
+    var selectedItem = item
+        .where((element) =>
+            element.parent == Get.arguments[1][Get.arguments[0]].id)
+        .toList();
     return Scaffold(
         appBar: _appBar(context),
         body: Stack(
           children: [
             ListView(
               physics: BouncingScrollPhysics(),
-              children: [_subCategory(selectedItem), _addBanner(), _productList(itemWidth, itemHeight)],
+              children: [
+                _subCategory(selectedItem),
+                _addBanner(),
+                _productList(itemWidth, itemHeight)
+              ],
             ),
             _cartView()
           ],
@@ -61,7 +71,21 @@ class SubCategory extends GetView<SubCategoryController> {
                       itemCount: selectedItem.length,
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (context, i) {
-                        return _filterOption(i, selectedItem);
+                        return InkWell(
+                            onTap: () {
+                              print(selectedItem[i].id);
+                              controller.getProductList(selectedItem[i].id ??
+                                  Get.arguments[1][Get.arguments[0]].id);
+                              for (int j = 0; j < selectedItem.length; j++) {
+                                if (j == i) {
+                                  selectedItem[j].isSelected = true;
+                                } else {
+                                  selectedItem[j].isSelected = false;
+                                }
+                              }
+                              controller.update();
+                            },
+                            child: _filterOption(i, selectedItem));
                       }),
                 ),
         ],
@@ -87,8 +111,10 @@ class SubCategory extends GetView<SubCategoryController> {
               duration: Duration(milliseconds: 500),
               height: itemLength == 0 ? 0.0 : Get.height * 0.08,
               width: Get.width,
-              decoration:
-                  BoxDecoration(color: AppColors.purple, borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+              decoration: BoxDecoration(
+                  color: AppColors.purple,
+                  borderRadius:
+                      BorderRadius.vertical(top: Radius.circular(30))),
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   vertical: Get.height * 0.02,
@@ -101,7 +127,8 @@ class SubCategory extends GetView<SubCategoryController> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: Get.width * 0.06),
                           child: DefaultImage(
                             AssetsString.cart,
                             height: 20,
@@ -111,22 +138,32 @@ class SubCategory extends GetView<SubCategoryController> {
                         RichText(
                           text: TextSpan(
                             text: 'Cart total ',
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.appWhite),
+                            style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.appWhite),
                             children: <TextSpan>[
                               TextSpan(
-                                  text: '(${controller.cartData.value.orderItems?.length ?? 0} item)',
-                                  style:
-                                      TextStyle(fontWeight: FontWeight.w400, color: AppColors.appWhite, fontSize: 12)),
+                                  text:
+                                      '(${controller.cartData.value.orderItems?.length ?? 0} item)',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.appWhite,
+                                      fontSize: 12)),
                             ],
                           ),
                         ),
                       ],
                     ),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: Get.width * 0.08),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: Get.width * 0.08),
                       child: Text(
                         "₹${controller.cartData.value.payableAmount ?? 00.00}",
-                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.appWhite),
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.appWhite),
                       ),
                     ),
                   ],
@@ -170,7 +207,11 @@ class SubCategory extends GetView<SubCategoryController> {
                 itemCount: controller.productResult.length,
                 itemBuilder: (context, index) {
                   return _product(
-                      index, controller.productResult, controller.isAdded, controller.productCount, controller.cartId);
+                      index,
+                      controller.productResult,
+                      controller.isAdded,
+                      controller.productCount,
+                      controller.cartId);
                 },
               );
       } else {
@@ -301,7 +342,8 @@ class SubCategory extends GetView<SubCategoryController> {
     return Container(
       height: H.h20,
       width: W.w40,
-      decoration: BoxDecoration(border: Border.all(color: AppColors.skyGrey, width: 1)),
+      decoration:
+          BoxDecoration(border: Border.all(color: AppColors.skyGrey, width: 1)),
       child: Padding(
         padding: EdgeInsets.only(
           top: Get.height * 0.02,
@@ -349,27 +391,37 @@ class SubCategory extends GetView<SubCategoryController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: EdgeInsets.symmetric(vertical: Get.height * 0.01),
+                            padding: EdgeInsets.symmetric(
+                                vertical: Get.height * 0.01),
                             child: Text(
                               results?[i].brandName ?? emptyString,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.lightGrey),
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.lightGrey),
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                            padding: EdgeInsets.symmetric(
+                                vertical: Get.height * 0.005),
                             child: SizedBox(
-                              height: Get.height*0.05,
+                              height: Get.height * 0.05,
                               child: Text(
                                 results?[i].name ?? emptyString,
-                                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                                style: TextStyle(
+                                    fontSize: 14, fontWeight: FontWeight.w500),
                               ),
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
+                            padding: EdgeInsets.symmetric(
+                                vertical: Get.height * 0.005),
                             child: Text(
                               "${results?[i].weight} ${results?[i].weightUnitName}",
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.lightGrey),
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.lightGrey),
                             ),
                           ),
                         ],
@@ -394,24 +446,30 @@ class SubCategory extends GetView<SubCategoryController> {
                       return _updateButton(productCount, i, onMin: () {
                         if (productCount[i] <= 1) {
                           isAdded[i] = false;
-                          controller.deleteCartItem(cartId[i].toString()).then((value) => controller.getCartList());
+                          controller
+                              .deleteCartItem(cartId[i].toString())
+                              .then((value) => controller.getCartList());
                         } else {
                           productCount[i] = productCount[i] - 1;
                           controller
                               .updateCartItem(cartId[i].toString(),
-                                  productId: results?[i].id.toString(), quantity: productCount[i].toString())
+                                  productId: results?[i].id.toString(),
+                                  quantity: productCount[i].toString())
                               .then((value) => controller.getCartList());
                         }
                       }, onPlus: () {
                         productCount[i] = productCount[i] + 1;
                         controller
                             .updateCartItem(cartId[i].toString(),
-                                productId: results?[i].id.toString(), quantity: productCount[i].toString())
+                                productId: results?[i].id.toString(),
+                                quantity: productCount[i].toString())
                             .then((value) => controller.getCartList());
                       });
                     } else {
                       return _addButton(results, i, isAdded, onTap: () {
-                        controller.addToCart(results?[i].id ?? 0, 1).then((value) {
+                        controller
+                            .addToCart(results?[i].id ?? 0, 1)
+                            .then((value) {
                           cartId[i] = controller.cartResponse.id ?? 0;
                           isAdded[i] = true;
                           controller.getCartList();
@@ -438,29 +496,38 @@ class SubCategory extends GetView<SubCategoryController> {
       height: 30,
       width: 82,
       padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
-      decoration: BoxDecoration(color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
+      decoration: BoxDecoration(
+          color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          InkWell(onTap: onMin, child: Icon(Icons.remove, color: AppColors.white, size: 20)),
+          InkWell(
+              onTap: onMin,
+              child: Icon(Icons.remove, color: AppColors.white, size: 20)),
           AppText(
             productCount[i].toString(),
             style: inter.get13.w500.white,
           ),
-          InkWell(onTap: onPlus, child: Icon(Icons.add, color: AppColors.white, size: 20))
+          InkWell(
+              onTap: onPlus,
+              child: Icon(Icons.add, color: AppColors.white, size: 20))
         ],
       ),
     );
   }
 
-  Widget _addButton(List<product.Result>? results, int i, RxList<dynamic> isAdded, {required void Function() onTap}) {
+  Widget _addButton(
+      List<product.Result>? results, int i, RxList<dynamic> isAdded,
+      {required void Function() onTap}) {
     return InkWell(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
+        decoration: BoxDecoration(
+            color: AppColors.purple, borderRadius: BorderRadius.circular(5)),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: Get.width * 0.03, vertical: Get.height * 0.01),
+          padding: EdgeInsets.symmetric(
+              horizontal: Get.width * 0.03, vertical: Get.height * 0.01),
           child: Center(
               child: Text(
             "Add",
@@ -481,9 +548,21 @@ class SubCategory extends GetView<SubCategoryController> {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircleAvatar(
-            radius: 30,
-            backgroundImage: NetworkImage(results?[i].categoryImg ?? ""),
+          Container(
+            height: 70,
+            width: 70,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: results?[i].isSelected == true
+                  ? AppColors.purple
+                  : AppColors.trans,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: ClipRRect(
+                  borderRadius: BorderRadius.circular(60),
+                  child: Image.network(results?[0].categoryImg ?? "",fit: BoxFit.fill,)),
+            ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: Get.height * 0.01),

@@ -49,6 +49,7 @@ class Result {
     this.description,
     this.categoryImg,
     this.parent,
+    this.isSelected,
   });
 
   int? id;
@@ -56,6 +57,7 @@ class Result {
   String? description;
   String? categoryImg;
   int? parent;
+  bool? isSelected;
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
         id: json["id"],
@@ -63,6 +65,7 @@ class Result {
         description: json["description"],
         categoryImg: json["category_img"],
         parent: json["parent"],
+        isSelected: false,
       );
 
   Map<String, dynamic> toJson() => {
@@ -71,5 +74,6 @@ class Result {
         "description": description,
         "category_img": categoryImg,
         "parent": parent,
+        "isSelected": isSelected,
       };
 }

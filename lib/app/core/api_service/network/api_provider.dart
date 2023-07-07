@@ -85,7 +85,8 @@ class ApiProvider {
   ///==============================================================================
   Future<Response> getCall(String url, {String? fullUrl}) async {
     String uri = Constants.baseUrl + url;
-    final Response response = await _dio.get(fullUrl ?? uri, options: await _httpHeaders());
+    final Response response =
+        await _dio.get(fullUrl ?? uri, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -98,8 +99,9 @@ class ApiProvider {
     dynamic data,
   ) async {
     String uri = Constants.baseUrl + url;
-    final Response<dynamic> response =
-        await _dio.get(uri, queryParameters: data as Map<String, dynamic>, options: await _httpHeaders());
+    final Response<dynamic> response = await _dio.get(uri,
+        queryParameters: data as Map<String, dynamic>,
+        options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -107,10 +109,12 @@ class ApiProvider {
   ///==============================================================================
   /// ** Post Method **
   ///==============================================================================
-  Future<Response<dynamic>> postCall(String url, {Map<String, dynamic>? data}) async {
+  Future<Response<dynamic>> postCall(String url,
+      {Map<String, dynamic>? data}) async {
     String uri = Constants.baseUrl + url;
-    Response<dynamic> response =
-        await _dio.post(uri, data: data == null ? FormData() : FormData.fromMap(data), options: await _httpHeaders());
+    Response<dynamic> response = await _dio.post(uri,
+        data: data == null ? FormData() : FormData.fromMap(data),
+        options: await _httpHeaders());
 
     return response;
   }
@@ -118,10 +122,12 @@ class ApiProvider {
   ///==============================================================================
   /// ** DEV  Post Method **
   ///==============================================================================
-  Future<Response<dynamic>> devPostCall(String url, {Map<String, dynamic>? data}) async {
+  Future<Response<dynamic>> devPostCall(String url,
+      {Map<String, dynamic>? data}) async {
     String uri = Constants.baseUrl + url;
-    Response<dynamic> response =
-        await _dio.post(uri, data: data == null ? FormData() : FormData.fromMap(data), options: await _httpHeaders());
+    Response<dynamic> response = await _dio.post(uri,
+        data: data == null ? FormData() : FormData.fromMap(data),
+        options: await _httpHeaders());
 
     return response;
   }
@@ -133,7 +139,8 @@ class ApiProvider {
     String url,
   ) async {
     String uri = Constants.baseUrl + url;
-    Response<dynamic> response = await _dio.post(uri, options: await _httpHeaders());
+    Response<dynamic> response =
+        await _dio.post(uri, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -141,10 +148,12 @@ class ApiProvider {
   ///==============================================================================
   /// ** Patch Method Without Data **
   ///==============================================================================
-  Future<Response<dynamic>> patchCall(String url, {Map<String, dynamic>? data}) async {
+  Future<Response<dynamic>> patchCall(String url,
+      {Map<String, dynamic>? data}) async {
     String uri = Constants.baseUrl + url;
-    Response<dynamic> response =
-        await _dio.patch(uri, data: data == null ? FormData() : FormData.fromMap(data), options: await _httpHeaders());
+    Response<dynamic> response = await _dio.patch(uri,
+        data: data == null ? FormData() : FormData.fromMap(data),
+        options: await _httpHeaders());
 
     return response;
   }
@@ -156,7 +165,8 @@ class ApiProvider {
     String url,
   ) async {
     String uri = Constants.baseUrl + url;
-    final Response<dynamic> response = await _dio.delete(uri, options: await _httpHeaders());
+    final Response<dynamic> response =
+        await _dio.delete(uri, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -164,9 +174,11 @@ class ApiProvider {
   ///==============================================================================
   /// ** Delete Method Without Data **
   ///==============================================================================
-  Future<Response<dynamic>> deleteWithData(String url, {Map<String, dynamic>? data}) async {
+  Future<Response<dynamic>> deleteWithData(String url,
+      {Map<String, dynamic>? data}) async {
     String uri = Constants.baseUrl + url;
-    final Response<dynamic> response = await _dio.delete(uri, data: data, options: await _httpHeaders());
+    final Response<dynamic> response =
+        await _dio.delete(uri, data: data, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -176,7 +188,8 @@ class ApiProvider {
   ///==============================================================================
   Future<Response<dynamic>> putAPICall(String url, dynamic data) async {
     String uri = Constants.baseUrl + url;
-    final Response<dynamic> response = await _dio.put(uri, data: data, options: await _httpHeaders());
+    final Response<dynamic> response =
+        await _dio.put(uri, data: data, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -256,7 +269,8 @@ class ApiProvider {
 //==============================================================================
   Future<Either<Failure, AddToCart>> addToCart(int id, int quantity) async {
     try {
-      Response res = await postCall("/api/order/cart/", data: {"product_id": id, "quantity": quantity});
+      Response res = await postCall("/api/order/cart/",
+          data: {"product_id": id, "quantity": quantity});
       return Right(AddToCart.fromJson(res.data));
     } catch (e) {
       handleDioError(e);
@@ -269,7 +283,8 @@ class ApiProvider {
 //==============================================================================
   Future<Either<Failure, CartData>> cartList({String? coupon}) async {
     try {
-      Response res = await postCall("/api/order/my-cart-items/", data: coupon == null ? null : {"coupon_code": coupon});
+      Response res = await postCall("/api/order/my-cart-items/",
+          data: coupon == null ? null : {"coupon_code": coupon});
       return Right(CartData.fromJson(res.data));
     } catch (e) {
       handleDioError(e);
@@ -291,9 +306,11 @@ class ApiProvider {
 //==============================================================================
 // ** Update item in Cart **
 //==============================================================================
-  Future<void> updateCartItem(String cartId, {String? productId, String? quantity}) async {
+  Future<void> updateCartItem(String cartId,
+      {String? productId, String? quantity}) async {
     try {
-      await patchCall("/api/order/cart/$cartId/", data: {"product_id": productId, "quantity": quantity});
+      await patchCall("/api/order/cart/$cartId/",
+          data: {"product_id": productId, "quantity": quantity});
     } catch (e) {
       handleDioError(e);
     }
@@ -315,7 +332,8 @@ class ApiProvider {
 //==============================================================================
 // ** Get Address List **
 //==============================================================================
-  Future <Either<Failure, GetAddressList>> getAddressList({String? fullUrl}) async {
+  Future<Either<Failure, GetAddressList>> getAddressList(
+      {String? fullUrl}) async {
     try {
       Response res = await getCall("/api/profile/address/", fullUrl: fullUrl);
       return Right(GetAddressList.fromJson(res.data));
@@ -328,10 +346,16 @@ class ApiProvider {
 //==============================================================================
 // ** Cart Check Out **
 //==============================================================================
-  Future<Either<Failure, CheckOutModel>> checkOut(String orderID, String amount) async {
+  Future<Either<Failure, CheckOutModel>> checkOut(
+      String orderID, String amount) async {
     try {
-      Response res = await postCall("/api/payments/initiate/",
-          data: {"orderId": "$orderID", "txnAmount": "$amount", "txnCurrency": "INR", "custmerId": "CUST_001"});
+      Response res = await postCall("/api/payments/initiate/", data: {
+        "orderId": "$orderID",
+        "txnAmount": "$amount",
+        "txnCurrency": "INR",
+        "custmerId": "CUST_001",
+        "staging": true
+      });
 
       return Right(CheckOutModel.fromJson(res.data));
     } catch (e) {
@@ -343,7 +367,8 @@ class ApiProvider {
 //==============================================================================
 // ** Add Address **
 //==============================================================================
-  Future<Either<Failure, AddAddressResponse>> addAddress(UpdateAddressArgument data) async {
+  Future<Either<Failure, AddAddressResponse>> addAddress(
+      UpdateAddressArgument data) async {
     try {
       Response res = await postCall("/api/profile/address/", data: {
         "fullname": data.fullName,
@@ -367,7 +392,8 @@ class ApiProvider {
 // ** Update Address **
 //==============================================================================
 
-  Future<Either<Failure, AddAddressResponse>> updateAddress(UpdateAddressArgument data) async {
+  Future<Either<Failure, AddAddressResponse>> updateAddress(
+      UpdateAddressArgument data) async {
     try {
       Response res = await patchCall("/api/profile/address/${data.id}/", data: {
         "fullname": data.fullName,
@@ -387,7 +413,8 @@ class ApiProvider {
     }
   }
 
-  Future<Either<Failure, CreateOrder>> createOrderAndID(selectedAddressID, coupon) async {
+  Future<Either<Failure, CreateOrder>> createOrderAndID(
+      selectedAddressID, coupon) async {
     try {
       if (coupon == null || coupon == "") {
         Response res = await postCall("/api/order/checkout/", data: {
@@ -395,8 +422,10 @@ class ApiProvider {
         });
         return Right(CreateOrder.fromJson(res.data));
       } else {
-        Response res = await postCall("/api/order/checkout/",
-            data: {"shipping_address": selectedAddressID, "coupon_code": coupon});
+        Response res = await postCall("/api/order/checkout/", data: {
+          "shipping_address": selectedAddressID,
+          "coupon_code": coupon
+        });
         return Right(CreateOrder.fromJson(res.data));
       }
     } catch (e) {

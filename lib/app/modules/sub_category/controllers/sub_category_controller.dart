@@ -23,6 +23,7 @@ class SubCategoryController extends GetxController {
   var isCart = false.obs;
   var isProduct = false.obs;
   var isSearchBar = false.obs;
+  final selectedInt = 0.obs;
   String? subCartId;
   RxList<int> productCount = <int>[].obs;
   var cartData = CartData().obs;
@@ -88,7 +89,7 @@ class SubCategoryController extends GetxController {
   void onInit() {
     super.onInit();
 
-    getCartList().then((value) => getAddsList().then((value) => getProductList()));
+    getCartList().then((value) => getAddsList().then((value) => getProductList(Get.arguments[1][Get.arguments[0]].id)));
   }
 
   @override
@@ -150,10 +151,10 @@ class SubCategoryController extends GetxController {
     }
   }
 
-  Future<void> getProductList() async {
+  Future<void> getProductList(int id) async {
     try {
       isProduct(false);
-      await UserRepo.getInstance().getProductList(id: Get.arguments[1][Get.arguments[0]].id).then((response) {
+      await UserRepo.getInstance().getProductList(id: id).then((response) {
         productList = response!;
         productResult.value = productList.results?.where((element) => element.categoryName != null).toList() ?? [];
 

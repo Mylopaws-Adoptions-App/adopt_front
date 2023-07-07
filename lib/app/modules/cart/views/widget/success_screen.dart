@@ -1,14 +1,20 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 
+import '../../../../../Pages/MainScreen/MainScreen.dart';
 
 class SuccessScreen extends StatefulWidget {
-  final bool success ;
-  const SuccessScreen({Key? key, required this.success,}) : super(key: key);
+  final bool success;
+
+  const SuccessScreen({
+    Key? key,
+    required this.success,
+  }) : super(key: key);
 
   @override
   State<SuccessScreen> createState() => _SuccessScreenState();
@@ -33,19 +39,18 @@ class _SuccessScreenState extends State<SuccessScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            Lottie.network(widget.success==true?
-              "https://assets8.lottiefiles.com/packages/lf20_k6ciq2nn.json":
-              "https://assets2.lottiefiles.com/packages/lf20_ckcn4hvm.json",
+            Lottie.network(
+              widget.success == true
+                  ? "https://assets8.lottiefiles.com/packages/lf20_k6ciq2nn.json"
+                  : "https://assets2.lottiefiles.com/packages/lf20_ckcn4hvm.json",
               fit: BoxFit.contain,
             ),
-
             Center(
               child: Text(
-                widget.success==true?
-                "Thank You!":"Something went wrong",
+                widget.success == true ? "Thank You!" : "Something went wrong",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: widget.success==true? themeColor:AppColors.red,
+                  color: widget.success == true ? themeColor : AppColors.red,
                   fontWeight: FontWeight.w600,
                   fontSize: 36,
                 ),
@@ -53,17 +58,19 @@ class _SuccessScreenState extends State<SuccessScreen> {
             ),
             SizedBox(height: screenHeight * 0.01),
             Text(
-              widget.success==true?
-              "Payment done Successfully":"Payment wasn't completed",
+              widget.success == true
+                  ? "Payment done Successfully"
+                  : "Payment wasn't completed",
               style: inter.get16.white,
             ),
             SizedBox(height: screenHeight * 0.05),
             Text(
-              widget.success==true?
-              "You will be redirected to the home page shortly\nor click here to return to home page":'oops! it seems you dropped the paymnet page or server issue,Please try again some time',
+              widget.success == true
+                  ? "You will be redirected to the home page shortly\nor click here to return to home page"
+                  : 'oops! it seems you dropped the paymnet page or server issue,Please try again some time',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color:AppColors.white,
+                color: AppColors.white,
                 fontWeight: FontWeight.w400,
                 fontSize: 14,
               ),
@@ -72,7 +79,12 @@ class _SuccessScreenState extends State<SuccessScreen> {
             Flexible(
               child: HomeButton(
                 title: 'Home',
-                onTap: () {},
+                onTap: () {
+                  Get.offAll(TestScreen(
+                    type: true,
+                    pageIndex: 0,
+                  ));
+                },
               ),
             ),
           ],
