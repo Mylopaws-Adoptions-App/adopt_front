@@ -18,7 +18,8 @@ class ListedItem {
 
   var isSelected = false.obs;
 
-  ListedItem({required this.title, bool isSelected = false, required this.quantity}) {
+  ListedItem(
+      {required this.title, bool isSelected = false, required this.quantity}) {
     this.isSelected.value = isSelected;
   }
 }
@@ -31,9 +32,11 @@ class FilterView extends GetView<SubCategoryController> {
     double? min;
     double? max;
     return Container(
-      decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(
+          color: AppColors.white, borderRadius: BorderRadius.circular(20)),
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: Get.height * 0.02, horizontal: Get.width * 0.02),
+        padding: EdgeInsets.symmetric(
+            vertical: Get.height * 0.02, horizontal: Get.width * 0.02),
         child: Wrap(
           children: [
             IntrinsicHeight(
@@ -66,18 +69,29 @@ class FilterView extends GetView<SubCategoryController> {
               width: 22,
               path: AssetsString.close,
               onPressed: () {
+                controller.getCartList().then((value) => controller
+                    .getAddsList()
+                    .then((value) => controller.getProductList(
+                        Get.arguments[1][Get.arguments[0]].id)));
                 Get.back();
               }),
         ]);
   }
 
   Widget _categoryBox() {
-    var item = controller.marketData.categoryList.results!.where((element) => element.parent != null).toList();
+    var item = controller.marketData.categoryList.results!
+        .where((element) => element.parent != null)
+        .toList();
 
-    var selectedItem = item.where((element) => element.parent == controller.filterData).toList();
+    var selectedItem = item
+        .where((element) => element.parent == controller.filterData)
+        .toList();
     print(selectedItem);
     return Padding(
-      padding: EdgeInsets.only(top: Get.height * 0.1, left: Get.width * 0.01, right: Get.width * 0.01),
+      padding: EdgeInsets.only(
+          top: Get.height * 0.1,
+          left: Get.width * 0.01,
+          right: Get.width * 0.01),
       child: Container(
         height: Get.height * 0.35,
         width: Get.width,
@@ -109,7 +123,8 @@ class FilterView extends GetView<SubCategoryController> {
                   ),
                   child: ScrollbarTheme(
                     data: ScrollbarThemeData(
-                      trackColor: MaterialStateProperty.all(AppColors.smokeGray),
+                      trackColor:
+                          MaterialStateProperty.all(AppColors.smokeGray),
                       thumbColor: MaterialStateProperty.all(AppColors.black),
                       trackVisibility: MaterialStateProperty.all(true),
                       radius: Radius.circular(5),
@@ -125,21 +140,32 @@ class FilterView extends GetView<SubCategoryController> {
                                 itemBuilder: (context, int i) {
                                   return Obx(() => GestureDetector(
                                         onTap: () {
-                                          controller.filterOptions
-                                              .forEach((element) => element.isSelected.value = false);
-                                          controller.filterOptions[i].isSelected.value = true;
+                                          controller.getProductList(
+                                              selectedItem[i].id ?? 0);
+                                          controller.filterOptions.forEach(
+                                              (element) => element
+                                                  .isSelected.value = false);
+                                          controller.filterOptions[i].isSelected
+                                              .value = true;
                                         },
                                         child: Container(
-                                          color: controller.filterOptions[i].isSelected.value
-                                              ? AppColors.skyBlue.withOpacity(0.2)
+                                          color: controller.filterOptions[i]
+                                                  .isSelected.value
+                                              ? AppColors.skyBlue
+                                                  .withOpacity(0.2)
                                               : AppColors.white,
                                           child: Padding(
                                             padding: EdgeInsets.symmetric(
-                                                vertical: Get.height * 0.006, horizontal: Get.width * 0.06),
+                                                vertical: Get.height * 0.006,
+                                                horizontal: Get.width * 0.06),
                                             child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
                                               children: [
-                                                AppText(selectedItem[i].name ?? "", style: inter.get16.w400.black),
+                                                AppText(
+                                                    selectedItem[i].name ?? "",
+                                                    style:
+                                                        inter.get16.w400.black),
                                                 // AppText(controller.filterOptions[i].quantity,
                                                 //     style: inter.get16.w400.black),
                                               ],
@@ -150,12 +176,14 @@ class FilterView extends GetView<SubCategoryController> {
                                 }),
                           )
                         : Padding(
-                            padding: EdgeInsets.symmetric(horizontal: Get.width * 0.15),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: Get.width * 0.15),
                             child: Center(
                                 child: Text(
                               "There are no filter category for now please try again latter",
                               textAlign: TextAlign.center,
-                              style: inter..w800.get10.textColor(AppColors.appGrey),
+                              style: inter
+                                ..w800.get10.textColor(AppColors.appGrey),
                             )),
                           ),
                   ),
@@ -173,7 +201,8 @@ class FilterView extends GetView<SubCategoryController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: Get.width * 0.08, vertical: Get.height * 0.04),
+          padding: EdgeInsets.symmetric(
+              horizontal: Get.width * 0.08, vertical: Get.height * 0.04),
           child: AppText(
             "Price Range",
             style: inter.get16.w400.black,
@@ -210,8 +239,11 @@ class FilterView extends GetView<SubCategoryController> {
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColors.black, width: 4)),
                   ),
-                  labelFormatterCallback: (dynamic actualValue, String formattedText) {
-                    return actualValue == 10 ? 'Rs. $formattedText+' : 'Rs. $formattedText';
+                  labelFormatterCallback:
+                      (dynamic actualValue, String formattedText) {
+                    return actualValue == 10
+                        ? 'Rs. $formattedText+'
+                        : 'Rs. $formattedText';
                   },
                   tooltipShape: SfPaddleTooltipShape(),
                   min: controller.min,
@@ -228,7 +260,8 @@ class FilterView extends GetView<SubCategoryController> {
               ),
             )),
         Padding(
-          padding: EdgeInsets.only(top: Get.height * 0.08, bottom: Get.height * 0.02),
+          padding: EdgeInsets.only(
+              top: Get.height * 0.08, bottom: Get.height * 0.02),
           child: Align(
             alignment: Alignment.center,
             child: AppButton(
@@ -237,7 +270,8 @@ class FilterView extends GetView<SubCategoryController> {
                 controller.priceRange(min, max);
                 Get.back();
               },
-              padding: EdgeInsets.symmetric(vertical: Get.height * 0.015, horizontal: Get.width * 0.15),
+              padding: EdgeInsets.symmetric(
+                  vertical: Get.height * 0.015, horizontal: Get.width * 0.15),
             ),
           ),
         )
