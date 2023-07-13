@@ -1,13 +1,13 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<bool> handleSwipe() async {
-  FlutterSecureStorage storage = FlutterSecureStorage();
-  String? date = await storage.read(key: "numberofSwipesDate");
-  String? numberOfSwipes = await storage.read(key: "numberofSwipes");
+  SharedPreferences storage = await SharedPreferences.getInstance();
+  String? date = await storage.getString("numberofSwipesDate");
+  String? numberOfSwipes = await storage.getString("numberofSwipes");
   if (date == null || DateTime.parse(date).day != DateTime.now().day) {
-    storage.write(key: "numberofSwipes", value: "1");
-    storage.write(key: "numberofSwipesDate", value: DateTime.now().toString());
+    storage.setString("numberofSwipes", "1");
+    storage.setString("numberofSwipesDate", DateTime.now().toString());
     return true;
   } else {
     if (int.parse(numberOfSwipes ?? "0") >= 20) {
@@ -17,9 +17,8 @@ Future<bool> handleSwipe() async {
       );
       return false;
     } else {
-      storage.write(
-          key: "numberofSwipes",
-          value: (int.parse(numberOfSwipes ?? "0") + 1).toString());
+      storage.setString(
+          "numberofSwipes",(int.parse(numberOfSwipes ?? "0") + 1).toString());
       return true;
     }
   }

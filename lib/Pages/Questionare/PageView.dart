@@ -3,9 +3,9 @@ import 'dart:math';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Handlers/FirebaseHandler.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Pages/Questionare/Binary.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Desc.dart';
@@ -208,10 +208,8 @@ class _QuestionPagesState extends State<QuestionPages> {
 
   void sendData() async {
     await register(widget.mobile, widget.type, context);
-    FlutterSecureStorage _secu = FlutterSecureStorage();
-    // print(videoData[0]);
-    // List finaldata = [];
-    var token = await _secu.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     print('token');
     print(token);
     var headers = {'Authorization': 'token $token'};
@@ -256,8 +254,8 @@ class _QuestionPagesState extends State<QuestionPages> {
       var jsonResponse = jsonDecode(jsonResponse1);
       print('success');
       if (!widget.type) {
-        await _secu.write(
-            key: 'photo', value: jsonResponse['photo'][0]['path']);
+        await storage.setString(
+            'photo',jsonResponse['photo'][0]['path']);
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
@@ -278,8 +276,8 @@ class _QuestionPagesState extends State<QuestionPages> {
   }
 
   void sendrescuerData() async {
-    FlutterSecureStorage _secu = FlutterSecureStorage();
-    var token = await _secu.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     print('token');
     print(token);
     var headers = {'Authorization': 'token $token'};
@@ -304,7 +302,7 @@ class _QuestionPagesState extends State<QuestionPages> {
       cloudDebug('rescuer data', '$jsonResponse1');
       var jsonResponse = jsonDecode(jsonResponse1);
       print('success of 2');
-      await _secu.write(key: 'photo', value: jsonResponse['photo'][0]['path']);
+      await storage.setString('photo',jsonResponse['photo'][0]['path']);
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(

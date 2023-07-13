@@ -35,31 +35,38 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
   flutter_otp_text_field: ^1.1.1
-  firebase_core: ^1.23.0
-  firebase_auth: ^3.10.0
+  firebase_core: ^2.14.0
+  firebase_auth: ^4.6.3
   fluttertoast: ^8.0.9
-  http: ^0.13.5
-  flutter_secure_storage: ^6.0.0
+  http: ^1.1.0
   encrypt: ^5.0.1
   # icon_forest: ^1.1.8
   # iconly: ^1.0.1
-  image_picker: ^0.8.5+3
+  image_picker: ^1.0.1
   path_provider: ^2.0.11
 #  video_thumbnail: ^0.5.3
   step_progress_indicator: ^1.0.2
   # coolicons: ^1.0.0
-  appinio_swiper: ^1.1.1
+  appinio_swiper: ^2.0.2
   equatable: ^2.0.0
   flutter_bloc: ^8.1.1
   emoji_picker_flutter: ^1.5.0
   web_socket_channel: ^2.2.0
-  firebase_messaging: ^13.1.0
-  flutter_local_notifications: ^12.0.4
+  firebase_messaging: ^14.6.4
+  flutter_local_notifications: ^15.1.0+1
   url_launcher: ^6.1.7
   whatsapp_unilink: ^2.1.0
   keyboard_dismisser: ^3.0.0
-  cloud_firestore: ^3.5.1
+  cloud_firestore: ^4.8.2
+  change_app_package_name: ^1.1.0
+  flutter_launcher_icons: ^0.13.1
+  shared_preferences: ^2.2.0
 
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "images/ic_launcher.png"
+  min_sdk_android: 21
 
 dev_dependencies:
   flutter_test:

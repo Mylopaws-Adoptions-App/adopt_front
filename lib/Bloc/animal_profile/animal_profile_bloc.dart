@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../const.dart';
 
@@ -16,8 +16,8 @@ class AnimalProfileBloc extends Bloc<AnimalProfileEvent, AnimalProfileState> {
     on<LoadAnimalProfile>((event, emit) async {
       try {
         emit(AnimalProfilesLoading());
-        final storage = new FlutterSecureStorage();
-        var token = await storage.read(key: 'token');
+        SharedPreferences storage = await SharedPreferences.getInstance();
+        var token = await storage.getString('token');
 
         print('in animal bloc');
         print(token);

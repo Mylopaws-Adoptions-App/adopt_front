@@ -2,10 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CLIENT_ID</key>
-	<string>802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37</string>
 	<key>ANDROID_CLIENT_ID</key>
 	<string>802587643947-6ag786561g5vjk6ecocb6qqor1lt9f2n.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
@@ -15,7 +11,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.mylosAdoptionApp.ansh</string>
+	<string>com.example.adoptFront</string>
 	<key>PROJECT_ID</key>
 	<string>presto-fae6e</string>
 	<key>STORAGE_BUCKET</key>
@@ -31,7 +27,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:802587643947:ios:de3bd7ccb3687376539a6e</string>
+	<string>1:802587643947:ios:80358f924c31dfd9539a6e</string>
 	<key>DATABASE_URL</key>
 	<string>https://presto-fae6e-default-rtdb.firebaseio.com</string>
 </dict>

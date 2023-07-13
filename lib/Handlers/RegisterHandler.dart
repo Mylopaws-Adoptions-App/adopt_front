@@ -1,16 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:encrypt/encrypt.dart' as enc;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Pages/Questionare/PageView.dart';
 import '../const.dart';
 import 'FirebaseHandler.dart';
 
 Future<void> register(String mobile, bool type, BuildContext context) async {
-  final storage = new FlutterSecureStorage();
+  SharedPreferences storage = await SharedPreferences.getInstance();
   final plainText = mobile;
   final key = "mylopaws is getting a new app...";
 
@@ -35,7 +35,7 @@ Future<void> register(String mobile, bool type, BuildContext context) async {
     var jsonResponse = json.decode(response.body);
     cloudDebug('register', '$jsonResponse');
     if (jsonResponse != null) {
-      await storage.write(key: 'token', value: jsonResponse['key']);
+      await storage.setString('token',jsonResponse['key']);
       print('before jobset');
       jobSet(type, context, jsonResponse['key']);
     }
@@ -59,8 +59,8 @@ enc.Encrypted encryptWithAES(String key, String plainText) {
 }
 
 void jobSet(bool type, BuildContext context, String token) async {
-  final storage = new FlutterSecureStorage();
-  var notif = await storage.read(key: 'notif');
+  SharedPreferences storage = await SharedPreferences.getInstance();
+  var notif = await storage.getString('notif');
   print('notif key');
   print(notif);
   var headers = {'Authorization': 'token $token'};

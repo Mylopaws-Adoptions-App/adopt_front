@@ -5,12 +5,12 @@ import 'dart:convert';
 
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/Chat/ChatUI/SuggestionsCard.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:web_socket_channel/io.dart';
 
@@ -94,8 +94,8 @@ class _IndividualPageState extends State<IndividualPage> {
   }
 
   void getPrevMessage() async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
         'GET', Uri.parse('${Constants.baseUrl}/api/chatroom/'));
@@ -177,8 +177,8 @@ class _IndividualPageState extends State<IndividualPage> {
   }
 
   void connect() async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     print(widget.chatModel.roomId);
     channel = IOWebSocketChannel.connect(
         Uri.parse(
@@ -223,8 +223,8 @@ class _IndividualPageState extends State<IndividualPage> {
   }
 
   void sendMessage(bool type, String message) async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
         'POST',

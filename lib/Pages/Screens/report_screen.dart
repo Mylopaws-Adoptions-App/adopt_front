@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../const.dart';
 
@@ -128,8 +128,8 @@ class _ReportScreenState extends State<ReportScreen> {
 
   submitReport() async {
     print('hi');
-    FlutterSecureStorage storage = FlutterSecureStorage();
-    String? token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     if (token == null) {
       //TODO: handle edge case
     } else {

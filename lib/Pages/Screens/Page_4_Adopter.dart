@@ -1,11 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:mylos_adoption_app/Pages/Screens/editdetails.dart';
 import 'package:mylos_adoption_app/Pages/Screens/petdetails.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:whatsapp_unilink/whatsapp_unilink.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -23,8 +22,8 @@ class _Page4AdopterState extends State<Page4Adopter> {
   bool value = false;
   List details = [];
   Future<void> getDetails() async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
         'GET', Uri.parse('${Constants.baseUrl}/api/profile/'));
@@ -209,8 +208,8 @@ class _Page4AdopterState extends State<Page4Adopter> {
                             top: 60.0, left: 30, right: 30),
                         child: InkWell(
                           onTap: (() async {
-                            final storage = new FlutterSecureStorage();
-                            await storage.deleteAll();
+                            SharedPreferences storage = await SharedPreferences.getInstance();
+                            await storage.clear();
                             Navigator.pushAndRemoveUntil(
                                 context,
                                 MaterialPageRoute(

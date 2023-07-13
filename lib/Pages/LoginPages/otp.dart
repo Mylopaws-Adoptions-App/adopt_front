@@ -137,13 +137,6 @@ class _OtpPageState extends State<OtpPage> {
             backgroundColor: Colors.red,
             textColor: Colors.white,
             fontSize: 16.0);
-        // Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-        //   context,
-        // ) {
-        //   return QuestionPages(
-        //     type: widget.type,
-        //   );
-        // }));
       });
     } catch (e) {
       print('error');

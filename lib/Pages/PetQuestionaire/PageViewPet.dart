@@ -2,9 +2,9 @@ import 'dart:ffi';
 import 'dart:math';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Pages/Questionare/Binary.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Desc.dart';
@@ -198,8 +198,8 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
   }
 
   void sendData() async {
-    FlutterSecureStorage _secu = FlutterSecureStorage();
-    var token = await _secu.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     print('token');
     print(token);
     var headers = {'Authorization': 'token $token'};

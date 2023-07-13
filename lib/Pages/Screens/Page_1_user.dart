@@ -3,21 +3,17 @@ import 'dart:convert';
 import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 
-// import 'package:coolicons/coolicons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'dart:ffi';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
-// import 'package:http/http.dart';
-// import 'package:icon_forest/don_icons.dart';
 import 'package:mylos_adoption_app/Bloc/owner_profile/owner_profile_bloc.dart';
 import 'package:mylos_adoption_app/Models/owner_profile.dart';
 import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Pages/PetQuestionaire/PageViewPet.dart';
 import 'package:mylos_adoption_app/Widgets/swipe_card_owner.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../const.dart';
 
@@ -42,9 +38,9 @@ class _Page1OwnerState extends State<Page1Owner> {
   }
 
   void checkmatch(String id) async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
-    var image = await storage.read(key: 'photo');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
+    var image = await storage.getString('photo');
     print('image');
     print(image);
     var headers = {'Authorization': 'token $token'};
@@ -160,11 +156,10 @@ class _Page1OwnerState extends State<Page1Owner> {
                       height: MediaQuery.of(context).size.height * 0.9,
                       width: MediaQuery.of(context).size.width,
                       child: AppinioSwiper(
-                        cards: cards,
+                        cardsCount: cards.length,
+                        cardsBuilder: (context, index) => cards[index],
                         controller: swiperController,
                         onSwipe: (int index, AppinioSwiperDirection direction) {
-                          // print("LENGTH ------> " + cards.length.toString());
-
                           if (direction == AppinioSwiperDirection.right) {
                             print("RIGHT SWIPED");
                             print(index);

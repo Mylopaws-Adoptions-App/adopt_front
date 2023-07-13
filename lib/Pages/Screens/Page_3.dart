@@ -2,13 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Models/chat/ChatModel.dart';
 import '../../const.dart';
 import '../Chat/ChatPage.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
-import '../../Models/chat/ChatModel.dart';
 
 class Chatscreen extends StatefulWidget {
   final bool type;
@@ -26,8 +25,8 @@ class _ChatscreenState extends State<Chatscreen>
   bool first = true;
 
   Future<void> getLiked() async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
         'GET', Uri.parse('${Constants.baseUrl}/api/liked_people/'));
@@ -54,8 +53,8 @@ class _ChatscreenState extends State<Chatscreen>
   }
 
   Future<void> getChat() async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
         'GET', Uri.parse('${Constants.baseUrl}/api/chatroom/list'));
@@ -68,11 +67,6 @@ class _ChatscreenState extends State<Chatscreen>
       print('got chat');
       var jsonResponse = await response.stream.bytesToString();
       var result = jsonDecode(jsonResponse);
-      print(widget.type);
-      print(result["results"][0]);
-      print(result["results"][0]['user']);
-      // print(result["results"][0]['user']['rescued_pets'][2]);
-      // print(result["results"][0]['static_id']);
       if (result['results'] != []) {
         for (int i = 0; i < result['count']; i++) {
           (result["results"][i]['last_message'] != null)

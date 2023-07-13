@@ -28,10 +28,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for windows - '
@@ -51,7 +48,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyB9A5YSY6u9DmlCS4DvySEAqiPeMDfBdVg',
-    appId: '1:802587643947:android:d3449401bfc0b769539a6e',
+    appId: '1:802587643947:android:9155405a71619afe539a6e',
     messagingSenderId: '802587643947',
     projectId: 'presto-fae6e',
     databaseURL: 'https://presto-fae6e-default-rtdb.firebaseio.com',
@@ -60,13 +57,23 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAWG0kXF49MBhYKbldt4SSzqFb33LeBxLk',
-    appId: '1:802587643947:ios:eb969d9578c90355539a6e',
+    appId: '1:802587643947:ios:80358f924c31dfd9539a6e',
     messagingSenderId: '802587643947',
     projectId: 'presto-fae6e',
     databaseURL: 'https://presto-fae6e-default-rtdb.firebaseio.com',
     storageBucket: 'presto-fae6e.appspot.com',
     androidClientId: '802587643947-6ag786561g5vjk6ecocb6qqor1lt9f2n.apps.googleusercontent.com',
-    iosClientId: '802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com',
-    iosBundleId: 'com.example.mylosAdoptionApp.ansh',
+    iosBundleId: 'com.example.adoptFront',
+  );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyAWG0kXF49MBhYKbldt4SSzqFb33LeBxLk',
+    appId: '1:802587643947:ios:25d79fad8c43b2ce539a6e',
+    messagingSenderId: '802587643947',
+    projectId: 'presto-fae6e',
+    databaseURL: 'https://presto-fae6e-default-rtdb.firebaseio.com',
+    storageBucket: 'presto-fae6e.appspot.com',
+    androidClientId: '802587643947-6ag786561g5vjk6ecocb6qqor1lt9f2n.apps.googleusercontent.com',
+    iosBundleId: 'com.example.adoptFront.RunnerTests',
   );
 }

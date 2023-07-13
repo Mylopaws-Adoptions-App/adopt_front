@@ -6,7 +6,7 @@ import 'package:mylos_adoption_app/Pages/LoginPages/otp.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Pages/Questionare/PageView.dart';
 import '../const.dart';
@@ -45,7 +45,7 @@ void verifyNumber(String mobile, String verificationIDRecieved, bool type,
 
 void login(String mobile, String verificationIDRecieved, bool type,
     BuildContext context) async {
-  final storage = new FlutterSecureStorage();
+  SharedPreferences storage = await SharedPreferences.getInstance();
   final plainText = mobile;
   final key = "mylopaws is getting a new app...";
 
@@ -69,7 +69,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
     print(response.statusCode);
     var jsonResponse = json.decode(response.body);
     if (jsonResponse != null) {
-      await storage.write(key: 'token', value: jsonResponse['key']);
+      await storage.setString('token',jsonResponse['key']);
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (
         context,
       ) {

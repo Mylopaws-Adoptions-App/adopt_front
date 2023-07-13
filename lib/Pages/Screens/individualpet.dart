@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/UpdateQuestionaire/UpdatedDesc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../const.dart';
 import '../UpdateQuestionaire/UpdateBinary.dart';
@@ -75,8 +75,8 @@ class _IndiPetDetailsState extends State<IndiPetDetails> {
   }
 
   void adoptPet() async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     var headers = {'Authorization': 'token $token'};
     print(widget.id);
     var request = http.MultipartRequest('PATCH',

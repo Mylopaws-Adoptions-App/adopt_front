@@ -3,14 +3,15 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
 import 'package:mylos_adoption_app/Bloc/owner_profile/owner_profile_bloc.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'const.dart';
+import 'firebase_options.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // If you're going to use other Firebase services in the background, such as Firestore,
@@ -21,12 +22,11 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 Future<void> main() async {
-  FlutterSecureStorage _secu = FlutterSecureStorage();
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  runApp(MyApp(secu: _secu));
+  runApp(MyApp());
 
   const AndroidNotificationChannel channel = AndroidNotificationChannel(
     'high_importance_channel', // id
@@ -85,9 +85,9 @@ Future<void> main() async {
 }
 
 class MyApp extends StatefulWidget {
-  FlutterSecureStorage secu;
-
-  MyApp({Key? key, required this.secu}) : super(key: key);
+  MyApp({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -98,9 +98,8 @@ class _MyAppState extends State<MyApp> {
   // late String _token;
 
   Future<void> saveTokenToDatabase(String token) async {
-    // Assume user is logged in for this example
-    await widget.secu
-      ..write(key: 'notif', value: token);
+    SharedPreferences secu = await SharedPreferences.getInstance();
+    await secu.setString('notif', token);
     print('message token!!!');
     print(token);
   }
@@ -150,7 +149,8 @@ class _MyAppState extends State<MyApp> {
   }
 
   void notifSet(String token) async {
-    var notif = await widget.secu.read(key: 'notif');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var notif = await storage.getString('notif');
     print('notif key');
     print(notif);
     var headers = {'Authorization': 'token $token'};
@@ -172,19 +172,21 @@ class _MyAppState extends State<MyApp> {
   }
 
   void tokencheck() async {
-    bool check2 = await widget.secu.containsKey(key: 'token');
-    setState(() {
-      check = check2;
-    });
-    if (check2) {
-      var token = await widget.secu.read(key: 'token');
-      notifSet('$token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+
+    String? check2 = await storage.getString('token') ?? "";
+    if (check2 != "") {
+      setState(() {
+        check = true;
+      });
+      notifSet('$check2');
     }
     typeCHeck();
   }
 
   void typeCHeck() async {
-    String? typeString = await widget.secu.read(key: 'type');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    String? typeString = await storage.getString('type');
     if (typeString == 'true') {
       setState(() {
         type = true;

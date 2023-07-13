@@ -4,8 +4,8 @@ import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../const.dart';
 
@@ -37,8 +37,8 @@ class _UserDetailsState extends State<UserDetails> {
   List imagesData2 = [];
 
   Future<void> saveInfo() async {
-    FlutterSecureStorage _secu = FlutterSecureStorage();
-    var token = await _secu.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     print('token');
     print(token);
     var headers = {'Authorization': 'token $token'};

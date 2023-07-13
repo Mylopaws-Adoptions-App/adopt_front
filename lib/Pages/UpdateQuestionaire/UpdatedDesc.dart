@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../const.dart';
 
@@ -24,8 +24,8 @@ class _UpdatedDescriptiveState extends State<UpdatedDescriptive> {
   TextEditingController descController = TextEditingController();
 
   Future<void> sendData(String answer) async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
         'PATCH',

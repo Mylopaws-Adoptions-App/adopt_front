@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../const.dart';
 
@@ -9,11 +9,13 @@ class UpdateOptions extends StatefulWidget {
   String question;
   List options;
   int id;
+
   UpdateOptions({
     required this.id,
     required this.question,
     required this.options,
   });
+
   @override
   State<UpdateOptions> createState() => _UpdateOptionsState();
 }
@@ -21,6 +23,7 @@ class UpdateOptions extends StatefulWidget {
 class _UpdateOptionsState extends State<UpdateOptions> {
   var _initialValue;
   List<bool> is_click = [];
+
   List<bool> setList() {
     List<bool> temp = [];
     _initialValue = widget.options[0];
@@ -41,8 +44,8 @@ class _UpdateOptionsState extends State<UpdateOptions> {
   }
 
   Future<void> sendData(String answer) async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
     var headers = {'Authorization': 'token $token'};
     var request = http.MultipartRequest(
         'PATCH', Uri.parse('${Constants.baseUrl}/api/update_question/'));

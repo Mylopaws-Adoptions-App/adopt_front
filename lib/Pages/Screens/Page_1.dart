@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Bloc/animal_profile/animal_profile_bloc.dart';
@@ -12,6 +10,7 @@ import 'package:mylos_adoption_app/Handlers/SwipeHandler.dart';
 import 'package:mylos_adoption_app/Models/animal_profile.dart';
 import 'package:mylos_adoption_app/Pages/MatchedPage.dart';
 import 'package:mylos_adoption_app/Widgets/swipe_card.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../const.dart';
 
@@ -32,9 +31,9 @@ class _Page1State extends State<Page1> {
   List ownphotos = [];
 
   void checkmatch(String id, String type) async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: 'token');
-    var image = await storage.read(key: 'photo');
+    SharedPreferences storage = await SharedPreferences.getInstance();
+    var token = await storage.getString('token');
+    var image = await storage.getString('photo');
     print('image');
     print(image);
     var headers = {'Authorization': 'token $token'};
@@ -383,7 +382,8 @@ class _Page1State extends State<Page1> {
                       height: MediaQuery.of(context).size.height * 0.9,
                       width: MediaQuery.of(context).size.width,
                       child: AppinioSwiper(
-                        cards: cards,
+                        cardsCount: cards.length,
+                       cardsBuilder:(context, index) => cards[index],
                         controller: swiperController,
                         onSwipe: (int index,
                             AppinioSwiperDirection direction) async {

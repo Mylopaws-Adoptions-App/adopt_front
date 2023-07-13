@@ -456,7 +456,7 @@ class _SwipeCardState extends State<SwipeCard> {
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(top: 20.0),
+                              padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 widget.ownerProfile.data['9']['answer'],
                                 // "q5",

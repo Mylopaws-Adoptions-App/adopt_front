@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/LoginPages/Login.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class QuestionFirst extends StatefulWidget {
   final PageController pageController;
@@ -137,9 +137,10 @@ class _QuestionFirstState extends State<QuestionFirst> {
                     width: MediaQuery.of(context).size.width * (260 / 390),
                     child: ElevatedButton(
                       onPressed: () async {
-                        final storage = new FlutterSecureStorage();
-                        await storage.write(
-                            key: 'type', value: type.toString());
+                        SharedPreferences storage = await SharedPreferences.getInstance();
+                        var token = await storage.getString('token');
+                        await storage.setString(
+                            'type', type.toString());
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) {
                           return LoginPage(type: type);
