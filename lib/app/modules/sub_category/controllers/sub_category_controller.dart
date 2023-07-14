@@ -33,7 +33,7 @@ class SubCategoryController extends GetxController {
   var result = "".obs;
   RxInt addressID = 0.obs;
   CreateOrder? _orderdata;
-  var paymentResponse ="".obs;
+  var paymentResponse = "".obs;
 
   CreateOrder? get orderdata => _orderdata;
 
@@ -42,6 +42,7 @@ class SubCategoryController extends GetxController {
     update();
   }
 
+  final selectedItem = [].obs;
   RxList<bool> isAdded = <bool>[].obs;
   final RxList<int> quantity = <int>[].obs;
   RxList<int> cartId = <int>[].obs;
@@ -60,7 +61,8 @@ class SubCategoryController extends GetxController {
   AddToCart cartResponse = AddToCart();
   final TextEditingController searchController = TextEditingController();
   final ScrollController scrollController = ScrollController();
-  final MarketPlaceHomeController marketData = Get.find<MarketPlaceHomeController>();
+  final MarketPlaceHomeController marketData =
+      Get.find<MarketPlaceHomeController>();
   var min = 100.0;
   var max = 10000.0;
   final textStreamController = StreamController<String>();
@@ -89,7 +91,30 @@ class SubCategoryController extends GetxController {
   void onInit() {
     super.onInit();
 
-    getCartList().then((value) => getAddsList().then((value) => getProductList(Get.arguments[1][Get.arguments[0]].id)));
+    getCartList()
+        .then((value) => getAddsList().then(
+            (value) => getProductList(Get.arguments[1][Get.arguments[0]].id)))
+        .then((value) async {
+      var item = marketData.categoryList.results!
+          .where((element) => element.parent != null)
+          .toList();
+      selectedItem.value = item
+          .where((element) =>
+              element.parent == Get.arguments[1][Get.arguments[0]].id)
+          .toList();
+      update();
+      for (int i = 0; i < selectedItem.length; i++) {
+        await UserRepo.getInstance()
+            .getProductList(id: selectedItem[i].id)
+            .then((response) {
+          productList = response!;
+          productResult.addAll(productList.results
+                  ?.where((element) => element.categoryName != null)
+                  .toList() ??
+              []);
+        });
+      }
+    });
   }
 
   @override
@@ -126,28 +151,42 @@ class SubCategoryController extends GetxController {
   }
 
   void filterList(String searchQuery) {
-    productResult.value = productList.results?.where((element) => element.categoryName != null).toList() ?? [];
+    productResult.value = productList.results
+            ?.where((element) => element.categoryName != null)
+            .toList() ??
+        [];
     if (searchQuery.isNotEmpty) {
-      var data =
-          productResult.retainWhere((result) => result.categoryName!.toLowerCase().contains(searchQuery.toLowerCase()));
+      var data = productResult.retainWhere((result) => result.categoryName!
+          .toLowerCase()
+          .contains(searchQuery.toLowerCase()));
       print(productResult.length);
       print("data");
     } else {
       productResult.clear();
-      productResult.value = productList.results?.where((element) => element.categoryName != null).toList() ?? [];
+      productResult.value = productList.results
+              ?.where((element) => element.categoryName != null)
+              .toList() ??
+          [];
     }
   }
 
   void priceRange(double? min, double? max) {
-    productResult.value = productList.results?.where((element) => element.price != null).toList() ?? [];
+    productResult.value = productList.results
+            ?.where((element) => element.price != null)
+            .toList() ??
+        [];
     if (min != null && max != null) {
-      var data = productResult
-          .retainWhere((result) => double.parse(result.price!) >= min && double.parse(result.price!) <= max);
+      var data = productResult.retainWhere((result) =>
+          double.parse(result.price!) >= min &&
+          double.parse(result.price!) <= max);
       print(productResult.length);
       print("data");
     } else {
       productResult.clear();
-      productResult.value = productList.results?.where((element) => element.price != null).toList() ?? [];
+      productResult.value = productList.results
+              ?.where((element) => element.price != null)
+              .toList() ??
+          [];
     }
   }
 
@@ -156,8 +195,10 @@ class SubCategoryController extends GetxController {
       isProduct(false);
       await UserRepo.getInstance().getProductList(id: id).then((response) {
         productList = response!;
-        productResult.value = productList.results?.where((element) => element.categoryName != null).toList() ?? [];
-
+        productResult.value = productList.results
+                ?.where((element) => element.categoryName != null)
+                .toList() ??
+            [];
         isProduct(true);
       }, onError: (error) {
         isProduct(false);
@@ -221,9 +262,11 @@ class SubCategoryController extends GetxController {
     }
   }
 
-  Future<void> updateCartItem(String cartId, {String? productId, String? quantity}) async {
+  Future<void> updateCartItem(String cartId,
+      {String? productId, String? quantity}) async {
     try {
-      await UserRepo.getInstance().updateCartItem(cartId, productId: productId, quantity: quantity);
+      await UserRepo.getInstance()
+          .updateCartItem(cartId, productId: productId, quantity: quantity);
     } catch (e) {
       errorSnack(e.toString());
     }
