@@ -5,6 +5,7 @@ import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/category_list.dart';
 import 'package:mylos_adoption_app/app/reusable/global_widget.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../app_theme/assets.dart';
@@ -45,15 +46,21 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                     return _categoryList(4, itemBuilder: (context, index) => SimmerLoading());
                   } else {
                     if (controller.itemList.isNotEmpty) {
-                      return _categoryList(
-                        controller.itemList.length,
-                        itemBuilder: (context, index) {
-                          if (controller.itemList[index].parent != null) {
-                            return SizedBox.shrink();
-                          } else {
-                            return _marketPlaceBox(index, controller.itemList);
-                          }
-                        },
+                      return
+                          SmartRefresher(
+                            enablePullDown: true,
+                            controller: controller.refreshController,
+                            onRefresh: () async => controller.reloadData(),
+                        child: _categoryList(
+                          controller.itemList.length,
+                          itemBuilder: (context, index) {
+                            if (controller.itemList[index].parent != null) {
+                              return SizedBox.shrink();
+                            } else {
+                              return _marketPlaceBox(index, controller.itemList);
+                            }
+                          },
+                        ),
                       );
                     } else {
                       return Center(

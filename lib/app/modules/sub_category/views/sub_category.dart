@@ -7,6 +7,7 @@ import 'package:mylos_adoption_app/app/core/models/server_response/productList.d
 import 'package:mylos_adoption_app/app/reusable/app_slider/app_slider.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import 'package:mylos_adoption_app/app/utils/utils.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../app_theme/assets.dart';
@@ -34,154 +35,159 @@ class SubCategory extends GetView<SubCategoryController> {
         appBar: _appBar(context),
         body: Stack(
           children: [
-            ListView(
-              physics: BouncingScrollPhysics(),
-              children: [
-                Obx(() {
-                  return Align(
-                    alignment: Alignment.centerLeft,
-                    child: Column(
-                      children: [
-                        controller.selectedItem.length == 0
-                            ? SizedBox(
-                                height: Get.height * 0.04,
-                              )
-                            : SizedBox(
-                                height: Get.height * 0.15,
-                                child: ListView.builder(
-                                    shrinkWrap: true,
-                                    itemCount: controller.selectedItem.length,
-                                    scrollDirection: Axis.horizontal,
-                                    itemBuilder: (context, i) {
-                                      return InkWell(onTap: () async {
-                                        if (controller
-                                                .selectedItem[i].isSelected ==
-                                            true) {
-                                          controller.selectedItem[i]
-                                              .isSelected = false;
-                                          controller.getProductList(Get
-                                              .arguments[1][Get.arguments[0]]
-                                              .id);
-                                          for (int i = 0;
-                                              i <
-                                                  controller
-                                                      .selectedItem.length;
-                                              i++) {
-                                            await UserRepo.getInstance()
-                                                .getProductList(
-                                                    id: controller
-                                                        .selectedItem[i].id)
-                                                .then((response) {
-                                              controller.productList =
-                                                  response!;
-                                              controller.productResult.addAll(
-                                                  controller.productList.results
-                                                          ?.where((element) =>
-                                                              element
-                                                                  .categoryName !=
-                                                              null)
-                                                          .toList() ??
-                                                      []);
-                                            });
-                                          }
-                                        } else {
-                                          print(controller.selectedItem[i].id);
-                                          controller.getProductList(controller
-                                                  .selectedItem[i].id ??
-                                              Get.arguments[1][Get.arguments[0]]
-                                                  .id);
-                                          for (int j = 0;
-                                              j <
-                                                  controller
-                                                      .selectedItem.length;
-                                              j++) {
-                                            if (j == i) {
-                                              controller.selectedItem[j]
-                                                  .isSelected = true;
-                                            } else {
-                                              controller.selectedItem[j]
-                                                  .isSelected = false;
+            SmartRefresher(
+              enablePullDown: true,
+              controller: controller.refreshController,
+              onRefresh: () async => controller.reloadData(),
+              child: ListView(
+                physics: BouncingScrollPhysics(),
+                children: [
+                  Obx(() {
+                    return Align(
+                      alignment: Alignment.centerLeft,
+                      child: Column(
+                        children: [
+                          controller.selectedItem.length == 0
+                              ? SizedBox(
+                                  height: Get.height * 0.04,
+                                )
+                              : SizedBox(
+                                  height: Get.height * 0.15,
+                                  child: ListView.builder(
+                                      shrinkWrap: true,
+                                      itemCount: controller.selectedItem.length,
+                                      scrollDirection: Axis.horizontal,
+                                      itemBuilder: (context, i) {
+                                        return InkWell(onTap: () async {
+                                          if (controller
+                                                  .selectedItem[i].isSelected ==
+                                              true) {
+                                            controller.selectedItem[i]
+                                                .isSelected = false;
+                                            controller.getProductList(Get
+                                                .arguments[1][Get.arguments[0]]
+                                                .id);
+                                            for (int i = 0;
+                                                i <
+                                                    controller
+                                                        .selectedItem.length;
+                                                i++) {
+                                              await UserRepo.getInstance()
+                                                  .getProductList(
+                                                      id: controller
+                                                          .selectedItem[i].id)
+                                                  .then((response) {
+                                                controller.productList =
+                                                    response!;
+                                                controller.productResult.addAll(
+                                                    controller.productList.results
+                                                            ?.where((element) =>
+                                                                element
+                                                                    .categoryName !=
+                                                                null)
+                                                            .toList() ??
+                                                        []);
+                                              });
+                                            }
+                                          } else {
+                                            print(controller.selectedItem[i].id);
+                                            controller.getProductList(controller
+                                                    .selectedItem[i].id ??
+                                                Get.arguments[1][Get.arguments[0]]
+                                                    .id);
+                                            for (int j = 0;
+                                                j <
+                                                    controller
+                                                        .selectedItem.length;
+                                                j++) {
+                                              if (j == i) {
+                                                controller.selectedItem[j]
+                                                    .isSelected = true;
+                                              } else {
+                                                controller.selectedItem[j]
+                                                    .isSelected = false;
+                                              }
                                             }
                                           }
-                                        }
-                                        controller.update();
-                                      }, child: GetBuilder(builder:
-                                          (SubCategoryController
-                                              subCategoryController) {
-                                        return Padding(
-                                          padding: EdgeInsets.symmetric(
-                                            vertical: Get.height * 0.01,
-                                            horizontal: Get.height * 0.02,
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 70,
-                                                width: 70,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: controller
-                                                              .selectedItem[i]
-                                                              .isSelected ==
-                                                          true
-                                                      ? AppColors.purple
-                                                      : AppColors.trans,
-                                                ),
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(5.0),
-                                                  child: ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              60),
-                                                      child: Image.network(
-                                                        controller
-                                                                .selectedItem[0]
-                                                                .categoryImg ??
-                                                            "",
-                                                        fit: BoxFit.fill,
-                                                      )),
-                                                ),
-                                              ),
-                                              Padding(
-                                                padding: EdgeInsets.symmetric(
-                                                    vertical:
-                                                        Get.height * 0.01),
-                                                child: SizedBox(
-                                                  width: 60,
-                                                  child: Text(
-                                                    controller.selectedItem[i]
-                                                            .name ??
-                                                        "",
-                                                    textAlign: TextAlign.center,
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style: TextStyle(
-                                                      fontSize: 12,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
+                                          controller.update();
+                                        }, child: GetBuilder(builder:
+                                            (SubCategoryController
+                                                subCategoryController) {
+                                          return Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: Get.height * 0.01,
+                                              horizontal: Get.height * 0.02,
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 70,
+                                                  width: 70,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: controller
+                                                                .selectedItem[i]
+                                                                .isSelected ==
+                                                            true
+                                                        ? AppColors.purple
+                                                        : AppColors.trans,
+                                                  ),
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(5.0),
+                                                    child: ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                60),
+                                                        child: Image.network(
+                                                          controller
+                                                                  .selectedItem[0]
+                                                                  .categoryImg ??
+                                                              "",
+                                                          fit: BoxFit.fill,
+                                                        )),
                                                   ),
                                                 ),
-                                              )
-                                            ],
-                                          ),
-                                        );
-                                      }));
-                                    }),
-                              ),
-                      ],
-                    ),
-                  );
-                }),
-                _addBanner(),
-                _productList(itemWidth, itemHeight)
-              ],
+                                                Padding(
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical:
+                                                          Get.height * 0.01),
+                                                  child: SizedBox(
+                                                    width: 60,
+                                                    child: Text(
+                                                      controller.selectedItem[i]
+                                                              .name ??
+                                                          "",
+                                                      textAlign: TextAlign.center,
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: TextStyle(
+                                                        fontSize: 12,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          );
+                                        }));
+                                      }),
+                                ),
+                        ],
+                      ),
+                    );
+                  }),
+                  _addBanner(),
+                  _productList(itemWidth, itemHeight)
+                ],
+              ),
             ),
             _cartView()
           ],
@@ -191,6 +197,7 @@ class SubCategory extends GetView<SubCategoryController> {
   Widget _cartView() {
     return Obx(() {
       if (controller.isCart.isTrue) {
+
         var itemLength = 0.obs;
         itemLength.value = controller.cartData.value.orderItems?.length ?? 0;
 
@@ -401,7 +408,7 @@ class SubCategory extends GetView<SubCategoryController> {
                     ),
                   ),
                   lableText: "Search for catagory")
-              : Text(Get.arguments[1][Get.arguments[0]].name),
+              : Text(Get.arguments[1][Get.arguments[0]].name??""),
         ),
         actionWidget: [
           ImageButton(
@@ -633,6 +640,7 @@ class SubCategory extends GetView<SubCategoryController> {
     );
   }
 }
+
 
 class _addSimmer extends StatelessWidget {
   const _addSimmer({

@@ -97,9 +97,12 @@ class ManageAddressView extends GetView<ManageAddressController> {
   }
 
   Widget _addressList(BuildContext context, List<Result>? data, int i) {
-    String icon;
-    String title;
-    switch (data?[i].addressType) {
+    String icon="";
+    String title="";
+
+    String addressType="";
+    String address="";
+    WidgetsBinding.instance.addPostFrameCallback((_) {   switch (data?[i].addressType) {
       case "1":
         icon = AssetsString.home;
         title = "Home";
@@ -116,8 +119,14 @@ class ManageAddressView extends GetView<ManageAddressController> {
         icon = AssetsString.home;
         title = "";
     }
-    String address =
+     addressType = data?[i].addressType ?? "";
+     address =
         "${data?[i].houseNo ?? ""}, ${data?[i].address1 ?? ""}, ${data?[i].city ?? ""}, ${data?[i].state ?? ""}, ${data?[i].country ?? ""}, (${data?[i].zipCode ?? ""}). ";
+
+
+    });
+
+
     return Obx(
       () => GestureDetector(
           onTap: () {
@@ -126,6 +135,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
             }
             controller.addressArgument[i].isSelected = true;
 
+            Get.find<SubCategoryController>().addressType.value = addressType ?? "";
             Get.find<SubCategoryController>().address.value = address ?? "";
             Get.find<SubCategoryController>().addressID.value = data[i].id ?? 0;
             Get.back();

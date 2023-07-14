@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/core/models/server_response/cart_view.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:syncfusion_flutter_sliders/sliders.dart';
 
 import '../../../core/api_service/repo/user_repo.dart';
@@ -30,6 +31,7 @@ class SubCategoryController extends GetxController {
   final count = 0.obs;
   final isCoupon = false.obs;
   var address = "".obs;
+  var addressType = "".obs;
   var result = "".obs;
   RxInt addressID = 0.obs;
   CreateOrder? _orderdata;
@@ -53,6 +55,8 @@ class SubCategoryController extends GetxController {
   var isLoading = false.obs;
   var allChips = List<ChipData>.empty(growable: true).obs;
 
+  RefreshController cartRefreshController =
+  RefreshController(initialRefresh: false);
   ProductDetails productDetails = ProductDetails();
   var selectedValue = 0.obs;
   AddsList addsList = AddsList();
@@ -68,6 +72,8 @@ class SubCategoryController extends GetxController {
   final textStreamController = StreamController<String>();
   final currentRange = SfRangeValues(100.0, 10000.0).obs;
   var filterData = Get.arguments[1][Get.arguments[0]].id;
+  RefreshController refreshController =
+  RefreshController(initialRefresh: false);
 
   List<ListedItem> filterOptions = [
     ListedItem(title: "Top Deal", isSelected: false, quantity: '105'),
@@ -90,31 +96,8 @@ class SubCategoryController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    getData();
 
-    getCartList()
-        .then((value) => getAddsList().then(
-            (value) => getProductList(Get.arguments[1][Get.arguments[0]].id)))
-        .then((value) async {
-      var item = marketData.categoryList.results!
-          .where((element) => element.parent != null)
-          .toList();
-      selectedItem.value = item
-          .where((element) =>
-              element.parent == Get.arguments[1][Get.arguments[0]].id)
-          .toList();
-      update();
-      for (int i = 0; i < selectedItem.length; i++) {
-        await UserRepo.getInstance()
-            .getProductList(id: selectedItem[i].id)
-            .then((response) {
-          productList = response!;
-          productResult.addAll(productList.results
-                  ?.where((element) => element.categoryName != null)
-                  .toList() ??
-              []);
-        });
-      }
-    });
   }
 
   @override
@@ -131,6 +114,46 @@ class SubCategoryController extends GetxController {
     }
 
     super.onClose();
+  }
+
+
+  getData(){
+    getCartList()
+        .then((value) => getAddsList().then(
+            (value) => getProductList(Get.arguments[1][Get.arguments[0]].id)))
+        .then((value) async {
+      var item = marketData.categoryList.results!
+          .where((element) => element.parent != null)
+          .toList();
+      selectedItem.value = item
+          .where((element) =>
+      element.parent == Get.arguments[1][Get.arguments[0]].id)
+          .toList();
+      update();
+      for (int i = 0; i < selectedItem.length; i++) {
+        await UserRepo.getInstance()
+            .getProductList(id: selectedItem[i].id)
+            .then((response) {
+          productList = response!;
+          productResult.addAll(productList.results
+              ?.where((element) => element.categoryName != null)
+              .toList() ??
+              []);
+        });
+      }
+    });
+  }
+
+
+  Future<void> reloadData() async {
+
+    getData();
+    refreshController.refreshCompleted();
+  }
+
+  Future<void> refreshCartData() async {
+    getCartList();
+    cartRefreshController.refreshCompleted();
   }
 
   Future<void> getAddsList() async {
@@ -227,7 +250,7 @@ class SubCategoryController extends GetxController {
     }
   }
 
-  Future<void> getCartList({String? coupon}) async {
+  Future<CartData> getCartList({String? coupon}) async {
     try {
       await UserRepo.getInstance().cartList(coupon: coupon).then((response) {
         response.fold((l) {
@@ -243,6 +266,7 @@ class SubCategoryController extends GetxController {
           }
 
           isCart(true);
+          return cartData.value;
         });
       }, onError: (error) {
         isCart(false);
@@ -252,6 +276,7 @@ class SubCategoryController extends GetxController {
       isCart(false);
       errorSnack(e.toString());
     }
+    return cartData.value;
   }
 
   Future<void> clearCart() async {

@@ -4,6 +4,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/app/core/api_service/repo/user_repo.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../../core/api_service/network/app_dio.dart';
 import '../../../core/models/server_response/category_list.dart';
@@ -17,6 +18,10 @@ class MarketPlaceHomeController extends GetxController {
   CategoryList categoryList = CategoryList();
   final TextEditingController searchController = TextEditingController();
   final List<StreamSubscription> _streams = [];
+  RefreshController refreshController =
+  RefreshController(initialRefresh: false);
+
+
   @override
   void onInit() {
     super.onInit();
@@ -37,6 +42,14 @@ class MarketPlaceHomeController extends GetxController {
     super.dispose();
   }
 
+
+  Future<void> reloadData() async {
+    getCategoryList();
+    refreshController.refreshCompleted();
+  }
+
+
+
   void filterList(String searchQuery) {
     itemList.value = categoryList.results?.where((element) => element.parent == null).toList() ?? [];
     if (searchQuery.isNotEmpty) {
@@ -44,7 +57,7 @@ class MarketPlaceHomeController extends GetxController {
           item.name!.toLowerCase().contains(searchQuery.toLowerCase()) ||
           item.name!.toLowerCase().contains(searchQuery.toLowerCase()));
     } else {
-      itemList.value.clear();
+      itemList.clear();
       itemList.value = categoryList.results?.where((element) => element.parent == null).toList() ?? [];
     }
   }
