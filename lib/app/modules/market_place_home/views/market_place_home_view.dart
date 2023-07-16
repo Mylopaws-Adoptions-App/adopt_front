@@ -47,21 +47,16 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                   } else {
                     if (controller.itemList.isNotEmpty) {
                       return
-                          SmartRefresher(
-                            enablePullDown: true,
-                            controller: controller.refreshController,
-                            onRefresh: () async => controller.reloadData(),
-                        child: _categoryList(
-                          controller.itemList.length,
-                          itemBuilder: (context, index) {
-                            if (controller.itemList[index].parent != null) {
-                              return SizedBox.shrink();
-                            } else {
-                              return _marketPlaceBox(index, controller.itemList);
-                            }
-                          },
-                        ),
-                      );
+                          _categoryList(
+                            controller.itemList.length,
+                            itemBuilder: (context, index) {
+                              if (controller.itemList[index].parent != null) {
+                                return SizedBox.shrink();
+                              } else {
+                                return _marketPlaceBox(index, controller.itemList);
+                              }
+                            },
+                          );
                     } else {
                       return Center(
                           child: AppText(

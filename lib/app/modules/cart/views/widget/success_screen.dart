@@ -47,7 +47,7 @@ class _SuccessScreenState extends State<SuccessScreen> {
             ),
             Center(
               child: Text(
-                widget.success == true ? "Thank You!" : "Something went wrong",
+                widget.success == true ? "Thank You!" : "Something went \nwrong",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: widget.success == true ? themeColor : AppColors.red,
@@ -58,21 +58,22 @@ class _SuccessScreenState extends State<SuccessScreen> {
             ),
             SizedBox(height: screenHeight * 0.01),
             Text(
-              widget.success == true
-                  ? "Payment done Successfully"
-                  : "Payment wasn't completed",
+              widget.success == true ? "Payment done Successfully" : "Payment wasn't completed",
               style: inter.get16.white,
             ),
             SizedBox(height: screenHeight * 0.05),
-            Text(
-              widget.success == true
-                  ? "You will be redirected to the home page shortly\nor click here to return to home page"
-                  : 'oops! it seems you dropped the paymnet page or server issue,Please try again some time',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.white,
-                fontWeight: FontWeight.w400,
-                fontSize: 14,
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                widget.success == true
+                    ? "You will be redirected to the home page shortly\nor click here to return to home page"
+                    : 'Oops! it seems you dropped the payment page or server issue,Please try again some time',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppColors.white,
+                  fontWeight: FontWeight.w400,
+                  fontSize: 16,
+                ),
               ),
             ),
             SizedBox(height: screenHeight * 0.06),
@@ -82,7 +83,7 @@ class _SuccessScreenState extends State<SuccessScreen> {
                 onTap: () {
                   Get.offAll(TestScreen(
                     type: true,
-                    pageIndex: 0,
+                    pageIndex: 1,
                   ));
                 },
               ),

@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/PageView.dart';
 import 'package:mylos_adoption_app/Pages/Questionare/Submit.dart';
+
 // import 'package:iconly/iconly.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1_user.dart';
@@ -10,7 +12,9 @@ import 'package:mylos_adoption_app/Pages/Screens/Page_2.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4_Adopter.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'dart:convert';
+import '../../app/modules/market_place_home/controllers/market_place_home_controller.dart';
 import '../../app/modules/market_place_home/views/market_place_home_view.dart';
 
 // import 'dart:ffi';
@@ -18,126 +22,92 @@ import '../../app/modules/market_place_home/views/market_place_home_view.dart';
 class TestScreen extends StatefulWidget {
   final bool type;
   int pageIndex;
+
   TestScreen({required this.type, required this.pageIndex});
+
   @override
   State<TestScreen> createState() => _TestScreenState();
 }
 
 class _TestScreenState extends State<TestScreen> {
-  late List pages;
+  List<RefreshController> _refreshControllers = [
+    RefreshController(),
+    RefreshController(),
+    RefreshController(),
+  ];
 
-  @override
-  void initState() {
-    super.initState();
-    pages = [
-      widget.type ? Page1Owner() : Page1(),
-      //rescuer if true
-      MarketPlaceHomeView(),
-      // QuestionPages(type: true),
-      Chatscreen(widget.type),
-      widget.type ? Page4Adopter() : Page4(),
-    ];
+  Future<void> reloadData() async {
+    if (_refreshControllers[widget.pageIndex] == 1) {
+      Get.put<MarketPlaceHomeController>(MarketPlaceHomeController()).getCategoryList();
+    }
+
+    _refreshControllers[widget.pageIndex].refreshCompleted();
   }
 
   @override
   Widget build(BuildContext context) {
     return KeyboardDismisser(
       child: Scaffold(
-        body: pages[widget.pageIndex],
-        bottomNavigationBar: Padding(
-          padding: const EdgeInsets.only(bottom: 10.0),
-          child: Container(
-            height: 60,
-            decoration: BoxDecoration(
-              color: Colors.white,
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                IconButton(
-                  enableFeedback: false,
-                  onPressed: () {
-                    setState(() {
-                      widget.pageIndex = 0;
-                    });
-                  },
-                  icon: widget.pageIndex == 0
-                      ? const Icon(
-                          // IconlyBold.home,
-                          Icons.home_rounded,
-                          color: Color(0xff691A47),
-                          size: 35,
-                        )
-                      : const Icon(
-                          // IconlyLight.home,
-                          Icons.home_outlined,
-                          color: Color(0xff999999),
-                          size: 35,
-                        ),
-                ),
-                IconButton(
-                  enableFeedback: false,
-                  onPressed: () {
-                    setState(() {
-                      widget.pageIndex = 1;
-                    });
-                  },
-                  icon: widget.pageIndex == 1
-                      ? const Icon(
-                          Icons.shopping_bag,
-                          color: Color(0xff691A47),
-                          size: 35,
-                        )
-                      : const Icon(
-                          Icons.shopping_bag_outlined,
-                          color: Color(0xff999999),
-                          size: 35,
-                        ),
-                ),
-                IconButton(
-                  enableFeedback: false,
-                  onPressed: () {
-                    setState(() {
-                      widget.pageIndex = 2;
-                    });
-                  },
-                  icon: widget.pageIndex == 2
-                      ? const Icon(
-                          CupertinoIcons.chat_bubble_fill,
-                          // Icons.widgets_rounded,
-                          color: Color(0xff691A47),
-                          size: 35,
-                        )
-                      : const Icon(
-                          CupertinoIcons.chat_bubble,
-                          color: Color(0xff999999),
-                          size: 35,
-                        ),
-                ),
-                IconButton(
-                  enableFeedback: false,
-                  onPressed: () {
-                    setState(() {
-                      widget.pageIndex = 3;
-                    });
-                  },
-                  icon: widget.pageIndex == 3
-                      ? const Icon(
-                          Icons.person,
-                          color: Color(0xff691A47),
-                          size: 35,
-                        )
-                      : const Icon(
-                          Icons.person_outline,
-                          color: Color(0xff999999),
-                          size: 35,
-                        ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+          body: SmartRefresher(
+              controller: _refreshControllers[widget.pageIndex],
+              onRefresh: () async => reloadData(),
+              child: _buildScreenContent(widget.pageIndex)),
+          bottomNavigationBar: BottomNavigationBar(
+            currentIndex: widget.pageIndex,
+            onTap: (index) {
+              setState(() {
+                widget.pageIndex = index;
+              });
+            },
+            showSelectedLabels: false,
+            showUnselectedLabels: false,
+            type: BottomNavigationBarType.fixed,
+            items: [
+              BottomNavigationBarItem(
+                  icon: Icon(
+                    widget.pageIndex == 0 ? Icons.home_rounded : Icons.home_outlined,
+                    color: widget.pageIndex == 0 ? Color(0xff691A47) : Color(0xff999999),
+                    size: 35,
+                  ),
+                  label: ""),
+              BottomNavigationBarItem(
+                  icon: Icon(
+                    widget.pageIndex == 1 ? Icons.shopping_bag : Icons.shopping_bag_outlined,
+                    color: widget.pageIndex == 1 ? Color(0xff691A47) : Color(0xff999999),
+                    size: 35,
+                  ),
+                  label: ""),
+              BottomNavigationBarItem(
+                  icon: Icon(
+                    widget.pageIndex == 2 ? CupertinoIcons.chat_bubble_fill : CupertinoIcons.chat_bubble,
+                    color: widget.pageIndex == 2 ? Color(0xff691A47) : Color(0xff999999),
+                    size: 35,
+                  ),
+                  label: ""),
+              BottomNavigationBarItem(
+                  icon: Icon(
+                    widget.pageIndex == 3 ? Icons.person : Icons.person_outline,
+                    color: widget.pageIndex == 3 ? Color(0xff691A47) : Color(0xff999999),
+                    size: 35,
+                  ),
+                  label: ""),
+            ],
+          )),
     );
+  }
+
+  Widget _buildScreenContent(_currentIndex) {
+    switch (_currentIndex) {
+      case 0:
+        return widget.type ? Page1Owner() : Page1();
+      case 1:
+        return MarketPlaceHomeView();
+      case 2:
+        return Chatscreen(widget.type);
+      case 3:
+        return widget.type ? Page4Adopter() : Page4();
+      default:
+        return Container();
+    }
   }
 }

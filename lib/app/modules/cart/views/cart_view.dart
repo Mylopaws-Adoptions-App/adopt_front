@@ -355,9 +355,9 @@ color:AppColors.purple,
                                               "failed",
                                               "something want to wrong",
                                             );
-                                          }, (r) {
+                                          }, (r) async {
                                             try {
-                                              var response = AllInOneSdk.startTransaction(
+                                             await  AllInOneSdk.startTransaction(
                                                 "TcNWbO81765014543279",
                                                 controller.orderdata?.patymOrderUid ?? "",
                                                 controller.orderdata!.payableAmount.toString(),
@@ -365,10 +365,30 @@ color:AppColors.purple,
                                                 "https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=${controller.orderdata?.patymOrderUid ?? ""}",
                                                 true,
                                                 true,
-                                              );
+                                              )
 
-                                              response.then((value) async {
-                                                if (value!["STATUS"] == "TXN_SUCCESS") {
+                                            .then((value) async {
+
+
+                                                if (value!["STATUS"] == 'TXN_FAILURE') {
+                                                  for (var i = 0; i < controller.cartData.value.orderItems!.length; i++) {
+                                                    Future.delayed(Duration(microseconds: 600), () async {
+                                                      await UserRepo.getInstance()
+                                                          .emptyCart(controller.cartData.value.orderItems![i].id);
+                                                    });
+                                                  }
+                                                  controller.isCart.value = false;
+                                                  controller.count.value = 0;
+                                                  controller.update();
+                                                  Get.to(SuccessScreen(
+                                                    success: false,
+                                                  ));
+                                                } else if (value["STATUS"]  == 'PENDING') {
+                                                  Get.to(SuccessScreen(
+                                                    success: false,
+                                                  ));
+
+                                                } else if (value["STATUS"]  == 'TXN_SUCCESS') {
                                                   for (var i = 0; i < controller.cartData.value.orderItems!.length; i++) {
                                                     Future.delayed(Duration(microseconds: 600), () async {
                                                       await UserRepo.getInstance()
@@ -382,14 +402,33 @@ color:AppColors.purple,
                                                     success: true,
                                                   ));
                                                 } else {
+                                                  for (var i = 0; i < controller.cartData.value.orderItems!.length; i++) {
+                                                    Future.delayed(Duration(microseconds: 600), () async {
+                                                      await UserRepo.getInstance()
+                                                          .emptyCart(controller.cartData.value.orderItems![i].id);
+                                                    });
+                                                  }
+                                                  controller.isCart.value = false;
+                                                  controller.count.value = 0;
+                                                  controller.update();
                                                   Get.to(SuccessScreen(
                                                     success: false,
                                                   ));
                                                 }
+
                                                 print(value);
                                               });
-                                            } catch (error) {
-                                              appPrint(error);
+                                            } on PlatformException catch (e){
+                                              appPrint(e);
+                                              for (var i = 0; i < controller.cartData.value.orderItems!.length; i++) {
+                                                Future.delayed(Duration(microseconds: 600), () async {
+                                                  await UserRepo.getInstance()
+                                                      .emptyCart(controller.cartData.value.orderItems![i].id);
+                                                });
+                                              }
+                                              controller.isCart.value = false;
+                                              controller.count.value = 0;
+                                              controller.update();
                                               Get.to(SuccessScreen(
                                                 success: false,
                                               ));

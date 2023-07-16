@@ -136,22 +136,26 @@ class ManageAddressController extends GetxController {
   }
 
   void getAddressData(UpdateAddressArgument? data) {
-    addressId =data?.id.toString() ?? "";
-    houseController.text = data?.houseNo ?? "";
-    areaController.text = data?.address1 ?? "";
-    cityController.text = data?.city ?? "";
-    zipController.text = data?.zipCode ?? "";
-    stateController.text = data?.state ?? "";
-    countryController.text = data?.country ?? "";
-    addressTypeList.forEach((element) => element.isSelected(false));
 
-    if (data?.addressType == "1" ||
-        data?.addressType == "2" ||
-        data?.addressType == "3") {
-      addressTypeList[int.parse(data?.addressType ?? "1") - 1].isSelected(true);
-      addressType.value =
-          addressTypeList[int.parse(data?.addressType ?? "1") - 1].type;
-    }
+    WidgetsBinding.instance.addPersistentFrameCallback((_) {
+      addressId =data?.id.toString() ?? "";
+      houseController.text = data?.houseNo ?? "";
+      areaController.text = data?.address1 ?? "";
+      cityController.text = data?.city ?? "";
+      zipController.text = data?.zipCode ?? "";
+      stateController.text = data?.state ?? "";
+      countryController.text = data?.country ?? "";
+      addressTypeList.forEach((element) => element.isSelected(false));
+
+      if (data?.addressType == "1" ||
+          data?.addressType == "2" ||
+          data?.addressType == "3") {
+        addressTypeList[int.parse(data?.addressType ?? "1") - 1].isSelected(true);
+        addressType.value =
+            addressTypeList[int.parse(data?.addressType ?? "1") - 1].type;
+      }
+    });
+
   }
 
   Future<void> manageAddress(bool isUpdate) async {

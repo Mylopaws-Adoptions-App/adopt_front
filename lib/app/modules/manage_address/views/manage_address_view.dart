@@ -97,8 +97,8 @@ class ManageAddressView extends GetView<ManageAddressController> {
   }
 
   Widget _addressList(BuildContext context, List<Result>? data, int i) {
-    String icon="";
-    String title="";
+    String icon=AssetsString.home;
+    String title="Home";
 
     String addressType="";
     String address="";
