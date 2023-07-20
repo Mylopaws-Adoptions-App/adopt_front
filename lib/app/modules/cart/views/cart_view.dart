@@ -15,6 +15,7 @@ import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_button/app_button.dart';
 import '../../../reusable/global_widget.dart';
 import '../../../routes/app_pages.dart';
+import '../../../utils/remote_config.dart';
 import '../../sub_category/controllers/sub_category_controller.dart';
 
 class CartView extends GetView<SubCategoryController> {
@@ -32,6 +33,7 @@ class CartView extends GetView<SubCategoryController> {
 
     var couponApplied = false.obs;
     String coupon = "";
+    final remoteConfig = FirebaseRemoteConfigService();
     return Scaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
@@ -41,185 +43,198 @@ class CartView extends GetView<SubCategoryController> {
         body: Obx(() {
           if (controller.isCart.isTrue) {
             // return SuccessScreen(success: false,);
-            return
-                SmartRefresher(
-                  enablePullDown: true,
-                  controller: controller.cartRefreshController,
-                  onRefresh: () async => controller.refreshCartData(),
+            return SmartRefresher(
+              enablePullDown: true,
+              controller: controller.cartRefreshController,
+              onRefresh: () async => controller.refreshCartData(),
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: Get.height * 0.02),
                 child: ListView(
                   children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
-                      child: Column(
-                        children: [
-                          Obx(
-                            () => controller.isCoupon.isTrue
-                                ? Form(
-                                    key: controller.formKey,
+                    Column(
+                      children: [
+                        Obx(
+                              () => controller.isCoupon.isTrue
+                              ? Form(
+                            key: controller.formKey,
+                            child: couponApplied.isFalse
+                                ? Padding(
+                              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                      child: TextFormField(
+                                        controller: couponController,
+                                        validator: _validateInput,
+                                        maxLength: 10,
+                                        onChanged: (value) {
+                                          coupon = value ?? "";
+                                        },
+                                        readOnly: !couponApplied.isFalse ? true : false,
+                                        decoration: InputDecoration(
+                                          counterText: "",
+                                          enabledBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(color: AppColors.purple),
+                                          ),
+                                          focusedBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(color: AppColors.purple),
+                                          ),
+                                        ),
+                                      )),
+                                      if (couponApplied.isFalse)
+                                        Row(
+                                          children: [
+                                            Button(
+                                              "Apply ",
+                                              onTap: () {
+                                                if (controller.formKey.currentState!.validate()) {
+                                                  controller.getCartList(coupon: couponController.text).then((value) {
+                                                    if (value.discountCouponAmount == null ||
+                                                        value.discountCouponAmount == 0) {
+                                                      Get.snackbar(
+                                                        "Error",
+                                                        "Wrong coupon code entered",
+                                                        snackPosition: SnackPosition.BOTTOM,
+                                                        backgroundColor: AppColors.red,
+                                                        borderRadius: 20,
+                                                        margin: EdgeInsets.all(15),
+                                                        colorText: Colors.white,
+                                                        duration: Duration(seconds: 2),
+                                                        isDismissible: true,
+                                                        dismissDirection: DismissDirection.horizontal,
+                                                        forwardAnimationCurve: Curves.easeOutBack,
+                                                      );
+                                                    } else {
+                                                      Get.snackbar(
+                                                        "Success",
+                                                        "Successfully applied coupon",
+                                                        snackPosition: SnackPosition.BOTTOM,
+                                                        backgroundColor: AppColors.green,
+                                                        borderRadius: 20,
+                                                        margin: EdgeInsets.all(15),
+                                                        colorText: Colors.white,
+                                                        duration: Duration(seconds: 2),
+                                                        isDismissible: true,
+                                                        dismissDirection: DismissDirection.horizontal,
+                                                        forwardAnimationCurve: Curves.easeOutBack,
+                                                      );
+                                                      couponApplied(true);
+                                                    }
+                                                  });
+                                                }
+                                              },
+                                              buttonColor: AppColors.purple,
+                                            ),
+                                            Button("Cancel", onTap: () {
+                                              controller.isCoupon(false);
+                                            }, buttonColor: AppColors.smokeGray, textColor: AppColors.black),
+                                          ],
+                                        )
+                                    ],
+                                  ),
+                                )
+                                : Padding(
+                              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.02),
+                                  child: Container(
+                                    height: 60,
+                                    decoration: BoxDecoration(
+                                        color: AppColors.purple,
+                                        borderRadius: BorderRadius.circular(15),
+                                        border: Border.all(color: AppColors.purple)),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        couponApplied.isFalse?
                                         Expanded(
-                                            child: TextFormField(
-                                          controller: couponController,
-                                          validator: _validateInput,
-                                          maxLength: 10,
-                                          onChanged: (value) {
-                                            coupon = value ?? "";
-                                          },
-                                          readOnly: !couponApplied.isFalse ? true : false,
-                                          decoration: InputDecoration(
-                                            counterText: "",
-                                            enabledBorder: UnderlineInputBorder(
-                                              borderSide: BorderSide(color: AppColors.purple),
-                                            ),
-                                            focusedBorder: UnderlineInputBorder(
-                                              borderSide: BorderSide(color: AppColors.purple),
-                                            ),
-                                          ),
-                                        )): Expanded(
-                                          child: Container(
-                                            height: 60,
-
-                                            decoration: BoxDecoration(
-color:AppColors.purple,
-                                              borderRadius:BorderRadius.circular(15 ),
-                                              border: Border.all(color: AppColors.purple)
-                                            ),
-                                            child:Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(4.0),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
                                               children: [
-                                                Expanded(
-                                                  child: Padding(
-                                                    padding: const EdgeInsets.all(4.0),
-                                                    child: Row(
-                                                      mainAxisAlignment: MainAxisAlignment.start,
-                                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                                      children: [
-                                                        Padding(
-                                                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                                                          child: Icon(Icons.check_circle_sharp,color: AppColors.green,),
-                                                        ),
-
-
-                                                          Column(
-                                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                                            mainAxisAlignment: MainAxisAlignment.center,
-                                                            children: [
-                                                              Text("You saved ₹ ${controller.cartData.value.discountCouponAmount} with this code 🎉",style:  inter.get14.w600.white,),
-
-                                                              Text("Coupon Applied",style:  inter.get12.w600.windGrey,),
-                                                            ],
-                                                          ),
-
-                                                      ],
-                                                    ),
+                                                Padding(
+                                                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                                                  child: Icon(
+                                                    Icons.check_circle_sharp,
+                                                    color: AppColors.green,
                                                   ),
                                                 ),
-
-
-                                                    InkWell(
-                                                      onTap: (){
-                                                        controller.isCoupon(false);
-                                                        couponApplied(false);
-                                                        couponController.clear();
-                                                        controller.getCartList();
-                                                      },
-                                                      child: Padding(
-                                                        padding: const EdgeInsets.all(6.0),
-                                                        child: Container(
-                                                          decoration: BoxDecoration(
-                                                            shape: BoxShape.circle,
-                                                            color: AppColors.purple
-                                                          ),
-                                                            child: Padding(
-                                                              padding: const EdgeInsets.all(4.0),
-                                                              child: Icon(Icons.close,color: AppColors.white,),
-                                                            )),
-                                                      ),
+                                                Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      "You saved ₹ ${controller.cartData.value.discountCouponAmount} with this code 🎉",
+                                                      style: inter.get14.w600.white,
                                                     ),
+
+                                                    Text(
+                                                      "Coupon Applied",
+                                                      style: inter.get12.w600.windGrey,
+                                                    ),
+                                                  ],
+                                                ),
                                               ],
-                                            ) ,
+                                            ),
                                           ),
                                         ),
-                                       if(couponApplied.isFalse)
-                                             Row(
-                                                children: [
-                                                  Button(
-                                                    "Apply ",
-                                                    onTap: () {
-                                                      if (controller.formKey.currentState!.validate()) {
-                                                        controller.getCartList(coupon: couponController.text).then((value) {
-                                                        if(value.discountCouponAmount==null ||value.discountCouponAmount==0 ){
-                                                          Get.snackbar(
-                                                            "Error",
-                                                            "Wrong coupon code entered",
-                                                            snackPosition: SnackPosition.BOTTOM,
-                                                            backgroundColor: AppColors.red,
-                                                            borderRadius: 20,
-                                                            margin: EdgeInsets.all(15),
-                                                            colorText: Colors.white,
-                                                            duration: Duration(seconds: 2),
-                                                            isDismissible: true,
-                                                            dismissDirection: DismissDirection.horizontal,
-                                                            forwardAnimationCurve: Curves.easeOutBack,
-                                                          );
-                                                        }else{
-                                                          Get.snackbar(
-                                                            "Success",
-                                                            "Successfully applied coupon",
-                                                            snackPosition: SnackPosition.BOTTOM,
-                                                            backgroundColor: AppColors.green,
-                                                            borderRadius: 20,
-                                                            margin: EdgeInsets.all(15),
-                                                            colorText: Colors.white,
-                                                            duration: Duration(seconds: 2),
-                                                            isDismissible: true,
-                                                            dismissDirection: DismissDirection.horizontal,
-                                                            forwardAnimationCurve: Curves.easeOutBack,
-                                                          );
-                                                          couponApplied(true);
-                                                        }
-
-
-                                                        });
-                                                      }
-                                                    },
-                                                    buttonColor: AppColors.purple,
+                                        InkWell(
+                                          onTap: () {
+                                            controller.isCoupon(false);
+                                            couponApplied(false);
+                                            couponController.clear();
+                                            controller.getCartList();
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(6.0),
+                                            child: Container(
+                                                decoration: BoxDecoration(
+                                                    shape: BoxShape.circle, color: AppColors.purple),
+                                                child: Padding(
+                                                  padding: const EdgeInsets.all(4.0),
+                                                  child: Icon(
+                                                    Icons.close,
+                                                    color: AppColors.white,
                                                   ),
-                                                  Button("Cancel", onTap: () {
-                                                    controller.isCoupon(false);
-                                                  }, buttonColor: AppColors.smokeGray, textColor: AppColors.black),
-                                                ],
-                                              )
-
+                                                )),
+                                          ),
+                                        ),
                                       ],
                                     ),
-                                  )
-                                : InkWell(
-                                    onTap: () {
-                                      controller.isCoupon(true);
-                                    },
-                                    child: _cartTile(
-                                        leadingIcon: AssetsString.gift,
-                                        title: "Apply Coupon",
-                                        trailingIcon: AssetsString.right_arrow),
                                   ),
+                                ),
+                          )
+                              : InkWell(
+                            onTap: () {
+                              controller.isCoupon(true);
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
+                              child: _cartTile(
+                                  leadingIcon: AssetsString.gift,
+
+                                  title: "Apply Coupon",
+                                  trailingIcon: AssetsString.right_arrow),
+                            ),
                           ),
-                          _cartTile(
-                              leadingIcon: AssetsString.cart, title: "Review Items", trailingWidget: SizedBox.shrink()),
-                          ListView.builder(
-                              physics: NeverScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              itemCount: controller.cartData.value.orderItems?.length,
-                              itemBuilder: (context, i) {
-                                return _productList(i);
-                              })
-                        ],
-                      ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: Get.width * 0.06),
+                          child: Column(
+                            children: [
+
+                              _cartTile(
+                                  leadingIcon: AssetsString.cart, title: "Review Items", trailingWidget: SizedBox.shrink()),
+                              ListView.builder(
+                                  physics: NeverScrollableScrollPhysics(),
+                                  shrinkWrap: true,
+                                  itemCount: controller.cartData.value.orderItems?.length,
+                                  itemBuilder: (context, i) {
+                                    return _productList(i);
+                                  })
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                     _divider(),
                     Padding(
@@ -235,8 +250,8 @@ color:AppColors.purple,
                             ),
                           ),
                           Padding(
-                            padding:
-                                EdgeInsets.only(right: Get.width * 0.03, left: Get.width * 0.03, top: Get.height * 0.03),
+                            padding: EdgeInsets.only(
+                                right: Get.width * 0.03, left: Get.width * 0.03, top: Get.height * 0.03),
                             child: Column(
                               children: [
                                 _priceTile(title: 'MRP Total', price: '₹ ${controller.cartData.value.mrpTotal}'),
@@ -248,9 +263,9 @@ color:AppColors.purple,
                                 ),
                                 _priceTile(
                                     title: 'Discount',
-                                    subText: " (Coupon applied)",
-                                    price: '₹ ${controller.cartData.value.discountCouponAmount}',
-                                    sign: "- ",
+                                    subText: controller.cartData.value.discountCouponAmount==0?"":" (Coupon applied)",
+                                    price: controller.cartData.value.discountCouponAmount==0?"₹ 0.0":'₹ ${controller.cartData.value.discountCouponAmount}',
+                                    sign:controller.cartData.value.discountCouponAmount==0?"": "- ",
                                     trailingColor: AppColors.red),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 10),
@@ -282,7 +297,7 @@ color:AppColors.purple,
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: Get.width * 0.03),
                             child: AppText(
-                              "Orders cannot be cancelled and are non-refundable once packed for delivery",
+                              remoteConfig.getString(FirebaseRemoteConfigKeys.cancellation_policy),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: inter.get14.w400.black,
@@ -357,7 +372,7 @@ color:AppColors.purple,
                                             );
                                           }, (r) async {
                                             try {
-                                             await  AllInOneSdk.startTransaction(
+                                              await AllInOneSdk.startTransaction(
                                                 "TcNWbO81765014543279",
                                                 controller.orderdata?.patymOrderUid ?? "",
                                                 controller.orderdata!.payableAmount.toString(),
@@ -365,13 +380,11 @@ color:AppColors.purple,
                                                 "https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=${controller.orderdata?.patymOrderUid ?? ""}",
                                                 true,
                                                 true,
-                                              )
-
-                                            .then((value) async {
-
-
+                                              ).then((value) async {
                                                 if (value!["STATUS"] == 'TXN_FAILURE') {
-                                                  for (var i = 0; i < controller.cartData.value.orderItems!.length; i++) {
+                                                  for (var i = 0;
+                                                      i < controller.cartData.value.orderItems!.length;
+                                                      i++) {
                                                     Future.delayed(Duration(microseconds: 600), () async {
                                                       await UserRepo.getInstance()
                                                           .emptyCart(controller.cartData.value.orderItems![i].id);
@@ -383,13 +396,14 @@ color:AppColors.purple,
                                                   Get.to(SuccessScreen(
                                                     success: false,
                                                   ));
-                                                } else if (value["STATUS"]  == 'PENDING') {
+                                                } else if (value["STATUS"] == 'PENDING') {
                                                   Get.to(SuccessScreen(
                                                     success: false,
                                                   ));
-
-                                                } else if (value["STATUS"]  == 'TXN_SUCCESS') {
-                                                  for (var i = 0; i < controller.cartData.value.orderItems!.length; i++) {
+                                                } else if (value["STATUS"] == 'TXN_SUCCESS') {
+                                                  for (var i = 0;
+                                                      i < controller.cartData.value.orderItems!.length;
+                                                      i++) {
                                                     Future.delayed(Duration(microseconds: 600), () async {
                                                       await UserRepo.getInstance()
                                                           .emptyCart(controller.cartData.value.orderItems![i].id);
@@ -402,7 +416,9 @@ color:AppColors.purple,
                                                     success: true,
                                                   ));
                                                 } else {
-                                                  for (var i = 0; i < controller.cartData.value.orderItems!.length; i++) {
+                                                  for (var i = 0;
+                                                      i < controller.cartData.value.orderItems!.length;
+                                                      i++) {
                                                     Future.delayed(Duration(microseconds: 600), () async {
                                                       await UserRepo.getInstance()
                                                           .emptyCart(controller.cartData.value.orderItems![i].id);
@@ -418,7 +434,7 @@ color:AppColors.purple,
 
                                                 print(value);
                                               });
-                                            } on PlatformException catch (e){
+                                            } on PlatformException catch (e) {
                                               appPrint(e);
                                               for (var i = 0; i < controller.cartData.value.orderItems!.length; i++) {
                                                 Future.delayed(Duration(microseconds: 600), () async {
@@ -454,7 +470,8 @@ color:AppColors.purple,
                                     );
                                   }
                                 },
-                                padding: EdgeInsets.symmetric(vertical: Get.height * 0.02, horizontal: Get.width * 0.35),
+                                padding:
+                                    EdgeInsets.symmetric(vertical: Get.height * 0.02, horizontal: Get.width * 0.35),
                               ),
                             ),
                           )

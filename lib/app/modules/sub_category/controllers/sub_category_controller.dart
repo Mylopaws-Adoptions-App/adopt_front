@@ -15,6 +15,7 @@ import '../../../core/models/server_response/create_order.dart';
 import '../../../core/models/server_response/productList.dart' as product;
 import '../../../core/models/server_response/productList.dart';
 import '../../../core/models/server_response/product_details.dart';
+import '../../../utils/remote_config.dart';
 import '../../../utils/utils.dart';
 import '../../market_place_home/controllers/market_place_home_controller.dart';
 import '../views/filter_view.dart';
@@ -43,7 +44,7 @@ class SubCategoryController extends GetxController {
     _orderdata = value;
     update();
   }
-
+  final remoteConfig = FirebaseRemoteConfigService();
   final selectedItem = [].obs;
   RxList<bool> isAdded = <bool>[].obs;
   final RxList<int> quantity = <int>[].obs;
@@ -67,10 +68,10 @@ class SubCategoryController extends GetxController {
   final ScrollController scrollController = ScrollController();
   final MarketPlaceHomeController marketData =
       Get.find<MarketPlaceHomeController>();
-  var min = 100.0;
-  var max = 10000.0;
+  double min = 100.0;
+  double max = 10000.0;
   final textStreamController = StreamController<String>();
-  final currentRange = SfRangeValues(100.0, 10000.0).obs;
+  var  currentRange ;
   var filterData = Get.arguments[1][Get.arguments[0]].id;
   RefreshController refreshController =
   RefreshController(initialRefresh: false);
@@ -97,6 +98,10 @@ class SubCategoryController extends GetxController {
   void onInit() {
     super.onInit();
     getData();
+    max= remoteConfig.getDouble(FirebaseRemoteConfigKeys.price_max);
+    min= remoteConfig.getDouble(FirebaseRemoteConfigKeys.price_min);
+    currentRange=SfRangeValues(min,max).obs;
+
 
   }
 

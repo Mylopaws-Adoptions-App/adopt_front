@@ -34,6 +34,7 @@ class _TestScreenState extends State<TestScreen> {
     RefreshController(),
     RefreshController(),
     RefreshController(),
+    RefreshController(),
   ];
 
   Future<void> reloadData() async {

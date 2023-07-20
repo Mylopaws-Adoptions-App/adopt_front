@@ -18,7 +18,9 @@ import 'app/app_theme/meterial_theme.dart';
 import 'app/reusable/connectinWrapper/wrapper.dart';
 import 'app/routes/app_pages.dart';
 import 'app/utils/initial_bindings.dart';
+import 'app/utils/remote_config.dart';
 import 'const.dart';
+import 'firebase_options.dart';
 
 GetIt sl = GetIt.instance;
 
@@ -33,8 +35,12 @@ Future<void> main() async {
     statusBarBrightness: Brightness.light, // For iOS (dark icons)
   ));
   FlutterSecureStorage _secu = FlutterSecureStorage();
+
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await FirebaseRemoteConfigService().initialize();
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 

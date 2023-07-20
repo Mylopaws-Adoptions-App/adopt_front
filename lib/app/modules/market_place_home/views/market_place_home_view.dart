@@ -14,6 +14,7 @@ import '../../../constants/get_size.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_field/searchField.dart';
 import '../../../routes/app_pages.dart';
+import '../../../utils/remote_config.dart';
 import '../controllers/market_place_home_controller.dart';
 
 class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
@@ -21,6 +22,7 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
 
   @override
   Widget build(BuildContext context) {
+    final remoteConfig = FirebaseRemoteConfigService();
     return Scaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
@@ -40,6 +42,7 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                     color: Colors.black,
                   ),
                   lableText: "Search for services and pet essentials"),
+
               Expanded(
                 child: Obx(() {
                   if (controller.isDataLoading.isTrue) {
