@@ -37,6 +37,7 @@ class SubCategoryController extends GetxController {
   RxInt addressID = 0.obs;
   CreateOrder? _orderdata;
   var paymentResponse = "".obs;
+  var catSelected = false.obs;
 
   CreateOrder? get orderdata => _orderdata;
 
@@ -44,6 +45,7 @@ class SubCategoryController extends GetxController {
     _orderdata = value;
     update();
   }
+
   final remoteConfig = FirebaseRemoteConfigService();
   final selectedItem = [].obs;
   RxList<bool> isAdded = <bool>[].obs;
@@ -57,7 +59,7 @@ class SubCategoryController extends GetxController {
   var allChips = List<ChipData>.empty(growable: true).obs;
 
   RefreshController cartRefreshController =
-  RefreshController(initialRefresh: false);
+      RefreshController(initialRefresh: false);
   ProductDetails productDetails = ProductDetails();
   var selectedValue = 0.obs;
   AddsList addsList = AddsList();
@@ -71,10 +73,11 @@ class SubCategoryController extends GetxController {
   double min = 100.0;
   double max = 10000.0;
   final textStreamController = StreamController<String>();
-  var  currentRange ;
+  var currentRange;
+
   var filterData = Get.arguments[1][Get.arguments[0]].id;
   RefreshController refreshController =
-  RefreshController(initialRefresh: false);
+      RefreshController(initialRefresh: false);
 
   List<ListedItem> filterOptions = [
     ListedItem(title: "Top Deal", isSelected: false, quantity: '105'),
@@ -98,11 +101,9 @@ class SubCategoryController extends GetxController {
   void onInit() {
     super.onInit();
     getData();
-    max= remoteConfig.getDouble(FirebaseRemoteConfigKeys.price_max);
-    min= remoteConfig.getDouble(FirebaseRemoteConfigKeys.price_min);
-    currentRange=SfRangeValues(min,max).obs;
-
-
+    max = remoteConfig.getDouble(FirebaseRemoteConfigKeys.price_max);
+    min = remoteConfig.getDouble(FirebaseRemoteConfigKeys.price_min);
+    currentRange = SfRangeValues(min, max).obs;
   }
 
   @override
@@ -121,8 +122,7 @@ class SubCategoryController extends GetxController {
     super.onClose();
   }
 
-
-  getData(){
+  getData() {
     getCartList()
         .then((value) => getAddsList().then(
             (value) => getProductList(Get.arguments[1][Get.arguments[0]].id)))
@@ -132,26 +132,30 @@ class SubCategoryController extends GetxController {
           .toList();
       selectedItem.value = item
           .where((element) =>
-      element.parent == Get.arguments[1][Get.arguments[0]].id)
+              element.parent == Get.arguments[1][Get.arguments[0]].id)
           .toList();
       update();
+      await UserRepo.getInstance()
+          .getProductList(id: Get.arguments[1][Get.arguments[0]].id)
+          .then((value) {
+        productList = value!;
+        productResult.value = productList.results!;
+      });
       for (int i = 0; i < selectedItem.length; i++) {
         await UserRepo.getInstance()
             .getProductList(id: selectedItem[i].id)
             .then((response) {
           productList = response!;
           productResult.addAll(productList.results
-              ?.where((element) => element.categoryName != null)
-              .toList() ??
+                  ?.where((element) => element.categoryName != null)
+                  .toList() ??
               []);
         });
       }
     });
   }
 
-
   Future<void> reloadData() async {
-
     getData();
     refreshController.refreshCompleted();
   }

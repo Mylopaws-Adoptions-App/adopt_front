@@ -66,13 +66,15 @@ class _LoginPageState extends State<LoginPage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(top: Get.height * 0.06, bottom: Get.height * 0.06),
+                        padding: EdgeInsets.only(
+                            top: Get.height * 0.06, bottom: Get.height * 0.06),
                         child: Column(
                           children: [
                             Align(
                               alignment: Alignment.centerRight,
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 20),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 20),
                                 child: Image(
                                   image: AssetImage("images/login_paw.png"),
                                   width: Get.width * 0.13,
@@ -102,7 +104,8 @@ class _LoginPageState extends State<LoginPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     'Enter mobile number',
@@ -116,7 +119,8 @@ class _LoginPageState extends State<LoginPage> {
                                     InkWell(
                                         onTap: () {
                                           mobileController.clear();
-                                          FocusManager.instance.primaryFocus?.unfocus();
+                                          FocusManager.instance.primaryFocus
+                                              ?.unfocus();
                                           setState(() {
                                             close = false;
                                           });
@@ -143,11 +147,14 @@ class _LoginPageState extends State<LoginPage> {
                                   },
                                   decoration: InputDecoration(
                                     counterText: "",
-                                    hintStyle: inter.get16.w600.textColor(AppColors.appGrey),
-                                    focusedBorder:
-                                        UnderlineInputBorder(borderSide: BorderSide(color: AppColors.purple, width: 2)),
-                                    enabledBorder:
-                                        UnderlineInputBorder(borderSide: BorderSide(color: Color(0xFF000000))),
+                                    hintStyle: inter.get16.w600
+                                        .textColor(AppColors.appGrey),
+                                    focusedBorder: UnderlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: AppColors.purple, width: 2)),
+                                    enabledBorder: UnderlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: Color(0xFF000000))),
                                     hintText: '97XXX XXXXX',
                                   )),
                             ],
@@ -162,7 +169,8 @@ class _LoginPageState extends State<LoginPage> {
                           children: [
                             Checkbox(
                               checkColor: Colors.white,
-                              fillColor: MaterialStateProperty.resolveWith(getColor),
+                              fillColor:
+                                  MaterialStateProperty.resolveWith(getColor),
                               value: isChecked,
                               onChanged: (bool? value) {
                                 setState(() {
@@ -173,17 +181,45 @@ class _LoginPageState extends State<LoginPage> {
                             Expanded(
                               child: RichText(
                                 text: TextSpan(
-                                  text: 'I give consent to the Terms and conditions mentioned in ',
+                                  text:
+                                      'I give consent to the Terms and conditions mentioned in ',
                                   style: inter.get12.black.textHeight(1.5),
                                   children: [
                                     TextSpan(
                                       text: 'Mylopaws Privacy Policy',
-                                      style:
-                                          inter.get12.textColor(Colors.blue).textDecoration(TextDecoration.underline),
+                                      style: inter.get12
+                                          .textColor(Colors.blue)
+                                          .textDecoration(
+                                              TextDecoration.underline),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () async {
                                           await launchUrl(Uri.parse(
                                               'https://docs.google.com/document/d/1vLGRnuLoYhUjHOf80EtnSGLiN02A-T82xc0XNpARXEQ/edit?usp=sharing'));
+                                        },
+                                    ),
+                                    TextSpan(
+                                      text:
+                                          '\nCT&C, CANCELLATION & REFUND POLICY',
+                                      style: inter.get12
+                                          .textColor(Colors.blue)
+                                          .textDecoration(
+                                              TextDecoration.underline),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () async {
+                                          await launchUrl(Uri.parse(
+                                              'https://mylopaws.com/ctc-cancellation-refund-policy/'));
+                                        },
+                                    ),
+                                    TextSpan(
+                                      text: '\nTERMS AND CONDITION',
+                                      style: inter.get12
+                                          .textColor(Colors.blue)
+                                          .textDecoration(
+                                              TextDecoration.underline),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () async {
+                                          await launchUrl(Uri.parse(
+                                              'https://mylopaws.com/privacy-policy-2/'));
                                         },
                                     ),
                                   ],
@@ -194,10 +230,13 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: Get.height * 0.06),
+                        padding:
+                            EdgeInsets.symmetric(vertical: Get.height * 0.06),
                         child: SizedBox(
-                          height: MediaQuery.of(context).size.height * (50 / 844),
-                          width: MediaQuery.of(context).size.width * (260 / 390),
+                          height:
+                              MediaQuery.of(context).size.height * (50 / 844),
+                          width:
+                              MediaQuery.of(context).size.width * (260 / 390),
                           child: ElevatedButton(
                             onPressed: () async {
                               if (isChecked) {
@@ -206,7 +245,10 @@ class _LoginPageState extends State<LoginPage> {
                                   circle = true;
                                 });
                                 verifyNumber(
-                                    '+91${mobileController.text}', verificationIDRecieved, widget.type, context);
+                                    '+91${mobileController.text}',
+                                    verificationIDRecieved,
+                                    widget.type,
+                                    context);
                                 print('insidegetotp');
                               }
                             },
@@ -217,14 +259,22 @@ class _LoginPageState extends State<LoginPage> {
                                   )
                                 : Text(
                                     'Get OTP',
-                                    style: TextStyle(fontSize: 16, fontFamily: 'Inter', fontWeight: FontWeight.w500),
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: 'Inter',
+                                        fontWeight: FontWeight.w500),
                                   ),
                             style: ButtonStyle(
                                 backgroundColor: isChecked
-                                    ? MaterialStateProperty.all<Color>(Color(0xff691A47))
-                                    : MaterialStateProperty.all<Color>(Color(0xffCCCCCC)),
-                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)))),
+                                    ? MaterialStateProperty.all<Color>(
+                                        Color(0xff691A47))
+                                    : MaterialStateProperty.all<Color>(
+                                        Color(0xffCCCCCC)),
+                                shape: MaterialStateProperty.all<
+                                        RoundedRectangleBorder>(
+                                    RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(6.0)))),
                           ),
                         ),
                       ),

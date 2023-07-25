@@ -62,52 +62,83 @@ class SubCategory extends GetView<SubCategoryController> {
                                           if (controller
                                                   .selectedItem[i].isSelected ==
                                               true) {
+                                            controller.productResult.clear();
                                             controller.selectedItem[i]
                                                 .isSelected = false;
-                                            controller.getProductList(Get
-                                                .arguments[1][Get.arguments[0]]
-                                                .id);
+                                            controller.catSelected.value =
+                                            false;
+                                            controller.update();
                                             for (int i = 0;
                                                 i <
                                                     controller
                                                         .selectedItem.length;
                                                 i++) {
-                                              await UserRepo.getInstance()
-                                                  .getProductList(
-                                                      id: controller
-                                                          .selectedItem[i].id)
-                                                  .then((response) {
-                                                controller.productList =
-                                                    response!;
-                                                controller.productResult.addAll(
-                                                    controller.productList.results
-                                                            ?.where((element) =>
-                                                                element
-                                                                    .categoryName !=
-                                                                null)
-                                                            .toList() ??
-                                                        []);
-                                              });
-                                            }
-                                          } else {
-                                            print(controller.selectedItem[i].id);
-                                            controller.getProductList(controller
-                                                    .selectedItem[i].id ??
-                                                Get.arguments[1][Get.arguments[0]]
-                                                    .id);
-                                            for (int j = 0;
-                                                j <
-                                                    controller
-                                                        .selectedItem.length;
-                                                j++) {
-                                              if (j == i) {
-                                                controller.selectedItem[j]
-                                                    .isSelected = true;
-                                              } else {
-                                                controller.selectedItem[j]
-                                                    .isSelected = false;
+
+                                              if (controller.selectedItem[i]
+                                                      .isSelected ==
+                                                  true) {
+                                                controller.catSelected.value =
+                                                    true;
+                                                controller.update();
+                                                await UserRepo.getInstance()
+                                                    .getProductList(
+                                                        id: controller
+                                                            .selectedItem[i].id)
+                                                    .then((response) {
+                                                  controller.productList =
+                                                      response!;
+                                                  controller.productResult
+                                                      .addAll(controller
+                                                              .productList
+                                                              .results
+                                                              ?.where((element) =>
+                                                                  element
+                                                                      .categoryName !=
+                                                                  null)
+                                                              .toList() ??
+                                                          []);
+                                                });
                                               }
                                             }
+                                          } else {
+                                            controller.selectedItem[i]
+                                                .isSelected = true;
+                                            controller.catSelected.value = true;
+                                            controller.update();
+                                            controller.productResult.clear();
+                                            for (int i = 0;
+                                                i <
+                                                    controller
+                                                        .selectedItem.length;
+                                                i++) {
+                                              if (controller.selectedItem[i]
+                                                      .isSelected ==
+                                                  true) {
+                                                await UserRepo.getInstance()
+                                                    .getProductList(
+                                                        id: controller
+                                                            .selectedItem[i].id)
+                                                    .then((response) {
+                                                  controller.productList =
+                                                      response!;
+                                                  controller.productResult
+                                                      .addAll(controller
+                                                              .productList
+                                                              .results
+                                                              ?.where((element) =>
+                                                                  element
+                                                                      .categoryName !=
+                                                                  null)
+                                                              .toList() ??
+                                                          []);
+                                                });
+                                              }
+                                            }
+                                          }
+                                          if (controller.catSelected.value ==
+                                              false) {
+                                            controller.productResult.clear();
+                                            controller.getData();
                                           }
                                           controller.update();
                                         }, child: GetBuilder(builder:
@@ -138,14 +169,16 @@ class SubCategory extends GetView<SubCategoryController> {
                                                   ),
                                                   child: Padding(
                                                     padding:
-                                                        const EdgeInsets.all(5.0),
+                                                        const EdgeInsets.all(
+                                                            5.0),
                                                     child: ClipRRect(
                                                         borderRadius:
-                                                            BorderRadius.circular(
-                                                                60),
+                                                            BorderRadius
+                                                                .circular(60),
                                                         child: Image.network(
                                                           controller
-                                                                  .selectedItem[0]
+                                                                  .selectedItem[
+                                                                      0]
                                                                   .categoryImg ??
                                                               "",
                                                           fit: BoxFit.fill,
@@ -162,7 +195,8 @@ class SubCategory extends GetView<SubCategoryController> {
                                                       controller.selectedItem[i]
                                                               .name ??
                                                           "",
-                                                      textAlign: TextAlign.center,
+                                                      textAlign:
+                                                          TextAlign.center,
                                                       maxLines: 1,
                                                       overflow:
                                                           TextOverflow.ellipsis,
@@ -197,7 +231,6 @@ class SubCategory extends GetView<SubCategoryController> {
   Widget _cartView() {
     return Obx(() {
       if (controller.isCart.isTrue) {
-
         var itemLength = 0.obs;
         itemLength.value = controller.cartData.value.orderItems?.length ?? 0;
 
@@ -408,7 +441,7 @@ class SubCategory extends GetView<SubCategoryController> {
                     ),
                   ),
                   lableText: "Search for catagory")
-              : Text(Get.arguments[1][Get.arguments[0]].name??""),
+              : Text(Get.arguments[1][Get.arguments[0]].name ?? ""),
         ),
         actionWidget: [
           ImageButton(
@@ -640,7 +673,6 @@ class SubCategory extends GetView<SubCategoryController> {
     );
   }
 }
-
 
 class _addSimmer extends StatelessWidget {
   const _addSimmer({
