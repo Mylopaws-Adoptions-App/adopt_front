@@ -17,6 +17,7 @@ import '../../../core/api_service/repo/user_repo.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_field/searchField.dart';
 import '../../../reusable/app_icon/custom_icon.dart';
+import '../../../reusable/generated_scaffold.dart';
 import '../../../reusable/global_widget.dart';
 import '../../../routes/app_pages.dart';
 import '../../product_details/controllers/product_details_controller.dart';
@@ -31,13 +32,14 @@ class SubCategory extends GetView<SubCategoryController> {
     final double itemHeight = (Get.height - kToolbarHeight - 24) / 2.2;
     final double itemWidth = Get.width / 2.25;
 
-    return Scaffold(
+    return appScaffold(
         appBar: _appBar(context),
         body: Stack(
           children: [
             SmartRefresher(
               enablePullDown: true,
               controller: controller.refreshController,
+              header: refreshIndicator(),
               onRefresh: () async => controller.reloadData(),
               child: ListView(
                 physics: BouncingScrollPhysics(),
@@ -225,7 +227,9 @@ class SubCategory extends GetView<SubCategoryController> {
             ),
             _cartView()
           ],
-        ));
+        ),
+
+    );
   }
 
   Widget _cartView() {
@@ -332,23 +336,26 @@ class SubCategory extends GetView<SubCategoryController> {
                   "There are no product yet",
                   style: inter.get14.purple.w500.space03,
                 )))
-            : GridView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: (itemWidth / itemHeight),
+            : Padding(
+              padding:  controller.isCart.isTrue? EdgeInsets.only(bottom:Get.height * 0.085):EdgeInsets.zero,
+              child: GridView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    childAspectRatio: (itemWidth / itemHeight),
+                  ),
+                  itemCount: controller.productResult.length,
+                  itemBuilder: (context, index) {
+                    return _product(
+                        index,
+                        controller.productResult,
+                        controller.isAdded,
+                        controller.productCount,
+                        controller.cartId);
+                  },
                 ),
-                itemCount: controller.productResult.length,
-                itemBuilder: (context, index) {
-                  return _product(
-                      index,
-                      controller.productResult,
-                      controller.isAdded,
-                      controller.productCount,
-                      controller.cartId);
-                },
-              );
+            );
       } else {
         return _productSimmer(itemWidth, itemHeight);
         ;

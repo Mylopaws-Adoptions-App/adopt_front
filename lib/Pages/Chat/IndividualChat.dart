@@ -297,7 +297,7 @@ class _IndividualPageState extends State<IndividualPage> {
       }
     });
     return isLoaded
-        ? CircularProgressIndicator()
+        ? CircularProgressIndicator( color: Color(0xff691A47),)
         : KeyboardDismisser(
             child: Scaffold(
               backgroundColor: Colors.white,

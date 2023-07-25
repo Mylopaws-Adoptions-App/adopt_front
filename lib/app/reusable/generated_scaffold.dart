@@ -73,3 +73,22 @@ Widget appScaffold({
     ),
   );
 }
+
+
+class KeyboardDismisser extends StatelessWidget {
+  final Widget child;
+
+  KeyboardDismisser({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        // FocusScope will remove the keyboard focus
+        FocusScope.of(context).requestFocus(FocusNode());
+      },
+      child: child,
+    );
+  }
+}
+

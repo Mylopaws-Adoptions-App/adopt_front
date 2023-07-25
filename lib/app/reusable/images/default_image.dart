@@ -63,7 +63,7 @@ class DefaultImage extends StatelessWidget {
       height: height,
       imageUrl: imageUrl!,
       fit: fit,
-      placeholder: (context, _) => Center(child: CircularProgressIndicator()),
+      placeholder: (context, _) => Center(child: CircularProgressIndicator( color: Color(0xff691A47),)),
       errorWidget: (context, url, error) => _placeholderImage(),
     );
   }

@@ -12,12 +12,12 @@ import 'package:mylos_adoption_app/Pages/Screens/Page_2.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_4_Adopter.dart';
+import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'dart:convert';
 import '../../app/modules/market_place_home/controllers/market_place_home_controller.dart';
 import '../../app/modules/market_place_home/views/market_place_home_view.dart';
-
-// import 'dart:ffi';
+import '../../app/reusable/global_widget.dart';
 
 class TestScreen extends StatefulWidget {
   final bool type;
@@ -38,7 +38,7 @@ class _TestScreenState extends State<TestScreen> {
   ];
 
   Future<void> reloadData() async {
-    if (_refreshControllers[widget.pageIndex] == 1) {
+    if (widget.pageIndex == 1) {
       Get.put<MarketPlaceHomeController>(MarketPlaceHomeController()).getCategoryList();
     }
 
@@ -48,54 +48,58 @@ class _TestScreenState extends State<TestScreen> {
   @override
   Widget build(BuildContext context) {
     return KeyboardDismisser(
-      child: Scaffold(
-          body: SmartRefresher(
-              controller: _refreshControllers[widget.pageIndex],
-              onRefresh: () async => reloadData(),
-              child: _buildScreenContent(widget.pageIndex)),
-          bottomNavigationBar: BottomNavigationBar(
-            currentIndex: widget.pageIndex,
-            onTap: (index) {
-              setState(() {
-                widget.pageIndex = index;
-              });
-            },
-            showSelectedLabels: false,
-            showUnselectedLabels: false,
-            type: BottomNavigationBarType.fixed,
-            items: [
-              BottomNavigationBarItem(
-                  icon: Icon(
-                    widget.pageIndex == 0 ? Icons.home_rounded : Icons.home_outlined,
-                    color: widget.pageIndex == 0 ? Color(0xff691A47) : Color(0xff999999),
-                    size: 35,
-                  ),
-                  label: ""),
-              BottomNavigationBarItem(
-                  icon: Icon(
-                    widget.pageIndex == 1 ? Icons.shopping_bag : Icons.shopping_bag_outlined,
-                    color: widget.pageIndex == 1 ? Color(0xff691A47) : Color(0xff999999),
-                    size: 35,
-                  ),
-                  label: ""),
-              BottomNavigationBarItem(
-                  icon: Icon(
-                    widget.pageIndex == 2 ? CupertinoIcons.chat_bubble_fill : CupertinoIcons.chat_bubble,
-                    color: widget.pageIndex == 2 ? Color(0xff691A47) : Color(0xff999999),
-                    size: 35,
-                  ),
-                  label: ""),
-              BottomNavigationBarItem(
-                  icon: Icon(
-                    widget.pageIndex == 3 ? Icons.person : Icons.person_outline,
-                    color: widget.pageIndex == 3 ? Color(0xff691A47) : Color(0xff999999),
-                    size: 35,
-                  ),
-                  label: ""),
-            ],
-          )),
+      child: SafeArea(
+        child: Scaffold(
+            body: SmartRefresher(
+                controller: _refreshControllers[widget.pageIndex],
+                onRefresh: () async => reloadData(),
+                header: refreshIndicator(),
+                child: _buildScreenContent(widget.pageIndex)),
+            bottomNavigationBar: BottomNavigationBar(
+              currentIndex: widget.pageIndex,
+              onTap: (index) {
+                setState(() {
+                  widget.pageIndex = index;
+                });
+              },
+              showSelectedLabels: false,
+              showUnselectedLabels: false,
+              type: BottomNavigationBarType.fixed,
+              items: [
+                BottomNavigationBarItem(
+                    icon: Icon(
+                      widget.pageIndex == 0 ? Icons.home_rounded : Icons.home_outlined,
+                      color: widget.pageIndex == 0 ? Color(0xff691A47) : Color(0xff999999),
+                      size: 35,
+                    ),
+                    label: ""),
+                BottomNavigationBarItem(
+                    icon: Icon(
+                      widget.pageIndex == 1 ? Icons.shopping_bag : Icons.shopping_bag_outlined,
+                      color: widget.pageIndex == 1 ? Color(0xff691A47) : Color(0xff999999),
+                      size: 35,
+                    ),
+                    label: ""),
+                BottomNavigationBarItem(
+                    icon: Icon(
+                      widget.pageIndex == 2 ? CupertinoIcons.chat_bubble_fill : CupertinoIcons.chat_bubble,
+                      color: widget.pageIndex == 2 ? Color(0xff691A47) : Color(0xff999999),
+                      size: 35,
+                    ),
+                    label: ""),
+                BottomNavigationBarItem(
+                    icon: Icon(
+                      widget.pageIndex == 3 ? Icons.person : Icons.person_outline,
+                      color: widget.pageIndex == 3 ? Color(0xff691A47) : Color(0xff999999),
+                      size: 35,
+                    ),
+                    label: ""),
+              ],
+            )),
+      ),
     );
   }
+
 
   Widget _buildScreenContent(_currentIndex) {
     switch (_currentIndex) {

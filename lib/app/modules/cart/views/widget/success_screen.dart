@@ -7,6 +7,7 @@ import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 
 import '../../../../../Pages/MainScreen/MainScreen.dart';
+import '../../../../reusable/generated_scaffold.dart';
 
 class SuccessScreen extends StatefulWidget {
   final bool success;
@@ -32,7 +33,7 @@ class _SuccessScreenState extends State<SuccessScreen> {
     screenWidth = MediaQuery.of(context).size.width;
     screenHeight = MediaQuery.of(context).size.height;
 
-    return Scaffold(
+    return appScaffold(
       backgroundColor: AppColors.purple.withOpacity(0.9),
       body: Center(
         child: Column(

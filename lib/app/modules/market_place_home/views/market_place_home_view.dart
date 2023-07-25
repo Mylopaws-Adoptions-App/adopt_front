@@ -13,6 +13,7 @@ import '../../../app_theme/colors.dart';
 import '../../../constants/get_size.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_field/searchField.dart';
+import '../../../reusable/generated_scaffold.dart';
 import '../../../routes/app_pages.dart';
 import '../../../utils/remote_config.dart';
 import '../controllers/market_place_home_controller.dart';
@@ -22,29 +23,29 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
 
   @override
   Widget build(BuildContext context) {
-    final remoteConfig = FirebaseRemoteConfigService();
-    return Scaffold(
+   
+    return appScaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
           leadingWidget: SizedBox.shrink(),
           centerTitle: true,
           titleText: "Marketplace",
         ),
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: W.w6),
-          child: Column(
-            children: [
-              SearchField(
-                  controller: controller.searchController,
-                  onChanged: controller.filterList,
-                  prefixIcon: Icon(
-                    Icons.search,
-                    color: Colors.black,
-                  ),
-                  lableText: "Search for services and pet essentials"),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: W.w6),
+            child: Column(
+              children: [
+                SearchField(
+                    controller: controller.searchController,
+                    onChanged: controller.filterList,
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: Colors.black,
+                    ),
+                    lableText: "Search for services and pet essentials"),
 
-              Expanded(
-                child: Obx(() {
+                Obx(() {
                   if (controller.isDataLoading.isTrue) {
                     return _categoryList(4, itemBuilder: (context, index) => SimmerLoading());
                   } else {
@@ -68,9 +69,9 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                       ));
                     }
                   }
-                }),
-              )
-            ],
+                })
+              ],
+            ),
           ),
         ));
   }

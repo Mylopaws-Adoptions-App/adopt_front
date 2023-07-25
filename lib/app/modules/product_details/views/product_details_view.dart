@@ -6,6 +6,7 @@ import 'package:shimmer/shimmer.dart';
 import '../../../app_theme/colors.dart';
 import '../../../app_theme/typography.dart';
 import '../../../reusable/app_bar/app_bar.dart';
+import '../../../reusable/generated_scaffold.dart';
 import '../../../reusable/global_widget.dart';
 import '../../../reusable/images/default_image.dart';
 import '../../sub_category/controllers/sub_category_controller.dart';
@@ -18,7 +19,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
   Widget build(BuildContext context) {
     var subData = Get.find<SubCategoryController>();
     int i = controller.productArgument.value.index ?? 0;
-    return Scaffold(
+    return appScaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
           titleText: "",
@@ -84,7 +85,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                     Padding(
                                       padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
                                       child: Text(
-                                        controller.productDetails.value.categoryName ?? emptyString,
+                                        controller.productDetails.value.name ?? emptyString,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),

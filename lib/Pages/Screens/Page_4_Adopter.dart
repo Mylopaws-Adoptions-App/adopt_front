@@ -81,6 +81,7 @@ class _Page4AdopterState extends State<Page4Adopter> {
                             if (loadingProgress == null) return child;
                             return Center(
                               child: CircularProgressIndicator(
+                                color: Color(0xff691A47),
                                 value: loadingProgress.expectedTotalBytes !=
                                         null
                                     ? loadingProgress.cumulativeBytesLoaded /

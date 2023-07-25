@@ -234,7 +234,7 @@ class _MyAppState extends State<MyApp> {
           home: check
               ? TestScreen(
                   type: type,
-                  pageIndex: 0,
+                  pageIndex: 1,
                 )
               : const OnboardingScreen(),
         ),

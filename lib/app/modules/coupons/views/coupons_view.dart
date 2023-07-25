@@ -5,6 +5,7 @@ import '../../../app_theme/colors.dart';
 import '../../../app_theme/typography.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_button/app_button.dart';
+import '../../../reusable/generated_scaffold.dart';
 import '../../../reusable/global_widget.dart';
 import '../controllers/coupons_controller.dart';
 
@@ -13,7 +14,7 @@ class CouponsView extends GetView<CouponsController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return appScaffold(
         appBar: LopawsAppBar(
           appBarType: BarType.normal,
           centerTitle: true,

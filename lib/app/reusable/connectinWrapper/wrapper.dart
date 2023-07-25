@@ -5,6 +5,8 @@ import 'package:lottie/lottie.dart';
 import 'package:mylos_adoption_app/app/app_theme/colors.dart';
 import 'package:mylos_adoption_app/app/app_theme/typography.dart';
 
+import '../generated_scaffold.dart';
+
 class connectionWrapper extends StatefulWidget {
   final widget;
   const connectionWrapper({
@@ -23,7 +25,7 @@ class _connectionWrapperState extends State<connectionWrapper> {
       child: widget.widget ?? SizedBox(),
       disableInteraction: true,
       offlineWidget: SafeArea(
-        child: Scaffold(
+        child: appScaffold(
             backgroundColor: AppColors.black.withOpacity(0.2),
             body: Stack(
               alignment: AlignmentDirectional.bottomCenter,

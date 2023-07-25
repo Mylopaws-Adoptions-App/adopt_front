@@ -7,6 +7,7 @@ import 'package:mylos_adoption_app/app/reusable/app_button/app_button.dart';
 import '../../../app_theme/colors.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_field/searchField.dart';
+import '../../../reusable/generated_scaffold.dart';
 import '../../../reusable/global_widget.dart';
 import '../controllers/past_orders_controller.dart';
 
@@ -15,7 +16,7 @@ class PastOrdersView extends GetView<PastOrdersController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return appScaffold(
         backgroundColor: AppColors.white,
         appBar: LopawsAppBar(
           appBarType: BarType.normal,

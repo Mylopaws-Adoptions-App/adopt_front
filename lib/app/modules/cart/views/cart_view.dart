@@ -13,6 +13,8 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../../../core/api_service/repo/user_repo.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_button/app_button.dart';
+import '../../../reusable/app_icon/custom_icon.dart';
+import '../../../reusable/generated_scaffold.dart';
 import '../../../reusable/global_widget.dart';
 import '../../../routes/app_pages.dart';
 import '../../../utils/remote_config.dart';
@@ -34,21 +36,30 @@ class CartView extends GetView<SubCategoryController> {
     var couponApplied = false.obs;
     String coupon = "";
     final remoteConfig = FirebaseRemoteConfigService();
-    return Scaffold(
-        appBar: LopawsAppBar(
-          appBarType: BarType.normal,
-          centerTitle: true,
-          titleText: "Cart",
-        ),
-        body: Obx(() {
-          if (controller.isCart.isTrue) {
-            // return SuccessScreen(success: false,);
-            return SmartRefresher(
-              enablePullDown: true,
-              controller: controller.cartRefreshController,
-              onRefresh: () async => controller.refreshCartData(),
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: Get.height * 0.02),
+    return WillPopScope(
+      onWillPop: ()async{
+        _showDialog(context);
+        return true;
+      },
+      child: appScaffold(
+          appBar: LopawsAppBar(
+            leadingWidget: ImageButton(
+                path: AssetsString.back,
+                onPressed: () {
+                  _showDialog(context);
+                }),
+            appBarType: BarType.normal,
+            centerTitle: true,
+            titleText: "Cart",
+          ),
+          body: Obx(() {
+            if (controller.isCart.isTrue) {
+              // return SuccessScreen(success: false,);
+              return SmartRefresher(
+                enablePullDown: true,
+                controller: controller.cartRefreshController,
+                header: refreshIndicator(),
+                onRefresh: () async => controller.refreshCartData(),
                 child: ListView(
                   children: [
                     Column(
@@ -182,7 +193,7 @@ class CartView extends GetView<SubCategoryController> {
                                             controller.isCoupon(false);
                                             couponApplied(false);
                                             couponController.clear();
-                                            controller.getCartList();
+                                            controller.getCartList(coupon: couponController.text);
                                           },
                                           child: Padding(
                                             padding: const EdgeInsets.all(6.0),
@@ -229,7 +240,7 @@ class CartView extends GetView<SubCategoryController> {
                                   shrinkWrap: true,
                                   itemCount: controller.cartData.value.orderItems?.length,
                                   itemBuilder: (context, i) {
-                                    return _productList(i);
+                                    return _productList(i,couponController.text);
                                   })
                             ],
                           ),
@@ -480,14 +491,16 @@ class CartView extends GetView<SubCategoryController> {
                     ),
                   ],
                 ),
-              ),
-            );
-          } else {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
-          }
-        }));
+              );
+            } else {
+              return Center(
+                child: CircularProgressIndicator(
+                  color: Color(0xff691A47),
+                ),
+              );
+            }
+          })),
+    );
   }
 
   Widget _selectButton() {
@@ -548,7 +561,7 @@ class CartView extends GetView<SubCategoryController> {
     );
   }
 
-  Padding _productList(int i) {
+  Padding _productList(int i, String text,) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: Get.height * 0.023),
       child: Row(
@@ -566,7 +579,7 @@ class CartView extends GetView<SubCategoryController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  controller.cartData.value.orderItems?[i].product?.categoryName ?? "",
+                  controller.cartData.value.orderItems?[i].product?.name ?? "",
                   maxLines: 2,
                   style: inter.get14.w400.black,
                 ),
@@ -598,8 +611,8 @@ class CartView extends GetView<SubCategoryController> {
                   .updateCartItem(controller.cartData.value.orderItems![i].id.toString(),
                       productId: controller.cartData.value.orderItems![i].product?.id.toString(),
                       quantity: controller.productCount[i].toString())
-                  .then((value) => controller.getCartList().then((value) {
-                        controller.getCartList();
+                  .then((value) => controller.getCartList(coupon: text).then((value) {
+                        controller.getCartList(coupon: text);
                       }));
             }
           }, onPlus: () {
@@ -609,7 +622,7 @@ class CartView extends GetView<SubCategoryController> {
                 .updateCartItem(controller.cartData.value.orderItems![i].id.toString(),
                     productId: controller.cartData.value.orderItems![i].product?.id.toString(),
                     quantity: controller.productCount[i].toString())
-                .then((value) => controller.getCartList().then((value) => controller.getCartList()));
+                .then((value) => controller.getCartList(coupon: text).then((value) => controller.getCartList()));
           }),
           AppText(
             "₹${controller.cartData.value.orderItems![i].orderAmount ?? ""}",
@@ -727,4 +740,40 @@ class CartView extends GetView<SubCategoryController> {
       ),
     );
   }
+
+
+  Future<void> _showDialog(context) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5.0), // Set the border radius here
+          ),
+          backgroundColor: AppColors.white,
+          content: Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text('Do you want to exit your cart?',style: inter.bold.purple.get16,),
+          ),
+          actions:[
+            TextButton(
+              child:  Text('Yes',style: inter.bold.purple.get14,),
+              onPressed: () {
+               Get.back();
+               Get.back();
+              },
+            ),   TextButton(
+              child:  Text('No',style: inter.bold.lightGrey.get14,),
+              onPressed: () {
+                Get.back();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
 }
+

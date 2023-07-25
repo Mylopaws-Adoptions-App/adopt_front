@@ -8,7 +8,6 @@ import 'package:mylos_adoption_app/app/core/models/server_response/address_list.
 import 'package:mylos_adoption_app/app/reusable/app_button/app_button.dart';
 import 'package:mylos_adoption_app/app/reusable/images/default_image.dart';
 import 'package:shimmer/shimmer.dart';
-
 import '../../../app_theme/colors.dart';
 import '../../../core/models/local/argument_model.dart';
 import '../../../reusable/app_bar/app_bar.dart';
@@ -46,16 +45,14 @@ class ManageAddressView extends GetView<ManageAddressController> {
                               return _addressList(context, data, i);
                             }),
                       ),
-                      if (controller.isMoreLoading.isTrue)
-                        _addressSimmer(count: 1)
+                      if (controller.isMoreLoading.isTrue) _addressSimmer(count: 1)
                     ],
                   );
                 }
               }),
             ),
             Padding(
-              padding: EdgeInsets.only(
-                  top: Get.height * 0.02, bottom: Get.height * 0.02),
+              padding: EdgeInsets.only(top: Get.height * 0.02, bottom: Get.height * 0.02),
               child: Align(
                 alignment: Alignment.center,
                 child: AppButton(
@@ -63,9 +60,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                   onPressed: () {
                     controller.openBottomSheet(context, false);
                   },
-                  padding: EdgeInsets.symmetric(
-                      vertical: Get.height * 0.02,
-                      horizontal: Get.width * 0.22),
+                  padding: EdgeInsets.symmetric(vertical: Get.height * 0.02, horizontal: Get.width * 0.22),
                 ),
               ),
             )
@@ -80,8 +75,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
         itemCount: count ?? 10,
         itemBuilder: (context, i) {
           return Padding(
-            padding: EdgeInsets.symmetric(
-                vertical: Get.height * 0.015, horizontal: Get.width * 0.04),
+            padding: EdgeInsets.symmetric(vertical: Get.height * 0.015, horizontal: Get.width * 0.04),
             child: Shimmer.fromColors(
               baseColor: Color(0xffE6E6E6),
               highlightColor: AppColors.appGrey.withOpacity(0.5),
@@ -97,34 +91,36 @@ class ManageAddressView extends GetView<ManageAddressController> {
   }
 
   Widget _addressList(BuildContext context, List<Result>? data, int i) {
-    String icon=AssetsString.home;
-    String title="Home";
+    String icon = AssetsString.home;
+    String title = "Home";
 
-    String addressType="";
-    String address="";
-    WidgetsBinding.instance.addPostFrameCallback((_) {   switch (data?[i].addressType) {
-      case "1":
-        icon = AssetsString.home;
-        title = "Home";
-        break;
-      case "2":
-        icon = AssetsString.bag;
-        title = "Work";
-        break;
-      case "3":
-        icon = AssetsString.bag;
-        title = "Other";
-        break;
-      default:
-        icon = AssetsString.home;
-        title = "";
-    }
-     addressType = data?[i].addressType ?? "";
-     address =
-        "${data?[i].houseNo ?? ""}, ${data?[i].address1 ?? ""}, ${data?[i].city ?? ""}, ${data?[i].state ?? ""}, ${data?[i].country ?? ""}, (${data?[i].zipCode ?? ""}). ";
-
-
-    });
+    String addressType = "";
+    String address = "";
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      switch (data?[i].addressType) {
+        case "1":
+          icon = AssetsString.home;
+          title = "Home";
+          break;
+        case "2":
+          icon = AssetsString.bag;
+          title = "Work";
+          break;
+        case "3":
+          icon = AssetsString.bag;
+          title = "Other";
+          break;
+        default:
+          icon = AssetsString.home;
+          title = "";
+      }});
+      addressType = data?[i].addressType ?? "";
+      address = "${data?[i].houseNo ?? ""}, "
+          "${data?[i].address1 ?? ""}, "
+          "${data?[i].city ?? ""}, "
+          "${data?[i].state ?? ""}, "
+          "${data?[i].country ?? ""}, "
+          "(${data?[i].zipCode ?? ""}). ";
 
 
     return Obx(
@@ -141,20 +137,15 @@ class ManageAddressView extends GetView<ManageAddressController> {
             Get.back();
           },
           child: Padding(
-            padding: EdgeInsets.symmetric(
-                vertical: Get.height * 0.015, horizontal: Get.width * 0.04),
+            padding: EdgeInsets.symmetric(vertical: Get.height * 0.015, horizontal: Get.width * 0.04),
             child: Container(
               padding: EdgeInsets.only(
-                  top: Get.height * 0.02,
-                  right: Get.height * 0.02,
-                  left: Get.height * 0.02,
-                  bottom: Get.height * 0.01),
+                  top: Get.height * 0.02, right: Get.height * 0.02, left: Get.height * 0.02, bottom: Get.height * 0.01),
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(10),
-                border: controller.addressArgument[i].isSelected == true
-                    ? Border.all(color: AppColors.purple)
-                    : Border(),
+                border:
+                    controller.addressArgument[i].isSelected == true ? Border.all(color: AppColors.purple) : Border(),
                 boxShadow: controller.addressArgument[i].isSelected == true
                     ? []
                     : [
@@ -179,8 +170,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                   ),
                   Expanded(
                     child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: Get.width * 0.03),
+                      padding: EdgeInsets.symmetric(horizontal: Get.width * 0.03),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -189,8 +179,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                             style: inter.get16.w500.black,
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(
-                                vertical: Get.height * 0.005),
+                            padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
                             child: AppText(
                               address,
                               textAlign: TextAlign.start,
@@ -200,8 +189,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(
-                                vertical: Get.height * 0.005),
+                            padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
                             child: AppText(
                               "Phone number : ${data?[i].mobileNo ?? ""}",
                               style: inter.get12.w400.black,
@@ -215,7 +203,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                                 onPressed: () {
                                   controller.openBottomSheet(context, true,
                                       data: UpdateAddressArgument(
-                                        id:data?[i].id.toString() ?? emptyString,
+                                          id: data?[i].id.toString() ?? emptyString,
                                           fullName: data?[i].fullname ?? emptyString,
                                           houseNo: data?[i].houseNo ?? emptyString,
                                           address1: data?[i].address1 ?? emptyString,
@@ -224,11 +212,8 @@ class ManageAddressView extends GetView<ManageAddressController> {
                                           city: data?[i].city ?? emptyString,
                                           state: data?[i].state ?? emptyString,
                                           country: data?[i].country ?? emptyString,
-                                          addressType:
-                                              data?[i].addressType ?? emptyString));
-
+                                          addressType: data?[i].addressType ?? emptyString));
                                 },
-
                               ),
                             ],
                           )
