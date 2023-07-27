@@ -74,7 +74,7 @@ class SubCategoryController extends GetxController {
   double max = 10000.0;
   final textStreamController = StreamController<String>();
   var currentRange;
-
+  bool isDataFetched = false;
   var filterData = Get.arguments[1][Get.arguments[0]].id;
   RefreshController refreshController =
       RefreshController(initialRefresh: false);
@@ -104,6 +104,7 @@ class SubCategoryController extends GetxController {
     max = remoteConfig.getDouble(FirebaseRemoteConfigKeys.price_max);
     min = remoteConfig.getDouble(FirebaseRemoteConfigKeys.price_min);
     currentRange = SfRangeValues(min, max).obs;
+    update();
   }
 
   @override
@@ -153,9 +154,14 @@ class SubCategoryController extends GetxController {
         });
       }
     });
+    update();
   }
 
   Future<void> reloadData() async {
+    for (int i = 0; i < selectedItem.length; i++) {
+      selectedItem[i].isSelected = false;
+    }
+    update();
     getData();
     refreshController.refreshCompleted();
   }
@@ -183,14 +189,9 @@ class SubCategoryController extends GetxController {
   }
 
   void filterList(String searchQuery) {
-    productResult.value = productList.results
-            ?.where((element) => element.categoryName != null)
-            .toList() ??
-        [];
     if (searchQuery.isNotEmpty) {
-      var data = productResult.retainWhere((result) => result.categoryName!
-          .toLowerCase()
-          .contains(searchQuery.toLowerCase()));
+      productResult.retainWhere((result) =>
+          result.name!.toLowerCase().contains(searchQuery.toLowerCase()));
       print(productResult.length);
       print("data");
     } else {
@@ -203,23 +204,14 @@ class SubCategoryController extends GetxController {
   }
 
   void priceRange(double? min, double? max) {
-    productResult.value = productList.results
-            ?.where((element) => element.price != null)
-            .toList() ??
-        [];
-    if (min != null && max != null) {
-      var data = productResult.retainWhere((result) =>
-          double.parse(result.price!) >= min &&
-          double.parse(result.price!) <= max);
+    getData();
+    Future.delayed(Duration(seconds: 3), () {
+      productResult.retainWhere((result) =>
+          double.parse(result.price!) >= min! &&
+          double.parse(result.price!) <= max!);
       print(productResult.length);
       print("data");
-    } else {
-      productResult.clear();
-      productResult.value = productList.results
-              ?.where((element) => element.price != null)
-              .toList() ??
-          [];
-    }
+    });
   }
 
   Future<void> getProductList(int id) async {

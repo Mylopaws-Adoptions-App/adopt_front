@@ -70,13 +70,7 @@ class FilterView extends GetView<SubCategoryController> {
               width: 22,
               path: AssetsString.close,
               onPressed: () {
-                controller.getCartList().then((value) => controller
-                    .getAddsList()
-                    .then((value) => controller.getData()));
-                for (int i = 0; i < controller.selectedItem.length; i++) {
-                  controller.selectedItem[i].isSelected = false;
-                  controller.update();
-                }
+                controller.getData();
                 Get.back();
               }),
         ]);
@@ -273,85 +267,95 @@ class FilterView extends GetView<SubCategoryController> {
   }
 
   Widget _rangeSlider(double? min, double? max) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsets.symmetric(
-              horizontal: Get.width * 0.08, vertical: Get.height * 0.04),
-          child: AppText(
-            "Price Range",
-            style: inter.get16.w400.black,
-          ),
-        ),
-        Container(
-            height: 40,
+    return StatefulBuilder(
+        builder: (BuildContext context, StateSetter setState) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: Get.width * 0.1,
-            ),
-            child: Obx(
-              () => SfRangeSliderTheme(
-                data: SfRangeSliderThemeData(
-                    thumbRadius: 12,
-                    activeTrackHeight: 6,
-                    inactiveTrackHeight: 6,
-                    labelOffset: Offset(0, 25),
-                    activeLabelStyle: inter.get14.w400.black,
-                    inactiveLabelStyle: inter.get14.w400.black,
-                    tooltipBackgroundColor: AppColors.black,
-                    overlappingThumbStrokeColor: AppColors.black),
-                child: SfRangeSlider(
-                  activeColor: AppColors.black,
-                  inactiveColor: AppColors.skyGrey,
-                  startThumbIcon: Container(
-                    decoration: BoxDecoration(
-                        color: AppColors.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.black, width: 4)),
-                  ),
-                  endThumbIcon: Container(
-                    decoration: BoxDecoration(
-                        color: AppColors.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.black, width: 4)),
-                  ),
-                  labelFormatterCallback:
-                      (dynamic actualValue, String formattedText) {
-                    return actualValue == 10
-                        ? 'Rs. $formattedText+'
-                        : 'Rs. $formattedText';
-                  },
-                  tooltipShape: SfPaddleTooltipShape(),
-                  min: controller.min,
-                  max: controller.max,
-                  onChanged: (values) {
-                    controller.currentRange.value = values;
-                    min = values.start;
-                    max = values.end;
-                  },
-                  showLabels: true,
-                  enableTooltip: true,
-                  values: controller.currentRange.value,
-                ),
-              ),
-            )),
-        Padding(
-          padding: EdgeInsets.only(
-              top: Get.height * 0.08, bottom: Get.height * 0.02),
-          child: Align(
-            alignment: Alignment.center,
-            child: AppButton(
-              "Confirm",
-              onPressed: () {
-                controller.priceRange(min, max);
-                Get.back();
-              },
-              padding: EdgeInsets.symmetric(
-                  vertical: Get.height * 0.015, horizontal: Get.width * 0.15),
+                horizontal: Get.width * 0.08, vertical: Get.height * 0.04),
+            child: AppText(
+              "Price Range",
+              style: inter.get16.w400.black,
             ),
           ),
-        )
-      ],
-    );
+          Container(
+              height: 40,
+              padding: EdgeInsets.symmetric(
+                horizontal: Get.width * 0.1,
+              ),
+              child: Obx(
+                () => SfRangeSliderTheme(
+                  data: SfRangeSliderThemeData(
+                      thumbRadius: 12,
+                      activeTrackHeight: 6,
+                      inactiveTrackHeight: 6,
+                      labelOffset: Offset(0, 25),
+                      activeLabelStyle: inter.get14.w400.black,
+                      inactiveLabelStyle: inter.get14.w400.black,
+                      tooltipBackgroundColor: AppColors.black,
+                      overlappingThumbStrokeColor: AppColors.black),
+                  child: SfRangeSlider(
+                    activeColor: AppColors.black,
+                    inactiveColor: AppColors.skyGrey,
+                    startThumbIcon: Container(
+                      decoration: BoxDecoration(
+                          color: AppColors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.black, width: 4)),
+                    ),
+                    endThumbIcon: Container(
+                      decoration: BoxDecoration(
+                          color: AppColors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.black, width: 4)),
+                    ),
+                    labelFormatterCallback:
+                        (dynamic actualValue, String formattedText) {
+                      return actualValue == 10
+                          ? 'Rs. $formattedText+'
+                          : 'Rs. $formattedText';
+                    },
+                    tooltipShape: SfPaddleTooltipShape(),
+                    min: controller.min,
+                    max: controller.max,
+                    onChanged: (values) {
+                      controller.currentRange.value = values;
+                      setState(() {
+                        min = values.start;
+                        max = values.end;
+                      });
+                    },
+                    showLabels: true,
+                    enableTooltip: true,
+                    values: controller.currentRange.value,
+                  ),
+                ),
+              )),
+          Padding(
+            padding: EdgeInsets.only(
+                top: Get.height * 0.08, bottom: Get.height * 0.02),
+            child: Align(
+              alignment: Alignment.center,
+              child: AppButton(
+                "Confirm",
+                onPressed: () {
+                  print(min);
+                  print(max);
+                  if (min != null && max != null) {
+                    controller.priceRange(min, max);
+                  }
+
+                  Get.back();
+                },
+                padding: EdgeInsets.symmetric(
+                    vertical: Get.height * 0.015, horizontal: Get.width * 0.15),
+              ),
+            ),
+          )
+        ],
+      );
+    });
   }
 }
