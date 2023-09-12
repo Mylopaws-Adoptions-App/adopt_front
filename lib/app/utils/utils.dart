@@ -74,4 +74,3 @@ class Empty extends StatelessWidget {
     return const SizedBox.shrink();
   }
 }
-
