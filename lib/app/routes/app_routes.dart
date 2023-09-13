@@ -12,6 +12,7 @@ abstract class Routes {
   static const MANAGE_ADDRESS = _Paths.MANAGE_ADDRESS;
   static const COUPONS = _Paths.COUPONS;
   static const NO_ADDRESS = _Paths.NO_ADDRESS;
+  static const TRACK_ORDER = _Paths.TRACK_ORDER;
 }
 
 abstract class _Paths {
@@ -25,4 +26,5 @@ abstract class _Paths {
   static const MANAGE_ADDRESS = '/manage-address';
   static const COUPONS = '/coupons';
   static const NO_ADDRESS = '/no-address';
+  static const TRACK_ORDER = '/track-order';
 }

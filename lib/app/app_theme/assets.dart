@@ -16,5 +16,5 @@ class AssetsString {
   static const String filter = "assets/icons/filter.svg";
   static const String wive = "assets/icons/wive.png";
   static const String placeHolder = "assets/images/placeHolder.svg";
-
+  static const String track = "assets/images/track.json";
 }

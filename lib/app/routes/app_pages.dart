@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../../app/modules/product_details/bindings/product_details_binding.dart';
 import '../../app/modules/product_details/views/product_details_view.dart';
 import '../modules/cart/bindings/cart_binding.dart';
@@ -15,6 +16,8 @@ import '../modules/past_orders/bindings/past_orders_binding.dart';
 import '../modules/past_orders/views/past_orders_view.dart';
 import '../modules/sub_category/bindings/sub_category_binding.dart';
 import '../modules/sub_category/views/sub_category.dart';
+import '../modules/trackOrder/bindings/track_order_binding.dart';
+import '../modules/trackOrder/views/track_order_view.dart';
 
 part 'app_routes.dart';
 
@@ -45,7 +48,6 @@ class AppPages {
       binding: CartBinding(),
       transition: Transition.downToUp,
       transitionDuration: Duration(milliseconds: 200),
-
     ),
     GetPage(
       name: _Paths.PAST_ORDERS,
@@ -66,6 +68,11 @@ class AppPages {
       name: _Paths.NO_ADDRESS,
       page: () => const NoAddressView(),
       binding: NoAddressBinding(),
+    ),
+    GetPage(
+      name: _Paths.TRACK_ORDER,
+      page: () => const TrackOrderView(),
+      binding: TrackOrderBinding(),
     ),
   ];
 }

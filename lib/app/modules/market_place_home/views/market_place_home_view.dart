@@ -23,14 +23,23 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
 
   @override
   Widget build(BuildContext context) {
-   
     return appScaffold(
         appBar: LopawsAppBar(
-          appBarType: BarType.normal,
-          leadingWidget: SizedBox.shrink(),
-          centerTitle: true,
-          titleText: "Marketplace",
-        ),
+            appBarType: BarType.normal,
+            leadingWidget: SizedBox.shrink(),
+            centerTitle: true,
+            titleText: "Marketplace",
+            actionWidget: [
+              IconButton(
+                  onPressed: () {
+                    Get.toNamed(Routes.TRACK_ORDER);
+                  },
+                  icon: Icon(
+                    Icons.shopping_cart_outlined,
+                    size: 25,
+                    color: AppColors.purple,
+                  ))
+            ]),
         body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: W.w6),
@@ -44,23 +53,21 @@ class MarketPlaceHomeView extends GetView<MarketPlaceHomeController> {
                       color: Colors.black,
                     ),
                     lableText: "Search for services and pet essentials"),
-
                 Obx(() {
                   if (controller.isDataLoading.isTrue) {
                     return _categoryList(4, itemBuilder: (context, index) => SimmerLoading());
                   } else {
                     if (controller.itemList.isNotEmpty) {
-                      return
-                          _categoryList(
-                            controller.itemList.length,
-                            itemBuilder: (context, index) {
-                              if (controller.itemList[index].parent != null) {
-                                return SizedBox.shrink();
-                              } else {
-                                return _marketPlaceBox(index, controller.itemList);
-                              }
-                            },
-                          );
+                      return _categoryList(
+                        controller.itemList.length,
+                        itemBuilder: (context, index) {
+                          if (controller.itemList[index].parent != null) {
+                            return SizedBox.shrink();
+                          } else {
+                            return _marketPlaceBox(index, controller.itemList);
+                          }
+                        },
+                      );
                     } else {
                       return Center(
                           child: AppText(

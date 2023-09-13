@@ -231,7 +231,7 @@ class _MyAppState extends State<MyApp> {
               widget: widget,
             );
           },
-          home: check
+          home: !check
               ? TestScreen(
                   type: type,
                   pageIndex: 1,
