@@ -19,7 +19,6 @@ import 'package:mylos_adoption_app/Pages/Questionare/Video.dart';
 import '../../Handlers/RegisterHandler.dart';
 import '../../const.dart';
 
-
 class QuestionPages extends StatefulWidget {
   bool type;
   bool isExisting;
@@ -117,7 +116,7 @@ class _QuestionPagesState extends State<QuestionPages> {
               controller: _controller,
               data: imagesData,
               data2: imagesData2,
-              type: widget.isExisting ? true : widget.isExisting,
+              type: widget.isExisting ? true : widget.type,
             ));
           }
           if (jsonResponse["${i + 1}"]['type'] == 'video') {
@@ -263,7 +262,10 @@ class _QuestionPagesState extends State<QuestionPages> {
       await _secu.write(key: 'isExisting', value: widget.isExisting.toString());
       if (!widget.type) {
         await _secu.write(
-            key: 'photo', value: jsonResponse['photo'].length == 0 ? "" : jsonResponse['photo'][0]['path']);
+            key: 'photo',
+            value: jsonResponse['photo'].length == 0
+                ? ""
+                : jsonResponse['photo'][0]['path']);
 
         Navigator.pushReplacement(
           context,
@@ -297,9 +299,12 @@ class _QuestionPagesState extends State<QuestionPages> {
     print(data2);
     var request = http.MultipartRequest(reqType, Uri.parse(url));
     request.fields.addAll({'data': '$data2'});
-    int c = (imagesData2.length - 1);
-    request.files
-        .add(await http.MultipartFile.fromPath('photo', imagesData2[c]));
+    if (imagesData2.isNotEmpty) {
+      int c = (imagesData2.length - 1);
+      request.files
+          .add(await http.MultipartFile.fromPath('photo', imagesData2[c]));
+    }
+
     request.headers.addAll(headers);
     print('hello2');
     http.StreamedResponse response = await request.send();

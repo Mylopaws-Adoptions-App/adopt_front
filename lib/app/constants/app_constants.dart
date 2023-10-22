@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+
 class Constant {
   static String baseUrl = 'http://65.0.57.201:1337'; // dev
   // static String baseUrl = 'http://35.154.38.236:1337'; // prod
@@ -24,4 +26,15 @@ class SvgString {
 </svg>
 
   ''';
+}
+
+class Global extends GetxController{
+  bool _circle = false;
+
+  bool get circle => _circle;
+
+  set circle(bool value) {
+    _circle = value;
+    update();
+  }
 }

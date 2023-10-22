@@ -4,6 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:get/get.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:mylos_adoption_app/Handlers/Edit_profile_handler.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_1_user.dart';
 import 'package:mylos_adoption_app/Pages/Screens/Page_3.dart';
@@ -41,10 +42,10 @@ class _TestScreenState extends State<TestScreen> {
     if (isExisting ? (widget.pageIndex == 0) : (widget.pageIndex == 1)) {
       Get.put<MarketPlaceHomeController>(MarketPlaceHomeController())
           .reloadData();
-
     }
-    isExisting ?_refreshControllersForExisting[widget.pageIndex].refreshCompleted():
-    _refreshControllers[widget.pageIndex].refreshCompleted();
+    isExisting
+        ? _refreshControllersForExisting[widget.pageIndex].refreshCompleted()
+        : _refreshControllers[widget.pageIndex].refreshCompleted();
   }
 
   bool isExisting = false;
@@ -183,6 +184,9 @@ class _TestScreenState extends State<TestScreen> {
         case 2:
           return Chatscreen(widget.type);
         case 3:
+          if (Get.isRegistered<EditProfile>() && (widget.type == false)) {
+            Get.delete<EditProfile>();
+          }
           return widget.type ? Page4Adopter() : Page4();
         default:
           return Container();

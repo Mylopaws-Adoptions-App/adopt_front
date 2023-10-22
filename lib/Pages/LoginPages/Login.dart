@@ -15,7 +15,7 @@ class LoginPage extends StatefulWidget {
   final bool type;
   final bool isExisting;
 
-  LoginPage({required this.type,required this.isExisting});
+  LoginPage({required this.type, required this.isExisting});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -24,7 +24,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   bool isChecked = false;
   var mobileController = TextEditingController();
-  bool circle = false;
+  Global global = Get.put(Global());
   bool close = false;
   FirebaseAuth auth = FirebaseAuth.instance;
   String verificationIDRecieved = '';
@@ -82,19 +82,20 @@ class _LoginPageState extends State<LoginPage> {
                                 ),
                               ),
                             ),
-                            widget.isExisting ? Text(
-                              'Shop for \na cute furball',
-                              style: inter.get38.w700.black,
-                            ):
-                            widget.type
+                            widget.isExisting
                                 ? Text(
-                                    'Get your \nPup/Cat Adopted',
+                                    'Shop for \na cute furball',
                                     style: inter.get38.w700.black,
                                   )
-                                : Text(
-                                    'Adopt a\ncute furball',
-                                    style: inter.get48.w700.black,
-                                  ),
+                                : widget.type
+                                    ? Text(
+                                        'Get your \nPup/Cat Adopted',
+                                        style: inter.get38.w700.black,
+                                      )
+                                    : Text(
+                                        'Adopt a\ncute furball',
+                                        style: inter.get48.w700.black,
+                                      ),
                           ],
                         ),
                       ),
@@ -176,16 +177,19 @@ class _LoginPageState extends State<LoginPage> {
                               checkColor: AppColors.white,
                               fillColor:
                                   MaterialStateProperty.resolveWith((states) {
-                                    const Set<MaterialState> interactiveStates = <MaterialState>{
-                                      MaterialState.pressed,
-                                      MaterialState.hovered,
-                                      MaterialState.focused,
-                                    };
-                                    if (states.any(interactiveStates.contains)) {
-                                      return AppColors.appWhite;
-                                    }
-                                    return isChecked ? AppColors.purple :AppColors.appWhite;
-                                  }),
+                                const Set<MaterialState> interactiveStates =
+                                    <MaterialState>{
+                                  MaterialState.pressed,
+                                  MaterialState.hovered,
+                                  MaterialState.focused,
+                                };
+                                if (states.any(interactiveStates.contains)) {
+                                  return AppColors.appWhite;
+                                }
+                                return isChecked
+                                    ? AppColors.purple
+                                    : AppColors.appWhite;
+                              }),
                               value: isChecked,
                               onChanged: (bool? value) {
                                 setState(() {
@@ -244,55 +248,60 @@ class _LoginPageState extends State<LoginPage> {
                           ],
                         ),
                       ),
-                      Padding(
-                        padding:
-                            EdgeInsets.symmetric(vertical: Get.height * 0.06),
-                        child: SizedBox(
-                          height:
-                              MediaQuery.of(context).size.height * (50 / 844),
-                          width:
-                              MediaQuery.of(context).size.width * (260 / 390),
-                          child: ElevatedButton(
-                            onPressed: () async {
-                              if (isChecked) {
-                                FocusManager.instance.primaryFocus?.unfocus();
-                                setState(() {
-                                  circle = true;
-                                });
-                                verifyNumber(
-                                    '+91${mobileController.text}',
-                                    verificationIDRecieved,
-                                    widget.type,
-                                    widget.isExisting,
-                                    context);
-                                print('insidegetotp');
-                              }
-                            },
-                            child: circle
-                                ? CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 2.0,
-                                  )
-                                : Text(
-                                    'Get OTP',
-                                    style: TextStyle(
-                                        fontSize: 16,
-                                        fontFamily: 'Inter',
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                            style: ButtonStyle(
-                                backgroundColor: isChecked
-                                    ? MaterialStateProperty.all<Color>(
-                                        Color(0xff691A47))
-                                    : MaterialStateProperty.all<Color>(
-                                        Color(0xffCCCCCC)),
-                                shape: MaterialStateProperty.all<
-                                        RoundedRectangleBorder>(
-                                    RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(6.0)))),
-                          ),
-                        ),
+                      GetBuilder(
+                        builder: (Global global) {
+                          return Padding(
+                            padding:
+                                EdgeInsets.symmetric(vertical: Get.height * 0.06),
+                            child: SizedBox(
+                              height:
+                                  MediaQuery.of(context).size.height * (50 / 844),
+                              width:
+                                  MediaQuery.of(context).size.width * (260 / 390),
+                              child: ElevatedButton(
+                                onPressed: () async {
+                                  if (isChecked) {
+                                    FocusManager.instance.primaryFocus?.unfocus();
+
+                                    global.circle = true;
+                                    global.update();
+
+                                    verifyNumber(
+                                        '+91${mobileController.text}',
+                                        verificationIDRecieved,
+                                        widget.type,
+                                        widget.isExisting,
+                                        context);
+                                    print('insidegetotp');
+                                  }
+                                },
+                                child: global.circle
+                                    ? CircularProgressIndicator(
+                                        color: Colors.white,
+                                        strokeWidth: 2.0,
+                                      )
+                                    : Text(
+                                        'Get OTP',
+                                        style: TextStyle(
+                                            fontSize: 16,
+                                            fontFamily: 'Inter',
+                                            fontWeight: FontWeight.w500),
+                                      ),
+                                style: ButtonStyle(
+                                    backgroundColor: isChecked
+                                        ? MaterialStateProperty.all<Color>(
+                                            Color(0xff691A47))
+                                        : MaterialStateProperty.all<Color>(
+                                            Color(0xffCCCCCC)),
+                                    shape: MaterialStateProperty.all<
+                                            RoundedRectangleBorder>(
+                                        RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(6.0)))),
+                              ),
+                            ),
+                          );
+                        }
                       ),
                     ]),
               ),
