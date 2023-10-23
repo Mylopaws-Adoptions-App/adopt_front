@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:encrypt/encrypt.dart' as enc;
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:mylos_adoption_app/Handlers/RegisterHandler.dart';
 import 'package:mylos_adoption_app/Pages/LoginPages/otp.dart';
@@ -9,7 +10,9 @@ import 'dart:convert';
 import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../Pages/OnoardingScreen.dart';
 import '../Pages/Questionare/PageView.dart';
+import '../app/app_theme/colors.dart';
 import '../app/constants/app_constants.dart';
 import '../app/utils/utils.dart';
 import '../const.dart';
@@ -68,22 +71,83 @@ void login(String mobile, String verificationIDRecieved, bool type,
     'username': mobile.substring(mobile.length - 10),
     'password': encryptedBase64,
   });
-
+  global.circle = false;
+  global.update();
   if (response.statusCode >= 200 && response.statusCode < 300) {
     print("Place 5");
     print(response.body);
     print(response.statusCode);
     var jsonResponse = json.decode(response.body);
     if (jsonResponse != null) {
-      await storage.write(key: 'token', value: jsonResponse['key']);
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-        context,
-      ) {
-        return TestScreen(
-          type: type,
-          pageIndex: 0,
+      if (type && (jsonResponse["profile"]["job"] == "Rescuer")) {
+        print(jsonResponse);
+        Fluttertoast.showToast(
+            msg: "You are logged in successfully",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.CENTER,
+            timeInSecForIosWeb: 1,
+            backgroundColor: AppColors.purple,
+            textColor: Colors.white,
+            fontSize: 16.0);
+        await storage.write(key: 'token', value: jsonResponse['key']);
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (
+          context,
+        ) {
+          return TestScreen(
+            type: type,
+            pageIndex: 0,
+          );
+        }));
+      } else if ((type == false) &&
+          jsonResponse["profile"]["job"] == "Adopter") {
+        Fluttertoast.showToast(
+            msg: "You are logged in successfully",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.CENTER,
+            timeInSecForIosWeb: 1,
+            backgroundColor: AppColors.purple,
+            textColor: Colors.white,
+            fontSize: 16.0);
+        print(jsonResponse);
+        await storage.write(key: 'token', value: jsonResponse['key']);
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (
+          context,
+        ) {
+          return TestScreen(
+            type: type,
+            pageIndex: 0,
+          );
+        }));
+      } else if (isExisting && jsonResponse["profile"]["job"] == "Existing") {
+        Fluttertoast.showToast(
+            msg: "You are logged in successfully",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.CENTER,
+            timeInSecForIosWeb: 1,
+            backgroundColor: AppColors.purple,
+            textColor: Colors.white,
+            fontSize: 16.0);
+        print(jsonResponse);
+        await storage.write(key: 'token', value: jsonResponse['key']);
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (
+          context,
+        ) {
+          return TestScreen(
+            type: type,
+            pageIndex: 0,
+          );
+        }));
+      } else {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) {
+            return OnboardingScreen();
+          }),
+          (route) => true,
         );
-      }));
+        errorSnack(
+            "The number you are using is already registered as ${jsonResponse["profile"]["job"]}. Please login using the correct user type.");
+      }
     }
   } else {
     print(response.reasonPhrase);

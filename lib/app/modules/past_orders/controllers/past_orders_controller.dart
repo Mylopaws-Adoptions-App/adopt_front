@@ -10,7 +10,9 @@ class PastOrdersController extends GetxController {
 
   List<Orders> orderList = [];
   List<Orders> searchedOrderList = [];
-  RefreshController pastOrderRefreshController = RefreshController(initialRefresh: false);
+  RefreshController pastOrderRefreshController =
+      RefreshController(initialRefresh: false);
+
   @override
   void onInit() {
     fetchPastOrders();
@@ -33,6 +35,12 @@ class PastOrdersController extends GetxController {
         orderList = r.results;
         update();
       });
+    });
+  }
+
+  cancelOrder(String id) async {
+    await UserRepo.getInstance().cancelOrder(id).then((value) {
+      pastOrderRefreshController.requestRefresh();
     });
   }
 }

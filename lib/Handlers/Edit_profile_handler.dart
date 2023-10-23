@@ -82,10 +82,12 @@ class EditProfile extends GetxController {
   checkIsExisting() async {
     String? typeString = await _secu.read(key: 'isExisting');
 
-    if (typeString == "true") {
+    if (typeString?.toLowerCase() == "true".toLowerCase()) {
       isExisting = true;
+      update();
     } else {
       isExisting = false;
+      update();
     }
   }
 
@@ -93,6 +95,7 @@ class EditProfile extends GetxController {
   Future<void> onInit() async {
     if (first) {
       await getDetails();
+      checkIsExisting();
       first = false;
     }
     super.onInit();

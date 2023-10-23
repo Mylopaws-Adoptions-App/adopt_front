@@ -52,6 +52,8 @@ abstract class DcgRepository {
   Future<Either<Failure, CreateOrder>> createOrder(int selectedAddressID, String? coupon);
   Future<Either<Failure, PastOrder>> pastOrder();
 
+  Future<void> cancelOrder(String id);
+
   Future<Either<Failure, OrderDetails>> getOrderDetails(String orderId);
 
   Future<void> emptyCart(int id);

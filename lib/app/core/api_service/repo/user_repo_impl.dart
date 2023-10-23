@@ -104,4 +104,8 @@ return _apiProvider.cartList(coupon:coupon );
     return _apiProvider.getOrderDetails(orderId);
   }
 
+  @override
+  Future<void> cancelOrder(String id) {
+    return _apiProvider.cancelOrder(id);
+  }
 }

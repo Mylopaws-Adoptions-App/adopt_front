@@ -90,34 +90,29 @@ class PastOrdersView extends GetView<PastOrdersController> {
                                   pastOrdersController
                                       .orderList[index].orderStatus,
                                   (pastOrdersController
-                                      .orderList[index]
-                                      .orderStatus
-                                      .toLowerCase() ==
-                                      "cancelled".toLowerCase()
+                                              .orderList[index].orderStatus
+                                              .toLowerCase() ==
+                                          "cancelled".toLowerCase()
                                       ? true
                                       : pastOrdersController
-                                      .orderList[index]
-                                      .orderStatus
-                                      .toLowerCase() ==
-                                      "return_in_progress"
-                                          .toLowerCase()
-                                      ? true
-                                      : pastOrdersController
-                                      .orderList[index]
-                                      .orderStatus
-                                      .toLowerCase() ==
-                                      "return_completed"
-                                          .toLowerCase()
-                                      ? true
-                                      : pastOrdersController
-                                      .orderList[
-                                  index]
-                                      .orderStatus
-                                      .toLowerCase() ==
-                                      "refunded"
-                                          .toLowerCase()
-                                      ? true
-                                      : false),
+                                                  .orderList[index].orderStatus
+                                                  .toLowerCase() ==
+                                              "return_in_progress".toLowerCase()
+                                          ? true
+                                          : pastOrdersController
+                                                      .orderList[index]
+                                                      .orderStatus
+                                                      .toLowerCase() ==
+                                                  "return_completed"
+                                                      .toLowerCase()
+                                              ? true
+                                              : pastOrdersController
+                                                          .orderList[index]
+                                                          .orderStatus
+                                                          .toLowerCase() ==
+                                                      "refunded".toLowerCase()
+                                                  ? true
+                                                  : false),
                                 ]);
                               },
                               child: Padding(
@@ -179,34 +174,36 @@ class PastOrdersView extends GetView<PastOrdersController> {
                                                           .orderList[index]
                                                           .orderStatus,
                                                       (pastOrdersController
-                                                          .orderList[index]
-                                                          .orderStatus
-                                                          .toLowerCase() ==
-                                                          "cancelled".toLowerCase()
+                                                                  .orderList[
+                                                                      index]
+                                                                  .orderStatus
+                                                                  .toLowerCase() ==
+                                                              "cancelled"
+                                                                  .toLowerCase()
                                                           ? true
                                                           : pastOrdersController
-                                                          .orderList[index]
-                                                          .orderStatus
-                                                          .toLowerCase() ==
-                                                          "return_in_progress"
-                                                              .toLowerCase()
-                                                          ? true
-                                                          : pastOrdersController
-                                                          .orderList[index]
-                                                          .orderStatus
-                                                          .toLowerCase() ==
-                                                          "return_completed"
-                                                              .toLowerCase()
-                                                          ? true
-                                                          : pastOrdersController
-                                                          .orderList[
-                                                      index]
-                                                          .orderStatus
-                                                          .toLowerCase() ==
-                                                          "refunded"
-                                                              .toLowerCase()
-                                                          ? true
-                                                          : false),
+                                                                      .orderList[
+                                                                          index]
+                                                                      .orderStatus
+                                                                      .toLowerCase() ==
+                                                                  "return_in_progress"
+                                                                      .toLowerCase()
+                                                              ? true
+                                                              : pastOrdersController
+                                                                          .orderList[
+                                                                              index]
+                                                                          .orderStatus
+                                                                          .toLowerCase() ==
+                                                                      "return_completed"
+                                                                          .toLowerCase()
+                                                                  ? true
+                                                                  : pastOrdersController
+                                                                              .orderList[index]
+                                                                              .orderStatus
+                                                                              .toLowerCase() ==
+                                                                          "refunded".toLowerCase()
+                                                                      ? true
+                                                                      : false),
                                                     ]);
                                               },
                                               textStyle: inter.get12.w400.white,
@@ -253,6 +250,11 @@ class PastOrdersView extends GetView<PastOrdersController> {
                                           ),
                                         ),
                                         _statusTile(
+                                          onPress: () {
+                                            pastOrdersController.cancelOrder(
+                                                pastOrdersController
+                                                    .orderList[index].orderId);
+                                          },
                                           title: pastOrdersController
                                                       .orderList[index]
                                                       .orderStatus
@@ -299,35 +301,32 @@ class PastOrdersView extends GetView<PastOrdersController> {
                                       .searchedOrderList[index].orderId,
                                   pastOrdersController
                                       .searchedOrderList[index].orderStatus,
-                                  pastOrdersController
-                                      .searchedOrderList[index]
-                                      .orderStatus
-                                      .toLowerCase() ==
-                                      "cancelled".toLowerCase()
+                                  pastOrdersController.searchedOrderList[index]
+                                              .orderStatus
+                                              .toLowerCase() ==
+                                          "cancelled".toLowerCase()
                                       ? true
                                       : pastOrdersController
-                                      .searchedOrderList[index]
-                                      .orderStatus
-                                      .toLowerCase() ==
-                                      "return_in_progress"
-                                          .toLowerCase()
-                                      ? true
-                                      : pastOrdersController
-                                      .searchedOrderList[index]
-                                      .orderStatus
-                                      .toLowerCase() ==
-                                      "return_completed"
-                                          .toLowerCase()
-                                      ? true
-                                      : pastOrdersController
-                                      .searchedOrderList[
-                                  index]
-                                      .orderStatus
-                                      .toLowerCase() ==
-                                      "refunded"
-                                          .toLowerCase()
-                                      ? true
-                                      : false,
+                                                  .searchedOrderList[index]
+                                                  .orderStatus
+                                                  .toLowerCase() ==
+                                              "return_in_progress".toLowerCase()
+                                          ? true
+                                          : pastOrdersController
+                                                      .searchedOrderList[index]
+                                                      .orderStatus
+                                                      .toLowerCase() ==
+                                                  "return_completed"
+                                                      .toLowerCase()
+                                              ? true
+                                              : pastOrdersController
+                                                          .searchedOrderList[
+                                                              index]
+                                                          .orderStatus
+                                                          .toLowerCase() ==
+                                                      "refunded".toLowerCase()
+                                                  ? true
+                                                  : false,
                                 ]);
                               },
                               child: Padding(
@@ -392,34 +391,36 @@ class PastOrdersView extends GetView<PastOrdersController> {
                                                               index]
                                                           .orderStatus,
                                                       pastOrdersController
-                                                          .searchedOrderList[index]
-                                                          .orderStatus
-                                                          .toLowerCase() ==
-                                                          "cancelled".toLowerCase()
+                                                                  .searchedOrderList[
+                                                                      index]
+                                                                  .orderStatus
+                                                                  .toLowerCase() ==
+                                                              "cancelled"
+                                                                  .toLowerCase()
                                                           ? true
                                                           : pastOrdersController
-                                                          .searchedOrderList[index]
-                                                          .orderStatus
-                                                          .toLowerCase() ==
-                                                          "return_in_progress"
-                                                              .toLowerCase()
-                                                          ? true
-                                                          : pastOrdersController
-                                                          .searchedOrderList[index]
-                                                          .orderStatus
-                                                          .toLowerCase() ==
-                                                          "return_completed"
-                                                              .toLowerCase()
-                                                          ? true
-                                                          : pastOrdersController
-                                                          .searchedOrderList[
-                                                      index]
-                                                          .orderStatus
-                                                          .toLowerCase() ==
-                                                          "refunded"
-                                                              .toLowerCase()
-                                                          ? true
-                                                          : false,
+                                                                      .searchedOrderList[
+                                                                          index]
+                                                                      .orderStatus
+                                                                      .toLowerCase() ==
+                                                                  "return_in_progress"
+                                                                      .toLowerCase()
+                                                              ? true
+                                                              : pastOrdersController
+                                                                          .searchedOrderList[
+                                                                              index]
+                                                                          .orderStatus
+                                                                          .toLowerCase() ==
+                                                                      "return_completed"
+                                                                          .toLowerCase()
+                                                                  ? true
+                                                                  : pastOrdersController
+                                                                              .searchedOrderList[index]
+                                                                              .orderStatus
+                                                                              .toLowerCase() ==
+                                                                          "refunded".toLowerCase()
+                                                                      ? true
+                                                                      : false,
                                                     ]);
                                               },
                                               textStyle: inter.get12.w400.white,
@@ -466,37 +467,44 @@ class PastOrdersView extends GetView<PastOrdersController> {
                                           ),
                                         ),
                                         _statusTile(
+                                          onPress: (){
+                                            pastOrdersController.cancelOrder(
+                                                pastOrdersController
+                                                    .searchedOrderList[index].orderId);
+                                          },
                                           title: pastOrdersController
-                                              .searchedOrderList[index]
-                                              .orderStatus
-                                              .toLowerCase() ==
-                                              "cancelled".toLowerCase()
+                                                      .searchedOrderList[index]
+                                                      .orderStatus
+                                                      .toLowerCase() ==
+                                                  "cancelled".toLowerCase()
                                               ? ""
                                               : pastOrdersController
-                                              .searchedOrderList[index]
-                                              .orderStatus
-                                              .toLowerCase() ==
-                                              "return_in_progress"
-                                                  .toLowerCase()
-                                              ? ""
-                                              : pastOrdersController
-                                              .searchedOrderList[index]
-                                              .orderStatus
-                                              .toLowerCase() ==
-                                              "return_completed"
-                                                  .toLowerCase()
-                                              ? ""
-                                              : pastOrdersController
-                                              .searchedOrderList[
-                                          index]
-                                              .orderStatus
-                                              .toLowerCase() ==
-                                              "refunded"
-                                                  .toLowerCase()
-                                              ? ""
-                                              : "Cancel Order",
+                                                          .searchedOrderList[
+                                                              index]
+                                                          .orderStatus
+                                                          .toLowerCase() ==
+                                                      "return_in_progress"
+                                                          .toLowerCase()
+                                                  ? ""
+                                                  : pastOrdersController
+                                                              .searchedOrderList[
+                                                                  index]
+                                                              .orderStatus
+                                                              .toLowerCase() ==
+                                                          "return_completed"
+                                                              .toLowerCase()
+                                                      ? ""
+                                                      : pastOrdersController
+                                                                  .searchedOrderList[
+                                                                      index]
+                                                                  .orderStatus
+                                                                  .toLowerCase() ==
+                                                              "refunded"
+                                                                  .toLowerCase()
+                                                          ? ""
+                                                          : "Cancel Order",
                                           price:
-                                          '₹ ${pastOrdersController.searchedOrderList[index].mrpTotal}',
+                                              '₹ ${pastOrdersController.searchedOrderList[index].mrpTotal}',
                                         )
                                       ],
                                     ),
@@ -517,6 +525,7 @@ class PastOrdersView extends GetView<PastOrdersController> {
   Widget _statusTile({
     required String title,
     required String price,
+    required void Function() onPress,
   }) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: Get.height * 0.005),
@@ -524,10 +533,16 @@ class PastOrdersView extends GetView<PastOrdersController> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           InkWell(
-            onTap: () {},
-            child: AppText(
-              title,
-              style: inter.get14.w600.red,
+            onTap: onPress,
+            child: Container(
+              height: 35,
+              width: Get.width / 3.5,
+              child: Center(
+                child: AppText(
+                  title,
+                  style: inter.get14.w600.red,
+                ),
+              ),
             ),
           ),
           AppText(

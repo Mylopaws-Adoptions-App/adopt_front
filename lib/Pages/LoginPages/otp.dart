@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+
 // import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Handlers/LoginHandler.dart';
 import 'package:mylos_adoption_app/app/app_theme/colors.dart';
@@ -15,7 +18,12 @@ class OtpPage extends StatefulWidget {
   String mobile;
   bool type;
   bool isExisting;
-  OtpPage({required this.id, required this.mobile, required this.type, required this.isExisting});
+
+  OtpPage(
+      {required this.id,
+      required this.mobile,
+      required this.type,
+      required this.isExisting});
 
   @override
   State<OtpPage> createState() => _OtpPageState();
@@ -25,6 +33,8 @@ class _OtpPageState extends State<OtpPage> {
   late String otp;
   FirebaseAuth auth = FirebaseAuth.instance;
   String verificationIDRecieved = '';
+  Global global = Get.find<Global>();
+
   @override
   Widget build(BuildContext context) {
     return KeyboardDismisser(
@@ -69,7 +79,10 @@ class _OtpPageState extends State<OtpPage> {
               left: (115 / 390) * MediaQuery.of(context).size.width,
               child: Text(
                 widget.mobile,
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: Color(0x80000000)),
+                style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    color: Color(0x80000000)),
               ),
             ),
             Positioned(
@@ -103,7 +116,8 @@ class _OtpPageState extends State<OtpPage> {
                   onPressed: () {
                     print(widget.id);
                     print('resend was presses');
-                    verifyNumber(widget.mobile, '', widget.type, widget.isExisting,context);
+                    verifyNumber(widget.mobile, '', widget.type,
+                        widget.isExisting, context);
                   },
                   child: Text(
                     'Resend',
@@ -122,32 +136,28 @@ class _OtpPageState extends State<OtpPage> {
     // if(auth.authStateChanges())
     print('here in auth');
     print(auth.authStateChanges());
-    PhoneAuthCredential credential = PhoneAuthProvider.credential(verificationId: widget.id, smsCode: otp);
+    PhoneAuthCredential credential =
+        PhoneAuthProvider.credential(verificationId: widget.id, smsCode: otp);
 
     try {
       await auth.signInWithCredential(credential).then((value) async {
-        login(widget.mobile, verificationIDRecieved, widget.type,widget.isExisting, context);
+        login(widget.mobile, verificationIDRecieved, widget.type,
+            widget.isExisting, context);
         print("Place 4");
-        Fluttertoast.showToast(
-            msg: "You are logged in successfully",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.CENTER,
-            timeInSecForIosWeb: 1,
-            backgroundColor: AppColors.purple,
-            textColor: Colors.white,
-            fontSize: 16.0);
-        // Navigator.pushReplacement(context, MaterialPageRoute(builder: (
-        //   context,
-        // ) {
-        //   return QuestionPages(
-        //     type: widget.type,
-        //   );
-        // }));
       });
     } catch (e) {
       print('error');
       print(e);
-      //TODO: FIXXXXX
+      global.circle = false;
+      global.update();
+      Fluttertoast.showToast(
+          msg: e.toString(),
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.CENTER,
+          timeInSecForIosWeb: 1,
+          backgroundColor: AppColors.purple,
+          textColor: Colors.white,
+          fontSize: 16.0);
     }
   }
 }

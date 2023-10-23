@@ -82,8 +82,8 @@ class ApiProvider {
   ///==============================================================================
   Future<Response> getCall(String url, {String? fullUrl}) async {
     String uri = Constants.baseUrl + url;
-    final Response response =
-        await _dio.get(fullUrl == null ?  uri :fullUrl, options: await _httpHeaders());
+    final Response response = await _dio.get(fullUrl == null ? uri : fullUrl,
+        options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -187,6 +187,17 @@ class ApiProvider {
     String uri = Constants.baseUrl + url;
     final Response<dynamic> response =
         await _dio.put(uri, data: data, options: await _httpHeaders());
+    throwIfNoSuccess(response);
+    return response;
+  }
+
+  ///==============================================================================
+  /// ** Put Method Without Param **
+  ///==============================================================================
+  Future<Response<dynamic>> putAPICallWithOutParams(String url) async {
+    String uri = Constants.baseUrl + url;
+    final Response<dynamic> response =
+        await _dio.put(uri, options: await _httpHeaders());
     throwIfNoSuccess(response);
     return response;
   }
@@ -431,7 +442,6 @@ class ApiProvider {
     }
   }
 
-
 //==============================================================================
 // ** Get Past Orders **
 //==============================================================================
@@ -444,6 +454,7 @@ class ApiProvider {
       return Left(Failure(error: e.toString()));
     }
   }
+
   Future<Either<Failure, OrderDetails>> getOrderDetails(String id) async {
     try {
       Response res = await getCall("/api/order/${id}/");
@@ -453,5 +464,17 @@ class ApiProvider {
       return Left(Failure(error: e.toString()));
     }
   }
-}
 
+  //==============================================================================
+// ** cancelOrder**
+//==============================================================================
+  Future<void> cancelOrder(String orderID) async {
+    try {
+      await putAPICallWithOutParams(
+        "/api/order/cancel/${orderID}/",
+      );
+    } catch (e) {
+      handleDioError(e);
+    }
+  }
+}
