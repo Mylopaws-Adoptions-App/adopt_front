@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import '../../app/modules/product_details/bindings/product_details_binding.dart';
 import '../../app/modules/product_details/views/product_details_view.dart';
+import '../modules/aboutus/bindings/aboutus_binding.dart';
+import '../modules/aboutus/views/aboutus_view.dart';
 import '../modules/cart/bindings/cart_binding.dart';
 import '../modules/cart/views/cart_view.dart';
 import '../modules/coupons/bindings/coupons_binding.dart';
@@ -39,7 +41,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PET_FOOD_LIST,
-      page: () =>  SubCategory(),
+      page: () => SubCategory(),
       binding: PetFoodListBinding(),
     ),
     GetPage(
@@ -51,7 +53,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PAST_ORDERS,
-      page: () =>  PastOrdersView(),
+      page: () => PastOrdersView(),
       binding: PastOrdersBinding(),
     ),
     GetPage(
@@ -71,8 +73,13 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.TRACK_ORDER,
-      page: () =>  TrackOrderView(),
+      page: () => TrackOrderView(),
       binding: TrackOrderBinding(),
+    ),
+    GetPage(
+      name: _Paths.ABOUTUS,
+      page: () => const AboutusView(),
+      binding: AboutusBinding(),
     ),
   ];
 }

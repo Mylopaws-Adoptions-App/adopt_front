@@ -147,6 +147,8 @@ class _Page4AdopterState extends State<Page4Adopter> {
                             }
                           },
                           child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 'Contact Us',
@@ -162,28 +164,49 @@ class _Page4AdopterState extends State<Page4Adopter> {
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
-                            top: 40.0, left: 28, right: 28),
+                            top: 40.0, left: 30, right: 30),
                         child: InkWell(
                           onTap: () async {
-                            Get.toNamed(Routes.PAST_ORDERS);
+                            Get.toNamed(Routes.ABOUTUS);
                           },
                           child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Past Orders',
+                                'About Us',
                                 style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 16),
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 16),
                               ),
-                              Padding(
-                                  padding: const EdgeInsets.only(left: 197.0),
-                                  child: Icon(Icons.arrow_forward_ios))
+                              Icon(Icons.arrow_forward_ios)
                             ],
                           ),
                         ),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
-                            top: 50.0, left: 28, right: 28),
+                            top: 40.0, left: 28, right: 28),
+                        child: InkWell(
+                          onTap: () async {
+                            Get.toNamed(Routes.PAST_ORDERS);
+                          },
+                          child: Row( mainAxisAlignment:
+                          MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Past Orders',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 16),
+                              ),
+                              Icon(Icons.arrow_forward_ios)
+                            ],
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            top: 40.0, left: 28, right: 28),
                         child: InkWell(
                           onTap: () {
                             Navigator.push(
@@ -193,22 +216,22 @@ class _Page4AdopterState extends State<Page4Adopter> {
                             );
                           },
                           child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 'Edit Pet Details',
                                 style: TextStyle(
                                     fontWeight: FontWeight.w600, fontSize: 16),
                               ),
-                              Padding(
-                                  padding: const EdgeInsets.only(left: 165.0),
-                                  child: Icon(Icons.arrow_forward_ios))
+                              Icon(Icons.arrow_forward_ios)
                             ],
                           ),
                         ),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
-                            top: 60.0, left: 30, right: 30),
+                            top: 40.0, left: 30, right: 30),
                         child: InkWell(
                           onTap: (() async {
                             final storage = new FlutterSecureStorage();
@@ -220,6 +243,8 @@ class _Page4AdopterState extends State<Page4Adopter> {
                                 (route) => false);
                           }),
                           child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 'Logout',
@@ -228,12 +253,10 @@ class _Page4AdopterState extends State<Page4Adopter> {
                                     fontSize: 16,
                                     color: Color(0xffFF0000)),
                               ),
-                              Padding(
-                                  padding: const EdgeInsets.only(left: 215.0),
-                                  child: Icon(
-                                    Icons.power_settings_new_rounded,
-                                    color: Color(0xffFF0000),
-                                  ))
+                              Icon(
+                                Icons.power_settings_new_rounded,
+                                color: Color(0xffFF0000),
+                              )
                             ],
                           ),
                         ),

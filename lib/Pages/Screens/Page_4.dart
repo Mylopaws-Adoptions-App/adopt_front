@@ -149,6 +149,28 @@ class _Page4State extends State<Page4> {
                                 top: 40.0, left: 30, right: 30),
                             child: InkWell(
                               onTap: () async {
+                                Get.toNamed(Routes.ABOUTUS);
+                              },
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'About Us',
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 16),
+                                  ),
+                                  Icon(Icons.arrow_forward_ios)
+                                ],
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                top: 40.0, left: 30, right: 30),
+                            child: InkWell(
+                              onTap: () async {
                                 Get.toNamed(Routes.PAST_ORDERS);
                               },
                               child: Row(
