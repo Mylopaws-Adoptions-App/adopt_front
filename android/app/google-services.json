@@ -8,6 +8,42 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:802587643947:android:1283db82402d8e59539a6e",
+        "android_client_info": {
+          "package_name": "com.example.adopt_front"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9A5YSY6u9DmlCS4DvySEAqiPeMDfBdVg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mylosAdoptionApp.ansh"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:802587643947:android:1138e915f0eba605539a6e",
         "android_client_info": {
           "package_name": "com.example.mylos_adoption_app"
@@ -116,6 +152,42 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:802587643947:android:008177c9508bb1d8539a6e",
+        "android_client_info": {
+          "package_name": "com.mylopaws"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9A5YSY6u9DmlCS4DvySEAqiPeMDfBdVg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mylosAdoptionApp.ansh"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:802587643947:android:9155405a71619afe539a6e",
         "android_client_info": {
           "package_name": "com.mylopaws_adoptionsV2.app"
@@ -194,6 +266,42 @@
             "certificate_hash": "c5ac0cfc9a1648cbc10030041f7fe52c833c70e0"
           }
         },
+        {
+          "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9A5YSY6u9DmlCS4DvySEAqiPeMDfBdVg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "802587643947-on4m483iuk6k1nveg9gqgejv9gfl0k37.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mylosAdoptionApp.ansh"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:802587643947:android:4937219346aa2b4a539a6e",
+        "android_client_info": {
+          "package_name": "com.mylopaws_adoptionsV3.app"
+        }
+      },
+      "oauth_client": [
         {
           "client_id": "802587643947-78dp0ffc5mdbjrstd748tcabmk83hfab.apps.googleusercontent.com",
           "client_type": 3
