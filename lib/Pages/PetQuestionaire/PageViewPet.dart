@@ -213,7 +213,6 @@ class _PetQuestionPagesState extends State<PetQuestionPages> {
       request.files
           .add(await http.MultipartFile.fromPath('photo', imagesData[i]));
     }
-
     request.headers.addAll(headers);
     print('hello2');
     http.StreamedResponse response = await request.send();

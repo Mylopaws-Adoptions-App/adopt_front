@@ -66,10 +66,17 @@ dev_dependencies:
 
 flutter_native_splash:
   color: '#691A47'
-  image: images/splash.png
+  image: assets/app_icon.png
   android_12:
-    image: images/splash.png
+    image: assets/app_icon.png
     color: '#691A47'
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: false
+  image_path: "assets/app_icon.png"
+  remove_alpha_ios: true
+  min_sdk_android: 21 # android min sdk min:16, default 21
 
 flutter:
   assets:

@@ -362,7 +362,6 @@ class ApiProvider {
         "txnAmount": "$amount",
         "txnCurrency": "INR",
         "custmerId": "CUST_001",
-        "staging": true
       });
 
       return Right(CheckOutModel.fromJson(res.data));

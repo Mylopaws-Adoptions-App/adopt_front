@@ -252,6 +252,8 @@ class _QuestionPagesState extends State<QuestionPages> {
     http.StreamedResponse response = await request.send();
     print('req sent');
     print(response.statusCode);
+    // var info = await response.stream.bytesToString();
+    // print(info);
     if (response.statusCode >= 200 && response.statusCode < 300) {
       // print(await response.stream.bytesToString());
       var jsonResponse1 = await response.stream.bytesToString();

@@ -39,10 +39,5 @@ class AnimalProfileBloc extends Bloc<AnimalProfileEvent, AnimalProfileState> {
         emit(AnimalProfilesError(e.toString()));
       }
     });
-
-    // on<AddAnimalProfile>((event, emit) {
-
-    // });
-    // on<RemoveAnimalProfile>(_onRemoveSwipeCards);
   }
 }

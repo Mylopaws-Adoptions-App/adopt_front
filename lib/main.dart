@@ -15,7 +15,6 @@ import 'package:mylos_adoption_app/Pages/MainScreen/MainScreen.dart';
 import 'package:mylos_adoption_app/Pages/OnoardingScreen.dart';
 
 import 'app/app_theme/meterial_theme.dart';
-import 'app/reusable/connectinWrapper/wrapper.dart';
 import 'app/routes/app_pages.dart';
 import 'app/utils/initial_bindings.dart';
 import 'app/utils/remote_config.dart';
@@ -248,11 +247,6 @@ class _MyAppState extends State<MyApp> {
           theme: customTheme,
           initialBinding: InitialBinding(),
           getPages: AppPages.routes,
-          builder: (buildContext, widget) {
-            return connectionWrapper(
-              widget: widget,
-            );
-          },
           home: check
               ? TestScreen(
                   type: type!,
