@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mylos_adoption_app/app/app_theme/colors.dart';
@@ -31,6 +32,7 @@ class _SuccessScreenState extends State<SuccessScreen> {
   double screenWidth = 600;
   double screenHeight = 400;
   Color textColor = const Color(0xFF32567A);
+  final storage = new FlutterSecureStorage();
 
   @override
   Widget build(BuildContext context) {
@@ -88,11 +90,14 @@ class _SuccessScreenState extends State<SuccessScreen> {
             SizedBox(height: screenHeight * 0.06),
             Flexible(
               child: HomeButton(
-                title: widget.success == true ? "Go to Order" : 'Go to Cart',
-                onTap: () {
+                title: widget.success == true ? "Go to Order" : 'Go to Home',
+                onTap: () async {
+                  String isExisting =
+                      await storage.read(key: "isExisting") ?? "";
                   widget.success == true
                       ? Get.offNamed(Routes.PAST_ORDERS)
-                      : Get.offNamed(Routes.CART, arguments: widget.data);
+                      : Get.to(TestScreen(
+                          type: true, pageIndex: isExisting == "true" ? 0 : 1));
                 },
               ),
             ),

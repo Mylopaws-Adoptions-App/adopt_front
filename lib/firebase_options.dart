@@ -26,10 +26,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -59,5 +56,16 @@ class DefaultFirebaseOptions {
     projectId: 'presto-fae6e',
     databaseURL: 'https://presto-fae6e-default-rtdb.firebaseio.com',
     storageBucket: 'presto-fae6e.appspot.com',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyAWG0kXF49MBhYKbldt4SSzqFb33LeBxLk',
+    appId: '1:802587643947:ios:d5805bcec1628de5539a6e',
+    messagingSenderId: '802587643947',
+    projectId: 'presto-fae6e',
+    databaseURL: 'https://presto-fae6e-default-rtdb.firebaseio.com',
+    storageBucket: 'presto-fae6e.appspot.com',
+    androidClientId: '802587643947-6ag786561g5vjk6ecocb6qqor1lt9f2n.apps.googleusercontent.com',
+    iosBundleId: 'com.example.mylosAdoptionApp.sdk',
   );
 }

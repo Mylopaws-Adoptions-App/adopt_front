@@ -176,7 +176,7 @@ class SubCategory extends GetView<SubCategoryController> {
                                                               60),
                                                       child: Image.network(
                                                         controller
-                                                                .selectedItem[0]
+                                                                .selectedItem[i]
                                                                 .categoryImg ??
                                                             "",
                                                         fit: BoxFit.fill,

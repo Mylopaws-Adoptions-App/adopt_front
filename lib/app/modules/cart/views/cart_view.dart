@@ -12,6 +12,7 @@ import 'package:paytm_allinonesdk/paytm_allinonesdk.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../../../Pages/MainScreen/MainScreen.dart';
+import '../../../../const.dart';
 import '../../../core/api_service/repo/user_repo.dart';
 import '../../../reusable/app_bar/app_bar.dart';
 import '../../../reusable/app_button/app_button.dart';
@@ -582,7 +583,7 @@ class CartView extends GetView<SubCategoryController> {
                                                     .toString(),
                                                 r.body?.txnToken ?? "",
                                                 "https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=${controller.orderdata?.patymOrderUid ?? ""}",
-                                                true,
+                                                false,
                                                 true,
                                               ).then((value) async {
                                                 if (value!["STATUS"] ==
@@ -603,7 +604,7 @@ class CartView extends GetView<SubCategoryController> {
                                                       .read(key: 'token');
                                                   await http.post(
                                                       Uri.parse(
-                                                          "http://65.0.57.201:1337/api/order/process/"),
+                                                          "${Constants.baseUrl}/api/order/process/"),
                                                       headers: {
                                                         'Authorization':
                                                             'Token $token',
@@ -624,7 +625,7 @@ class CartView extends GetView<SubCategoryController> {
                                                         "gatewayName": value[
                                                             "GATEWAYNAME"],
                                                         "bankName":
-                                                            value["BANKNAME"],
+                                                            "icici",
                                                         "mid": value["MID"],
                                                         "paymentMode": value[
                                                             "PAYMENTMODE"],
