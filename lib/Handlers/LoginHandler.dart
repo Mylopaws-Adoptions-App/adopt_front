@@ -74,6 +74,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
   global.circle = false;
   global.update();
   if (response.statusCode >= 200 && response.statusCode < 300) {
+    await storage.write(key: 'mobile', value: mobile);
     print("Place 5");
     print(response.body);
     print(response.statusCode);
@@ -129,6 +130,7 @@ void login(String mobile, String verificationIDRecieved, bool type,
             fontSize: 16.0);
         print(jsonResponse);
         await storage.write(key: 'token', value: jsonResponse['key']);
+        await storage.write(key: 'mobile', value: mobile);
         Navigator.pushReplacement(context, MaterialPageRoute(builder: (
           context,
         ) {

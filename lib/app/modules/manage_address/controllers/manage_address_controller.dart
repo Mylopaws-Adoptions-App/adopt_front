@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 
+import '../../../../Handlers/Edit_profile_handler.dart';
 import '../../../app_theme/assets.dart';
 import '../../../core/api_service/repo/user_repo.dart';
 import '../../../core/models/add_address.dart';
@@ -21,11 +23,15 @@ class ManageAddressController extends GetxController {
   String addressId = "";
   var addressType = 0.obs;
   var isAddress = false.obs;
+  EditProfile editProfile = Get.put(EditProfile());
   var addAddressResponse = AddAddressResponse().obs;
   RxList<AddressType> addressTypeList = <AddressType>[
-    AddressType(typeText: "HOME", icon: AssetsString.home, isSelected: false, type: 1),
-    AddressType(typeText: "WORK", icon: AssetsString.bag, isSelected: false, type: 2),
-    AddressType(typeText: "OTHER", icon: AssetsString.bag, isSelected: false, type: 3),
+    AddressType(
+        typeText: "HOME", icon: AssetsString.home, isSelected: false, type: 1),
+    AddressType(
+        typeText: "WORK", icon: AssetsString.bag, isSelected: false, type: 2),
+    AddressType(
+        typeText: "OTHER", icon: AssetsString.bag, isSelected: false, type: 3),
   ].obs;
   final formKey = GlobalKey<FormState>();
   final TextEditingController houseController = TextEditingController();
@@ -34,21 +40,31 @@ class ManageAddressController extends GetxController {
   final TextEditingController zipController = TextEditingController();
   final TextEditingController stateController = TextEditingController();
   final TextEditingController countryController = TextEditingController();
+  FlutterSecureStorage _secu = FlutterSecureStorage();
+  String MobileNUmber = "";
 
   @override
   void onInit() {
     super.onInit();
     getAddsList(isMore: false);
     scrollController.addListener(() {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
         if (addressList.value.next != null) getAddsList(isMore: true);
       }
+      editProfile.getDetails();
+      getMobileNumber();
     });
   }
 
   @override
   void onReady() {
     super.onReady();
+  }
+
+  getMobileNumber() async {
+    MobileNUmber = await _secu.read(key: 'mobile') ?? "";
+    update();
   }
 
   @override
@@ -67,7 +83,8 @@ class ManageAddressController extends GetxController {
     try {
       isMore == true ? isMoreLoading(true) : isLoading(true);
       await UserRepo.getInstance()
-          .getAddressList(fullUrl: addressListUrl.value == "" ? null : addressListUrl.value)
+          .getAddressList(
+              fullUrl: addressListUrl.value == "" ? null : addressListUrl.value)
           .then((response) {
         response.fold((l) {
           isMore == true ? isMoreLoading(false) : isLoading(false);
@@ -76,7 +93,7 @@ class ManageAddressController extends GetxController {
           if (addressList.value.count! >= getAddressList.length) {
             getAddressList.addAll(r.results ?? []);
             var data = addressList.value.next.toString().split(".201").last;
-            addressListUrl.value = "http://65.0.57.201:1337${data}";
+            addressListUrl.value = "http://35.154.38.236:1337${data}";
             appPrint(addressListUrl.value);
             for (int i = 0; i < addressList.value.results!.length; i++) {
               var data = addressList.value.results;
@@ -100,14 +117,18 @@ class ManageAddressController extends GetxController {
     }
   }
 
-  void openBottomSheet(BuildContext context, bool isUpdate, {UpdateAddressArgument? data}) {
+  void openBottomSheet(BuildContext context, bool isUpdate,
+      {UpdateAddressArgument? data}) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       builder: (BuildContext context) {
         return UpDateAddress(
           args: DialogArgument(
-              title: isUpdate ? "Edit Address" : "Add Address", data: data, isUpdate: isUpdate, isAdded: false),
+              title: isUpdate ? "Edit Address" : "Add Address",
+              data: data,
+              isUpdate: isUpdate,
+              isAdded: false),
         );
       },
     );
@@ -135,9 +156,12 @@ class ManageAddressController extends GetxController {
     countryController.text = data?.country ?? "";
     addressTypeList.forEach((element) => element.isSelected(false));
 
-    if (data?.addressType == "1" || data?.addressType == "2" || data?.addressType == "3") {
+    if (data?.addressType == "1" ||
+        data?.addressType == "2" ||
+        data?.addressType == "3") {
       addressTypeList[int.parse(data?.addressType ?? "1") - 1].isSelected(true);
-      addressType.value = addressTypeList[int.parse(data?.addressType ?? "1") - 1].type;
+      addressType.value =
+          addressTypeList[int.parse(data?.addressType ?? "1") - 1].type;
     }
     Future.delayed(Duration(milliseconds: 500));
     getData(true);
@@ -150,11 +174,11 @@ class ManageAddressController extends GetxController {
         await UserRepo.getInstance()
             .updateAddress(UpdateAddressArgument(
                 id: addressId,
-                fullName: "Yogesh Kumar",
+                fullName: editProfile.details[0]["name"],
                 houseNo: houseController.text,
                 address1: areaController.text,
                 zipCode: zipController.text,
-                mobileNo: "9845647658",
+                mobileNo: editProfile.details[0]["username"],
                 city: cityController.text,
                 state: stateController.text,
                 country: countryController.text,
@@ -173,11 +197,11 @@ class ManageAddressController extends GetxController {
       } else {
         await UserRepo.getInstance()
             .addAddress(UpdateAddressArgument(
-                fullName: "Yogesh Kumar",
+                fullName: editProfile.details[0]["name"],
                 houseNo: houseController.text,
                 address1: areaController.text,
                 zipCode: zipController.text,
-                mobileNo: "9845647658",
+                mobileNo: editProfile.details[0]["username"],
                 city: cityController.text,
                 state: stateController.text,
                 country: countryController.text,

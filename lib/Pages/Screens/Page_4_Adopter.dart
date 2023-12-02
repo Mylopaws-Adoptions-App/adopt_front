@@ -70,7 +70,7 @@ class _Page4AdopterState extends State<Page4Adopter> {
                   child: Column(
                     children: [
                       SizedBox(
-                        height: 260,
+                        height: 250,
                         width: MediaQuery.of(context).size.width,
                         child: Image.network(
                           details[0]['photo'].length == 0
@@ -147,6 +147,8 @@ class _Page4AdopterState extends State<Page4Adopter> {
                             }
                           },
                           child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 'Contact Us',
@@ -162,12 +164,36 @@ class _Page4AdopterState extends State<Page4Adopter> {
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
-                            top: 40.0, left: 28, right: 28),
+                            top: 30.0, left: 30, right: 30),
+                        child: InkWell(
+                          onTap: () async {
+                            Get.toNamed(Routes.ABOUTUS);
+                          },
+                          child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'About Us',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 16),
+                              ),
+                              Icon(Icons.arrow_forward_ios)
+                            ],
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            top: 30.0, left: 28, right: 28),
                         child: InkWell(
                           onTap: () async {
                             Get.toNamed(Routes.PAST_ORDERS);
                           },
                           child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 'Past Orders',
@@ -183,7 +209,7 @@ class _Page4AdopterState extends State<Page4Adopter> {
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
-                            top: 50.0, left: 28, right: 28),
+                            top: 30.0, left: 28, right: 28),
                         child: InkWell(
                           onTap: () {
                             Navigator.push(
@@ -193,6 +219,8 @@ class _Page4AdopterState extends State<Page4Adopter> {
                             );
                           },
                           child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 'Edit Pet Details',
@@ -208,7 +236,7 @@ class _Page4AdopterState extends State<Page4Adopter> {
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
-                            top: 60.0, left: 30, right: 30),
+                            top: 30.0, left: 30, right: 30),
                         child: InkWell(
                           onTap: (() async {
                             final storage = new FlutterSecureStorage();
@@ -220,7 +248,10 @@ class _Page4AdopterState extends State<Page4Adopter> {
                                 (route) => false);
                           }),
                           child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
                             children: [
+
                               Text(
                                 'Logout',
                                 style: TextStyle(

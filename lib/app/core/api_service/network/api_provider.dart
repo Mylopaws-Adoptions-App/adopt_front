@@ -402,7 +402,7 @@ class ApiProvider {
   Future<Either<Failure, AddAddressResponse>> updateAddress(
       UpdateAddressArgument data) async {
     try {
-      Response res = await patchCall("/api/profile/address/${data.id}/", data: {
+      Response res = await putAPICall("/api/profile/address/${data.id}/", {
         "fullname": data.fullName,
         "house_no": data.houseNo,
         "address1": data.address1,

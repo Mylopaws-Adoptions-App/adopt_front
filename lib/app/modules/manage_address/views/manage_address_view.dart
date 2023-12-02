@@ -213,6 +213,7 @@ class ManageAddressView extends GetView<ManageAddressController> {
                                           state: data?[i].state ?? emptyString,
                                           country: data?[i].country ?? emptyString,
                                           addressType: data?[i].addressType ?? emptyString));
+                                  controller.update();
                                 },
                               ),
                             ],
